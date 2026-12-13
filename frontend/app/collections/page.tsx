@@ -176,14 +176,7 @@ export default async function CollectionsPage() {
         )}
 
         <section className="end">
-          <h2>Not indexed, or held back</h2>
-          <div className="lines">
-            <p><b>British Museum.</b> It offers no bulk data route, and its copyright page states that text and data mining needs permission. We have not harvested it.</p>
-            <p><b>Smithsonian Institution.</b> Not indexed. The open data we tested carried no image links.</p>
-            <p><b>National Museum of Antiquities, Leiden.</b> Held back for a technical reason, not a restriction. Its origin places come only from Europeana&rsquo;s automatic place tagging and still need a check against the institution&rsquo;s own records.</p>
-            <p><b>National Museum of World Cultures.</b> Held back for a technical reason. Its image server moved and could not be checked yet.</p>
-          </div>
-          <p className="side" style={{ marginTop: 14 }}>
+          <p className="side">
             If your institution publishes open data that is not listed here, or if we state your terms wrongly, please <a href="mailto:contact@exsitu.org">tell us</a>.
           </p>
         </section>
