@@ -1,18 +1,27 @@
 "use client"
 
+import { Maximize2, Minus, Plus, Scan } from "lucide-react"
 import Link from "next/link"
 import { useEffect, useRef, useState } from "react"
+import "maplibre-gl/dist/maplibre-gl.css"
 import type { Map as MapLibreMap } from "maplibre-gl"
 import { sansLabels } from "./map-labels"
 import { BLUE_RGB, RED_RGB } from "./palette"
 
 export type Arc = { from: [number, number]; to: [number, number] }
 
+// Tilted, so the arc stands up from the ground.
+const PITCH = 45
+// The same icons, in the same corners, as the map beside the feed.
+const ICON = { size: 20, strokeWidth: 2, "aria-hidden": true } as const
+
 // The record's own arc, from where it comes from (red) to the museum that holds it (blue).
-// One map is kept while the panel steps through records; a press opens the full map.
+// It can be dragged, zoomed and turned (two fingers on a phone, so the page still scrolls under
+// one). One map is kept while the panel steps through records; the link opens the full map.
 export function RecordMap({ arc, href, label, onNavigate }: { arc: Arc; href: string; label: string; onNavigate?: () => void }) {
   const box = useRef<HTMLDivElement>(null)
   const show = useRef<(a: Arc) => void>(() => {})
+  const zoom = useRef<(by: 1 | -1) => void>(() => {})
   const latest = useRef(arc)
   latest.current = arc
   const [ready, setReady] = useState(false)
@@ -23,8 +32,9 @@ export function RecordMap({ arc, href, label, onNavigate }: { arc: Arc; href: st
     import("@/lib/map-engine").then((engine) => {
       if (off || !box.current) return
       const overlay = new engine.MapboxOverlay({ interleaved: true, layers: [] } as never)
-      map = new engine.maplibregl.Map({ container: box.current, style: sansLabels(engine.DARK_STYLE), center: latest.current.from, zoom: 1, interactive: false, attributionControl: false })
+      map = new engine.maplibregl.Map({ container: box.current, style: sansLabels(engine.DARK_STYLE), center: latest.current.from, zoom: 1, pitch: PITCH, cooperativeGestures: true, attributionControl: false })
       map.addControl(overlay as never)
+      zoom.current = (by) => { if (by > 0) map!.zoomIn(); else map!.zoomOut() }
       show.current = (a) => {
         // The shorter way round: a museum across the date line is drawn past 180°, not back over the world.
         const near = a.to[0] - 360 * Math.round((a.to[0] - a.from[0]) / 360)
@@ -33,13 +43,15 @@ export function RecordMap({ arc, href, label, onNavigate }: { arc: Arc; href: st
         const from: [number, number] = [a.from[0] - shift, a.from[1]]
         const to: [number, number] = [near - shift, a.to[1]]
         overlay.setProps({ layers: [
-          new engine.ArcLayer({ id: "record-arc", data: [a], getSourcePosition: () => from, getTargetPosition: () => to, getSourceColor: RED_RGB, getTargetColor: BLUE_RGB, getWidth: 2 }),
+          new engine.ArcLayer({ id: "record-arc", data: [a], getSourcePosition: () => from, getTargetPosition: () => to, getSourceColor: RED_RGB, getTargetColor: BLUE_RGB, getWidth: 2, getHeight: 0.5 }),
         ] })
-        map!.fitBounds([[Math.min(from[0], to[0]), Math.min(from[1], to[1])], [Math.max(from[0], to[0]), Math.max(from[1], to[1])]], { padding: { top: 48, bottom: 24, left: 44, right: 44 }, maxZoom: 5, animate: false })
+        map!.fitBounds([[Math.min(from[0], to[0]), Math.min(from[1], to[1])], [Math.max(from[0], to[0]), Math.max(from[1], to[1])]], { padding: { top: 48, bottom: 24, left: 44, right: 44 }, maxZoom: 5, pitch: PITCH, bearing: 0, animate: false })
+        // The fit reckons on a flat map: step back, so the tilted view keeps both ends and the arc.
+        map!.jumpTo({ zoom: map!.getZoom() - 0.6 })
       }
       map.once("load", () => { show.current(latest.current); setReady(true) })
     })
-    return () => { off = true; show.current = () => {}; map?.remove() }
+    return () => { off = true; show.current = () => {}; zoom.current = () => {}; map?.remove() }
   }, [])
 
   useEffect(() => { show.current(arc) }, [arc.from[0], arc.from[1], arc.to[0], arc.to[1]]) // eslint-disable-line react-hooks/exhaustive-deps
@@ -48,8 +60,15 @@ export function RecordMap({ arc, href, label, onNavigate }: { arc: Arc; href: st
     <section className="fd-rec-mapsection" aria-label="Map">
     <h3>Map</h3>
     <div className={ready ? "fd-rec-map ready" : "fd-rec-map"}>
-      <div ref={box} aria-hidden="true" />
-      <Link href={href} prefetch={false} onClick={onNavigate} aria-label={`${label}: open on the map`} />
+      <div ref={box} />
+      <span className="fd-rec-mapctl">
+        <button type="button" onClick={() => show.current(latest.current)} aria-label="Fit" title="Fit"><Scan {...ICON} /></button>
+        <Link href={href} prefetch={false} onClick={onNavigate} aria-label={`${label}: open on the map`} title="Full"><Maximize2 {...ICON} /></Link>
+      </span>
+      <span className="fd-rec-mapzoom">
+        <button type="button" onClick={() => zoom.current(1)} aria-label="Zoom in" title="Zoom in"><Plus {...ICON} /></button>
+        <button type="button" onClick={() => zoom.current(-1)} aria-label="Zoom out" title="Zoom out"><Minus {...ICON} /></button>
+      </span>
       <p>© OpenStreetMap, Protomaps</p>
     </div>
     </section>

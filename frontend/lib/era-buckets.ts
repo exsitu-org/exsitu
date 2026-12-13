@@ -115,6 +115,12 @@ export function strapiDateFilters(dates: EraDateFilters): Record<string, string>
   return f
 }
 
+/** The date selections as query params of the geospatial and by-country endpoints. */
+export function dateParams(dates: EraDateFilters, params = new URLSearchParams()) {
+  for (const [k, v] of Object.entries(dates)) if (v !== undefined) params.set(k, String(v))
+  return params
+}
+
 export interface DateSpan {
   earliest: number
   latest: number

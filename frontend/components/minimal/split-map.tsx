@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react"
 import { Maximize2, Minimize2, Minus, Plus, Scan, X } from "lucide-react"
 import type { Map as MapLibreMap } from "maplibre-gl"
+import { dateParams, type EraDateFilters } from "@/lib/era-buckets"
 import { siteKey } from "@/lib/site-key"
 
 // The map beside the feed: the same basemap and arc layer as /map, nothing else. Arcs run
@@ -31,7 +32,28 @@ const ICON = { size: 20, strokeWidth: 2, "aria-hidden": true } as const
 const ORIGIN: [number, number, number] = RED_RGB // red: where an object comes from
 const MUSEUM: [number, number, number] = BLUE_RGB // blue: the museum, and the arcs in general
 
-export default function SplitMap({ country, site, onPick, onPickSite, full, onFull, onClose, onViewport, focus }: { focus: { lng: number; lat: number; key: number } | null; country: string | null; site: string | null; onViewport: (b: { north: number; south: number; east: number; west: number } | null) => void; onPick: (place: string) => void; onPickSite: (site: string) => void; full: boolean; onFull: () => void; onClose: () => void }) {
+// The museum's and the date filters narrow the arcs as they narrow the feed.
+async function loadArcs(institution: string | null, dates: EraDateFilters, country: string | null): Promise<ArcRow[]> {
+  const params = dateParams(dates, new URLSearchParams(country ? { zoom: "4", country } : { zoom: "1" }))
+  const res = await fetch(`/api/proxy/geospatial?${params}`)
+  const rows: ArcRow[] = res.ok ? (await res.json()).data ?? [] : []
+  // Picked here, not by the API: its institution filter splits names at commas.
+  return rows.filter((r) => (!institution || r.institution_name === institution)
+    && [r.latitude, r.longitude, r.institution_latitude, r.institution_longitude].every((v) => typeof v === "number"))
+}
+
+function worldArcs(rows: ArcRow[]): Arc[] {
+  const sum = new Map<string, Arc>()
+  for (const r of rows) {
+    const k = `${r.place_name}|${r.institution_name}`
+    const e = sum.get(k)
+    if (e) e.count += r.object_count
+    else sum.set(k, { place: r.place_name, from: [r.longitude, r.latitude], to: [r.institution_longitude, r.institution_latitude], count: r.object_count })
+  }
+  return [...sum.values()]
+}
+
+export default function SplitMap({ institution, dates, country, site, onPick, onPickSite, full, onFull, onClose, onViewport, focus }: { institution: string | null; dates: EraDateFilters; focus: { lng: number; lat: number; key: number } | null; country: string | null; site: string | null; onViewport: (b: { north: number; south: number; east: number; west: number } | null) => void; onPick: (place: string) => void; onPickSite: (site: string) => void; full: boolean; onFull: () => void; onClose: () => void }) {
   const box = useRef<HTMLDivElement>(null)
   const mapRef = useRef<MapLibreMap | null>(null)
   const engineRef = useRef<Engine | null>(null)
@@ -40,6 +62,11 @@ export default function SplitMap({ country, site, onPick, onPickSite, full, onFu
   const countryRef = useRef(country)
   const siteRef = useRef(site)
   const viewportRef = useRef(onViewport)
+  const filterKey = `${institution ?? ""}|${dateParams(dates)}`
+  const filterRef = useRef({ institution, dates, key: filterKey })
+  filterRef.current = { institution, dates, key: filterKey }
+  const worldFor = useRef("")
+  const [worldVersion, setWorldVersion] = useState(0)
   const hoverRef = useRef<string | null>(null)
   const pickSiteRef = useRef(onPickSite)
   const siteArcsRef = useRef<Arc[]>([])
@@ -55,7 +82,7 @@ export default function SplitMap({ country, site, onPick, onPickSite, full, onFu
   // Clicking an arc zooms in on where it starts; the automatic fit stays out of the way meanwhile.
   const flownAt = useRef(0)
   // While the pick is the one the map opened with, the camera is placed, not flown.
-  const pickKey = () => `${countryRef.current ?? ""}|${siteRef.current ?? ""}`
+  const pickKey = () => `${countryRef.current ?? ""}|${siteRef.current ?? ""}|${filterRef.current.key}`
   const openedWith = useRef<string | null>(null)
   const restored = useRef(false)
   const flyToArc = (arc: Arc, siteMode: boolean) => {
@@ -165,19 +192,12 @@ export default function SplitMap({ country, site, onPick, onPickSite, full, onFu
     let cancelled = false
     let map: MapLibreMap | undefined
     ;(async () => {
-      const [engine, res] = await Promise.all([import("@/lib/map-engine"), fetch("/api/proxy/geospatial?zoom=1")])
+      const first = filterRef.current
+      const [engine, rows] = await Promise.all([import("@/lib/map-engine"), loadArcs(first.institution, first.dates, null)])
       if (cancelled || !box.current) return
       engineRef.current = engine
-      const rows: ArcRow[] = res.ok ? (await res.json()).data ?? [] : []
-      const sum = new Map<string, Arc>()
-      for (const r of rows) {
-        if (![r.latitude, r.longitude, r.institution_latitude, r.institution_longitude].every((v) => typeof v === "number")) continue
-        const k = `${r.place_name}|${r.institution_name}`
-        const e = sum.get(k)
-        if (e) e.count += r.object_count
-        else sum.set(k, { place: r.place_name, from: [r.longitude, r.latitude], to: [r.institution_longitude, r.institution_latitude], count: r.object_count })
-      }
-      arcsRef.current = [...sum.values()]
+      arcsRef.current = worldArcs(rows)
+      worldFor.current = first.key
       openedWith.current = pickKey()
       const saved = lastCamera?.key === openedWith.current ? lastCamera : null
       restored.current = !!saved
@@ -228,17 +248,30 @@ export default function SplitMap({ country, site, onPick, onPickSite, full, onFu
     }
   }, [])
 
+  // A changed filter redraws the world arcs.
+  useEffect(() => {
+    if (!ready || worldFor.current === filterKey) return
+    let off = false
+    loadArcs(institution, dates, null).then((rows) => {
+      if (off) return
+      arcsRef.current = worldArcs(rows)
+      worldFor.current = filterKey
+      setWorldVersion((v) => v + 1)
+    }).catch(() => {})
+    return () => { off = true }
+  }, [filterKey, ready])
+
   // A picked country opens into its sites: each site's arc to its museum, as on the live map.
   useEffect(() => {
-    if (!country) { siteArcsRef.current = []; setSitesFor(null); return }
+    siteArcsRef.current = []
+    setSitesFor(null)
+    if (!country) return
     let off = false
-    fetch(`/api/proxy/geospatial?${new URLSearchParams({ zoom: "4", country })}`)
-      .then((r) => (r.ok ? r.json() : { data: [] }))
-      .then((d: { data?: ArcRow[] }) => {
+    loadArcs(institution, dates, country)
+      .then((rows) => {
         if (off) return
         const sum = new Map<string, Arc>()
-        for (const r of d.data ?? []) {
-          if (![r.latitude, r.longitude, r.institution_latitude, r.institution_longitude].every((v) => typeof v === "number")) continue
+        for (const r of rows) {
           const place = (r.place_name_normalized || r.place_name).trim()
           const k = `${siteKey(place)}|${r.institution_name}`
           const e = sum.get(k)
@@ -250,10 +283,10 @@ export default function SplitMap({ country, site, onPick, onPickSite, full, onFu
       })
       .catch(() => {})
     return () => { off = true }
-  }, [country])
+  }, [country, filterKey])
 
   // Once the pick changes, moves are flown again.
-  useEffect(() => { if (openedWith.current !== null && openedWith.current !== pickKey()) openedWith.current = null }, [country, site])
+  useEffect(() => { if (openedWith.current !== null && openedWith.current !== pickKey()) openedWith.current = null }, [country, site, filterKey])
 
   useEffect(() => {
     if (!ready) return
@@ -272,7 +305,7 @@ export default function SplitMap({ country, site, onPick, onPickSite, full, onFu
     if (!ready) return
     draw()
     fit()
-  }, [country, sitesFor, ready])
+  }, [country, sitesFor, worldVersion, ready])
 
   return (
     <div className="fd-mapbox">
