@@ -26,6 +26,7 @@ type Engine = typeof import("@/lib/map-engine")
 let lastCamera: { key: string; center: [number, number]; zoom: number } | null = null
 
 import { BLUE_RGB, RED_RGB } from "./palette"
+import { sansLabels } from "./map-labels"
 const ICON = { size: 20, strokeWidth: 2, "aria-hidden": true } as const
 const ORIGIN: [number, number, number] = RED_RGB // red: where an object comes from
 const MUSEUM: [number, number, number] = BLUE_RGB // blue: the museum, and the arcs in general
@@ -182,7 +183,7 @@ export default function SplitMap({ country, site, onPick, onPickSite, full, onFu
       restored.current = !!saved
       map = new engine.maplibregl.Map({
         container: box.current,
-        style: engine.DARK_STYLE,
+        style: sansLabels(engine.DARK_STYLE),
         center: saved?.center ?? [20, 25],
         zoom: saved?.zoom ?? 1.3,
         attributionControl: false,
@@ -190,16 +191,6 @@ export default function SplitMap({ country, site, onPick, onPickSite, full, onFu
         pitchWithRotate: false,
       })
       mapRef.current = map
-      // The basemap's labels in a plain sans (Noto Sans, the closest self-hosted match to Arial)
-      // instead of the live map's monospace. Only this map: the shared style stays as it is.
-      map.on("load", () => {
-        for (const layer of map!.getStyle().layers ?? []) {
-          if (layer.type === "symbol" && (layer.layout as Record<string, unknown> | undefined)?.["text-font"]) {
-            map!.setLayoutProperty(layer.id, "text-font", ["Noto Sans Regular"])
-            map!.setLayoutProperty(layer.id, "text-letter-spacing", 0)
-          }
-        }
-      })
       const overlay = new engine.MapboxOverlay({
         interleaved: true,
         layers: [],

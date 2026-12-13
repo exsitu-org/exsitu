@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { ERA_BUCKETS, collapseContiguousBuckets, usableDateSpans } from "./era-buckets"
+import { ERA_BUCKETS, collapseContiguousBuckets, strapiDateFilters, usableDateSpans } from "./era-buckets"
 
 describe("usableDateSpans", () => {
   const counts = { "ce-9": 4, "ce-10": 4, "ce-11": 4, "ce-12": 7, "ce-13": 2 }
@@ -25,5 +25,23 @@ describe("usableDateSpans", () => {
 
   it("has nothing to keep without counts", () => {
     expect(usableDateSpans({}, spans)).toEqual([])
+  })
+})
+
+describe("strapiDateFilters", () => {
+  it("adds nothing without a date selection", () => {
+    expect(strapiDateFilters({})).toEqual({})
+  })
+
+  it("counts an acquisition year only when confirmed", () => {
+    expect(strapiDateFilters({ acqDateStart: 2026, acqDateEnd: 2026 })).toEqual({
+      "filters[acquisition_date_confidence][$eq]": "confirmed",
+      "filters[acquisition_year_earliest][$lte]": "2026",
+      "filters[acquisition_year_latest][$gte]": "2026",
+    })
+  })
+
+  it("treats a missing or inferred acquisition year as unknown", () => {
+    expect(Object.keys(strapiDateFilters({ acqUndated: true }))).toHaveLength(2)
   })
 })

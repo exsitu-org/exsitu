@@ -94,6 +94,27 @@ export function eraToDateFilters(era?: EraBucket | null, migrationEra?: EraBucke
   }
 }
 
+/**
+ * The same selections as filters on Strapi's plain object list (the feed of what the map
+ * has in view), matching the backend's buildDateRangeFilter and
+ * buildAcquisitionDateRangeFilter: a year counts only when confirmed.
+ */
+export function strapiDateFilters(dates: EraDateFilters): Record<string, string> {
+  const f: Record<string, string> = {}
+  if (dates.undated) f["filters[object_date_precision][$eq]"] = "unknown"
+  if (dates.dateEnd !== undefined) f["filters[object_date_earliest][$lte]"] = String(dates.dateEnd)
+  if (dates.dateStart !== undefined) f["filters[object_date_latest][$gte]"] = String(dates.dateStart)
+  if (dates.acqUndated) {
+    f["filters[$or][0][acquisition_date_confidence][$null]"] = "true"
+    f["filters[$or][1][acquisition_date_confidence][$ne]"] = "confirmed"
+  } else if (dates.acqDateStart !== undefined || dates.acqDateEnd !== undefined) {
+    f["filters[acquisition_date_confidence][$eq]"] = "confirmed"
+    if (dates.acqDateEnd !== undefined) f["filters[acquisition_year_earliest][$lte]"] = String(dates.acqDateEnd)
+    if (dates.acqDateStart !== undefined) f["filters[acquisition_year_latest][$gte]"] = String(dates.acqDateStart)
+  }
+  return f
+}
+
 export interface DateSpan {
   earliest: number
   latest: number

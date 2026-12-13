@@ -185,25 +185,36 @@ function objectPosition(object: MuseumObject) {
 // takes ten objects from each of six countries, in a shuffled order, then goes round again.
 const MIX_COUNTRIES = 6
 const MIX_PER_COUNTRY = 10
-type Pool = { name: string; count: number }[]
-// The country level of the index (the arcs the map draws at zoom 1, ~0.5 MB): fetched once per page load and shared.
+// The country level of the index (the arcs the map draws at zoom 1, ~0.5 MB): fetched once per
+// date filter and shared. Every list and feed must send the same filter, or they disagree.
+type Dates = ReturnType<typeof eraToDateFilters>
 type WorldArc = { place_name: string; institution_name?: string; object_count: number; sample_img_url: string | null }
-let worldArcs: Promise<WorldArc[]> | null = null
-function loadWorld(): Promise<WorldArc[]> {
-  if (!worldArcs) {
-    worldArcs = fetch("/api/proxy/geospatial?zoom=1")
+function dateParams(dates: Dates, params = new URLSearchParams()) {
+  for (const [k, v] of Object.entries(dates)) if (v !== undefined) params.set(k, String(v))
+  return params
+}
+const worldArcs = new Map<string, Promise<WorldArc[]>>()
+function loadWorld(dates: Dates): Promise<WorldArc[]> {
+  const query = dateParams(dates, new URLSearchParams({ zoom: "1" })).toString()
+  let arcs = worldArcs.get(query)
+  if (!arcs) {
+    arcs = fetch(`/api/proxy/geospatial?${query}`)
       .then(async (r) => {
         if (!r.ok) throw new Error("Could not load places and collections")
         const { data } = await r.json()
         if (!Array.isArray(data)) throw new Error("Invalid places and collections response")
         return data as WorldArc[]
       })
-      .catch((error) => { worldArcs = null; throw error })
+      .catch((error) => { worldArcs.delete(query); throw error })
+    worldArcs.set(query, arcs)
   }
-  return worldArcs
+  return arcs
 }
-async function loadPool(): Promise<Pool> {
-  const rows = await loadWorld()
+// The mixed feed's batches, planned ahead as [country, page]: a country drops out once its
+// objects run out, so a narrow filter never asks a country that has none.
+async function loadPool(dates: Dates): Promise<{ slots: [string, number][]; total: number }> {
+  const filtered = dateParams(dates).size > 0
+  const rows = await loadWorld(dates)
   const m = new Map<string, { count: number; img: boolean }>()
   for (const r of rows) {
     const e = m.get(r.place_name) ?? { count: 0, img: false }
@@ -211,16 +222,19 @@ async function loadPool(): Promise<Pool> {
     e.img = e.img || !!r.sample_img_url
     m.set(r.place_name, e)
   }
-  const pool = [...m.entries()].filter(([, e]) => e.img).map(([name, e]) => ({ name, count: e.count }))
+  // Unfiltered, only countries with pictures; a filtered set is shown whole, pictures first.
+  const pool = [...m.entries()].filter(([, e]) => filtered || e.img).map(([name, e]) => ({ name, ...e }))
   for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]] }
-  return pool
+  pool.sort((a, b) => Number(b.img) - Number(a.img))
+  // Unfiltered: three rounds through every country, then it ends.
+  const rounds = filtered ? Math.ceil(Math.max(0, ...pool.map((c) => c.count)) / MIX_PER_COUNTRY) : 3
+  const slots: [string, number][] = []
+  for (let round = 1; round <= rounds; round++) for (const c of pool) if (c.count > (round - 1) * MIX_PER_COUNTRY) slots.push([c.name, round])
+  return { slots, total: pool.reduce((n, c) => n + c.count, 0) }
 }
 
-async function fetchSubArcs(country: string, dates: ReturnType<typeof eraToDateFilters>): Promise<SubArc[]> {
-  const params = new URLSearchParams({ zoom: "4", country })
-  if (dates.dateStart !== undefined) params.set("dateStart", String(dates.dateStart))
-  if (dates.dateEnd !== undefined) params.set("dateEnd", String(dates.dateEnd))
-  if (dates.undated) params.set("undated", "true")
+async function fetchSubArcs(country: string, dates: Dates): Promise<SubArc[]> {
+  const params = dateParams(dates, new URLSearchParams({ zoom: "4", country }))
   const res = await fetch(`/api/proxy/geospatial?${params.toString()}`)
   if (!res.ok) throw new Error("Could not load sites and collections")
   const { data } = await res.json()
@@ -284,7 +298,7 @@ export default function FeedClient({ country, site, institution, era, migration,
   const [loading, setLoading] = useState(true)
   const page = useRef(1)
   const busy = useRef(false)
-  const pool = useRef<Pool | null>(null)
+  const pool = useRef<{ key: string; slots: [string, number][]; total: number } | null>(null)
   const insts = useRef<{ key: string; list: { name: string; count: number }[] } | null>(null)
   const generation = useRef(0)
   const sentinel = useRef<HTMLDivElement>(null)
@@ -317,24 +331,24 @@ export default function FeedClient({ country, site, institution, era, migration,
     try {
       let r: { objects: MuseumObject[]; pagination: { pageCount: number; total: number } }
       if (viewport && !country && !institution) {
-        r = await fetchMuseumObjects(viewport, page.current, PAGE_SIZE, 7)
+        r = await fetchMuseumObjects(viewport, page.current, PAGE_SIZE, 7, dates)
       } else if (!country && !institution) {
-        if (!pool.current) pool.current = await loadPool()
-        const pl = pool.current
-        if (pl.length === 0) { setDone(true); return }
-        const start = (page.current - 1) * MIX_COUNTRIES
-        const results = await Promise.all(
-          Array.from({ length: MIX_COUNTRIES }, (_, i) => {
-            const k = start + i
-            return fetchObjectsByCountry(pl[k % pl.length].name, Math.floor(k / pl.length) + 1, MIX_PER_COUNTRY, undefined, undefined, false, dates).catch(() => null)
-          }),
-        )
-        // One from each country in turn, so the mix never shows ten of one series in a row.
-        const lists = results.map((x) => x?.objects ?? [])
-        const objects: MuseumObject[] = []
-        for (let j = 0; j < MIX_PER_COUNTRY; j++) for (const l of lists) if (l[j]) objects.push(l[j])
-        // Three rounds through every country, then it ends.
-        r = { objects, pagination: { total: pl.reduce((n, c) => n + c.count, 0), pageCount: Math.ceil((pl.length * 3) / MIX_COUNTRIES) } }
+        const key = JSON.stringify(dates)
+        if (pool.current?.key !== key) pool.current = { key, ...(await loadPool(dates)) }
+        const { slots, total } = pool.current
+        const pageCount = Math.ceil(slots.length / MIX_COUNTRIES)
+        let objects: MuseumObject[] = []
+        while (objects.length === 0 && page.current <= pageCount && gen === generation.current) {
+          const start = (page.current - 1) * MIX_COUNTRIES
+          const results = await Promise.all(
+            slots.slice(start, start + MIX_COUNTRIES).map(([name, p]) => fetchObjectsByCountry(name, p, MIX_PER_COUNTRY, undefined, undefined, false, dates).catch(() => null)),
+          )
+          // One from each country in turn, so the mix never shows ten of one series in a row.
+          const lists = results.map((x) => x?.objects ?? [])
+          for (let j = 0; j < MIX_PER_COUNTRY; j++) for (const l of lists) if (l[j]) objects.push(l[j])
+          if (objects.length === 0 && gen === generation.current) page.current += 1
+        }
+        r = { objects, pagination: { total, pageCount } }
       } else {
         // One country (or site): the newest import would fill the top. When several museums hold
         // objects from here, each batch takes ten from each museum in turn, so they mix in proportion
@@ -487,7 +501,7 @@ export default function FeedClient({ country, site, institution, era, migration,
   useEffect(() => {
     let active = true
     setWorldStatus("loading")
-    loadWorld()
+    loadWorld(dates)
       .then((data) => {
         if (!active) return
         const ci = new Map<string, number>()
@@ -502,7 +516,7 @@ export default function FeedClient({ country, site, institution, era, migration,
       })
       .catch(() => { if (active) setWorldStatus("error") })
     return () => { active = false }
-  }, [indexAttempt])
+  }, [dates, indexAttempt])
   useEffect(() => {
     let off = false
     setSubArcs([])
@@ -999,7 +1013,7 @@ export default function FeedClient({ country, site, institution, era, migration,
       {groupsLoading && !grouped ? (
         <div className="fd-loading" role="status" aria-label="Loading groups"><SpinnerMark size="2" /></div>
       ) : grouped ? (
-        <GroupCards groups={groupList} country={country} activeName={country ? site : null} onPick={country ? pickSite : pickPlace} mapOpen={mapOpen} onInfo={openInfo} />
+        <GroupCards groups={groupList} dates={dates} country={country} activeName={country ? site : null} onPick={country ? pickSite : pickPlace} mapOpen={mapOpen} onInfo={openInfo} />
       ) : view === "list" ? (
         <ListView items={items} sentinel={sentinel} onInfo={openInfo} />
       ) : (

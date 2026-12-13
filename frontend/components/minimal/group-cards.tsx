@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react"
 import type { MuseumObject } from "@/types"
 import { PLACE_CARD_IMAGES } from "@/components/map/place-card"
 import { fetchObjectsByCountry } from "@/lib/api"
+import type { EraDateFilters } from "@/lib/era-buckets"
 import { displayImageUrl, resolveImageSrc } from "@/lib/image-src"
 import { isLouvreSoughtCard } from "@/lib/louvre-image"
 
@@ -25,8 +26,8 @@ function series(inv: string | null | undefined): string {
 // The card's images: from the first objects of the place, at most one per series, so the
 // mosaic shows different objects instead of seven photos of one find. If the place has fewer
 // series than slots, the rest is filled up from the leftovers.
-async function loadCardImages(country: string | null, site?: string): Promise<{ urls: string[]; first: MuseumObject | null }> {
-  const { objects } = await fetchObjectsByCountry(country, 1, 40, site, undefined, true, undefined, undefined)
+async function loadCardImages(dates: EraDateFilters, country: string | null, site?: string): Promise<{ urls: string[]; first: MuseumObject | null }> {
+  const { objects } = await fetchObjectsByCountry(country, 1, 40, site, undefined, true, dates)
   const first = objects[0] ?? null
   const seen = new Set<string>()
   const urls: string[] = []
@@ -55,7 +56,7 @@ function Slot({ src, small }: { src?: string; small?: boolean }) {
   )
 }
 
-function Card({ group, country, active, onPick, mapOpen, onInfo }: { group: Group; country: string | null; active: boolean; onPick: (name: string) => void; mapOpen?: boolean; onInfo: (o: MuseumObject, photo: string | null) => void }) {
+function Card({ group, dates, country, active, onPick, mapOpen, onInfo }: { group: Group; dates: EraDateFilters; country: string | null; active: boolean; onPick: (name: string) => void; mapOpen?: boolean; onInfo: (o: MuseumObject, photo: string | null) => void }) {
   const ref = useRef<HTMLDivElement>(null)
   const [images, setImages] = useState<string[]>([])
   const [empty, setEmpty] = useState(false)
@@ -68,13 +69,13 @@ function Card({ group, country, active, onPick, mapOpen, onInfo }: { group: Grou
       if (started) return
       started = true
       // A country card loads that country's images; a site card the site's.
-      const load = country ? loadCardImages(country, group.name) : loadCardImages(group.name)
+      const load = country ? loadCardImages(dates, country, group.name) : loadCardImages(dates, group.name)
       load.then(({ urls: u, first: f }) => { setImages(u.slice(0, PLACE_CARD_IMAGES)); setEmpty(u.length === 0); setFirst(f) }).catch(() => {})
     }
     const io = new IntersectionObserver((e) => { if (e.some((x) => x.isIntersecting)) { start(); io.disconnect() } }, { rootMargin: "300px" })
     io.observe(el)
     return () => io.disconnect()
-  }, [group.name, country])
+  }, [group.name, country, dates])
   const [a, b, c, ...small] = images
   // One object: its own image in its own proportions, as in the other displays, not a mosaic.
   // With the map closed it opens the record; with the map open it goes to the place, as before.
@@ -100,10 +101,10 @@ function Card({ group, country, active, onPick, mapOpen, onInfo }: { group: Grou
   )
 }
 
-export function GroupCards({ groups, country, activeName, onPick, mapOpen, onInfo }: { groups: Group[]; country: string | null; activeName?: string | null; onPick: (name: string) => void; mapOpen?: boolean; onInfo: (o: MuseumObject, photo: string | null) => void }) {
+export function GroupCards({ groups, dates, country, activeName, onPick, mapOpen, onInfo }: { groups: Group[]; dates: EraDateFilters; country: string | null; activeName?: string | null; onPick: (name: string) => void; mapOpen?: boolean; onInfo: (o: MuseumObject, photo: string | null) => void }) {
   return (
     <div className="fd-groups">
-      {groups.map((g) => <Card key={g.name} group={g} country={country} active={activeName === g.name} onPick={onPick} mapOpen={mapOpen} onInfo={onInfo} />)}
+      {groups.map((g) => <Card key={g.name} group={g} dates={dates} country={country} active={activeName === g.name} onPick={onPick} mapOpen={mapOpen} onInfo={onInfo} />)}
     </div>
   )
 }

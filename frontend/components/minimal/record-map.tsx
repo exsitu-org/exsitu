@@ -3,6 +3,7 @@
 import Link from "next/link"
 import { useEffect, useRef, useState } from "react"
 import type { Map as MapLibreMap } from "maplibre-gl"
+import { sansLabels } from "./map-labels"
 import { BLUE_RGB, RED_RGB } from "./palette"
 
 export type Arc = { from: [number, number]; to: [number, number] }
@@ -22,7 +23,7 @@ export function RecordMap({ arc, href, label, onNavigate }: { arc: Arc; href: st
     import("@/lib/map-engine").then((engine) => {
       if (off || !box.current) return
       const overlay = new engine.MapboxOverlay({ interleaved: true, layers: [] } as never)
-      map = new engine.maplibregl.Map({ container: box.current, style: engine.DARK_STYLE, center: latest.current.from, zoom: 1, interactive: false, attributionControl: false })
+      map = new engine.maplibregl.Map({ container: box.current, style: sansLabels(engine.DARK_STYLE), center: latest.current.from, zoom: 1, interactive: false, attributionControl: false })
       map.addControl(overlay as never)
       show.current = (a) => {
         // The shorter way round: a museum across the date line is drawn past 180°, not back over the world.
