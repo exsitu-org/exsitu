@@ -4,17 +4,20 @@ import { ImageResponse } from "next/og"
 import { type NextRequest } from "next/server"
 import sharp from "sharp"
 import { LogoLower } from "@/components/minimal/logo"
-import { STRIP } from "@/components/minimal/palette"
+import { inkFor, STRIP, stripFor } from "@/components/minimal/palette"
+import { fetchArcTotals, findGroup, groupByPlace } from "@/lib/arc-index"
 import { fetchObject } from "@/lib/entity-data"
-import { openImageCredit } from "@/lib/image-rights"
+import { mayBeOpen, openImageCredit } from "@/lib/image-rights"
 import { displayImage, LARGE_WIDTH, resolveImageSrc, THUMB_WIDTH } from "@/lib/image-src"
 import { mapTitle } from "@/lib/map-title"
+import { mixForPreview } from "@/lib/preview-mix"
 import { fetchAllowedImage, isAllowedImageUrl } from "@/lib/remote-image-url"
 import { isWithdrawn } from "@/lib/withdrawn"
 
 // Link-preview image for a place or museum view of the map (/og?place=Egypt&site=Luxor):
 // The site's wordmark and colour scale frame a collage of openly licensed images.
-// With no usable images, the card shows the frame and the view title only.
+// With no usable images, the card shows a square field in one of the strip colours, as the
+// record itself does.
 
 export const runtime = "nodejs"
 
@@ -35,6 +38,8 @@ type Obj = {
   img_url: string | null
   institution_name: string | null
   image_rights: string | null
+  inventory_number?: string | null
+  place_name_normalized?: string | null
   source_withdrawn?: boolean
 }
 
@@ -48,7 +53,7 @@ const jpeg = (body: Buffer, maxAge = 86400) =>
     headers: { "Content-Type": "image/jpeg", "Cache-Control": `public, max-age=${maxAge}` },
   })
 
-async function frame(title: string, credit = "") {
+async function frame(title: string, credit = "", field?: { colour: string; label: string }) {
   return Buffer.from(await new ImageResponse(
     (
       <div style={{ display: "flex", width: W, height: H, position: "relative" }}>
@@ -59,6 +64,7 @@ async function frame(title: string, credit = "") {
           <LogoLower width={161} height={38} />
           <span style={{ fontSize: title.length > 72 ? 16 : 19, textAlign: "center", color: "#4b4b4b" }}>{title}</span>
         </div>
+        {field && <div style={{ display: "flex", position: "absolute", left: STRIP_WIDTH, right: 0, top: TOP, bottom: 0, alignItems: "center", justifyContent: "center", padding: 48, textAlign: "center", fontSize: field.label.length > 40 ? 32 : 52, backgroundColor: field.colour, color: inkFor(field.colour) }}>{field.label}</div>}
         {credit && <div style={{ display: "flex", position: "absolute", left: SIDE, right: SIDE, bottom: 13, justifyContent: "center", textAlign: "center", fontSize: 12, color: "#555" }}>{credit}</div>}
       </div>
     ),
@@ -66,15 +72,16 @@ async function frame(title: string, credit = "") {
   ).arrayBuffer())
 }
 
-async function fallback(title: string) {
-  // No usable pictures: the frame alone (wordmark, colour strip and title) on white.
+async function fallback(title: string, colourKey: string) {
+  // No picture that may be shown here (none, not openly licensed, or not loaded in time): the
+  // field takes the colour the record or group has on the site.
   return jpeg(await sharp({ create: { width: W, height: H, channels: 3, background: "#ffffff" } })
-    .composite([{ input: await frame(title), left: 0, top: 0 }])
+    .composite([{ input: await frame(title, "", { colour: stripFor(colourKey), label: title }), left: 0, top: 0 }])
     .jpeg({ quality: 88 }).toBuffer(), 60)
 }
 
-async function fetchPage(q: Record<string, string>, page: number) {
-  const params = new URLSearchParams({ onlyWithImages: "true", pageSize: "100", page: String(page) })
+async function fetchPage(q: Record<string, string>, page: number, pageSize = 100) {
+  const params = new URLSearchParams({ onlyWithImages: "true", pageSize: String(pageSize), page: String(page) })
   if (q.place) params.set("country", q.place)
   if (q.site) params.set("site", q.site)
   if (q.precise) params.set("precise", q.precise)
@@ -92,18 +99,36 @@ async function fetchPage(q: Record<string, string>, page: number) {
   }
 }
 
-// The list comes grouped by import. Sample across it and alternate pages to show
-// material from different collections or groups within a collection.
-async function fetchObjects(q: Record<string, string>): Promise<Obj[]> {
+// The list comes grouped by import: sample across it.
+async function samplePages(q: Record<string, string>): Promise<Obj[]> {
   const first = await fetchPage(q, 1)
   const more = [...new Set([0.25, 0.5, 0.75, 0.93].map((f) => Math.max(2, Math.round(first.pageCount * f))))]
     .filter((p) => p <= first.pageCount)
   const rest = await Promise.allSettled(more.map((p) => fetchPage(q, p)))
-  const pages = [first, ...rest.flatMap((p) => p.status === "fulfilled" ? [p.value] : [])]
-  const queues = pages.map((p) => p.objects)
-  const mixed: Obj[] = []
-  for (let i = 0; queues.some((q) => i < q.length); i++) for (const q of queues) if (i < q.length) mixed.push(q[i])
-  return mixed
+  return [first, ...rest.flatMap((p) => p.status === "fulfilled" ? [p.value] : [])].flatMap((p) => p.objects)
+}
+
+// A place's largest museum can have no openly licensed image and fill almost every page, so
+// each of the other museums holding from there is asked as well: its first and a middle page.
+async function sampleMuseums(q: Record<string, string>): Promise<Obj[]> {
+  const group = findGroup(groupByPlace(await fetchArcTotals()), q.place)
+  const museums = (group?.related ?? []).map((r) => r.name).filter(mayBeOpen).slice(0, 8)
+  const samples = await Promise.allSettled(museums.map(async (institution) => {
+    const query = { ...q, institution }
+    const first = await fetchPage(query, 1, 30)
+    if (first.pageCount < 2) return first.objects
+    const middle = await fetchPage(query, Math.ceil(first.pageCount / 2), 30).catch(() => null)
+    return [...first.objects, ...(middle?.objects ?? [])]
+  }))
+  return samples.flatMap((s) => s.status === "fulfilled" ? s.value : [])
+}
+
+async function fetchObjects(q: Record<string, string>): Promise<Obj[]> {
+  const [pages, museums] = await Promise.all([
+    samplePages(q),
+    q.place && !q.institution ? sampleMuseums(q) : Promise.resolve([]),
+  ])
+  return mixForPreview([...museums, ...pages])
 }
 
 // An object's image, scaled down to at most the preview's size.
@@ -212,5 +237,6 @@ export async function GET(request: NextRequest) {
     rendering.set(key, pending)
   }
   const body = await pending
-  return body ? jpeg(body) : fallback(title)
+  // The same key as the record's own colour field (components/minimal/record.tsx).
+  return body ? jpeg(body) : fallback(title, objectRequest && !attributes?.inventory_number?.trim() ? objectId : title)
 }

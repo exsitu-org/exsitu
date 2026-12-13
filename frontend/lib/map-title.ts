@@ -12,7 +12,7 @@ export const SITE_PREVIEW_IMAGE = {
   alt: "exsitu logo",
 }
 
-const PREVIEW_VERSION = "4"
+const PREVIEW_VERSION = "5"
 
 // Link-preview image for a place or museum view: its objects as a grid (app/og/route.tsx).
 export function mapPreviewImage(view: { place?: string; site?: string; precise?: string; institution?: string }) {

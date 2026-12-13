@@ -19,6 +19,8 @@ function pageMetadata(o: {
   title: string
   description?: string
   canonical: string
+  /** A narrowed view names no og:url: messaging apps follow it, and would show the country's card. */
+  narrowed?: boolean
   image: { url: string; width: number; height: number; alt: string }
   robots?: Metadata["robots"]
 }): Metadata {
@@ -27,7 +29,7 @@ function pageMetadata(o: {
     ...(o.description ? { description: o.description } : {}),
     alternates: { canonical: o.canonical },
     ...(o.robots ? { robots: o.robots } : {}),
-    openGraph: { title: o.title, ...(o.description ? { description: o.description } : {}), url: o.canonical, siteName: MAP_DEFAULT_TITLE, type: "website", images: [o.image] },
+    openGraph: { title: o.title, ...(o.description ? { description: o.description } : {}), ...(o.narrowed ? {} : { url: o.canonical }), siteName: MAP_DEFAULT_TITLE, type: "website", images: [o.image] },
     twitter: { card: o.image.width === o.image.height ? "summary" : "summary_large_image", title: o.title, ...(o.description ? { description: o.description } : {}), images: [o.image.url] },
   }
 }
@@ -59,7 +61,7 @@ export async function generateMetadata({ searchParams }: { searchParams: Promise
   const description = site ? `Artifacts from ${site.split("|").length > 1 ? group.name : `${site}, ${group.name}`}` : `${group.count.toLocaleString("en-US")} artifacts · ${names(group.related)}`
   const image = mapPreviewImage(view)
   const canonical = place ? `/place/${slugify(group.name)}` : `/collection/${slugify(group.name)}`
-  return pageMetadata({ title, description, canonical, image, robots: narrowed ? { index: false, follow: true } : undefined })
+  return pageMetadata({ title, description, canonical, narrowed, image, robots: narrowed ? { index: false, follow: true } : undefined })
 }
 
 export default async function HomePage({ searchParams }: { searchParams: Promise<Params> }) {

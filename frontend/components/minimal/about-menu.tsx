@@ -1,5 +1,6 @@
 "use client"
 
+import { ChevronDown } from "lucide-react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useEffect, useRef, useState } from "react"
@@ -49,7 +50,7 @@ export function AboutMenu() {
             <Link href="/methodology#limits" onClick={close}>Limits of the data</Link>
           </div>
           <div className="fd-about-col fd-about-wide">
-            <button type="button" className="fd-about-h fd-about-toggle" aria-expanded={a11y} aria-controls="fd-about-a11y" onClick={() => setA11y((v) => !v)}>Accessibility</button>
+            <button type="button" className="fd-about-h fd-about-toggle" aria-expanded={a11y} aria-controls="fd-about-a11y" onClick={() => setA11y((v) => !v)}>Accessibility<ChevronDown size={16} strokeWidth={1.5} aria-hidden="true" /></button>
             {a11y && <div id="fd-about-a11y"><Accessibility sheet /></div>}
           </div>
         </div>

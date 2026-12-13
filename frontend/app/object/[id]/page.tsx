@@ -8,7 +8,7 @@ import { RecordBody } from "@/components/minimal/record"
 import { MinimalShell } from "@/components/minimal/shell"
 import { fetchObject } from "@/lib/entity-data"
 import { artifactCorrectionUrl } from "@/lib/correction-link"
-import { openImageCredit } from "@/lib/image-rights"
+import { imageCreditLine } from "@/lib/image-rights"
 import { displayImage, LARGE_WIDTH, resolveImageSrc } from "@/lib/image-src"
 import { louvreSoughtStatus } from "@/lib/louvre-image-server"
 import { MAP_DEFAULT_TITLE, objectPreviewImage, withSiteName } from "@/lib/map-title"
@@ -81,12 +81,12 @@ export default async function ObjectPage({ params }: Props) {
   const sought = await louvreSoughtStatus(a.img_url)
   const photo = isWithdrawn(o) || sought ? null : displayImage(a.img_url, a.image_rights)
   const sourceUrl = isWithdrawn(o) ? withdrawnSourceUrl(o) : clean(a.source_link)
-  const credit = photo ? openImageCredit(a.institution_name ?? "", photo.rights) : null
   const date = displayObjectDate(a.object_date)
 
   const a_ = { title: a.title, inventory_number: a.inventory_number, institution_name: a.institution_name, place_name: a.place_name, place_name_normalized: a.place_name_normalized, country_en: a.country_en, latitude: a.latitude, longitude: a.longitude, manual_latitude: a.manual_latitude, manual_longitude: a.manual_longitude, geocoding_status: a.geocoding_status, source_link: a.source_link }
   const rows: [string, ReactNode][] = []
-  if (credit) rows.push(["Image licence", `${credit.licence} (${credit.name})`])
+  // The same credit row as in the panel a picture opens.
+  if (photo) rows.push(["Image credit", imageCreditLine(a.institution_name ?? "", a.image_rights)])
   rows.push(["From", originText && !/^n\/?a$/i.test(originText) ? originText : "Not recorded"])
   if (institution) {
     rows.push([
