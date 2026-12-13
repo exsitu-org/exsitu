@@ -10,8 +10,6 @@ export interface CitableArtifact {
   inventory_number?: string | null
   institution_name?: string | null
   place_name?: string | null
-  place_name_normalized?: string | null
-  country_en?: string | null
   source_link?: string | null
 }
 
@@ -20,9 +18,8 @@ const clean = (v?: string | null) => (v ?? "").trim()
 function parts(a: CitableArtifact) {
   const inv = clean(a.inventory_number)
   const title = clean(a.title)
-  const place = clean(a.place_name_normalized) || clean(a.place_name)
-  const country = clean(a.country_en)
-  const origin = [place, country && country !== place ? country : ""].filter(Boolean).join(", ")
+  // "As recorded by the institution" is its own wording, not Ex Situ's English label.
+  const origin = clean(a.place_name)
   return {
     label: inv || title || `Artifact ${a.id}`,
     inv,

@@ -7,8 +7,6 @@ const a = {
   inventory_number: "2020.79",
   institution_name: "The Metropolitan Museum of Art",
   place_name: "Peru",
-  place_name_normalized: null,
-  country_en: "Peru",
   source_link: "https://www.metmuseum.org/art/collection/search/833953",
 }
 

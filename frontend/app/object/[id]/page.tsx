@@ -3,6 +3,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { notFound } from "next/navigation"
 import { EntityPage } from "@/components/entity-page"
+import { CiteButton } from "@/components/minimal/cite-button"
 import { RecordBody } from "@/components/minimal/record"
 import { MinimalShell } from "@/components/minimal/shell"
 import { fetchObject } from "@/lib/entity-data"
@@ -118,6 +119,7 @@ export default async function ObjectPage({ params }: Props) {
           <RecordBody id={id} links={{ country: clean(a.country_en), site: siteName && clean(a.country_en) && siteKey(siteName) !== siteKey(clean(a.country_en)!) ? siteName : null, institution, year: a.acquisition_year }} title={label} heading="h1" source={sourceUrl} image={image} rows={rows}
             from={originText && !/^n\/?a$/i.test(originText) ? originText : "Place not recorded"} institution={institution} arc={arcOf(a)}
             actions={<>
+              <CiteButton artifact={{ id, inventory_number: a.inventory_number, institution_name: a.institution_name, place_name: a.place_name, source_link: sourceUrl }} />
               <Link href={objectFeedUrl(o)}>Open on map</Link>
               <a href={artifactCorrectionUrl({ id, ...a_ })}>Send feedback</a>
             </>} />
