@@ -11,6 +11,10 @@ const ALLOWED_PARAMS = new Set([
   "filters[latitude][$gte]", "filters[latitude][$lte]",
   "filters[longitude][$gte]", "filters[longitude][$lte]",
   "filters[img_url][$eq]", "filters[institution_name][$eq]",
+  // Date filters of the feed (strapiDateFilters, lib/era-buckets.ts)
+  "filters[object_date_precision][$eq]", "filters[object_date_earliest][$lte]", "filters[object_date_latest][$gte]",
+  "filters[acquisition_date_confidence][$eq]", "filters[acquisition_year_earliest][$lte]", "filters[acquisition_year_latest][$gte]",
+  "filters[$or][0][acquisition_date_confidence][$null]", "filters[$or][1][acquisition_date_confidence][$ne]",
   "_q",
   "pagination[page]", "pagination[pageSize]",
   "populate",

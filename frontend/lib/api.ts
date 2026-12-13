@@ -1,4 +1,5 @@
 import type { MuseumObject, MapBounds, SearchResult, GeospatialResponse, GeospatialBbox, SpatialDocumentResponse } from "../types"
+import { strapiDateFilters, type EraDateFilters } from "./era-buckets"
 
 // Node 18+ undici resolves "localhost" to IPv6 ::1; Strapi binds IPv4 only.
 function fixLocalhost(url: string): string {
@@ -203,7 +204,7 @@ export async function fetchStatsData() {
 }
 
 // Function to fetch museum objects with optimized fields based on zoom level
-export async function fetchMuseumObjects(bounds: MapBounds, page = 1, pageSize = 50, zoom = 0) {
+export async function fetchMuseumObjects(bounds: MapBounds, page = 1, pageSize = 50, zoom = 0, dates: EraDateFilters = {}) {
   const apiBaseUrl = process.env.NEXT_PUBLIC_API_BASE_URL
  
 
@@ -226,6 +227,8 @@ export async function fetchMuseumObjects(bounds: MapBounds, page = 1, pageSize =
     "pagination[page]": page.toString(),
     populate: "*",
   })
+  const dateFilters = strapiDateFilters(dates)
+  for (const [key, value] of Object.entries(dateFilters)) params.set(key, value)
 
   try {
     const isServer = typeof window === "undefined"
@@ -243,7 +246,7 @@ export async function fetchMuseumObjects(bounds: MapBounds, page = 1, pageSize =
     console.log("Bounds used for fetch:", validBounds)
 
     // Generate a cache key based on the bounds, pagination, and zoom level
-    const cacheKey = getBoundsCacheKey(validBounds, page, pageSize, zoom)
+    const cacheKey = getBoundsCacheKey(validBounds, page, pageSize, zoom) + JSON.stringify(dateFilters)
 
     const data = await fetchWithRateLimit(
       url,
