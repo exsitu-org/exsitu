@@ -142,7 +142,7 @@ export default async function CollectionsPage() {
             <p>The counts are not available right now. Please try again in a moment.</p>
           )}
           <p>
-            {direct ? `${direct} collections` : "Some collections"} are read directly from the institution: its API, its open data or its public collection pages. The others come through an aggregator (Europeana), which is the access route, not a collection. Each record is credited to its holding institution and links to that institution&rsquo;s own page.
+            {direct ? `${direct} collections` : "Some collections"} are read directly from the institution. The others come through Europeana. Each record links to the institution&rsquo;s own page.
           </p>
         </section>
 
@@ -167,9 +167,9 @@ export default async function CollectionsPage() {
               </table>
             </div>
             <p className="side" style={{ marginTop: 14 }}>
-              Aggregator rows come through Europeana. The Berlin museums (SMB, Staatliche Museen zu Berlin) are read from the SMB API; some records also come through the museum-digital aggregator. If you reuse these records, credit the holding institution and the route. Weltmuseum Wien publishes public collection pages, not an open data set. Counts show what Ex Situ has indexed, not an institution&rsquo;s full holdings. Licences are those the institutions state for what they publish. Check the source link of a record for its own terms.
+              Counts show what Ex Situ has indexed, not an institution&rsquo;s full holdings. Some records come through Europeana or museum-digital; if you reuse them, credit the holding institution and the route. Check each source link for its terms.
               {viaEuropeana.length > 0 && (
-                <> An aggregated record is indexed when the institution&rsquo;s own record places the origin outside Europe, when the origin and the institution&rsquo;s location can both be mapped, and when the image loads on Ex Situ. Natural-history providers and artifacts held in their country of origin are left out.</>
+                <> From Europeana we index only artifacts with an origin outside Europe, a mappable origin and institution, and an image that loads; natural history is left out.</>
               )}
             </p>
           </section>
