@@ -985,6 +985,12 @@ html[data-fd-theme="dark"]:has(.fd), html[data-fd-theme="dark"]:has(.fd) body { 
 .fd .fd-info-bar button:hover { color: var(--fd-fg); }
 .fd .fd-info-bar button:disabled { color: var(--fd-g4); cursor: default; }
 .fd .fd-info-bar .fd-info-close, .fd .fd-info-bar .fd-info-share { color: var(--fd-fg); }
+/* Phone: the words keep their own widths, so the gaps between them are equal and the last one
+   ends at the margin; the padding keeps each easy to hit. */
+@media (max-width: 899px) {
+  .fd .fd-info-bar { padding-left: 14px; padding-right: 8px; }
+  .fd .fd-info-bar button { min-width: 0; padding: 0 8px; white-space: nowrap; }
+}
 .fd .fd-info .fd-info-sheet.fd-rec { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
 /* One record (record.tsx): the panel a picture opens and the artifact page. Stacked on phones. */
 .fd .fd-info-head { margin: 0 0 14px; text-align: left; }
