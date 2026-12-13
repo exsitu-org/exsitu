@@ -58,8 +58,10 @@ const CC0_INSTITUTIONS = new Set(["The Metropolitan Museum of Art", "The Walters
 // Weltmuseum (the KHM terms want "©KHM-Museumsverband" at each image), CC BY-ND.
 const NOT_OPEN = new Set(["Victoria and Albert Museum", "Art Institute of Chicago", "Weltmuseum Wien"])
 
+export const mayBeOpen = (institution: string) => !NOT_OPEN.has(institution)
+
 export function openImageCredit(institution: string, rights: string | null | undefined): { name: string; licence: string } | null {
-  if (NOT_OPEN.has(institution)) return null
+  if (!mayBeOpen(institution)) return null
   if (CC0_INSTITUTIONS.has(institution)) return { name: institution, licence: "CC0" }
   if (SMB_COLLECTIONS.has(institution)) {
     const licence = smbImageLicence(rights)
