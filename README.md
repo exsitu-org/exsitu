@@ -173,7 +173,7 @@ Fully self-hostable. No proprietary cloud dependencies.
 
 - Map tiles: Protomaps CDN or self-hosted PMTiles
 - Geocoding: local Nominatim / PostGIS gazetteer
-- No third-party analytics or tracking
+- No third-party analytics. Page views and a few events are counted with self-hosted Umami: no cookies, no IP addresses, no personal data ([docs/ANALYTICS.md](docs/ANALYTICS.md))
 - Production: Nginx reverse proxy + Let's Encrypt SSL
 
 ---

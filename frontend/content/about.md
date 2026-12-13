@@ -22,6 +22,7 @@ Ex Situ reads those records into one index. Each place gets its present-day name
 
 - We do not claim legal or provenance authority. Ex Situ shows what institutions have recorded. It does not check authenticity, decide legal title or replace provenance research.
 - We do not host images or copy records. Every artifact links to the institution’s own page.
+- We do not profile visitors. Page views and a few events are counted with self-hosted Umami: no cookies, no IP addresses, no personal data. [Details](https://github.com/hburakyel/ex-situ/blob/main/docs/ANALYTICS.md).
 - We do not cover every institution. A thin area on the map usually means open data is missing.
 
 > The rules for places, precision and names are on the [methodology](/methodology) page. The institutions are on the [collections](/collections) page.
