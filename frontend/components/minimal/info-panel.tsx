@@ -3,6 +3,7 @@
 import Link from "next/link"
 import { useEffect, useRef, type ReactNode } from "react"
 import { LogoLower } from "./logo"
+import { CiteButton } from "./cite-button"
 import { RecordBody, useShare } from "./record"
 import { arcOf } from "@/lib/record-arc"
 import { ERA_BUCKETS } from "@/lib/era-buckets"
@@ -52,6 +53,7 @@ export function InfoPanel({ object, photo, mapOpen, onClose, onPrev, onNext }: {
     const overflow = document.body.style.overflow
     document.body.style.overflow = "hidden"
     const key = (e: KeyboardEvent) => {
+      if ((e.target as HTMLElement).closest?.(".fd-cite")) return // Escape closes the citation box only
       if (e.key !== "Escape" && (e.target as HTMLElement).closest?.(".fd-rec-map")) return // the arrows move the map
       if (e.key === "Escape") keys.current.onClose()
       if (e.key === "ArrowLeft") keys.current.onPrev?.()
@@ -84,7 +86,7 @@ export function InfoPanel({ object, photo, mapOpen, onClose, onPrev, onNext }: {
 
   return (
     <div ref={box} className="fd-info" role="dialog" aria-modal="true" aria-label={a.inventory_number ?? "Artifact"} tabIndex={-1} onClick={(e) => { if (e.target === e.currentTarget) onClose() }}
-      onTouchStart={(e) => { touch.current = e.touches.length === 1 && !(e.target as HTMLElement).closest(".fd-rec-map") ? [e.touches[0].clientX, e.touches[0].clientY] : null }}
+      onTouchStart={(e) => { touch.current = e.touches.length === 1 && !(e.target as HTMLElement).closest(".fd-rec-map, .fd-cite") ? [e.touches[0].clientX, e.touches[0].clientY] : null }}
       onTouchEnd={(e) => {
         const from = touch.current
         touch.current = null
@@ -102,6 +104,7 @@ export function InfoPanel({ object, photo, mapOpen, onClose, onPrev, onNext }: {
           <button type="button" onClick={onPrev} disabled={!onPrev}>Previous</button>
           <button type="button" onClick={onNext} disabled={!onNext}>Next</button>
           <button type="button" className="fd-info-share" onClick={share} aria-live="polite">{shared || "Share"}</button>
+          <CiteButton key={object.id} artifact={{ id: object.id, inventory_number: a.inventory_number, institution_name: a.institution_name, place_name: a.place_name, source_link: a.source_link }} />
         </nav>
         <RecordBody id={object.id} onNavigate={onClose} links={{ country, site: ownSite, institution: a.institution_name, year: a.acquisition_year }} title={a.inventory_number ?? "Artifact"} source={source} image={image} rows={rows}
           from={[ownSite, country].filter(Boolean).join(", ") || site || "Place not recorded"} institution={a.institution_name} arc={arcOf(a)} />      </div>
