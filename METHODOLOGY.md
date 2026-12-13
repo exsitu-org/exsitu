@@ -4,23 +4,23 @@ Ex Situ is an index, not a hoster. Every artifact links back to its source insti
 
 ## Geolocated hyperlinks
 
-Arcs are hyperlinks with coordinates. Each one connects a place to an institution, routing back to the source record rather than replacing it.
+An arc is a link with coordinates: from a place to an institution, and back to the source record.
 
 ## What "place" means
 
-A place can mean where an object was found, or where its maker was based — museums don't always distinguish the two, and neither do we, yet. Where a source institution is ambiguous, we inherit that ambiguity rather than resolve it with a guess.
+Where an object was found, made or used. Museums don't always distinguish these, and neither do we. Where a source is ambiguous, we keep the ambiguity.
 
 ## Taxonomy
 
-Ex Situ does not apply its own classification system on top of what institutions provide. Categories, hierarchies, and labels are the institution's own — we index relationships.
+No classification of our own. Categories and labels, where shown, are the institution's.
 
 ## What "ex situ" means
 
-An artifact whose current holding institution differs from its documented origin, however it got there — purchase, gift, colonial-era acquisition, excavation and export, or otherwise. No claim is made about legality or intent.
+The holding institution differs from the documented origin. No claim is made about how the object got there, or about legality or intent.
 
 ## Scope
 
-Limited to institutions with open, programmatic access to their collections — currently mostly western/euro-American museums. This is a data-availability constraint where displacement occurred or mattered most. A thin or absent connection usually means missing open data, not a small or absent history.
+Institutions with open, programmatic access to their collections, currently mostly in Europe and North America. A thin connection usually means missing open data, not a small history.
 
 ## Dates
 
@@ -30,7 +30,7 @@ Object dates come from source institutions, shown at whatever precision they pro
 
 ## Geocoding
 
-Place names are resolved to coordinates through a lookup table of known variants and a gazetteer. Fuzzy string matching is off by default and only used when explicitly enabled, because it produced false matches (Lagos → Laos, Delphi → Delhi); ambiguous places are flagged rather than guessed. Historical or ambiguous place names sometimes resolve imprecisely — corrections happen as they're found, not systematically.
+Place names are resolved through a table of known variants and a gazetteer. Fuzzy matching is off by default, because it produced false matches (Lagos → Laos, Delphi → Delhi). Ambiguous places are flagged, not guessed.
 
 ## Origin checks
 
@@ -71,11 +71,11 @@ Below the world view, the start of each arc is named as the source record gives 
 
 ## Titles
 
-Object titles aren't shown. Historical museum records sometimes carry outdated or offensive language. The source link takes you directly to the institution's own record, including their title, if you want it.
+Not shown: historical records sometimes carry outdated or offensive language. The source link leads to the institution's record.
 
 ## Dependent on open data
 
-Source institutions update their own records continuously. Ex Situ reflects a snapshot at the time of indexing, not a live mirror — a museum's current record may already differ from what's shown here.
+The index is a snapshot at the time of indexing. A museum's current record may differ.
 
 ## Reporting issues
 
