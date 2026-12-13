@@ -9,7 +9,7 @@ import { ArrowUpRight } from "lucide-react"
 import { useRouter } from "next/navigation"
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { fetchDateBucketCounts, fetchMuseumObjects, fetchObjectsByCountry, type DateBucket } from "@/lib/api"
-import { ERA_BUCKETS, eraToDateFilters, type EraBucket } from "@/lib/era-buckets"
+import { ERA_BUCKETS, eraToDateFilters, type EraBucket, dateParams } from "@/lib/era-buckets"
 import { SITE_URL } from "@/lib/site"
 import { displayObjectDate } from "@/lib/object-date"
 import { originFromLabel } from "@/lib/place-label"
@@ -189,10 +189,6 @@ const MIX_PER_COUNTRY = 10
 // date filter and shared. Every list and feed must send the same filter, or they disagree.
 type Dates = ReturnType<typeof eraToDateFilters>
 type WorldArc = { place_name: string; institution_name?: string; object_count: number; sample_img_url: string | null }
-function dateParams(dates: Dates, params = new URLSearchParams()) {
-  for (const [k, v] of Object.entries(dates)) if (v !== undefined) params.set(k, String(v))
-  return params
-}
 const worldArcs = new Map<string, Promise<WorldArc[]>>()
 function loadWorld(dates: Dates): Promise<WorldArc[]> {
   const query = dateParams(dates, new URLSearchParams({ zoom: "1" })).toString()
@@ -1039,7 +1035,7 @@ export default function FeedClient({ country, site, institution, era, migration,
       )}
       {mapOpen && (
         <aside className="fd-map" aria-label="Map">
-          <SplitMap focus={focus} onViewport={setViewport} country={country} site={site ?? null} onPick={pickPlace} onPickSite={pickSite} full={mapFull} onFull={() => setMapFull((f) => !f)} onClose={() => { setMapOpen(false); setMapFull(false) }} />
+          <SplitMap focus={focus} onViewport={setViewport} institution={institution ?? null} dates={dates} country={country} site={site ?? null} onPick={pickPlace} onPickSite={pickSite} full={mapFull} onFull={() => setMapFull((f) => !f)} onClose={() => { setMapOpen(false); setMapFull(false) }} />
         </aside>
       )}
       {info && (() => {

@@ -3,7 +3,7 @@
 import Link from "next/link"
 import { useEffect, useRef, type ReactNode } from "react"
 import { LogoLower } from "./logo"
-import { RecordBody } from "./record"
+import { RecordBody, useShare } from "./record"
 import { arcOf } from "@/lib/record-arc"
 import { ERA_BUCKETS } from "@/lib/era-buckets"
 import { imageCreditLine } from "@/lib/image-rights"
@@ -39,12 +39,20 @@ export function InfoPanel({ object, photo, mapOpen, onClose, onPrev, onNext }: {
   keys.current = { onClose, onPrev, onNext }
   const touch = useRef<[number, number] | null>(null)
   useEffect(() => { box.current?.scrollTo(0, 0) }, [object.id])
+  // While a record is open the address is the record's own, so copying it gives that artifact.
+  // Only the address changes (the router keeps the feed); closing puts the feed's back.
+  useEffect(() => {
+    const before = window.location.pathname + window.location.search + window.location.hash
+    return () => { if (window.location.pathname.startsWith("/object/")) window.history.replaceState(window.history.state, "", before) }
+  }, [])
+  useEffect(() => { window.history.replaceState(window.history.state, "", `/object/${object.id}`) }, [object.id])
   useEffect(() => {
     const before = document.activeElement as HTMLElement | null
     box.current?.focus()
     const overflow = document.body.style.overflow
     document.body.style.overflow = "hidden"
     const key = (e: KeyboardEvent) => {
+      if (e.key !== "Escape" && (e.target as HTMLElement).closest?.(".fd-rec-map")) return // the arrows move the map
       if (e.key === "Escape") keys.current.onClose()
       if (e.key === "ArrowLeft") keys.current.onPrev?.()
       if (e.key === "ArrowRight") keys.current.onNext?.()
@@ -54,6 +62,7 @@ export function InfoPanel({ object, photo, mapOpen, onClose, onPrev, onNext }: {
   }, [])
 
   const a = object.attributes
+  const { share, shared } = useShare(object.id, a.inventory_number ?? "Artifact")
   const source = a.source_link || null
   const country = a.country_en?.trim()
   const site = (a.place_name_normalized || a.place_name || "").trim()
@@ -75,7 +84,7 @@ export function InfoPanel({ object, photo, mapOpen, onClose, onPrev, onNext }: {
 
   return (
     <div ref={box} className="fd-info" role="dialog" aria-modal="true" aria-label={a.inventory_number ?? "Artifact"} tabIndex={-1} onClick={(e) => { if (e.target === e.currentTarget) onClose() }}
-      onTouchStart={(e) => { touch.current = e.touches.length === 1 ? [e.touches[0].clientX, e.touches[0].clientY] : null }}
+      onTouchStart={(e) => { touch.current = e.touches.length === 1 && !(e.target as HTMLElement).closest(".fd-rec-map") ? [e.touches[0].clientX, e.touches[0].clientY] : null }}
       onTouchEnd={(e) => {
         const from = touch.current
         touch.current = null
@@ -92,6 +101,7 @@ export function InfoPanel({ object, photo, mapOpen, onClose, onPrev, onNext }: {
           <button type="button" className="fd-info-close" onClick={onClose}>Close</button>
           <button type="button" onClick={onPrev} disabled={!onPrev}>Previous</button>
           <button type="button" onClick={onNext} disabled={!onNext}>Next</button>
+          <button type="button" className="fd-info-share" onClick={share} aria-live="polite">{shared || "Share"}</button>
         </nav>
         <RecordBody id={object.id} onNavigate={onClose} links={{ country, site: ownSite, institution: a.institution_name, year: a.acquisition_year }} title={a.inventory_number ?? "Artifact"} source={source} image={image} rows={rows}
           from={[ownSite, country].filter(Boolean).join(", ") || site || "Place not recorded"} institution={a.institution_name} arc={arcOf(a)} />      </div>

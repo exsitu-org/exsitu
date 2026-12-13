@@ -16,15 +16,19 @@ export function EntityPage({ kind, title, mapHref, children }: {
 }) {
   return (
     <MinimalShell>
-      <main className="fd-doc fd-ent">
-        <p className="fd-ent-kind"><Link href="/">exsitu</Link> · {kind}</p>
-        <h1 className="fd-ent-title">{title}</h1>
-        <p>
-          <Link href={mapHref} className="fd-lk fd-ico">
-            Open on map <ArrowUpRight size={14} strokeWidth={1.5} aria-hidden="true" />
-          </Link>
-        </p>
-        <div className="fd-ent-body">{children}</div>
+      {/* The artifact page's frame: pictures large on the left, heading, facts and ways on in the
+          column on the right. A phone stacks them. */}
+      <main className="fd-rec-page fd-ent">
+        <div className="fd-ent-sheet fd-rec">
+          <div className="fd-info-head">
+            <p className="fd-ent-kind"><Link href="/">exsitu</Link> · {kind}</p>
+            <h1>{title}</h1>
+          </div>
+          {children}
+          <div className="fd-info-actions">
+            <Link href={mapHref}>Open on map <ArrowUpRight size={14} strokeWidth={1.5} aria-hidden="true" /></Link>
+          </div>
+        </div>
       </main>
     </MinimalShell>
   )
@@ -50,20 +54,19 @@ export async function EntityArtifactGrid({ view, path, searchParams }: {
   }))
 
   return (
-    <section className="fd-ent-artifacts" id="artifacts" aria-labelledby="fd-ent-artifacts-title">
-      <h2 id="fd-ent-artifacts-title">Artifacts</h2>
+    <section className="fd-ent-artifacts" id="artifacts" aria-label="Artifacts">
       {result ? (
         result.objects.length ? (
-          <div className="fd-grid fd-ent-grid" data-view="grid">
+          <div className="fd-ent-grid">
             {artifacts.filter(({ image }) => image).map(({ id, label, image }) => (
-              <Link key={id} href={`/object/${id}`} aria-label={label} prefetch={false} className="fd-tile">
+              <Link key={id} href={`/object/${id}`} aria-label={label} prefetch={false}>
                 <img src={resolveImageSrc(image!, LARGE_WIDTH)} alt={label} loading="lazy" decoding="async" />
               </Link>
             ))}
             {artifacts.filter(({ image }) => !image).map(({ id, label }) => {
               const background = stripFor(label)
               return (
-                <Link key={id} href={`/object/${id}`} aria-label={label} prefetch={false} className="fd-tile" style={{ background, color: inkFor(background) }}>
+                <Link key={id} href={`/object/${id}`} aria-label={label} prefetch={false} className="fd-ent-noimg" style={{ background, color: inkFor(background) }}>
                   <span>{label}</span>
                 </Link>
               )
@@ -102,16 +105,15 @@ export function LinkList({ heading, items }: {
 }) {
   if (items.length === 0) return null
   return (
-    <section className="fd-linklist">
-      <h2>{heading}</h2>
+    <nav className="fd-info-links fd-linklist" aria-label={heading}>
+      <h3>{heading}</h3>
       <ul>
         {items.map((i) => (
           <li key={i.href}>
-            <Link href={i.href} className="fd-lk">{i.label}</Link>
-            <span>{i.count.toLocaleString("en-US")}</span>
+            <Link href={i.href} prefetch={false}><span>{i.label}</span><small>{i.count.toLocaleString("en-US")}</small></Link>
           </li>
         ))}
       </ul>
-    </section>
+    </nav>
   )
 }
