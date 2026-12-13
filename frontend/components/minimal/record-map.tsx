@@ -46,8 +46,11 @@ export function RecordMap({ arc, href, label, onNavigate }: { arc: Arc; href: st
           new engine.ArcLayer({ id: "record-arc", data: [a], getSourcePosition: () => from, getTargetPosition: () => to, getSourceColor: RED_RGB, getTargetColor: BLUE_RGB, getWidth: 2, getHeight: 0.5 }),
         ] })
         map!.fitBounds([[Math.min(from[0], to[0]), Math.min(from[1], to[1])], [Math.max(from[0], to[0]), Math.max(from[1], to[1])]], { padding: { top: 48, bottom: 24, left: 44, right: 44 }, maxZoom: 5, pitch: PITCH, bearing: 0, animate: false })
-        // The fit reckons on a flat map: step back, so the tilted view keeps both ends and the arc.
-        map!.jumpTo({ zoom: map!.getZoom() - 0.6 })
+        // The fit reckons on a flat map: step back until both ends show in the tilted view,
+        // with room above them for the arc.
+        const { clientWidth: w, clientHeight: h } = map!.getContainer()
+        const inView = () => [from, to].every((p) => { const at = map!.project(p); return at.x >= 24 && at.x <= w - 24 && at.y >= h * 0.3 && at.y <= h - 24 })
+        for (let i = 0; i < 16 && !inView() && map!.getZoom() > 0; i++) map!.jumpTo({ zoom: map!.getZoom() - 0.25 })
       }
       map.once("load", () => { show.current(latest.current); setReady(true) })
     })
@@ -61,14 +64,17 @@ export function RecordMap({ arc, href, label, onNavigate }: { arc: Arc; href: st
     <h3>Map</h3>
     <div className={ready ? "fd-rec-map ready" : "fd-rec-map"}>
       <div ref={box} />
-      <span className="fd-rec-mapctl">
-        <button type="button" onClick={() => show.current(latest.current)} aria-label="Fit" title="Fit"><Scan {...ICON} /></button>
-        <Link href={href} prefetch={false} onClick={onNavigate} aria-label={`${label}: open on the map`} title="Full"><Maximize2 {...ICON} /></Link>
-      </span>
-      <span className="fd-rec-mapzoom">
-        <button type="button" onClick={() => zoom.current(1)} aria-label="Zoom in" title="Zoom in"><Plus {...ICON} /></button>
-        <button type="button" onClick={() => zoom.current(-1)} aria-label="Zoom out" title="Zoom out"><Minus {...ICON} /></button>
-      </span>
+      {/* The column scrolls on a desktop: the buttons stay with the part of the map in view. */}
+      <div className="fd-rec-mapnav"><div>
+        <span className="fd-rec-mapctl">
+          <button type="button" onClick={() => show.current(latest.current)} aria-label="Fit" title="Fit"><Scan {...ICON} /></button>
+          <Link href={href} prefetch={false} onClick={onNavigate} aria-label={`${label}: open on the map`} title="Full"><Maximize2 {...ICON} /></Link>
+        </span>
+        <span className="fd-rec-mapzoom">
+          <button type="button" onClick={() => zoom.current(1)} aria-label="Zoom in" title="Zoom in"><Plus {...ICON} /></button>
+          <button type="button" onClick={() => zoom.current(-1)} aria-label="Zoom out" title="Zoom out"><Minus {...ICON} /></button>
+        </span>
+      </div></div>
       <p>© OpenStreetMap, Protomaps</p>
     </div>
     </section>

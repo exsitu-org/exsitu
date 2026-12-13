@@ -1005,9 +1005,9 @@ html[data-fd-theme="dark"]:has(.fd), html[data-fd-theme="dark"]:has(.fd) body { 
 .fd .fd-rec-map { position: relative; height: 280px; margin: 0; background: #111; }
 .fd .fd-rec-map > div { position: absolute; inset: 0; opacity: 0; transition: opacity .6s ease; }
 .fd .fd-rec-map.ready > div { opacity: 1; }
-.fd .fd-rec-mapctl, .fd .fd-rec-mapzoom { position: absolute; bottom: 6px; z-index: 2; display: flex; flex-direction: column; }
-.fd .fd-rec-mapctl { left: 6px; }
-.fd .fd-rec-mapzoom { right: 6px; }
+.fd .fd-rec-map > .fd-rec-mapnav { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; justify-content: flex-end; opacity: 1; pointer-events: none; }
+.fd .fd-rec-mapnav > div { position: sticky; bottom: 0; display: flex; justify-content: space-between; align-items: flex-end; padding: 6px; }
+.fd .fd-rec-mapctl, .fd .fd-rec-mapzoom { display: flex; flex-direction: column; pointer-events: auto; }
 .fd .fd-rec-mapctl > *, .fd .fd-rec-mapzoom > * { display: inline-flex; align-items: center; justify-content: center; min-width: 32px; min-height: 32px; color: #fff; opacity: .8; }
 .fd .fd-rec-mapctl > *:hover, .fd .fd-rec-mapzoom > *:hover { opacity: 1; }
 @media (max-width: 899px), (pointer: coarse) { .fd .fd-rec-mapctl > *, .fd .fd-rec-mapzoom > * { min-width: 44px; min-height: 44px; } }
