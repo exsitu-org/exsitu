@@ -44,7 +44,7 @@ async function withLiveCounts(source: string): Promise<string> {
 export default async function AboutPage() {
   const source = await withLiveCounts(readContent("about.md"))
   return (
-    <MinimalShell>
+    <MinimalShell title="About">
       <main className="fd-doc">
         <Markdown source={source} slots={{ buttons: <Buttons /> }} />
       </main>

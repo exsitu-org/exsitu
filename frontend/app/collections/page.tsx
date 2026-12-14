@@ -129,8 +129,8 @@ export default async function CollectionsPage() {
   const direct = all.length - viaEuropeana.length
 
   return (
-    <MinimalShell>
-      <div className="fd-doc">
+    <MinimalShell title="Collections">
+      <div className="fd-doc fd-titled">
 
         <section className="hero">
           <h1>Collections</h1>

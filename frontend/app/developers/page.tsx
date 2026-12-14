@@ -23,8 +23,8 @@ function Example({ path }: { path: string }) {
 
 export default function DevelopersPage() {
   return (
-    <MinimalShell>
-      <div className="fd-doc">
+    <MinimalShell title="API">
+      <div className="fd-doc fd-titled">
         <main>
 
           <section className="hero">

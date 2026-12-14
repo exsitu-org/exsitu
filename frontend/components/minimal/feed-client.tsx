@@ -458,22 +458,6 @@ export default function FeedClient({ country, site, institution, era, migration,
   // On desktop the panel can be closed too; the Search link brings it back.
   // Closed at first: the pictures come first; Search (or ?search=1) opens it.
   const [panelHidden, setPanelHidden] = useState(true)
-  // Scrolling down, the breadcrumb (and on a phone the bottom menu) steps away; scrolling up brings it back.
-  useEffect(() => {
-    let last = window.scrollY
-    const root = () => document.querySelector(".fd")
-    const onScroll = () => {
-      const y = window.scrollY
-      const el = root()
-      if (!el) return
-      if (y < 60) el.classList.remove("fd-nav-away")
-      else if (y > last + 6) el.classList.add("fd-nav-away")
-      else if (y < last - 6) el.classList.remove("fd-nav-away")
-      last = y
-    }
-    window.addEventListener("scroll", onScroll, { passive: true })
-    return () => { window.removeEventListener("scroll", onScroll); root()?.classList.remove("fd-nav-away") }
-  }, [])
   const panelOn = desktop ? !panelHidden || searchOpen : searchOpen
   const [q, setQ] = useState("")
   const searchInput = useRef<HTMLInputElement>(null)
