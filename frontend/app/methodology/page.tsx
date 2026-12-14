@@ -72,8 +72,8 @@ export default function MethodologyPage() {
     ),
   }
   return (
-    <MinimalShell>
-      <main className="fd-doc">
+    <MinimalShell title="Methodology">
+      <main className="fd-doc fd-titled">
         <Markdown source={readContent("methodology.md")} slots={slots} />
       </main>
     </MinimalShell>

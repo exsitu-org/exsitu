@@ -917,9 +917,11 @@ html[data-fd-theme="dark"]:has(.fd), html[data-fd-theme="dark"]:has(.fd) body { 
 .fd .fd-dock .fd-scope button { color: var(--fd-fg); opacity: .75; }
 .fd .fd-dock .fd-scope button.on, .fd .fd-dock .fd-scope button:hover { opacity: 1; }
 .fd .fd-dock .fd-scope i { color: var(--fd-fg); opacity: .5; }
+.fd .fd-dock .fd-scope span[aria-current] { color: var(--fd-fg); }
+.fd:has(.fd-dock [aria-current]) .fd-doc { padding-top: 36px; }
+/* Where the name under the logo repeats the heading, the heading stays for screen readers only. */
+.fd .fd-doc.fd-titled h1 { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
 @media (max-width: 899px) {
-  /* Running text passes under the logo, so the fade is deeper on the text pages. */
-  .fd:has(.fd-doc) .fd-top header::before { background: linear-gradient(to bottom, var(--fd-bg) 62%, transparent); }
   /* The share options span the whole screen, above the bottom menu. */
   .fd .fd-bar .fd-view:has(.fd-export) { position: static; }
   .fd .fd-bar .fd-export { left: 0; right: 0; border-width: 1px 0 0; }
