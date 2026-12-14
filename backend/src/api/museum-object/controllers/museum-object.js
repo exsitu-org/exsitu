@@ -64,6 +64,11 @@ module.exports = createCoreController('api::museum-object.museum-object', ({ str
       const { object_date, acquisition_year } = buildPublicDateFields(attrs);
       attrs.object_date = object_date;
       attrs.acquisition_year = acquisition_year;
+      // The places a record names when it gives several ("Egypt or Syria"), as the map
+      // draws them (museum_object_origins, etl/normalize/split_origin_places.py).
+      const found = await strapi.db.connection.raw(
+        'SELECT label, country_en FROM museum_object_origins WHERE object_id = ? ORDER BY ordinal', [response.data.id]);
+      attrs.origins = (found.rows || []).map((r) => ({ label: r.label, country_en: r.country_en }));
     }
     return response;
   },

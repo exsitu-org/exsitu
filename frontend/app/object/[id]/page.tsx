@@ -44,6 +44,24 @@ function facts(o: MuseumObject) {
 }
 
 // The "From" value with its site and country leading to their own views, as in the feed's panel.
+type Origin = { label: string; country_en: string | null }
+
+/** A record naming several places ("Egypt or Syria"): each place the map draws is a link. */
+function splitOriginLinks(text: string, origins: Origin[]): ReactNode {
+  const parts: ReactNode[] = []
+  let rest = text
+  for (const o of origins) {
+    const name = o.label.replace(/\?$/, "")
+    const at = rest.indexOf(name)
+    if (!o.country_en || at < 0) continue
+    const params: Record<string, string> = { place: o.country_en }
+    if (name !== o.country_en) params.site = o.label
+    parts.push(rest.slice(0, at), <Link key={parts.length} href={`/?${new URLSearchParams(params)}`} className="fd-lk">{name}</Link>)
+    rest = rest.slice(at + name.length)
+  }
+  return parts.length ? <span key="o">{parts}{rest}</span> : text
+}
+
 function originLinks(text: string, country: string | null, site: string | null): ReactNode {
   const link = (params: Record<string, string>, name: string) => <Link href={`/?${new URLSearchParams(params)}`} className="fd-lk">{name}</Link>
   const at = country ? text.lastIndexOf(country) : -1
@@ -103,7 +121,8 @@ export default async function ObjectPage({ params }: Props) {
   const country = clean(a.country_en)
   const siteName = clean(a.place_name_normalized) ?? clean(a.place_name)
   const ownSite = siteName && country && siteKey(siteName) !== siteKey(country) ? siteName : null
-  rows.push(["From", originText && !/^n\/?a$/i.test(originText) ? originLinks(originText, country, ownSite) : "Not recorded"])
+  const splitOrigins: Origin[] = (a as { origins?: Origin[] }).origins ?? []
+  rows.push(["From", originText && !/^n\/?a$/i.test(originText) ? (!country && splitOrigins.length ? splitOriginLinks(originText, splitOrigins) : originLinks(originText, country, ownSite)) : "Not recorded"])
   if (institution) {
     rows.push([
       "Institution",
