@@ -1,6 +1,6 @@
 /**
  * Country labels drawn by exsitu instead of the basemap's (see
- * etl/build_country_labels.py and METHODOLOGY.md, "Country labels").
+ * map/build_country_labels.py and METHODOLOGY.md, "Country labels").
  */
 
 export const COUNTRY_LABELS_URL = "/country-labels.geojson"
@@ -9,7 +9,7 @@ export const ORIGIN_LABELS_SOURCE = "origin-labels"
 
 /**
  * Accent-, case- and punctuation-insensitive form of a country name. Must stay
- * identical to country_key() in etl/build_country_labels.py; both are checked
+ * identical to country_key() in map/build_country_labels.py; both are checked
  * against lib/country-key-cases.json.
  */
 export function countryKey(name: string): string {
@@ -41,7 +41,7 @@ export function buildCountryIndex(collection: CountryLabelCollection): Map<strin
 
 /**
  * Normalized name → the name the data uses for that country: each label's name,
- * which etl/normalize_country_names.py writes back to country_en.
+ * which etl/normalize/normalize_country_names.py writes back to country_en.
  */
 export function buildCountryNameIndex(collection: { features: { properties: { keys: string; name: string } }[] }): Map<string, string> {
   const index = new Map<string, string>()

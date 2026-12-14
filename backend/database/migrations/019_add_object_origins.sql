@@ -2,7 +2,7 @@
 --
 -- A record whose origin reads "Egypt or Syria" or "Nishapur or Samarqand, Iran or
 -- present-day Uzbekistan" names more than one place. Each named place gets a row
--- here with its own label, country and point (etl/split_origin_places.py), and the
+-- here with its own label, country and point (etl/normalize/split_origin_places.py), and the
 -- map draws the object on the arc from each of them (museum_object_points in
 -- src/map-views.js). museum_objects keeps the record as it is: its place_name,
 -- label and point are not changed, and the panel shows the record's own label on

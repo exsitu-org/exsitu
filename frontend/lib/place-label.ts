@@ -1,5 +1,5 @@
 // Display labels for origin places. Stored names keep a disambiguating tag
-// ("Kano (State)", "Kano (City)" — see etl/normalize_place_labels.py); the UI
+// ("Kano (State)", "Kano (City)" — see etl/normalize/normalize_place_labels.py); the UI
 // drops it only when no other place in the same list has the same base name,
 // so the state and the city never show up as two identical "Kano" rows.
 // Display only: filtering, URLs and API calls keep using the stored name.

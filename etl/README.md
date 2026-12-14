@@ -8,31 +8,47 @@ Python pipelines for ingesting, geocoding, and normalising collection data from 
 
 ```
 etl/
-├── scrape_smb_am_api.py       # Staatliche Museen zu Berlin — Antikensammlung resolver
-├── scrape_met_api.py          # Metropolitan Museum of Art resolver
-├── scrape_vam.py              # Victoria and Albert Museum resolver
-├── scrape_aic_api.py          # Art Institute of Chicago resolver
-├── scrape_europeana.py        # Europeana resolver — institutions via Europeana, non-European origins only
-├── scrape_si.py               # Smithsonian Open Access resolver — Asian Art, American Indian, NMNH Anthropology
-├── si_points.py               # Smithsonian: county, state and place points from GeoNames allCountries
-├── scrape_wmw.py              # Weltmuseum Wien resolver — object pages from the sitemap
-├── import_wmw.py              # Weltmuseum Wien: wmw_objects.json → museum_objects (upsert)
-├── scrape_louvre.py           # Musée du Louvre resolver — record JSON from collections.louvre.fr
-├── louvre_map.py              # Musée du Louvre: record cache → louvre_objects.json (places, dates)
-├── import_louvre.py           # Musée du Louvre: louvre_objects.json → museum_objects (upsert)
-├── check_europeana_images.py  # Finds Europeana image URLs that do not load (objects are left out)
-├── backfill_europeana_fields.py # After import: country/city, museum locality, licence, inventory number
-├── postgis_geocoder.py        # Geocoding pipeline (local PostGIS gazetteer)
-├── import_gazetteer.sh        # Loads a GeoNames extract into gazetteer_places
-├── normalize_place_names.py   # Place name normalization + deduplication
-├── normalize_country_names.py # One spelling per country_en: the map's country label name
-├── fill_place_name_normalized.py # Fills remaining NULLs from city_en (map/MCP grouping)
-├── normalize_place_labels.py  # Clean display labels (strip/translate tags), flags for review
-├── audit_places.py            # Finds wrong labels (Lagos → Laos) and wrong-country coordinates
-├── build_mcp_gazetteer.py     # GeoNames lookup for the MCP server's place precision
-├── build_country_labels.py    # The map's country labels, from Natural Earth (see METHODOLOGY.md)
-└── requirements.txt           # Python dependencies
+├── sources/                     # One resolver/importer per institution
+│   ├── scrape_smb_am_api.py     # Staatliche Museen zu Berlin — Antikensammlung resolver
+│   ├── smb_event_selection.py   # SMB: which museum-digital event is the origin
+│   ├── scrape_met_api.py        # Metropolitan Museum of Art resolver
+│   ├── scrape_vam.py            # Victoria and Albert Museum resolver
+│   ├── scrape_aic_api.py        # Art Institute of Chicago resolver
+│   ├── scrape_europeana.py      # Europeana resolver — institutions via Europeana, non-European origins only
+│   ├── check_europeana_images.py  # Finds Europeana image URLs that do not load (objects are left out)
+│   ├── backfill_europeana_fields.py # After import: country/city, museum locality, licence, inventory number
+│   ├── scrape_rijks.py          # Rijksmuseum resolver (OAI-PMH)
+│   ├── scrape_si.py             # Smithsonian Open Access resolver — Asian Art, American Indian, NMNH Anthropology
+│   ├── si_points.py             # Smithsonian: county, state and place points from GeoNames allCountries
+│   ├── scrape_wmw.py            # Weltmuseum Wien resolver — object pages from the sitemap
+│   ├── import_wmw.py            # Weltmuseum Wien: wmw_objects.json → museum_objects (upsert)
+│   ├── scrape_louvre.py         # Musée du Louvre resolver — record JSON from collections.louvre.fr
+│   ├── louvre_map.py            # Musée du Louvre: record cache → louvre_objects.json (places, dates)
+│   ├── import_louvre.py         # Musée du Louvre: louvre_objects.json → museum_objects (upsert)
+│   ├── scrape_walters.py, import_walters.py  # The Walters Art Museum
+│   └── …                        # Per-institution image and record refreshes
+├── normalize/                   # Place pipeline: geocoding, names, points
+│   ├── postgis_geocoder.py      # Geocoding pipeline (local PostGIS gazetteer)
+│   ├── import_gazetteer.sh      # Loads a GeoNames extract into gazetteer_places
+│   ├── normalize_place_names.py # Place name normalization + deduplication
+│   ├── normalize_country_names.py # One spelling per country_en: the map's country label name
+│   ├── fill_place_name_normalized.py # Fills remaining NULLs from city_en (map/MCP grouping)
+│   ├── normalize_place_labels.py  # Clean display labels (strip/translate tags), flags for review
+│   ├── build_mcp_gazetteer.py   # GeoNames lookup for the MCP server's place precision
+│   └── …                        # Origin points, region points, split origins, present-day names
+├── audit/                       # Checks against the source records and GeoNames
+│   ├── audit_places.py          # Finds wrong labels (Lagos → Laos) and wrong-country coordinates
+│   └── …
+├── wikidata/                    # Wikidata/GeoNames identifiers for the linked-data API
+├── fixes/                       # One-off corrections, kept for the record
+└── requirements.txt             # Python dependencies
 ```
+
+Run the scripts from `etl/` (`python sources/scrape_vam.py`). Data, caches and `reports/`
+stay in `etl/` itself, and `data/gazetteer/` holds the GeoNames files. A script imports
+another as `<folder>.<module>` (`from audit.audit_places import get_conn`); each adds
+`etl/` to `sys.path` first. The map's country labels are built by
+`map/build_country_labels.py` (see [map/README.md](../map/README.md) and METHODOLOGY.md).
 
 ---
 
@@ -68,26 +84,26 @@ Each scraper is self-contained and reads DB credentials from the environment.
 **Staatliche Museen zu Berlin — Antikensammlung**
 
 ```bash
-python scrape_smb_am_api.py
+python sources/scrape_smb_am_api.py
 ```
 
 **Metropolitan Museum of Art**
 
 ```bash
-python scrape_met_api.py
+python sources/scrape_met_api.py
 ```
 
 **Victoria and Albert Museum**
 
 ```bash
 # All non-European collections
-python scrape_vam.py
+python sources/scrape_vam.py
 
 # Single collection, dry-run
-python scrape_vam.py --collection east-asia --dry-run
+python sources/scrape_vam.py --collection east-asia --dry-run
 
 # Resume from page 5
-python scrape_vam.py --collection south-asia --start-page 5
+python sources/scrape_vam.py --collection south-asia --start-page 5
 ```
 
 **Institutions via Europeana**
@@ -98,10 +114,10 @@ places outside Europe, with a museum location and an image that loads, are kept.
 
 ```bash
 export EUROPEANA_API_KEY=...          # your own key; never commit it
-python scrape_europeana.py                         # dry run: counts per dataProvider
-python scrape_europeana.py --apply                 # full scan → europeana_objects.json (+ flagged)
-python check_europeana_images.py                   # per-image check for mixed hosts
-python scrape_europeana.py --apply --finalize-only # rebuild from the last scan, no fetching
+python sources/scrape_europeana.py                         # dry run: counts per dataProvider
+python sources/scrape_europeana.py --apply                 # full scan → europeana_objects.json (+ flagged)
+python sources/check_europeana_images.py                   # per-image check for mixed hosts
+python sources/scrape_europeana.py --apply --finalize-only # rebuild from the last scan, no fetching
 ```
 
 `europeana_image_groups.json` holds the browser sample verdict per institution and image host
@@ -125,10 +141,10 @@ multi-country places go to `si_flagged.json` for review. Asian Art objects of US
 (the Freer's American paintings) are left out. Only CC0 images are linked.
 
 ```bash
-python scrape_si.py --unit fsg --limit 20     # dry run, sample
-python scrape_si.py --apply                   # all units → si_objects.json (+ si_flagged.json); ~1.9 GB cached in si_cache/
-python si_points.py                           # dry run: point levels, si_points_review.json sample
-python si_points.py --apply                   # → si_objects_points.json
+python sources/scrape_si.py --unit fsg --limit 20     # dry run, sample
+python sources/scrape_si.py --apply                   # all units → si_objects.json (+ si_flagged.json); ~1.9 GB cached in si_cache/
+python sources/si_points.py                           # dry run: point levels, si_points_review.json sample
+python sources/si_points.py --apply                   # → si_objects_points.json
 ```
 
 Most NMNH and American Indian origins name a county or a state, not a town. `si_points.py` places
@@ -152,11 +168,11 @@ without a country or a point are indexed without one and also listed in `wmw_fla
 files (CC BY-NC-SA 4.0), resized through `/api/proxy/img`.
 
 ```bash
-python scrape_wmw.py enumerate                # object page URLs from the sitemap
-python scrape_wmw.py fetch                    # cache → wmw_details.jsonl (resumable)
-python scrape_wmw.py map --dry-run            # counts + sample records
-python scrape_wmw.py map                      # → wmw_objects.json (+ wmw_flagged.json)
-python import_wmw.py                          # dry run; --apply to write, then the place pipeline
+python sources/scrape_wmw.py enumerate                # object page URLs from the sitemap
+python sources/scrape_wmw.py fetch                    # cache → wmw_details.jsonl (resumable)
+python sources/scrape_wmw.py map --dry-run            # counts + sample records
+python sources/scrape_wmw.py map                      # → wmw_objects.json (+ wmw_flagged.json)
+python sources/import_wmw.py                          # dry run; --apply to write, then the place pipeline
 ```
 
 Common flags available on all resolvers:
@@ -178,7 +194,7 @@ Common flags available on all resolvers:
 Before first use (local only, see status note above), apply `backend/database/migrations/013_add_gazetteer_geocoding.sql` and populate the gazetteer:
 
 ```bash
-./import_gazetteer.sh
+./normalize/import_gazetteer.sh
 ```
 
 This downloads GeoNames' `cities500` extract plus country/admin1 reference tables and loads them into `gazetteer_places`. Skip this and `gazetteer_places` stays empty — every resolver will silently fall back to Nominatim (slow, rate-limited) with no error.
@@ -187,8 +203,8 @@ This downloads GeoNames' `cities500` extract plus country/admin1 reference table
 
 ```bash
 # One-off lookup / smoke test
-python postgis_geocoder.py "Istanbul"
-python postgis_geocoder.py --reverse 41.0082 28.9784
+python normalize/postgis_geocoder.py "Istanbul"
+python normalize/postgis_geocoder.py --reverse 41.0082 28.9784
 ```
 
 ---
@@ -204,10 +220,10 @@ python postgis_geocoder.py --reverse 41.0082 28.9784
 
 ```bash
 # Dry-run (default) — prints report, no DB writes
-python normalize_place_names.py
+python normalize/normalize_place_names.py
 
 # Apply updates
-python normalize_place_names.py --apply
+python normalize/normalize_place_names.py --apply
 ```
 
 Next, give every origin country the name its map label uses, so each country is
@@ -219,8 +235,8 @@ that only copies a raw country name ("Jordanien") so the English label shows.
 Each changed row gets a `[country-name]` note with the old value:
 
 ```bash
-python normalize_country_names.py            # dry run: changes + Places count, rolled back
-python normalize_country_names.py --apply
+python normalize/normalize_country_names.py            # dry run: changes + Places count, rolled back
+python normalize/normalize_country_names.py --apply
 ```
 
 Then fill the rows it left `NULL`, so spelling variants of one place group
@@ -229,15 +245,15 @@ together on the map and in the MCP server (`"Olympia, Greece"` and `"Olympia"`
 rows whose `place_name_normalized` is still `NULL`:
 
 ```bash
-python fill_place_name_normalized.py            # dry run
-python fill_place_name_normalized.py --apply    # then SELECT refresh_geospatial_views(); (a restart keeps the views)
+python normalize/fill_place_name_normalized.py            # dry run
+python normalize/fill_place_name_normalized.py --apply    # then SELECT refresh_geospatial_views(); (a restart keeps the views)
 ```
 
 Finally, check the result against the raw source and GeoNames:
 
 ```bash
-python audit_places.py report            # CSVs in reports/, no writes
-python audit_places.py apply --dry-run   # then: apply
+python audit/audit_places.py report            # CSVs in reports/, no writes
+python audit/audit_places.py apply --dry-run   # then: apply
 ```
 
 It restores labels that name a different place than the raw `place_name`
@@ -252,7 +268,7 @@ whitespace, and keeps casing; the map view groups case-insensitively. Curated
 values and `place_name` are never changed. The rules are shared with the MCP
 server (`frontend/lib/mcp/origins.ts`) through
 `frontend/lib/mcp/place-normalization-cases.json`; both sides test against it
-(`python fill_place_name_normalized.py --self-test`, `pnpm test` in `frontend/`).
+(`python normalize/fill_place_name_normalized.py --self-test`, `pnpm test` in `frontend/`).
 
 ---
 
@@ -265,6 +281,6 @@ Each resolver follows the same pattern:
 3. **Geocode** — resolve `place_name` → `(latitude, longitude)` via `postgis_geocoder`
 4. **Insert** — bulk-upsert into `museum_objects` using `psycopg2.extras.execute_values`
 
-Copy an existing resolver (e.g. `scrape_met_api.py`) and adapt the API client and field mapping. The DB schema and geocoding helpers are shared — you only need to write the API-specific fetch and transform logic.
+Copy an existing resolver (e.g. `sources/scrape_met_api.py`) and adapt the API client and field mapping. The DB schema and geocoding helpers are shared — you only need to write the API-specific fetch and transform logic.
 
 Open an issue to discuss the institution before submitting a PR.

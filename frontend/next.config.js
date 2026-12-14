@@ -12,7 +12,7 @@ const analyticsOrigin = (() => {
   }
 })()
 // Image hosts of the institutions indexed via Europeana, generated from the
-// resolver output (etl/scrape_europeana.py → lib/europeana-image-hosts.json).
+// resolver output (etl/sources/scrape_europeana.py → lib/europeana-image-hosts.json).
 const europeanaImageHosts = require("./lib/europeana-image-hosts.json")
   .map((host) => ` https://${host}`)
   .join("")

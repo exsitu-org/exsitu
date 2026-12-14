@@ -2,7 +2,7 @@
 
 /**
  * Wikidata / GeoNames identifiers for places and institutions, read from the curated store
- * lib/wikidata-ids.json (written by etl/export_wikidata_ids.py). The store is a file, not a table:
+ * lib/wikidata-ids.json (written by etl/wikidata/export_wikidata_ids.py). The store is a file, not a table:
  * it is small and deterministic. Its matches are desk review, not verified; each carries its method
  * and confidence. Nothing here queries a service: no entry, no identifier is emitted.
  *

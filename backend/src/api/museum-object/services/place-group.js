@@ -9,7 +9,7 @@
  * Priority:
  *   1. place_name_normalized — curated names (normalize_place_names.py, admin
  *      GeoCorrection) or the suffix-stripped city_en written by
- *      etl/fill_place_name_normalized.py — unless it is only the row's country
+ *      etl/normalize/fill_place_name_normalized.py — unless it is only the row's country
  *      while city_en names something finer (keeps city-level precision).
  *   2. city_en
  *   3. country_en, else 'Unknown'

@@ -37,10 +37,10 @@ Korea, "Afrika südlich der Sahara"), no geography, or no point for the country 
 ## Via Europeana — live since October 2026
 
 Europeana is the access route, not a collection: each record is attributed to its holding institution
-(`dataProvider`) and links to that institution's own page. Resolver: `etl/scrape_europeana.py`
+(`dataProvider`) and links to that institution's own page. Resolver: `etl/sources/scrape_europeana.py`
 (scan of October 2026). Indexed are objects whose origin the institution's own record places outside
 Europe, that can be mapped (origin point and museum location known) and whose image loads on exsitu
-(`etl/check_europeana_images.py`), excluding SMB, V&A, Met and AIC (indexed directly), natural-history
+(`etl/sources/check_europeana_images.py`), excluding SMB, V&A, Met and AIC (indexed directly), natural-history
 providers, and objects held in their country of origin. Each image is credited with its own licence.
 
 84,041 objects from 51 institutions (the Rijksmuseum, first reached this way, is now indexed directly):

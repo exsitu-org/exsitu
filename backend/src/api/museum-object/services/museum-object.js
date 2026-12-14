@@ -1282,7 +1282,7 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
             object_date_display,
             acquisition_year_earliest,
             acquisition_date_confidence,
-            -- set by etl/check_withdrawn_sources.py when the source record was withdrawn
+            -- set by etl/audit/check_withdrawn_sources.py when the source record was withdrawn
             COALESCE(geocoding_notes LIKE '%[source-withdrawn]%', false) AS source_withdrawn
         FROM museum_objects m
         JOIN page ON page.id = m.id
