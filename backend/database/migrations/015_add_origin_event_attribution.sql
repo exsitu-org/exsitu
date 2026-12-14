@@ -7,7 +7,7 @@
 -- for event_type, so place_name/latitude/longitude could silently come from
 -- a maker's broad activity region (a "Hergestellt" event) or even go missing
 -- for objects whose findspot ("Gefunden") wasn't the first event in the
--- array. See etl/smb_event_selection.py for the corrected, event-type-aware
+-- array. See etl/sources/smb_event_selection.py for the corrected, event-type-aware
 -- selection logic this backs.
 --
 -- These columns record WHICH event the stored place_name/latitude/longitude

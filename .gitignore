@@ -38,7 +38,7 @@ frontend/tsconfig.*.tsbuildinfo
 
 # Python ETL — keep only public resolvers; exclude internal tooling
 etl/.venv/
-etl/__pycache__/
+etl/**/__pycache__/
 etl/*.pyc
 *.pyc
 etl/geocode_cache.json
@@ -49,9 +49,9 @@ etl/*.jsonl
 etl/reports/
 etl/enrich.log
 etl/scrape_log.txt
-etl/enrich_*.py
-etl/fix_*.py
-etl/fix_*.sql
+etl/**/enrich_*.py
+etl/**/fix_*.py
+etl/**/fix_*.sql
 etl/institution_coords.py
 etl/normalize_city_en.py
 etl/pyrightconfig.json
@@ -61,7 +61,6 @@ etl/europeana_*.json
 etl/rijks_*.json
 etl/wmw_*.json
 etl/louvre_*.json
-!etl/wmw_countries.json
 etl/wmw_*.csv
 etl/wmw_fetch.log
 etl/si_*.json
@@ -74,12 +73,8 @@ etl/walters_cache/
 etl/updated_*.json
 etl/ethnologisches_museum_objects.json
 etl/scrape_smb.py
-etl/backfill_*.py
-etl/normalize_place_names.py
-etl/postgis_geocoder.py
-!etl/normalize_place_names.py
-!etl/postgis_geocoder.py
-!etl/backfill_smb_event_attribution.py
+etl/**/backfill_*.py
+!etl/sources/backfill_smb_event_attribution.py
 
 # Credentials / keys
 *.pem
@@ -134,14 +129,13 @@ frontend/.next-a/
 frontend/.next-b/
 docs/DEPLOY.md
 
-# Europeana pipeline files that belong in the repo
-!etl/backfill_europeana_fields.py
-!etl/europeana_image_groups.json
+# Europeana pipeline file that belongs in the repo
+!etl/sources/backfill_europeana_fields.py
 
 # Licensed fonts (ABC Areal trial) — never commit
 frontend/public/fonts-local/
 
-# Map label glyphs and icons (36 MB): on the server and local disk, like the .pmtiles (BASEMAP.md)
+# Map label glyphs and icons (36 MB): on the server and local disk, like the .pmtiles (map/BASEMAP.md)
 frontend/public/map-assets/
 
 # Notes for Claude (local only)
@@ -155,6 +149,6 @@ ROADMAP.local.md
 
 # One-off migrations and plans, already applied (history keeps them)
 backend/.strapi/
-etl/backfill_*.sql
+etl/**/backfill_*.sql
 docs/IMPLEMENTATION_PLAN.md
 docs/screenshot.png

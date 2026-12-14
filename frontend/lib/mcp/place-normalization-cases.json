@@ -1,5 +1,5 @@
 {
-  "_comment": "Shared cases for place normalization. Checked by frontend/lib/mcp/origins.test.ts (normalizePlaceDisplay / placeKey) and by `python etl/fill_place_name_normalized.py --self-test`, so the ETL and the MCP fallback apply the same rules. display = value stored in place_name_normalized; key = case-folded grouping key.",
+  "_comment": "Shared cases for place normalization. Checked by frontend/lib/mcp/origins.test.ts (normalizePlaceDisplay / placeKey) and by `python etl/normalize/fill_place_name_normalized.py --self-test`, so the ETL and the MCP fallback apply the same rules. display = value stored in place_name_normalized; key = case-folded grouping key.",
   "cases": [
     { "name": "Olympia, Greece", "country": "Greece", "display": "Olympia", "key": "olympia" },
     { "name": "Olympia", "country": "Greece", "display": "Olympia", "key": "olympia" },

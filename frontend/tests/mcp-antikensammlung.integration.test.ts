@@ -42,7 +42,7 @@ describe(`MCP get_origins / count_objects for Antikensammlung (${MCP_URL})`, () 
     // 2472 since 2026-10-13: 67 located objects (Samos, Kerch, Myrina, ...) got the
     // country of the GeoNames town their place name and point both match.
     // 2673 since 2026-10-16: 201 records without coordinates got the findspot of
-    // their museum-digital record (etl/backfill_smb_event_attribution.py).
+    // their museum-digital record (etl/sources/backfill_smb_event_attribution.py).
     // 2659 since 2026-10-17: 14 "Theben" records placed at Devín, Slovakia (German
     // "Theben") lost the point and country; Greece or Egypt is not stated, so they wait for review.
     // 2650 since 2026-10-17 (Italy review): 9 records geocoded to a same-name Italian place
@@ -98,7 +98,7 @@ describe(`MCP get_origins / count_objects for Antikensammlung (${MCP_URL})`, () 
   })
 
   // Since 2026-10-15 the data names Northern Cyprus origins Cyprus, as the map's
-  // country labels do (etl/normalize_country_names.py, METHODOLOGY "Country labels").
+  // country labels do (etl/normalize/normalize_country_names.py, METHODOLOGY "Country labels").
   it("lists Northern Cyprus origins under Cyprus, without a disputed-territory flag", async () => {
     for (const detail of ["site", "country"]) {
       const r = await call("get_origins", { institution: "Antikensammlung", detail })

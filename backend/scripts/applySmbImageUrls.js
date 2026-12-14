@@ -1,10 +1,10 @@
 // applySmbImageUrls.js — Writes the img_url values rebuilt by
-// etl/refetch_smb_image_urls.py (cached in etl/smb_image_refetch_cache.jsonl)
+// etl/fixes/refetch_smb_image_urls.py (cached in etl/smb_image_refetch_cache.jsonl)
 // to Strapi, for the SMB records broken by the recherche.smb.museum outage.
 //
 // This is the "apply" half of a multi-step process:
-//   1. etl/refetch_smb_image_urls.py fetch    (rate-limited against museum-digital.de, writes cache)
-//   2. etl/refetch_smb_image_urls.py report   (review a sample from the cache)
+//   1. etl/fixes/refetch_smb_image_urls.py fetch    (rate-limited against museum-digital.de, writes cache)
+//   2. etl/fixes/refetch_smb_image_urls.py report   (review a sample from the cache)
 //   3. this script                            (writes the reviewed cache to Strapi)
 //
 // The cache file keeps BOTH old_url (the broken recherche.smb.museum URL) and
@@ -79,7 +79,7 @@ async function putImgUrl(id, url) {
 async function main() {
   if (!fs.existsSync(CACHE_PATH)) {
     console.error(`Cache file not found: ${CACHE_PATH}`);
-    console.error('Run etl/refetch_smb_image_urls.py fetch first.');
+    console.error('Run etl/fixes/refetch_smb_image_urls.py fetch first.');
     process.exit(1);
   }
 

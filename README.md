@@ -136,7 +136,7 @@ cd frontend && pnpm install && pnpm dev
 ## Project Structure
 
 ```
-ex-situ/
+exsitu/
 ├── frontend/               # Next.js app
 │   ├── app/                # App Router pages + API proxy routes
 │   ├── components/minimal/ # Feed, search panel, split map, group cards, accessibility
@@ -147,19 +147,20 @@ ex-situ/
 │   ├── src/api/museum-object/  # Controllers, services, routes
 │   ├── database/migrations/    # PostGIS schema migrations
 │   └── scripts/            # Data migration and admin scripts
-└── etl/                    # Python ETL pipeline
-    ├── scrape_smb_am_api.py
-    ├── scrape_met_api.py
-    ├── scrape_vam.py
-    ├── postgis_geocoder.py
-    └── normalize_place_names.py
+├── map/                    # Basemap docs, country label build (see map/README.md)
+└── etl/                    # Python ETL pipeline (see etl/README.md)
+    ├── sources/            # One resolver/importer per institution
+    ├── normalize/          # Place names, country names, points, geocoding
+    ├── audit/              # Checks against the source records and GeoNames
+    ├── wikidata/           # Wikidata/GeoNames matching for linked data
+    └── fixes/              # One-off corrections, kept for the record
 ```
 
 ---
 
 ## ETL — Adding a Resolver
 
-Each institution is ingested by a self-contained resolver in `etl/`. The pattern is always the same:
+Each institution is ingested by a self-contained resolver in `etl/sources/`. The pattern is always the same:
 
 1. **Fetch** — paginate the institution's public API
 2. **Map** — extract `title`, `place_name`, `object_date`, `image_url`, `source_url`

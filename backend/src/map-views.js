@@ -322,7 +322,7 @@ function uniqueIndexSql(view, name = view.name) {
 }
 
 // Called after data imports (services/museum-object.js refreshGeospatialViews,
-// etl/normalize_country_names.py, the ETL steps in CLAUDE.md). CONCURRENTLY, with
+// etl/normalize/normalize_country_names.py, the ETL steps in CLAUDE.md). CONCURRENTLY, with
 // the unique indexes: the map keeps reading the old rows while the new ones are
 // counted. A plain refresh locked the views for the whole count, a minute and a
 // half with the Smithsonian rows, and every map request waited for it.

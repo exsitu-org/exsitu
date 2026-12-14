@@ -5,7 +5,7 @@ import cases from "./country-key-cases.json"
 import { buildCountryIndex, buildCountryNameIndex, countryKey } from "./country-labels"
 
 describe("countryKey", () => {
-  it.each(cases)("$name → $key (same cases as etl/build_country_labels.py)", ({ name, key }) => {
+  it.each(cases)("$name → $key (same cases as map/build_country_labels.py)", ({ name, key }) => {
     expect(countryKey(name)).toBe(key)
   })
 })

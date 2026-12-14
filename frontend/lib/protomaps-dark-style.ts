@@ -114,7 +114,7 @@ function getTileSource(): string {
   return ""
 }
 
-// Label glyphs and the map's icons come from this site (public/map-assets, see BASEMAP.md).
+// Label glyphs and the map's icons come from this site (public/map-assets, see map/BASEMAP.md).
 // MapLibre needs absolute URLs for them.
 function mapAssets() {
   const base = `${window.location.origin}/map-assets`
@@ -175,7 +175,7 @@ function applyBlackTextStyle(layer: LayerSpecification): LayerSpecification {
 // ── exsitu's own labels ────────────────────────────────────────────
 // They look exactly like the basemap's labels, so nothing marks them as added.
 
-// Country labels come from etl/build_country_labels.py instead of the basemap,
+// Country labels come from map/build_country_labels.py instead of the basemap,
 // which labels Israel from the world view on but Palestine only from zoom 6, as
 // "Palestinian Territories" (METHODOLOGY.md, "Country labels").
 const basemapLabel = (id: string) => {

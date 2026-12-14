@@ -34,7 +34,7 @@ describe("gazetteer", () => {
   })
 })
 
-// Same file the ETL checks with `python etl/fill_place_name_normalized.py --self-test`.
+// Same file the ETL checks with `python etl/normalize/fill_place_name_normalized.py --self-test`.
 describe("shared normalization cases (ETL ↔ MCP)", () => {
   it.each(sharedCases.cases)("$name ($country)", ({ name, country, display, key }) => {
     expect(normalizePlaceDisplay(name, country)).toBe(display)

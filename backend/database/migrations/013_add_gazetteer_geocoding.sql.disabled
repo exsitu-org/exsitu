@@ -1,13 +1,13 @@
 -- Migration 013: PostGIS gazetteer for local place geocoding
 --
 -- Creates the `gazetteer_places` table and the `geocode_place()` /
--- `reverse_geocode()` SQL functions that etl/postgis_geocoder.py has always
+-- `reverse_geocode()` SQL functions that etl/normalize/postgis_geocoder.py has always
 -- called, but which were never actually created by any migration — the
 -- geocoder module was added in isolation (commit 8f1effa) and has been
 -- silently falling back to Nominatim in every environment ever since.
 --
 -- This migration only creates the schema. It does NOT populate data —
--- run etl/import_gazetteer.sh afterward to load a GeoNames extract.
+-- run etl/normalize/import_gazetteer.sh afterward to load a GeoNames extract.
 --
 -- Safe to re-run (IF NOT EXISTS / CREATE OR REPLACE throughout).
 

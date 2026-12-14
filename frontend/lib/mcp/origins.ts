@@ -2,7 +2,7 @@
 // place-name normalization and merging, precision labels, disputed-origin flags.
 // No I/O here — see gazetteer.ts for loading the lookup and route.ts for calls.
 //
-// Place normalization now happens upstream: etl/fill_place_name_normalized.py
+// Place normalization now happens upstream: etl/normalize/fill_place_name_normalized.py
 // stores normalizePlaceDisplay() results in place_name_normalized, and the
 // geospatial view groups on it case-insensitively. mergeFlows() is kept as a
 // fallback that is a no-op on normalized data. The rules are pinned by
@@ -36,7 +36,7 @@ export interface Flow {
   variants?: string[]
 }
 
-/** Must stay identical to normalize() in etl/build_mcp_gazetteer.py. */
+/** Must stay identical to normalize() in etl/normalize/build_mcp_gazetteer.py. */
 export function normalizePlaceName(name: string): string {
   return name.normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase().replace(/\s+/g, " ").trim()
 }
@@ -53,7 +53,7 @@ export function stripCountrySuffix(name: string, country: string | null): string
 /**
  * Display form stored in place_name_normalized: country suffix stripped,
  * whitespace trimmed and collapsed, original casing kept. Must stay identical
- * to normalize_display() in etl/fill_place_name_normalized.py.
+ * to normalize_display() in etl/normalize/fill_place_name_normalized.py.
  */
 export function normalizePlaceDisplay(name: string, country: string | null): string {
   return stripCountrySuffix(name, country).replace(/\s+/g, " ").trim()

@@ -3,7 +3,7 @@ import path from "path"
 import zlib from "zlib"
 import type { Gazetteer } from "./origins"
 
-// GeoNames-derived lookup built by etl/build_mcp_gazetteer.py. Read from disk
+// GeoNames-derived lookup built by etl/normalize/build_mcp_gazetteer.py. Read from disk
 // once per server process (~1 MB gzipped) rather than bundled into the route.
 
 let cached: Gazetteer | null | undefined
