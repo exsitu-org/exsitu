@@ -10,7 +10,7 @@ const DESCRIPTION =
 
 export const metadata: Metadata = pageMeta({ title: TITLE, description: DESCRIPTION, path: "/developers" })
 
-const GITHUB = "https://github.com/hburakyel/ex-situ"
+const GITHUB = "https://github.com/exsitu-org/exsitu"
 const API = `${SITE_URL}/api`
 
 function Example({ path }: { path: string }) {

@@ -12,7 +12,7 @@ import "./minimal.css"
 // The colour bar along the left edge (taken from the reference strip).
 const COLOURS = STRIP
 
-const GITHUB = "https://github.com/hburakyel/ex-situ"
+const GITHUB = "https://github.com/exsitu-org/exsitu"
 
 // The one frame of every minimal page: the logo centred, small grey links in the
 // margins, a fixed link column bottom left. Classes are fd- prefixed on purpose.

@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use exsitu, please cite it as below."
+title: exsitu
+type: software
+abstract: "exsitu is an open-source project that helps you search where artifacts in museum collections come from and who holds them today. Each record links back to the institution's own page."
+authors:
+  - given-names: H. Burak
+    family-names: Yel
+repository-code: "https://github.com/exsitu-org/exsitu"
+url: "https://exsitu.org"
+license: AGPL-3.0
+keywords:
+  - digital humanities
+  - cultural heritage
+  - provenance
+  - museum collections
+  - geospatial

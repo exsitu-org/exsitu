@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation"
 import { useEffect, useRef, useState } from "react"
 import { Accessibility } from "./access"
 
-const GITHUB = "https://github.com/hburakyel/ex-situ"
+const GITHUB = "https://github.com/exsitu-org/exsitu"
 
 // Phone: the last tab of the bottom bar. One sheet with every page, grouped by what it is for,
 // and the reader's own display settings. Desktop keeps its link column.
