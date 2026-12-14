@@ -9,7 +9,8 @@ export async function isLouvreSoughtCard(src: string | null | undefined): Promis
   const path = louvreOriginalPath(src)
   if (!path) return false
   try {
-    const response = await fetch(`/api/proxy/louvre-image-status?${new URLSearchParams({ path })}`, {
+    // v changes when the card is told differently: browsers keep an answer for an hour.
+    const response = await fetch(`/api/proxy/louvre-image-status?${new URLSearchParams({ path, v: "2" })}`, {
       signal: AbortSignal.timeout(2500),
     })
     return response.ok && (await response.json()).sought === true

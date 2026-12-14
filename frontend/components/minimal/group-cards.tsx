@@ -26,8 +26,8 @@ function series(inv: string | null | undefined): string {
 // The card's images: from the first objects of the place, at most one per series, so the
 // mosaic shows different objects instead of seven photos of one find. If the place has fewer
 // series than slots, the rest is filled up from the leftovers.
-async function loadCardImages(dates: EraDateFilters, country: string | null, site?: string): Promise<{ urls: string[]; first: MuseumObject | null }> {
-  const { objects } = await fetchObjectsByCountry(country, 1, 40, site, undefined, true, dates)
+async function loadCardImages(dates: EraDateFilters, institution: string | undefined, country: string | null, site?: string): Promise<{ urls: string[]; first: MuseumObject | null }> {
+  const { objects } = await fetchObjectsByCountry(country, 1, 40, site, institution, true, dates)
   const first = objects[0] ?? null
   const seen = new Set<string>()
   const urls: string[] = []
@@ -56,7 +56,7 @@ function Slot({ src, small }: { src?: string; small?: boolean }) {
   )
 }
 
-function Card({ group, dates, country, active, onPick, mapOpen, onInfo }: { group: Group; dates: EraDateFilters; country: string | null; active: boolean; onPick: (name: string) => void; mapOpen?: boolean; onInfo: (o: MuseumObject, photo: string | null) => void }) {
+function Card({ group, dates, institution, country, active, onPick, mapOpen, onInfo }: { group: Group; dates: EraDateFilters; institution?: string; country: string | null; active: boolean; onPick: (name: string) => void; mapOpen?: boolean; onInfo: (o: MuseumObject, photo: string | null) => void }) {
   const ref = useRef<HTMLDivElement>(null)
   const [images, setImages] = useState<string[]>([])
   const [empty, setEmpty] = useState(false)
@@ -69,13 +69,13 @@ function Card({ group, dates, country, active, onPick, mapOpen, onInfo }: { grou
       if (started) return
       started = true
       // A country card loads that country's images; a site card the site's.
-      const load = country ? loadCardImages(dates, country, group.name) : loadCardImages(dates, group.name)
+      const load = country ? loadCardImages(dates, institution, country, group.name) : loadCardImages(dates, institution, group.name)
       load.then(({ urls: u, first: f }) => { setImages(u.slice(0, PLACE_CARD_IMAGES)); setEmpty(u.length === 0); setFirst(f) }).catch(() => {})
     }
     const io = new IntersectionObserver((e) => { if (e.some((x) => x.isIntersecting)) { start(); io.disconnect() } }, { rootMargin: "300px" })
     io.observe(el)
     return () => io.disconnect()
-  }, [group.name, country, dates])
+  }, [group.name, country, dates, institution])
   const [a, b, c, ...small] = images
   // One object: its own image in its own proportions, as in the other displays, not a mosaic.
   // With the map closed it opens the record; with the map open it goes to the place, as before.
@@ -101,10 +101,10 @@ function Card({ group, dates, country, active, onPick, mapOpen, onInfo }: { grou
   )
 }
 
-export function GroupCards({ groups, dates, country, activeName, onPick, mapOpen, onInfo }: { groups: Group[]; dates: EraDateFilters; country: string | null; activeName?: string | null; onPick: (name: string) => void; mapOpen?: boolean; onInfo: (o: MuseumObject, photo: string | null) => void }) {
+export function GroupCards({ groups, dates, institution, country, activeName, onPick, mapOpen, onInfo }: { groups: Group[]; dates: EraDateFilters; institution?: string; country: string | null; activeName?: string | null; onPick: (name: string) => void; mapOpen?: boolean; onInfo: (o: MuseumObject, photo: string | null) => void }) {
   return (
     <div className="fd-groups">
-      {groups.map((g) => <Card key={g.name} group={g} dates={dates} country={country} active={activeName === g.name} onPick={onPick} mapOpen={mapOpen} onInfo={onInfo} />)}
+      {groups.map((g) => <Card key={`${institution ?? ""}|${g.name}`} group={g} dates={dates} institution={institution} country={country} active={activeName === g.name} onPick={onPick} mapOpen={mapOpen} onInfo={onInfo} />)}
     </div>
   )
 }
