@@ -1,8 +1,8 @@
 # Ex Situ — Collection Roadmap
 
-Current (28 October 2026, from the public API): **360,326 artifacts on the map · 63 collections · 206 territories**
+Current (14 December 2026, from the public API): **651,005 artifacts indexed · 532,045 on the map · 64 collections**
 
-400,820 records are indexed. The others have no located origin in their institution's record yet, have a point but no territory that can be assigned without guessing (regions such as Polynesia, or a place name that does not match its point), or are parts of one object that share an inventory number and are counted once. 13 collections are indexed directly; the others via Europeana.
+The others have no located origin in their institution's record yet. 13 collections are indexed directly; the others via Europeana.
 
 This document tracks indexed collections, planned integrations, and contribution priorities.
 
@@ -14,7 +14,7 @@ This document tracks indexed collections, planned integrations, and contribution
 |---|-------------|----------|---------|--------|--------|
 | 1 | Ethnologisches Museum | Berlin | 99,365 | SMB API, search.smb.museum | ✅ Live |
 | 2 | Victoria and Albert Museum | London | 21,497 | REST API | ✅ Live |
-| 3 | The Metropolitan Museum of Art | New York | 19,587 | REST API (CC0) | ✅ Live |
+| 3 | The Metropolitan Museum of Art | New York | 27,759 | REST API (CC0) | ✅ Live |
 | 4 | Ägyptisches Museum und Papyrussammlung | Berlin | 6,328 | SMB API, museum-digital | ✅ Live |
 | 5 | Museum für Islamische Kunst | Berlin | 12,409 | SMB API, museum-digital | ✅ Live |
 | 6 | Antikensammlung | Berlin | 5,613 | SMB API, museum-digital | ✅ Live |
@@ -202,6 +202,7 @@ Open an issue before starting work to avoid duplication.
 | v1.1.0 | July 2026 | 9 | 200,552 |
 | v1.2.0 | October 2026 | 61 | 227,872 on the map (265,166 indexed) |
 | v1.3.0 | October 2026 | 61 | 280,763 on the map (318,828 indexed); Rijksmuseum indexed directly |
+| v2.0.0 | December 2026 | 64 | 532,045 on the map (651,005 indexed); Musée du Louvre indexed directly |
 
 ---
 

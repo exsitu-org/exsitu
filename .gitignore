@@ -60,6 +60,7 @@ etl/met_*.json
 etl/europeana_*.json
 etl/rijks_*.json
 etl/wmw_*.json
+etl/louvre_*.json
 !etl/wmw_countries.json
 etl/wmw_*.csv
 etl/wmw_fetch.log

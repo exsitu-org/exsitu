@@ -53,6 +53,7 @@ Places are labelled with their present-day names; the name in the source record 
 | Rijksmuseum | `dcterms:spatial`, the place of production. Depicted places (`dc:subject`) are not used. |
 | Weltmuseum Wien | The object page's "Geography", the place of production, from continent down to place. Its last level is used where it names exactly one town, island, site or first/second-level region in that country (GeoNames); otherwise the country. |
 | Swedish National Museums of World Culture (Carlotta) | The record page's findspot, else place of manufacture, origin or use; the place before the region. Otherwise the country. |
+| Musée du Louvre | `placeOfDiscovery`; if there is none, `placeOfCreation`; else the record's indexed places (`index.place`). French names are given their English present-day names. |
 | Other institutions, through Europeana | The provider's own `dcterms:spatial` and `dc:coverage`. Only where a provider gives none is Europeana's enrichment (`edmPlace`) used, and those records are marked as such. |
 
 Swedish National Museums of World Culture records (Carlotta) name the role of each place — origin, made, findspot, used, acquired from. Europeana's `dcterms:spatial` merges these roles into one list.

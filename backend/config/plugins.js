@@ -12,7 +12,8 @@ module.exports = () => ({
       },
     },
   },
-  // Disable user registration — no public signups
+  // Sign-up itself is turned off at every start (src/disable-signup.js); this only limits
+  // the fields a registration may set.
   'users-permissions': {
     config: {
       register: {

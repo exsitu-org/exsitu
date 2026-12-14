@@ -131,7 +131,9 @@ module.exports = {
       path: '/museum-objects/pending-corrections',
       handler: 'museum-object.pendingCorrections',
       config: {
-        policies: [],
+        // Admin panel only — see src/policies/is-admin-user.js
+        auth: false,
+        policies: ['global::is-admin-user'],
         middlewares: [],
       },
     },
@@ -140,7 +142,9 @@ module.exports = {
       path: '/museum-objects/:id/correct',
       handler: 'museum-object.applyCorrection',
       config: {
-        policies: [],
+        // Admin panel only — see src/policies/is-admin-user.js
+        auth: false,
+        policies: ['global::is-admin-user'],
         middlewares: [],
       },
     },

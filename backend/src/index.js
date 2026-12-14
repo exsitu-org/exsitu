@@ -9,6 +9,7 @@
 
 const { viewFingerprints, FINGERPRINT_TABLE_SQL } = require('../scripts/view-fingerprint');
 const { ensureMapViews } = require('./map-views');
+const { disablePublicSignup } = require('./disable-signup');
 
 const DROP_DEPENDENCIES_SQL = `
   DROP INDEX IF EXISTS idx_museum_objects_resolved_lat;
@@ -73,6 +74,12 @@ module.exports = {
    * The pre-strapi.js script drops these objects BEFORE Strapi boots.
    */
   async bootstrap({ strapi }) {
+    try {
+      if (await disablePublicSignup(strapi)) strapi.log.info('[bootstrap] public sign-up turned off');
+    } catch (err) {
+      strapi.log.error(`[bootstrap] public sign-up not turned off: ${err.message}`);
+    }
+
     const db = strapi.db?.connection;
     if (!db) return;
     try {

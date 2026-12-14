@@ -17,6 +17,9 @@ etl/
 ├── si_points.py               # Smithsonian: county, state and place points from GeoNames allCountries
 ├── scrape_wmw.py              # Weltmuseum Wien resolver — object pages from the sitemap
 ├── import_wmw.py              # Weltmuseum Wien: wmw_objects.json → museum_objects (upsert)
+├── scrape_louvre.py           # Musée du Louvre resolver — record JSON from collections.louvre.fr
+├── louvre_map.py              # Musée du Louvre: record cache → louvre_objects.json (places, dates)
+├── import_louvre.py           # Musée du Louvre: louvre_objects.json → museum_objects (upsert)
 ├── check_europeana_images.py  # Finds Europeana image URLs that do not load (objects are left out)
 ├── backfill_europeana_fields.py # After import: country/city, museum locality, licence, inventory number
 ├── postgis_geocoder.py        # Geocoding pipeline (local PostGIS gazetteer)
@@ -104,7 +107,7 @@ python scrape_europeana.py --apply --finalize-only # rebuild from the last scan,
 `europeana_image_groups.json` holds the browser sample verdict per institution and image host
 (images that fail in a browser: TIFF, viewer pages, 404/403, hotlink-blocked). Then import with
 `backend/scripts/importData.js` (copy the output to `data/museum_objects.json`), run
-`backfill_europeana_fields.py --apply`, and restart Strapi.
+`backfill_europeana_fields.py --apply`, then `SELECT refresh_geospatial_views();`.
 
 ### Smithsonian Open Access
 
@@ -227,7 +230,7 @@ rows whose `place_name_normalized` is still `NULL`:
 
 ```bash
 python fill_place_name_normalized.py            # dry run
-python fill_place_name_normalized.py --apply    # then restart Strapi to rebuild the map views
+python fill_place_name_normalized.py --apply    # then SELECT refresh_geospatial_views(); (a restart keeps the views)
 ```
 
 Finally, check the result against the raw source and GeoNames:
