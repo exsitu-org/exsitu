@@ -20,7 +20,7 @@
     "@protomaps/basemaps": "^5.7.2",
     "clsx": "^2.1.1",
     "lucide-react": "^0.454.0",
-    "maplibre-gl": "^5.24.0",
+    "maplibre-gl": "^5.24.1",
     "next": "15.5.28",
     "pmtiles": "^4.2.0",
     "react": "^19",
@@ -28,7 +28,7 @@
     "sharp": "^0.35.5",
     "tailwind-merge": "^2.5.5",
     "tailwindcss-animate": "^1.0.7",
-    "zod": "^3.24.1"
+    "zod": "^4.6.6"
   },
   "devDependencies": {
     "@types/node": "^22",
