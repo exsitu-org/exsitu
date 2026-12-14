@@ -109,11 +109,16 @@ function ListView({ items, sentinel, onInfo }: { items: Item[]; sentinel: React.
   )
 }
 
-function Tile({ item, onBroken, selected, onSelect, mapOpen, onInfo }: { item: Item; onBroken: (id: MuseumObject["id"]) => void; mapOpen: boolean; onInfo: (o: MuseumObject, photo: string | null) => void; selected: boolean; onSelect: (o: MuseumObject, photo: string | null) => void }) {
+function Tile({ item, broken, onBroken, selected, onSelect, mapOpen, onInfo }: { item: Item; broken: boolean; onBroken: (id: MuseumObject["id"]) => void; mapOpen: boolean; onInfo: (o: MuseumObject, photo: string | null) => void; selected: boolean; onSelect: (o: MuseumObject, photo: string | null) => void }) {
   const a = item.object.attributes
   const label = [a.title || a.inventory_number, a.institution_name].filter(Boolean).join(", ")
-  const r = item.ratio ?? 1
-  // An image that errors, or has not shown anything after a while, drops to the plain-ID row at the end.
+  // No picture (none, or it failed): a card of the same kind in its place in the flow, in a strip colour with the inventory number.
+  const blank = !item.ratio || broken
+  const number = a.inventory_number || String(item.object.id)
+  const colour = stripFor(number)
+  const r = item.ratio ?? ratioFor(number)
+  const photo = blank ? null : item.photo
+  // An image that errors, or has not shown anything after a while, turns into such a card.
   const imgRef = useRef<HTMLImageElement>(null)
   // The strip colour fills the tile only until its picture has arrived once; scrolling back never flashes it.
   const [loaded, setLoaded] = useState(false)
@@ -138,19 +143,22 @@ function Tile({ item, onBroken, selected, onSelect, mapOpen, onInfo }: { item: I
     io.observe(el)
     return () => { io.disconnect(); if (t) clearTimeout(t) }
   }, [item.ratio, item.object.id, onBroken])
-  const inner = item.ratio && item.photo ? (
+  const inner = !blank && item.photo ? (
     <img ref={imgRef} src={resolveImageSrc(item.photo, LARGE_WIDTH)} alt={a.title ?? ""} loading="lazy" decoding="async" style={{ opacity: loaded ? 1 : 0 }} onLoad={() => setLoaded(true)} onError={() => onBroken(item.object.id)} />
   ) : (
-    <span className="fd-inv">{a.inventory_number}</span>
+    <span className="fd-inv">{number}</span>
   )
   // Column: a sharp image fills the column, a small one stays at its own size.
   // Feed pictures differ in width: by a stable hash of the id, landscapes run wide, portraits narrower.
   const pct = (() => { const w = r >= 1 ? [100, 100, 88, 76] : [86, 72, 60, 74]; let h = 3; for (const ch of String(item.object.id)) h = (h * 31 + ch.charCodeAt(0)) | 0; return w[Math.abs(h) % w.length] })()
-  const nw = !item.ratio ? "200px" : `min(${pct}%, ${item.width}px)`
-  const style = { background: stripFor(String(item.object.id)), flexGrow: r, flexBasis: `calc(var(--fd-h) * ${r})`, aspectRatio: String(r), "--fd-nw": nw } as React.CSSProperties
+  const nw = `min(${pct}%, ${blank ? 640 : item.width}px)`
+  const style = { background: blank ? colour : stripFor(String(item.object.id)), color: blank ? inkFor(colour) : undefined, flexGrow: r, flexBasis: `calc(var(--fd-h) * ${r})`, aspectRatio: String(r), "--fd-nw": nw } as React.CSSProperties
+  const cls = `fd-tile${blank ? " fd-blank" : ""}${selected ? " fd-picked" : ""}`
+  // An artifact looked up by its number has its own page here.
+  if (blank && item.sought) return <a className={cls} style={style} href={`/object/${item.object.id}`} title={label}>{inner}</a>
   return a.source_link ? (
     <a
-      className={`fd-tile${selected ? " fd-picked" : ""}`}
+      className={cls}
       style={style}
       href={a.source_link}
       target="_blank"
@@ -163,14 +171,14 @@ function Tile({ item, onBroken, selected, onSelect, mapOpen, onInfo }: { item: I
         // A modified click always opens the museum's page.
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return
         e.preventDefault()
-        if (mapOpen && objectPosition(item.object)) onSelect(item.object, item.photo)
-        else onInfo(item.object, item.photo)
+        if (mapOpen && objectPosition(item.object)) onSelect(item.object, photo)
+        else onInfo(item.object, photo)
       }}
     >{inner}</a>
   ) : mapOpen && objectPosition(item.object) ? (
-    <button type="button" className={`fd-tile${selected ? " fd-picked" : ""}`} style={style} onClick={() => onSelect(item.object, item.photo)} aria-label={label}>{inner}</button>
+    <button type="button" className={cls} style={style} onClick={() => onSelect(item.object, photo)} aria-label={label}>{inner}</button>
   ) : (
-    <div className="fd-tile" style={style} title={label}>{inner}</div>
+    <div className={cls} style={style} title={label}>{inner}</div>
   )
 }
 
@@ -298,7 +306,7 @@ export default function FeedClient({ country, site, institution, era, migration,
   const insts = useRef<{ key: string; list: { name: string; count: number }[] } | null>(null)
   const generation = useRef(0)
   const sentinel = useRef<HTMLDivElement>(null)
-  // Images that failed to load after all: they move to the plain ID row at the end.
+  // Images that failed to load after all: their cards show the inventory number instead.
   const [broken, setBroken] = useState<Set<MuseumObject["id"]>>(new Set())
   const markBroken = useCallback((id: MuseumObject["id"]) => setBroken((s) => (s.has(id) ? s : new Set(s).add(id))), [])
   // Zoomed in on the map, the objects in view (like the live map's object panel).
@@ -727,9 +735,6 @@ export default function FeedClient({ country, site, institution, era, migration,
     io.observe(el)
     return () => io.disconnect()
   }, [load, done, items.length, view, feedOff])
-  // Objects with an image fill the grid; the rest follow as a plain row of IDs.
-  const withImage = items.filter((it) => it.ratio && !broken.has(it.object.id))
-  const noImage = items.filter((it) => !it.ratio || broken.has(it.object.id))
   // The current page as badges in the side panel, each one closable.
   const badges: { key: string; label: string; remove: () => void }[] = [
     ...(country ? [{ key: "c", label: country, remove: () => go({ place: null, site: null }) }] : []),
@@ -768,14 +773,14 @@ export default function FeedClient({ country, site, institution, era, migration,
   const gridColumns = useMemo(() => {
     const cols: Item[][] = Array.from({ length: gridCols }, () => [])
     const heights = new Array(gridCols).fill(0)
-    for (const it of withImage) {
+    for (const it of items) {
       let k = 0
       for (let i = 1; i < gridCols; i++) if (heights[i] < heights[k] - 1e-6) k = i
       cols[k].push(it)
-      heights[k] += 1 / (it.ratio || 1)
+      heights[k] += 1 / (it.ratio ?? ratioFor(it.object.attributes.inventory_number || String(it.object.id)))
     }
     return cols
-  }, [withImage, gridCols])
+  }, [items, gridCols])
   const [info, setInfo] = useState<{ object: MuseumObject; photo: string | null } | null>(null)
   const openInfo = useCallback((object: MuseumObject, photo: string | null) => setInfo({ object, photo }), [])
   const [picked, setPicked] = useState<MuseumObject | null>(null)
@@ -1036,21 +1041,11 @@ export default function FeedClient({ country, site, institution, era, migration,
       ) : (
         <main className="fd-grid" data-view={view === "group" ? "rows" : view}>
           {view === "grid"
-            ? gridColumns.map((col, i) => <div key={i} className="fd-gcol">{col.map((it) => <Tile key={it.object.id} item={it} onBroken={markBroken} selected={picked?.id === it.object.id} onSelect={showOnMap} mapOpen={mapOpen} onInfo={openInfo} />)}</div>)
-            : withImage.map((it) => <Tile key={it.object.id} item={it} onBroken={markBroken} selected={picked?.id === it.object.id} onSelect={showOnMap} mapOpen={mapOpen} onInfo={openInfo} />)}
+            ? gridColumns.map((col, i) => <div key={i} className="fd-gcol">{col.map((it) => <Tile key={it.object.id} item={it} broken={broken.has(it.object.id)} onBroken={markBroken} selected={picked?.id === it.object.id} onSelect={showOnMap} mapOpen={mapOpen} onInfo={openInfo} />)}</div>)
+            : items.map((it) => <Tile key={it.object.id} item={it} broken={broken.has(it.object.id)} onBroken={markBroken} selected={picked?.id === it.object.id} onSelect={showOnMap} mapOpen={mapOpen} onInfo={openInfo} />)}
         </main>
       )}
       {!grouped && view !== "list" && <div ref={sentinel} aria-hidden="true" />}
-      {!grouped && view !== "list" && noImage.length > 0 && (
-        <ul className={view === "grid" ? "fd-noimg fd-noimg-grid" : view === "column" ? "fd-noimg fd-noimg-column" : "fd-noimg"} aria-label="Artifacts without an image">
-          {noImage.map((it) => {
-            const a = it.object.attributes
-            const id = a.inventory_number || String(it.object.id)
-            const bg = stripFor(id)
-            return <li key={it.object.id} style={{ background: bg, color: inkFor(bg), flexGrow: ratioFor(id), flexBasis: `calc(var(--fd-h) * 0.6 * ${ratioFor(id)})`, aspectRatio: String(ratioFor(id)) }}>{it.sought ? <a href={`/object/${it.object.id}`}>{id}</a> : a.source_link ? <a href={a.source_link} target="_blank" rel="noopener noreferrer" style={{ color: "inherit" }} onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return; e.preventDefault(); openInfo(it.object, null) }}>{id}</a> : id}</li>
-          })}
-        </ul>
-      )}
       {!feedOff && (loading || !done) && (
         <div className="fd-loading" role="status" aria-label="Loading"><SpinnerMark size="2" /></div>
       )}
@@ -1061,7 +1056,7 @@ export default function FeedClient({ country, site, institution, era, migration,
       )}
       {info && (() => {
         // Left and right step through what the feed holds, in its order.
-        const sequence = view === "list" ? items : [...withImage, ...noImage]
+        const sequence = items
         const at = sequence.findIndex((it) => it.object.id === info.object.id)
         const step = (to: number) => (at >= 0 && sequence[to] ? () => { if (mapOpen) pickObject(sequence[to].object); openInfo(sequence[to].object, sequence[to].photo) } : undefined)
         return <InfoPanel object={info.object} photo={info.photo} mapOpen={mapOpen} onClose={() => setInfo(null)} onPrev={step(at - 1)} onNext={step(at + 1)} />
