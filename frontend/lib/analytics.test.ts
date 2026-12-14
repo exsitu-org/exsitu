@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest"
-import { linkHost, track } from "./analytics"
+import { applyNoTrack, linkHost, track } from "./analytics"
 
 describe("track", () => {
   afterEach(() => {
@@ -24,6 +24,35 @@ describe("track", () => {
   it("never throws if the tracker does", () => {
     vi.stubGlobal("window", { umami: { track: () => { throw new Error("blocked") } } })
     expect(() => track("export")).not.toThrow()
+  })
+})
+
+describe("applyNoTrack", () => {
+  afterEach(() => {
+    vi.unstubAllGlobals()
+  })
+
+  it("sets, keeps and clears the flag Umami reads", () => {
+    const store = new Map<string, string>()
+    vi.stubGlobal("window", {
+      localStorage: {
+        setItem: (k: string, v: string) => store.set(k, v),
+        removeItem: (k: string) => store.delete(k),
+      },
+    })
+    applyNoTrack("")
+    expect(store.size).toBe(0)
+    applyNoTrack("?notrack")
+    expect(store.get("umami.disabled")).toBe("1")
+    applyNoTrack("?map=1")
+    expect(store.get("umami.disabled")).toBe("1")
+    applyNoTrack("?notrack=0")
+    expect(store.size).toBe(0)
+  })
+
+  it("never throws when storage is blocked", () => {
+    vi.stubGlobal("window", {})
+    expect(() => applyNoTrack("?notrack")).not.toThrow()
   })
 })
 

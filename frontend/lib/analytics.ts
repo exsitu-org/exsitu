@@ -36,6 +36,22 @@ export function track(event: AnalyticsEvent, data?: EventData): void {
   }
 }
 
+/**
+ * `?notrack` stops counting this browser (`?notrack=0` counts it again), so the
+ * site's own maintainers stay out of the numbers. The flag is the one Umami's
+ * tracker reads before every send; it is kept per origin in localStorage.
+ */
+export function applyNoTrack(search: string): void {
+  const value = new URLSearchParams(search).get("notrack")
+  if (value === null) return
+  try {
+    if (value === "0") window.localStorage.removeItem("umami.disabled")
+    else window.localStorage.setItem("umami.disabled", "1")
+  } catch {
+    // Storage can be blocked; the page works without the flag.
+  }
+}
+
 /** Hostname of an outbound link (the institution's site), without the path. */
 export function linkHost(url: string | null | undefined): string | undefined {
   if (!url) return undefined

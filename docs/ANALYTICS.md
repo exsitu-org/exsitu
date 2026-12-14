@@ -15,6 +15,11 @@ so every feed page counts as `/`. The map keeps its state in the address (`?map=
 through `history.replaceState`, which Umami would otherwise count. What is shown is covered by
 `feed_view` instead.
 
+**Leaving yourself out.** Open the site once with `?notrack` (e.g. `https://exsitu.org/?notrack`)
+and that browser is no longer counted; `?notrack=0` counts it again. It is stored in the browser,
+so do it once per device and browser. Clearing site data removes it, and Safari may drop it after
+a week without a visit.
+
 **Custom events** (`lib/analytics.ts` → `track()`):
 
 | Event | Fired when | Data |
