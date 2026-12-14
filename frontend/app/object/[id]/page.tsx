@@ -43,6 +43,19 @@ function facts(o: MuseumObject) {
   return { a, originText, institution, institutionCity, inventory: clean(a.inventory_number) }
 }
 
+// The "From" value with its site and country leading to their own views, as in the feed's panel.
+function originLinks(text: string, country: string | null, site: string | null): ReactNode {
+  const link = (params: Record<string, string>, name: string) => <Link href={`/?${new URLSearchParams(params)}`} className="fd-lk">{name}</Link>
+  const at = country ? text.lastIndexOf(country) : -1
+  if (!country || at < 0) return text
+  const head = text.slice(0, at)
+  const s = site ? head.indexOf(site) : -1
+  return <span key="o">
+    {site && s >= 0 ? <>{head.slice(0, s)}{link({ place: country, site }, site)}{head.slice(s + site.length)}</> : head}
+    {link({ place: country }, country)}{text.slice(at + country.length)}
+  </span>
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params
   const result = await fetchObject(id)
@@ -87,7 +100,10 @@ export default async function ObjectPage({ params }: Props) {
   const rows: [string, ReactNode][] = []
   // The same credit row as in the panel a picture opens.
   if (photo) rows.push(["Image credit", imageCreditLine(a.institution_name ?? "", a.image_rights)])
-  rows.push(["From", originText && !/^n\/?a$/i.test(originText) ? originText : "Not recorded"])
+  const country = clean(a.country_en)
+  const siteName = clean(a.place_name_normalized) ?? clean(a.place_name)
+  const ownSite = siteName && country && siteKey(siteName) !== siteKey(country) ? siteName : null
+  rows.push(["From", originText && !/^n\/?a$/i.test(originText) ? originLinks(originText, country, ownSite) : "Not recorded"])
   if (institution) {
     rows.push([
       "Institution",
@@ -110,13 +126,12 @@ export default async function ObjectPage({ params }: Props) {
     ])
   }
 
-  const siteName = clean(a.place_name_normalized) ?? clean(a.place_name)
   const image = photo ? <img src={resolveImageSrc(photo.url, LARGE_WIDTH)} alt={label} decoding="async" /> : null
   return (
     <MinimalShell>
       <main className="fd-rec-page">
         <div className="fd-info-sheet fd-rec">
-          <RecordBody id={id} links={{ country: clean(a.country_en), site: siteName && clean(a.country_en) && siteKey(siteName) !== siteKey(clean(a.country_en)!) ? siteName : null, institution, year: a.acquisition_year }} title={label} heading="h1" source={sourceUrl} image={image} rows={rows}
+          <RecordBody id={id} links={{ country, site: ownSite, institution, year: a.acquisition_year }} title={label} heading="h1" source={sourceUrl} image={image} rows={rows}
             from={originText && !/^n\/?a$/i.test(originText) ? originText : "Place not recorded"} institution={institution} arc={arcOf(a)}
             actions={<>
               <CiteButton artifact={{ id, inventory_number: a.inventory_number, institution_name: a.institution_name, place_name: a.place_name, source_link: sourceUrl }} />

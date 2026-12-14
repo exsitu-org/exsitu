@@ -65,9 +65,11 @@ function buildAcquisitionYearPublic(row) {
 function buildPublicDateFields(row) {
   const isMigrated = row.object_date_precision !== null && row.object_date_precision !== undefined;
 
+  // object_date_display also carries the English wording of a French or German dating
+  // (etl/fill_date_display_en.py) on rows that have no parsed years.
   const object_date = isMigrated
     ? buildObjectDatePublic(row)
-    : (row.object_date || '');
+    : (!isJunkDisplay(row.object_date_display) ? row.object_date_display.trim() : (row.object_date || ''));
 
   const hasMigratedAcquisition = row.acquisition_date_confidence !== null && row.acquisition_date_confidence !== undefined;
   const acquisition_year = hasMigratedAcquisition

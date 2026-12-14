@@ -141,6 +141,10 @@ defined in `backend/src/map-views.js`:
 | `mv_time_bucket_by_group`, `mv_acquisition_year_by_group`, `mv_date_span_by_group` | The same per institution and country (institution/country filters) |
 | `mv_place_suggest` | Place search suggestions |
 
+French and German datings get an English wording for the API with
+`python3 normalize/fill_date_display_en.py` (dry run, then `--apply`); `object_date` itself is
+not changed.
+
 They are **not refreshed automatically**: after any import or fix, run
 
 ```sql
