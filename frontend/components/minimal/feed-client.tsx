@@ -482,7 +482,7 @@ export default function FeedClient({ country, site, institution, era, migration,
     if (desktop) searchInput.current?.focus()
   }
   const atAll = !country
-  const [places, setPlaces] = useState<Row[]>([])
+  const [world, setWorld] = useState<WorldArc[]>([])
   const [subArcs, setSubArcs] = useState<SubArc[]>([])
   const [buckets, setBuckets] = useState<DateBucket[]>([])
   const [acqBuckets, setAcqBuckets] = useState<DateBucket[]>([])
@@ -501,13 +501,11 @@ export default function FeedClient({ country, site, institution, era, migration,
       .then((data) => {
         if (!active) return
         const ci = new Map<string, number>()
-        const m = new Map<string, number>()
         for (const a of data) {
           if (a.institution_name) ci.set(a.institution_name, (ci.get(a.institution_name) ?? 0) + a.object_count)
-          m.set(a.place_name, (m.get(a.place_name) ?? 0) + a.object_count)
         }
         setWorldColl([...ci.entries()].map(([name, count]) => ({ name, count })).sort((a, b) => b.count - a.count))
-        setPlaces([...m.entries()].map(([name, count]) => ({ name, count })).sort((a, b) => b.count - a.count))
+        setWorld(data)
         setWorldStatus("ready")
       })
       .catch(() => { if (active) setWorldStatus("error") })
@@ -525,13 +523,23 @@ export default function FeedClient({ country, site, institution, era, migration,
   }, [country, dates, indexAttempt])
   useEffect(() => {
     let off = false
-    fetchDateBucketCounts({ countries: country ? [country] : undefined, cities: site ? [site] : undefined, institutions: institution ? [institution] : undefined }).then((d) => { if (!off) { setBuckets(d.objectDateBuckets ?? []); setAcqBuckets(d.acquisitionBuckets ?? []); setAcqExact(d.acquisitionExactCount ?? 0) } }).catch(() => {})
+    fetchDateBucketCounts({ countries: country ? [country] : undefined, cities: site ? [site] : undefined, institutions: institution ? [institution] : undefined, dates }).then((d) => { if (!off) { setBuckets(d.objectDateBuckets ?? []); setAcqBuckets(d.acquisitionBuckets ?? []); setAcqExact(d.acquisitionExactCount ?? 0) } }).catch(() => {})
     return () => { off = true }
-  }, [country, site, institution])
+  }, [country, site, institution, dates])
 
+  // Places and sites are those of the picked museum, so no choice leads to an empty page.
+  const places: Row[] = useMemo(() => {
+    const m = new Map<string, number>()
+    for (const a of world) {
+      if (institution && a.institution_name !== institution) continue
+      m.set(a.place_name, (m.get(a.place_name) ?? 0) + a.object_count)
+    }
+    return [...m.entries()].map(([name, count]) => ({ name, count })).sort((a, b) => b.count - a.count)
+  }, [world, institution])
   const sites = useMemo(() => {
     const m = new Map<string, { name: string; count: number }>()
     for (const a of subArcs) {
+      if (institution && a.institution_name !== institution) continue
       const name = (a.place_name_normalized || a.place_name || "").trim()
       const key = siteKey(name)
       if (!key) continue
@@ -541,7 +549,7 @@ export default function FeedClient({ country, site, institution, era, migration,
     const countryKey = country ? siteKey(country) : ""
     const own = (r: Row) => !!countryKey && siteKey(r.name) === countryKey
     return [...m.values()].map((r) => (own(r) ? { ...r, label: UNLOCATED } : r)).sort((a, b) => Number(own(a)) - Number(own(b)) || b.count - a.count)
-  }, [subArcs, country])
+  }, [subArcs, country, institution])
   const collections = useMemo(() => {
     if (!country) return worldColl
     const m = new Map<string, number>()
@@ -596,7 +604,20 @@ export default function FeedClient({ country, site, institution, era, migration,
   }, [q, needle, panelOn])
   const pickPlaceRow = (name: string) => {
     const [c, st] = name.split("\u0001")
-    if (st) { closeOnPhone(); track("search_pick", { kind: "site" }); go({ place: c, site: st }) } else pickPlace(name)
+    if (!st) { pickPlace(name); return }
+    closeOnPhone()
+    track("search_pick", { kind: "site" })
+    if (!institution && dateParams(dates).size === 0) { go({ place: c, site: st }); return }
+    // A typed site can lie outside the picked museum: then the museum filter goes, not the site.
+    // Likewise the date filters, if nothing from the site falls inside them.
+    fetchSubArcs(c, dates)
+      .then((arcs) => {
+        const there = arcs.filter((a) => siteKey((a.place_name_normalized || a.place_name || "").trim()) === siteKey(st))
+        if (there.length === 0) return { institution: null, era: null, migration: null }
+        return !institution || there.some((a) => a.institution_name === institution) ? {} : { institution: null }
+      })
+      .catch(() => ({}))
+      .then((drop) => go({ place: c, site: st, ...drop }))
   }
   // Artifacts are listed for an inventory-number style search (it has a digit) or "unlocated";
   // for other words, only those found by their title (which is not shown).
@@ -1009,7 +1030,7 @@ export default function FeedClient({ country, site, institution, era, migration,
       {groupsLoading && !grouped ? (
         <div className="fd-loading" role="status" aria-label="Loading groups"><SpinnerMark size="2" /></div>
       ) : grouped ? (
-        <GroupCards groups={groupList} dates={dates} country={country} activeName={country ? site : null} onPick={country ? pickSite : pickPlace} mapOpen={mapOpen} onInfo={openInfo} />
+        <GroupCards groups={groupList} dates={dates} institution={institution} country={country} activeName={country ? site : null} onPick={country ? pickSite : pickPlace} mapOpen={mapOpen} onInfo={openInfo} />
       ) : view === "list" ? (
         <ListView items={items} sentinel={sentinel} onInfo={openInfo} />
       ) : (

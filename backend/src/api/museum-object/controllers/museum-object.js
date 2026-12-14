@@ -198,6 +198,9 @@ module.exports = createCoreController('api::museum-object.museum-object', ({ str
       if (city) filters.city = city;
       if (country) filters.country = country;
       if (city && precise) filters.precise = String(precise).slice(0, 200);
+      const { filters: dateFilters, error: dateError } = parseDateQueryFilters(ctx.query);
+      if (dateError) return ctx.badRequest(dateError);
+      Object.assign(filters, dateFilters);
 
       const data = await strapi
         .service('api::museum-object.museum-object')

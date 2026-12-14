@@ -322,10 +322,16 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
   async _dateBucketCounts(filters = {}) {
     const db = strapi.db.connection;
     const hasFilters = !!(filters.institution || filters.city || filters.country || filters.precise);
+    // The two date filters narrow each other: Time is counted within the picked acquisition
+    // years and acquisition years within the picked period, never within its own pick.
+    // The views hold no such cross counts, so these are counted live.
+    const periodFilter = this.buildDateRangeFilter(filters, 'db_period');
+    const acquiredFilter = this.buildAcquisitionDateRangeFilter(filters, 'db_acquired');
+    const dated = !!(periodFilter.clause || acquiredFilter.clause);
 
     let timeRow, acqUndatedCount, acqYearRows;
 
-    const mvReady = !hasFilters
+    const mvReady = !hasFilters && !dated
       && await this._materializedViewExists(db, 'mv_time_bucket_stats')
       && await this._materializedViewExists(db, 'mv_acquisition_year_stats');
     // Institution and/or country filters (no city): sums over the views' rows per
@@ -336,7 +342,7 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
     const groupInstitution = this.buildMultiValueFilter('institution_name', filters.institution, 'grp_inst');
     const groupCountry = this.buildMultiValueFilter('country_en', filters.country, 'grp_country');
     const countryCount = Object.keys(groupCountry.bindings).length;
-    const groupedReady = hasFilters && !filters.city && !filters.precise && countryCount <= 1
+    const groupedReady = hasFilters && !dated && !filters.city && !filters.precise && countryCount <= 1
       && await this._materializedViewExists(db, 'mv_time_bucket_by_group')
       && await this._materializedViewExists(db, 'mv_acquisition_year_by_group')
       && await this._materializedViewExists(db, 'mv_date_span_by_group');
@@ -399,10 +405,12 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
         WHERE published_at IS NOT NULL
           ${institutionFilter.clause}
           ${places.clause}
+          ${acquiredFilter.clause}
       `;
       const timeResult = await db.raw(timeQuery, {
         ...institutionFilter.bindings,
         ...places.bindings,
+        ...acquiredFilter.bindings,
       });
       timeRow = this.getRows(timeResult)[0] || {};
 
@@ -423,6 +431,7 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
           AND acquisition_date_confidence IS DISTINCT FROM 'confirmed'
           ${acqInstitutionFilter.clause}
           ${acqPlaces.clause}
+          ${periodFilter.clause}
       `;
       const acqYearsQuery = `
         SELECT acquisition_year_earliest AS year, COUNT(*)::integer AS count
@@ -431,12 +440,14 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
           AND acquisition_date_confidence = 'confirmed'
           ${acqInstitutionFilter.clause}
           ${acqPlaces.clause}
+          ${periodFilter.clause}
         GROUP BY acquisition_year_earliest
         ORDER BY acquisition_year_earliest
       `;
       const acqBindings = {
         ...acqInstitutionFilter.bindings,
         ...acqPlaces.bindings,
+        ...periodFilter.bindings,
       };
       const [acqUndatedResult, acqYearsResult] = await Promise.all([
         db.raw(acqUndatedQuery, acqBindings),
@@ -484,9 +495,10 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
         AND object_date_earliest IS NOT NULL AND object_date_latest IS NOT NULL
         ${spanInstitutionFilter.clause}
         ${spanPlaces.clause}
+        ${acquiredFilter.clause}
       GROUP BY object_date_earliest, object_date_latest
     `;
-    const spansResult = !hasFilters && await this._materializedViewExists(db, 'mv_date_span_stats')
+    const spansResult = !hasFilters && !dated && await this._materializedViewExists(db, 'mv_date_span_stats')
       ? await db.raw('SELECT earliest, latest, count FROM mv_date_span_stats')
       : groupedReady
       ? await db.raw(`SELECT earliest, latest, SUM(count)::integer AS count FROM mv_date_span_by_group ${groupWhere}
@@ -494,6 +506,7 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
       : await db.raw(spansQuery, {
         ...spanInstitutionFilter.bindings,
         ...spanPlaces.bindings,
+        ...acquiredFilter.bindings,
       });
     const objectDateSpans = this.getRows(spansResult).map((r) => ({
       earliest: parseInt(r.earliest, 10),

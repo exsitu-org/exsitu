@@ -601,7 +601,7 @@ export interface DateBucketCounts {
 // Per-bucket counts for the "Time"/"Acquisition year" left-panel filter sections,
 // cross-filtered by the current institution/city/country selection.
 export async function fetchDateBucketCounts(
-  filters?: { institutions?: string[]; countries?: string[]; cities?: string[]; precise?: string }
+  filters?: { institutions?: string[]; countries?: string[]; cities?: string[]; precise?: string; dates?: ByCountryDateFilters }
 ): Promise<DateBucketCounts> {
   const apiBaseUrl = process.env.NEXT_PUBLIC_API_BASE_URL
   const params = new URLSearchParams()
@@ -609,11 +609,17 @@ export async function fetchDateBucketCounts(
   if (filters?.cities && filters.cities.length > 0) params.append('city', filters.cities.join('|')) // site names contain commas
   if (filters?.countries && filters.countries.length > 0) params.append('country', filters.countries.join(','))
   if (filters?.precise) params.append('precise', filters.precise)
+  const dateKey: string[] = []
+  for (const [key, value] of Object.entries(filters?.dates ?? {})) {
+    if (value === undefined) continue
+    params.append(key, String(value))
+    dateKey.push(`${key}=${value}`)
+  }
 
   const institutionsKey = filters?.institutions?.sort().join(',') || 'all'
   const citiesKey = filters?.cities?.sort().join(',') || 'all'
   const countriesKey = filters?.countries?.sort().join(',') || 'all'
-  const cacheKey = `date-buckets:${institutionsKey}:${citiesKey}:${countriesKey}:${filters?.precise || ''}`
+  const cacheKey = `date-buckets:${institutionsKey}:${citiesKey}:${countriesKey}:${filters?.precise || ''}:${dateKey.join('&')}`
 
   const isServer = typeof window === "undefined"
   const url = isServer
