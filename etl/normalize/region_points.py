@@ -69,6 +69,8 @@ REGIONS = {
     "Melanesia": (-7.44962, 157.71973, "GeoNames 7729899", None),
     "Micronesia": (12.0, 152.0, "Wikidata Q3359409", None),
     "Caroline Islands": (7.23579, 147.77573, "GeoNames 11185873", None),
+    # Spans Samoa and American Samoa, so it is its own place.
+    "Samoa Islands": (-14.0, -171.0, "Wikidata Q162126 (Samoan Islands)", None),
     "Torres Strait": (-9.833333, 142.5, "Wikidata Q179188", None),
     "Diomede Islands": (65.76687, -168.99445, "Wikidata Q204403", None),
     "Calchaquí Valleys": (-26.448539, -65.976446, "Wikidata Q525820", "Argentina"),
@@ -136,6 +138,7 @@ ALIASES = {
     "mikronesien": "Micronesia",
     "micronesia region": "Micronesia",
     "karolinen": "Caroline Islands",
+    "samoa inseln": "Samoa Islands",
     "australia or papua new guinea, torres strait": "Torres Strait",
     "diomedes-inseln": "Diomede Islands",
     "calchaquigebiet": "Calchaquí Valleys",
