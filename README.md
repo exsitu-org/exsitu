@@ -109,8 +109,8 @@ Example response:
 
 ```bash
 # 1 — Clone
-git clone https://github.com/hburakyel/ex-situ.git
-cd ex-situ
+git clone https://github.com/exsitu-org/exsitu.git
+cd exsitu
 
 # 2 — Configure
 cp backend/.env.example backend/.env

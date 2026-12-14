@@ -226,7 +226,7 @@ export function buildMarkdown(all: MuseumObject[], scope: ExportScope) {
     "",
     `- Platform: ${SITE_URL}`,
     `- API: ${SITE_URL}/api/museum-objects/geospatial`,
-    "- GitHub: https://github.com/hburakyel/ex-situ",
+    "- GitHub: https://github.com/exsitu-org/exsitu",
     `- Institutional sources: ${mdCell(hosts.length > 0 ? hosts.join(", ") : "—")} (per-artifact links in the table above)`,
   ].join("\n")
 }

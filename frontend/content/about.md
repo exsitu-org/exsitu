@@ -16,7 +16,7 @@ The records for one place are spread over many databases, often under names a co
 
 - We do not claim legal or provenance authority. We show what institutions have recorded.
 - We do not host images or copy records.
-- We do not profile visitors. Page views and a few events are counted with self-hosted Umami: no cookies, no IP addresses, no personal data. [Details](https://github.com/hburakyel/ex-situ/blob/main/docs/ANALYTICS.md).
+- We do not profile visitors. Page views and a few events are counted with self-hosted Umami: no cookies, no IP addresses, no personal data. [Details](https://github.com/exsitu-org/exsitu/blob/main/docs/ANALYTICS.md).
 - We do not cover every institution. A thin area on the map usually means open data is missing.
 
 > Read the [methodology](/methodology) or see the [collections](/collections).
