@@ -26,10 +26,10 @@ type Engine = typeof import("@/lib/map-engine")
 // starts there instead of flying in from the whole world each time.
 let lastCamera: { key: string; center: [number, number]; zoom: number } | null = null
 
-import { BLUE_RGB, RED_RGB } from "./palette"
+import { BLUE_RGB, PINK_RGB } from "./palette"
 import { sansLabels } from "./map-labels"
 const ICON = { size: 20, strokeWidth: 2, "aria-hidden": true } as const
-const ORIGIN: [number, number, number] = RED_RGB // red: where an object comes from
+const ORIGIN: [number, number, number] = PINK_RGB // pink: where an object comes from
 const MUSEUM: [number, number, number] = BLUE_RGB // blue: the museum, and the arcs in general
 
 // The museum's and the date filters narrow the arcs as they narrow the feed.

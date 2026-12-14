@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react"
 import "maplibre-gl/dist/maplibre-gl.css"
 import type { Map as MapLibreMap } from "maplibre-gl"
 import { sansLabels } from "./map-labels"
-import { BLUE_RGB, RED_RGB } from "./palette"
+import { BLUE_RGB, PINK_RGB } from "./palette"
 
 export type Arc = { from: [number, number]; to: [number, number] }
 
@@ -15,7 +15,7 @@ const PITCH = 45
 // The same icons, in the same corners, as the map beside the feed.
 const ICON = { size: 20, strokeWidth: 2, "aria-hidden": true } as const
 
-// The record's own arc, from where it comes from (red) to the museum that holds it (blue).
+// The record's own arc, from where it comes from (pink) to the museum that holds it (blue).
 // It can be dragged, zoomed and turned (two fingers on a phone, so the page still scrolls under
 // one). One map is kept while the panel steps through records; the link opens the full map.
 export function RecordMap({ arc, href, label, onNavigate }: { arc: Arc; href: string; label: string; onNavigate?: () => void }) {
@@ -43,7 +43,7 @@ export function RecordMap({ arc, href, label, onNavigate }: { arc: Arc; href: st
         const from: [number, number] = [a.from[0] - shift, a.from[1]]
         const to: [number, number] = [near - shift, a.to[1]]
         overlay.setProps({ layers: [
-          new engine.ArcLayer({ id: "record-arc", data: [a], getSourcePosition: () => from, getTargetPosition: () => to, getSourceColor: RED_RGB, getTargetColor: BLUE_RGB, getWidth: 2, getHeight: 0.5 }),
+          new engine.ArcLayer({ id: "record-arc", data: [a], getSourcePosition: () => from, getTargetPosition: () => to, getSourceColor: PINK_RGB, getTargetColor: BLUE_RGB, getWidth: 2, getHeight: 0.5 }),
         ] })
         map!.fitBounds([[Math.min(from[0], to[0]), Math.min(from[1], to[1])], [Math.max(from[0], to[0]), Math.max(from[1], to[1])]], { padding: { top: 48, bottom: 24, left: 44, right: 44 }, maxZoom: 5, pitch: PITCH, bearing: 0, animate: false })
         // The fit reckons on a flat map: step back until both ends show in the tilted view,
