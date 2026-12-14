@@ -52,7 +52,9 @@ describe(`MCP get_origins / count_objects for Antikensammlung (${MCP_URL})`, () 
     // 2644 since 2026-10-21 (point review): the 10 "Agios Sostis" records lose their point
     // and wait for review; the geocoder had placed them on an islet and a village elsewhere
     // in Greece, and the record names Agios Sostis in Arkadien.
-    expect(r.flows_objects).toBe(2644)
+    // 2770 since 2026-12-14 (place-name audit): more records have a point after German
+    // place names got English labels, homonyms were fixed and regions got their point.
+    expect(r.flows_objects).toBe(2770)
     expect(r.flows_objects).toBeLessThanOrEqual(r.coverage.located)
     expect(r.note).toMatch(/^\d+ of 5612 objects \(\d+%\) have a located origin/)
     expect(r.note).not.toMatch(/slightly higher/)
