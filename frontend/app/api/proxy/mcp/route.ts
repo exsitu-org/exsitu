@@ -9,7 +9,7 @@ import {
   type Flow, type Gazetteer, type RawFlow, coverage, coverageNote, disputedFlags, mergeFlows,
 } from "@/lib/mcp/origins"
 
-// Public, read-only MCP server for Ex Situ — lets Claude (or any MCP client)
+// Public, read-only MCP server for exsitu — lets Claude (or any MCP client)
 // answer questions about the collections by querying the same Strapi GET
 // endpoints the website uses. Add it in Claude under Settings → Connectors →
 // "Add custom connector" with https://exsitu.org/api/proxy/mcp
@@ -76,7 +76,7 @@ async function strapiGet(path: string, params: Params = {}): Promise<any> {
       cache: "no-store",
     })
     if (res.status === 404) return null
-    if (!res.ok) throw new Error(`Ex Situ API returned ${res.status}`)
+    if (!res.ok) throw new Error(`exsitu API returned ${res.status}`)
     return await res.json()
   } finally {
     clearTimeout(timeout)
@@ -155,9 +155,9 @@ function buildServer(): McpServer {
     { name: "ex-situ", version: "1.0.0" },
     {
       instructions:
-        "Ex Situ maps museum objects from where they were made or found to the museum that holds them today. " +
+        "exsitu maps museum objects from where they were made or found to the museum that holds them today. " +
         "Data covers museums such as the Berlin State Museums collections, The Met, V&A and the Art Institute of Chicago. " +
-        "Start with get_overview for the current list of museums and totals. Counts reflect what Ex Situ has indexed, not a museum's full holdings. " +
+        "Start with get_overview for the current list of museums and totals. Counts reflect what exsitu has indexed, not a museum's full holdings. " +
         "Many objects have no located origin: report counts with the coverage (total / located / unlocated) the tools return. " +
         "Origin places come from museum records; precision says whether a place is a site, city, region or only a country, and a trailing '?' marks an uncertain attribution. " +
         "Link answers to the ex_situ_page / map_url provided.",
@@ -169,7 +169,7 @@ function buildServer(): McpServer {
     {
       title: "Dataset overview",
       description:
-        "Totals for the whole Ex Situ dataset (objects, museums, origin countries) and per-museum counts. " +
+        "Totals for the whole exsitu dataset (objects, museums, origin countries) and per-museum counts. " +
         "Use first to learn the exact museum names other tools accept.",
       annotations: READ_ONLY,
     },
@@ -396,7 +396,7 @@ function buildServer(): McpServer {
     "get_object",
     {
       title: "Object details",
-      description: "Full record for one object by its Ex Situ id (the id returned by search_objects).",
+      description: "Full record for one object by its exsitu id (the id returned by search_objects).",
       inputSchema: { id: z.number().int().positive() },
       annotations: READ_ONLY,
     },

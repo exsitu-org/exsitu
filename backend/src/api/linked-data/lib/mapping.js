@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * Pure mapping from Ex Situ rows to Linked Art (https://linked.art, JSON-LD) and to
+ * Pure mapping from exsitu rows to Linked Art (https://linked.art, JSON-LD) and to
  * Linked Places Format GeoJSON (https://github.com/LinkedPasts/linked-places-format).
  * No database access: the service passes rows in, these return the documents.
  *
@@ -176,7 +176,7 @@ function mapMovementToLinkedArt(row, origins = []) {
   const subject = { id: uris.object(row.id), type: 'HumanMadeObject', _label: objectLabel(row) };
   const text = candidates.length > 1
     ? 'The holding institution\u2019s record names several possible origins; there is one Move per named origin and none is asserted over the others. No date, route or actor is stated.'
-    : 'Derived by Ex Situ from the origin named in the holding institution\u2019s record and the institution\u2019s location. No date, route or actor is stated.';
+    : 'Derived by exsitu from the origin named in the holding institution\u2019s record and the institution\u2019s location. No date, route or actor is stated.';
   return {
     '@context': LINKED_ART_CONTEXT,
     id: uris.movement(row.id),
@@ -214,7 +214,7 @@ function mapPlaceRecord(feature, { id, countryId }) {
   if (equivalent.length) doc.equivalent = equivalent;
   const parts = [];
   if (props.point_precision) parts.push(`Point precision: ${props.point_precision} (${props.point_precision_note || PRECISION_NOTE[props.point_precision] || ''})`.replace(/ \(\)$/, ''));
-  if (props.object_count !== undefined) parts.push(`${props.object_count} objects in Ex Situ name this place`);
+  if (props.object_count !== undefined) parts.push(`${props.object_count} objects in exsitu name this place`);
   if (parts.length) doc.referred_to_by = [note(parts.join('; '))];
   if (countryId && props.point_precision && props.point_precision !== 'country') {
     doc.part_of = [{ id: countryId.id, type: 'Place', _label: countryId.label }];
@@ -237,7 +237,7 @@ function mapInstitutionPlaceRecord(feature, institution) {
   const equivalent = wd.equivalents(wd.forInstitution(institution));
   if (equivalent.length) doc.equivalent = equivalent;
   doc.referred_to_by = [note(point
-    ? 'Location of the holding institution, as Ex Situ draws it'
+    ? 'Location of the holding institution, as exsitu draws it'
     : 'Location of the holding institution; no point is held')];
   return doc;
 }

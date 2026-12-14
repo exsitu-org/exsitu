@@ -1,6 +1,6 @@
-# Ex Situ — ETL
+# exsitu — ETL
 
-Python pipelines for ingesting, geocoding, and normalising collection data from museum APIs into the Ex Situ PostGIS database.
+Python pipelines for ingesting, geocoding, and normalising collection data from museum APIs into the exsitu PostGIS database.
 
 ---
 
@@ -39,7 +39,7 @@ etl/
 ## Prerequisites
 
 - Python 3.10+
-- PostgreSQL 16+ with PostGIS and the Ex Situ schema applied
+- PostgreSQL 16+ with PostGIS and the exsitu schema applied
 - A `.env` file at the project root (or in `etl/`) with DB credentials
 
 ```env

@@ -1,4 +1,4 @@
-# Ex Situ public API (read-only reference)
+# exsitu public API (read-only reference)
 
 Base URL: `https://exsitu.org/api` (production) · `http://localhost:1337/api` (local Strapi).
 

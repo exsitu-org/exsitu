@@ -1,6 +1,6 @@
 # An open index mapping places and collections.
 
-Ex Situ helps you trace where artifacts in museum collections come from and who holds them today. The index has **651,005 artifacts** from **64 institutions** (14 December 2026).
+exsitu helps you trace where artifacts in museum collections come from and who holds them today. The index has **651,005 artifacts** from **64 institutions** (14 December 2026).
 
 {{buttons}}
 
@@ -10,7 +10,7 @@ We read institutions’ public records, find each origin place on the map and gi
 
 ## Why we built it
 
-The records for one place are spread over many databases, often under names a collector or a colonial administration used. A search for Iraq will not find a record that only says “Assur”. Ex Situ brings these records into one index, as Al-Shirqat (Assur). It is for people working on restitution and reparation, researchers, teachers and anyone curious about a place. It does not say whether an artifact should move.
+The records for one place are spread over many databases, often under names a collector or a colonial administration used. A search for Iraq will not find a record that only says “Assur”. exsitu brings these records into one index, as Al-Shirqat (Assur). It is for people working on restitution and reparation, researchers, teachers and anyone curious about a place. It does not say whether an artifact should move.
 
 ## What we do not do
 

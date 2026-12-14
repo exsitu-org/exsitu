@@ -4,7 +4,7 @@ import { MinimalShell } from "@/components/minimal/shell"
 import { pageMeta } from "@/lib/page-meta"
 import { SITE_URL } from "@/lib/site"
 
-const TITLE = "API | Ex Situ"
+const TITLE = "API | exsitu"
 const DESCRIPTION =
   "Read-only REST endpoints, an MCP server, Linked Art JSON-LD for artifacts and Linked Places GeoJSON for places and collections."
 
@@ -60,7 +60,7 @@ export default function DevelopersPage() {
           <section id="mcp">
             <h2>MCP server</h2>
             <p>
-              A read-only Model Context Protocol server, for AI clients such as Claude. It answers questions about the index and links each answer to its page on Ex Situ.
+              A read-only Model Context Protocol server, for AI clients such as Claude. It answers questions about the index and links each answer to its page on exsitu.
             </p>
             <pre>{`${API}/proxy/mcp`}</pre>
             <ul className="rows">
@@ -78,7 +78,7 @@ export default function DevelopersPage() {
           <section id="linked-data">
             <h2>Linked data</h2>
             <p>
-              Each response has one representation per address. There is no content negotiation and no .json suffix. Answers are cached for five minutes. Identifiers are built from one base address: artifacts at <b>{SITE_URL}/object/&#123;id&#125;</b>, collections at <b>{SITE_URL}/collection/&#123;slug&#125;</b> and places at <b>{SITE_URL}/place/&#123;country&#125;</b>. The artifact number is Ex Situ&rsquo;s own and changes when the database is rebuilt, so cite the inventory number and the institution as well.
+              Each response has one representation per address. There is no content negotiation and no .json suffix. Answers are cached for five minutes. Identifiers are built from one base address: artifacts at <b>{SITE_URL}/object/&#123;id&#125;</b>, collections at <b>{SITE_URL}/collection/&#123;slug&#125;</b> and places at <b>{SITE_URL}/place/&#123;country&#125;</b>. The artifact number is exsitu&rsquo;s own and changes when the database is rebuilt, so cite the inventory number and the institution as well.
             </p>
 
             <p><b>Linked Art, one record per artifact.</b> JSON-LD with the inventory number, the holding institution, its place and a link to the institution&rsquo;s own page. It holds nothing else: no artifact type, makers, donors, dates or Wikidata identifiers. Mapping to CIDOC-CRM is on the <Link href="/methodology#linked-art">methodology page</Link>.</p>
@@ -100,7 +100,7 @@ export default function DevelopersPage() {
               The MCP endpoint allows 300 requests per minute from one address and 1,200 per minute in total. For the REST endpoints we have not set a published limit. Please cache what you fetch, and do not walk the whole index one artifact at a time. If you need all of it, <a href="mailto:contact@exsitu.org">write to us</a>.
             </p>
             <p>
-              The code is released under the GNU Affero General Public License v3.0. Records and images keep the licences of the institutions that publish them, listed on the <Link href="/collections">Collections</Link> page. We have not yet chosen a licence for the places, points and precision labels that Ex Situ adds. Until then, credit Ex Situ and the holding institution wherever you show a record.
+              The code is released under the GNU Affero General Public License v3.0. Records and images keep the licences of the institutions that publish them, listed on the <Link href="/collections">Collections</Link> page. We have not yet chosen a licence for the places, points and precision labels that exsitu adds. Until then, credit exsitu and the holding institution wherever you show a record.
             </p>
           </section>
 

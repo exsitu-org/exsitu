@@ -139,7 +139,7 @@
   .fd .fd-doc table.stack td[data-label]::before { content: attr(data-label) ": "; color: var(--fd-g1); }
 }
 
-/* Links that leave Ex Situ: blue and underlined, like a plain HTML link. */
+/* Links that leave exsitu: blue and underlined, like a plain HTML link. */
 .fd a[href^="http"]:not(.fd-tile), .fd .fd-doc a[href^="http"], .fd .fd-doc .side a[href^="http"], .fd .fd-doc pre a[href^="http"] { color: var(--fd-link); text-decoration: none; text-decoration-color: var(--fd-link); text-underline-offset: 2px; }
 .fd a[href^="http"]:not(.fd-tile):hover, .fd .fd-doc a[href^="http"]:hover { color: var(--fd-link); text-decoration: underline; }
 

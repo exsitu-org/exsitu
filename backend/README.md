@@ -1,4 +1,4 @@
-# Ex Situ — Backend
+# exsitu — Backend
 
 Strapi v4 application on PostgreSQL/PostGIS. It stores the indexed museum-object records, resolves origin places and serves the public API used by the frontend.
 

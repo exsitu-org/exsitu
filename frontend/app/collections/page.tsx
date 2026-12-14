@@ -5,9 +5,9 @@ import { pageMeta } from "@/lib/page-meta"
 
 export const revalidate = 3600
 
-const TITLE = "Collections | Ex Situ"
+const TITLE = "Collections | exsitu"
 const DESCRIPTION =
-  "The institutions indexed by Ex Situ, how each data set was obtained, and the licence terms that apply. Counts come from the live index."
+  "The institutions indexed by exsitu, how each data set was obtained, and the licence terms that apply. Counts come from the live index."
 
 export const metadata: Metadata = pageMeta({ title: TITLE, description: DESCRIPTION, path: "/collections" })
 
@@ -136,7 +136,7 @@ export default async function CollectionsPage() {
           <h1>Collections</h1>
           {data ? (
             <p>
-              Ex Situ indexes <span className="live">{fmt(data.totals.total)} artifacts</span> from <span className="live">{data.institutions.length} institutions</span>. <span className="live">{fmt(data.totals.located)}</span> have a located origin. <span className="live">{fmt(data.totals.total - data.totals.located)}</span> do not.
+              exsitu indexes <span className="live">{fmt(data.totals.total)} artifacts</span> from <span className="live">{data.institutions.length} institutions</span>. <span className="live">{fmt(data.totals.located)}</span> have a located origin. <span className="live">{fmt(data.totals.total - data.totals.located)}</span> do not.
             </p>
           ) : (
             <p>The counts are not available right now. Please try again in a moment.</p>
@@ -167,7 +167,7 @@ export default async function CollectionsPage() {
               </table>
             </div>
             <p className="side" style={{ marginTop: 14 }}>
-              Counts show what Ex Situ has indexed, not an institution&rsquo;s full holdings. Some records come through Europeana or museum-digital; if you reuse them, credit the holding institution and the route. Check each source link for its terms.
+              Counts show what exsitu has indexed, not an institution&rsquo;s full holdings. Some records come through Europeana or museum-digital; if you reuse them, credit the holding institution and the route. Check each source link for its terms.
               {viaEuropeana.length > 0 && (
                 <> From Europeana we index only artifacts with an origin outside Europe, a mappable origin and institution, and an image that loads; natural history is left out.</>
               )}

@@ -1,6 +1,6 @@
 import { MinimalShell } from "@/components/minimal/shell"
 
-export const metadata = { title: "Page not found — Ex Situ", robots: { index: false } }
+export const metadata = { title: "Page not found — exsitu", robots: { index: false } }
 
 export default function NotFound() {
   return (

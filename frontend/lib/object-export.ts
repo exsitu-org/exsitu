@@ -1,5 +1,5 @@
 // Exports of a filtered set of artifacts (CSV, JSON, Markdown). The columns, the
-// Markdown layout and the "source: Ex Situ (host)" header follow the map's object
+// Markdown layout and the "source: exsitu (host)" header follow the map's object
 // feed's Export (components/minimal) so a file looks the same wherever it was made.
 import { SITE_HOST, SITE_URL } from "@/lib/site"
 import type { MuseumObject } from "@/types"
@@ -181,7 +181,7 @@ export function buildMarkdown(all: MuseumObject[], scope: ExportScope) {
 
   return [
     "---",
-    `source: Ex Situ (${SITE_HOST})`,
+    `source: exsitu (${SITE_HOST})`,
     `export_date: ${exportDate}`,
     `origin_territory: ${territory}`,
     `origin_site: ${site}`,

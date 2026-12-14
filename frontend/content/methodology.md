@@ -1,6 +1,6 @@
 # Methodology
 
-How Ex Situ reads origin places and puts them on the map. The scripts are in the [open repository](https://github.com/hburakyel/ex-situ).
+How exsitu reads origin places and puts them on the map. The scripts are in the [open repository](https://github.com/hburakyel/ex-situ).
 
 ## 1. Reading the records
 

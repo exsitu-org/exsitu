@@ -1,5 +1,5 @@
 // Short label for an image licence URI (edm:rights, as stored in image_rights).
-// Only the licences Ex Situ indexes images under; anything else returns null so
+// Only the licences exsitu indexes images under; anything else returns null so
 // the credit falls back to "© <institution>" without claiming a licence.
 //
 //   http://creativecommons.org/licenses/by-sa/4.0/   → "CC BY-SA 4.0"
@@ -52,7 +52,7 @@ export function smbImageLicence(rights: string | null | undefined): string {
 
 const CC0_INSTITUTIONS = new Set(["The Metropolitan Museum of Art", "The Walters Art Museum"])
 
-// Credit for an image Ex Situ may show outside the museum's own credit line (the
+// Credit for an image exsitu may show outside the museum's own credit line (the
 // link-preview grid): public domain or an open CC licence that allows adaptation.
 // Returns null for everything else: V&A (©), AIC (licence not stored per object),
 // Weltmuseum (the KHM terms want "©KHM-Museumsverband" at each image), CC BY-ND.
@@ -72,7 +72,7 @@ export function openImageCredit(institution: string, rights: string | null | und
   return { name: institution, licence: label }
 }
 
-// The credit line shown with an image on Ex Situ itself. Where no licence is stored or
+// The credit line shown with an image on exsitu itself. Where no licence is stored or
 // audited it names the institution without claiming one.
 export function imageCreditLine(institution: string, rights: string | null | undefined): string {
   if (institution === "Weltmuseum Wien") return "©KHM-Museumsverband, Weltmuseum Wien · CC BY-NC-SA 4.0"

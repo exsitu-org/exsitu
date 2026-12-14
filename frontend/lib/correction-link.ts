@@ -30,7 +30,7 @@ export function artifactCorrectionUrl(a: CorrectionArtifact): string {
   const lng = a.manual_longitude ?? a.longitude
   const body = [
     "Artifact",
-    line("Ex Situ", `${SITE_URL}/object/${a.id}`),
+    line("exsitu", `${SITE_URL}/object/${a.id}`),
     line("Inventory number", a.inventory_number),
     line("Institution", a.institution_name),
     line("Institution record", a.source_link),
