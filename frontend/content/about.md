@@ -1,6 +1,6 @@
 # An open index mapping places and collections.
 
-Ex Situ helps you trace where artifacts in museum collections come from and who holds them today. The index has **400,142 artifacts** from **63 institutions** (9 December 2026).
+Ex Situ helps you trace where artifacts in museum collections come from and who holds them today. The index has **651,005 artifacts** from **64 institutions** (14 December 2026).
 
 {{buttons}}
 

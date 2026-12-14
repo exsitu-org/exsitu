@@ -45,6 +45,11 @@ describe("placeDisplayLabel", () => {
 })
 
 describe("originFromLabel", () => {
+  it("reads a source's N/A as no place", () => {
+    expect(originFromLabel({ place_name: "N/A" })).toBeNull()
+    expect(originFromLabel({ place_name: "n/a", place_name_normalized: " " })).toBeNull()
+  })
+
   it("puts the precise place before the site and drops the repeated former name", () => {
     expect(originFromLabel({
       place_name_normalized: "Bergama", historical_name: "Pergamon", precise_place: "Sanctuary of Athena (Pergamon)",

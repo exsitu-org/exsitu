@@ -13,7 +13,7 @@
 
 ---
 
-**Status:** Actively developed. Started as an MA thesis in 2022, now indexing 400,000+ artifacts from 63 collections (12 indexed directly, 51 via Europeana), 377,000+ of them on the map.
+**Status:** Actively developed. Started as an MA thesis in 2022, now indexing 650,000+ artifacts from 64 collections (13 indexed directly, 51 via Europeana), 532,000+ of them on the map.
 
 ---
 
@@ -84,15 +84,18 @@ GET https://exsitu.org/api/museum-objects/geospatial?zoom=4&country=Egypt&instit
 Example response:
 ```json
 {
-  "type": "statistics",
+  "zoom": 4,
+  "filters": { "institution": "Antikensammlung", "country": "Egypt" },
+  "type": "clusters",
   "data": [{
-    "place_name": "Egypt",
-    "latitude": 26.82,
-    "longitude": 30.80,
+    "place_name": "Faiyum",
+    "country": "Egypt",
+    "latitude": 29.34,
+    "longitude": 30.64,
     "institution_name": "Antikensammlung",
-    "institution_latitude": 52.51,
-    "institution_longitude": 13.39,
-    "object_count": 847,
+    "institution_latitude": 52.52,
+    "institution_longitude": 13.40,
+    "object_count": 21,
     "type": "arc"
   }]
 }
@@ -102,7 +105,7 @@ Example response:
 
 ## Quick Start
 
-**Prerequisites:** Node.js ≥ 18, PostgreSQL 16+ with PostGIS, Python 3.10+
+**Prerequisites:** Node.js 22, PostgreSQL 16+ with PostGIS, Python 3.10+
 
 ```bash
 # 1 — Clone

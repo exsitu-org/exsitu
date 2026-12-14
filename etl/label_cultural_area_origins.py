@@ -139,6 +139,7 @@ def main() -> None:
         WHERE institution_name = ANY(%s)
           AND lower(place_name) = ANY(%s)
           AND (origin_type IS NULL OR origin_type <> 'cultural_area')
+          AND review_status IS DISTINCT FROM 'verified'
         """,
         (INSTITUTIONS, names_lower),
     )

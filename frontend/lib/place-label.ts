@@ -58,8 +58,11 @@ interface OriginFields {
  * name — "Sanctuary of Athena, Bergama (Pergamon)". A trailing "(Pergamon)" on
  * the precise place repeats the site, so it is dropped there.
  */
+// Sources that write "N/A" where a place would be: no place, not a place called "N/A".
+const NO_PLACE = new Set(["n/a", "n.a.", "n. a."])
+
 export function originFromLabel(o: OriginFields): string | null {
-  const clean = (v?: string | null) => (v && v.trim() !== "" ? v.trim() : null)
+  const clean = (v?: string | null) => (v && v.trim() !== "" && !NO_PLACE.has(v.trim().toLowerCase()) ? v.trim() : null)
   const from = clean(o.place_name_normalized) || clean(o.place_name)
   if (!from) return null
   const historical = clean(o.historical_name)

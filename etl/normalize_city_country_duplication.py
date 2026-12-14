@@ -202,6 +202,7 @@ def main() -> None:
     case_sql += "WHERE (city_en, country_en) IN ({})".format(
         ", ".join(["(%s, %s)"] * len(PAIRS))
     )
+    case_sql += "\n  AND review_status IS DISTINCT FROM 'verified'"  # verified rows are never touched
 
     flat_params: list = []
     for old, country, new in PAIRS:

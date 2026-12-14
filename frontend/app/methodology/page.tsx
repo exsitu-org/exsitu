@@ -17,6 +17,7 @@ const ORIGINS: [string, string][] = [
   ["Rijksmuseum", "The place of production. Places the artifact depicts are not used."],
   ["Weltmuseum Wien", "“Geography” on the artifact page, the place of production. The last level is used where it names exactly one town, island, site or first- or second-level region in that country. Otherwise the country."],
   ["Swedish National Museums of World Culture", "The findspot on the record page, else the place of making, origin or use."],
+  ["Musée du Louvre", "The place of discovery. If there is none, the place of creation, else the record's indexed places."],
   ["Other institutions, through Europeana", "The provider's own spatial and coverage fields. Europeana's place enrichment is used only where the provider gives none, and those records are marked."],
 ]
 
