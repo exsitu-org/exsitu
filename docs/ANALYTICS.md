@@ -1,6 +1,6 @@
 # Analytics
 
-Ex Situ uses self-hosted [Umami](https://umami.is) (v3) for page views and a few custom events.
+exsitu uses self-hosted [Umami](https://umami.is) (v3) for page views and a few custom events.
 It sets no cookies and stores no IP addresses or personal data. Sessions are a salted hash that
 rotates, and the tracker honours Do Not Track. Nothing loads unless the env vars below are set, so
 local development and forks send nothing.
@@ -39,7 +39,7 @@ Values are capped at 100 characters, empty values are dropped, and `track()` is 
 script is missing or blocked.
 
 Useful views in the Umami dashboard: **Events**, filtered on `outbound_source_click` and broken
-down by `host`, shows how many visits Ex Situ sends to each institution.
+down by `host`, shows how many visits exsitu sends to each institution.
 
 ## Frontend configuration
 
@@ -147,7 +147,7 @@ With Caddy, the whole block is `stats.example.org { reverse_proxy 127.0.0.1:3001
 
 1. Open `https://stats.example.org` and log in with `admin` / `umami`. **Change that password
    immediately** (Settings → Profile).
-2. Settings → Websites → Add website: name `Ex Situ`, domain `exsitu.org`. Copy the Website ID.
+2. Settings → Websites → Add website: name `exsitu`, domain `exsitu.org`. Copy the Website ID.
 3. Set the three `NEXT_PUBLIC_UMAMI_*` variables in `frontend/.env`, rebuild and restart the frontend.
 4. Check: open exsitu.org with the browser's network tab open. You should see `script.js` load and
    a `POST …/api/send` on navigation and on an arc click. The Umami realtime view should show the visit.

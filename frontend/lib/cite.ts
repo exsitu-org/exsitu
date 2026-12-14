@@ -1,4 +1,4 @@
-// "Cite this": the record is cited as the institution's own object, with Ex Situ named as the
+// "Cite this": the record is cited as the institution's own object, with exsitu named as the
 // index it was found in. Only fields the record already has; nothing is added or interpreted.
 
 import { SITE_URL } from "./site"
@@ -18,7 +18,7 @@ const clean = (v?: string | null) => (v ?? "").trim()
 function parts(a: CitableArtifact) {
   const inv = clean(a.inventory_number)
   const title = clean(a.title)
-  // "As recorded by the institution" is its own wording, not Ex Situ's English label.
+  // "As recorded by the institution" is its own wording, not exsitu's English label.
   const origin = clean(a.place_name)
   return {
     label: inv || title || `Artifact ${a.id}`,
@@ -39,7 +39,7 @@ export function citationText(a: CitableArtifact, accessed = accessedOn()): strin
     [p.institution, p.inv && `inv. ${p.inv}`].filter(Boolean).join(", ") || p.label,
     p.origin && `Origin as recorded by the institution: ${p.origin}`,
     p.source && `Institution record: ${p.source}`,
-    `Ex Situ index: ${p.page} (accessed ${accessed})`,
+    `exsitu index: ${p.page} (accessed ${accessed})`,
   ].filter(Boolean).join(". ") + "."
 }
 
@@ -65,7 +65,7 @@ export function citationCslJson(a: CitableArtifact, accessed = accessedOn()) {
     id: `exsitu${a.id}`,
     type: "dataset",
     title: p.title || p.label,
-    publisher: "Ex Situ",
+    publisher: "exsitu",
     URL: p.page,
     number: p.inv || undefined,
     archive: p.institution || undefined,

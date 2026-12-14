@@ -31,7 +31,7 @@ export default function RootLayout({
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "WebSite",
-              name: "Ex Situ",
+              name: "exsitu",
               url: `${SITE_URL}/`,
             }),
           }}
@@ -80,10 +80,10 @@ export const viewport: Viewport = {
 export const metadata = {
   metadataBase: new URL(SITE_URL),
   title: MAP_DEFAULT_TITLE,
-  description: 'Ex Situ is an open-source spatial index that maps cultural artifacts from where they were made or found to the institution that holds them today.',
+  description: 'exsitu is an open-source spatial index that maps cultural artifacts from where they were made or found to the institution that holds them today.',
   openGraph: {
     title: MAP_DEFAULT_TITLE,
-    description: 'Ex Situ is an open-source spatial index that maps cultural artifacts from where they were made or found to the institution that holds them today.',
+    description: 'exsitu is an open-source spatial index that maps cultural artifacts from where they were made or found to the institution that holds them today.',
     url: SITE_URL,
     siteName: MAP_DEFAULT_TITLE,
     type: 'website',
@@ -93,7 +93,7 @@ export const metadata = {
   twitter: {
     card: 'summary',
     title: MAP_DEFAULT_TITLE,
-    description: 'Ex Situ is an open-source spatial index that maps cultural artifacts from where they were made or found to the institution that holds them today.',
+    description: 'exsitu is an open-source spatial index that maps cultural artifacts from where they were made or found to the institution that holds them today.',
     images: [SITE_PREVIEW_IMAGE.url],
   },
 };

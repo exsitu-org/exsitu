@@ -1,14 +1,14 @@
 /**
- * Protomaps dark basemap style for Ex Situ.
+ * Protomaps dark basemap style for exsitu.
  *
  * Uses @protomaps/basemaps to generate correct v4-schema layers, with a
- * custom Flavor matching Ex Situ's color palette:
+ * custom Flavor matching exsitu's color palette:
  *   - Background: #111111 (near black)
  *   - Water: #0d1117
  *   - Roads: subtle, low contrast
  *   - Labels: minimal, muted gray
  *   - Boundaries: visible but not dominant
- *   - No orange — reserved for Ex Situ's arc layer
+ *   - No orange — reserved for exsitu's arc layer
  *
  * Tile source: Protomaps CDN (requires NEXT_PUBLIC_PROTOMAPS_KEY) or
  * self-hosted PMTiles file at /basemap.pmtiles.
@@ -17,7 +17,7 @@ import type { LayerSpecification, SourceSpecification, StyleSpecification, Symbo
 import { layers, DARK, namedFlavor, type Flavor } from "@protomaps/basemaps"
 import { COUNTRY_LABELS_SOURCE, COUNTRY_LABELS_URL, ORIGIN_LABELS_SOURCE } from "./country-labels"
 
-/** Ex Situ dark flavor — based on DARK with muted cartographic colors. */
+/** exsitu dark flavor — based on DARK with muted cartographic colors. */
 const exSituFlavor: Flavor = {
   ...DARK,
   // Base surfaces
@@ -90,7 +90,7 @@ const exSituFlavor: Flavor = {
 }
 
 /** Layers to suppress — POIs and road shields add visual clutter. Country
- *  labels are Ex Situ's own (exSituLabelLayers below). */
+ *  labels are exsitu's own (exSituLabelLayers below). */
 const SUPPRESSED_LAYERS = new Set(["pois", "roads_shields", "places_country"])
 
 /**
@@ -107,7 +107,7 @@ function getTileSource(): string {
   }
 
   console.warn(
-    "[Ex Situ] No Protomaps tile source configured. " +
+    "[exsitu] No Protomaps tile source configured. " +
     "Set NEXT_PUBLIC_PROTOMAPS_KEY in .env.local. " +
     "Get a free key at https://protomaps.com/account"
   )
@@ -145,7 +145,7 @@ export function protomapsCustomStyle(): StyleSpecification {
 
   return {
     version: 8,
-    name: "Ex Situ Dark",
+    name: "exsitu Dark",
     sources: { protomaps: protomapsSource, ...exSituLabelSources },
     glyphs: mapAssets().glyphs,
     layers: withArcAnchor([...baseLayers, ...exSituLabelLayers]),
@@ -172,7 +172,7 @@ function applyBlackTextStyle(layer: LayerSpecification): LayerSpecification {
     : layer
 }
 
-// ── Ex Situ's own labels ────────────────────────────────────────────
+// ── exsitu's own labels ────────────────────────────────────────────
 // They look exactly like the basemap's labels, so nothing marks them as added.
 
 // Country labels come from etl/build_country_labels.py instead of the basemap,
@@ -273,7 +273,7 @@ export function protomapsBlackStyle(): StyleSpecification {
     // every zoom level, so it isn't affected by the CDN's low-zoom gaps.
     return {
       version: 8,
-      name: "Ex Situ Black",
+      name: "exsitu Black",
       ...mapAssets(),
       sources: {
         protomaps: {
@@ -289,7 +289,7 @@ export function protomapsBlackStyle(): StyleSpecification {
 
   return {
     version: 8,
-    name: "Ex Situ Black",
+    name: "exsitu Black",
     ...mapAssets(),
     sources: {
       "protomaps-local": {

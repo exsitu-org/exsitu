@@ -1,6 +1,6 @@
 # Methodology
 
-Ex Situ is an index, not a hoster. Every artifact links back to its source institution — nothing is duplicated as an authority in itself.
+exsitu is an index, not a hoster. Every artifact links back to its source institution — nothing is duplicated as an authority in itself.
 
 ## Geolocated hyperlinks
 
@@ -42,7 +42,7 @@ Places are labelled with their present-day names; the name in the source record 
 
 ## Where places come from
 
-"Origin" is whatever the holding institution's own record gives as a place. Ex Situ reads one field per source and does not reinterpret it; where a record says the place is a findspot, a place of use or an uncertain attribution, that is kept as stated.
+"Origin" is whatever the holding institution's own record gives as a place. exsitu reads one field per source and does not reinterpret it; where a record says the place is a findspot, a place of use or an uncertain attribution, that is kept as stated.
 
 | Source | Field read as origin |
 |---|---|
@@ -60,7 +60,7 @@ Swedish National Museums of World Culture records (Carlotta) name the role of ea
 
 ## Country labels
 
-Country names on the map follow one rule for every country: the usage of the United Nations and the International Court of Justice. The basemap's own labels come from OpenStreetMap and treat neighbouring countries differently by zoom level, so Ex Situ draws country labels itself, from Natural Earth v5.1.2 (public domain), in the basemap's style.
+Country names on the map follow one rule for every country: the usage of the United Nations and the International Court of Justice. The basemap's own labels come from OpenStreetMap and treat neighbouring countries differently by zoom level, so exsitu draws country labels itself, from Natural Earth v5.1.2 (public domain), in the basemap's style.
 
 - UN member states and the observer State of Palestine (General Assembly resolution 67/19) are labelled as countries. Natural Earth labels Palestine and Western Sahara later than their neighbours; here they appear from the same zoom as Israel and Morocco, and stay in view where labels would overlap.
 - Territories are labelled as UN bodies describe them: Western Sahara as one territory (a UN Non-Self-Governing Territory); the Chagos Archipelago under that name (ICJ advisory opinion, 2019; General Assembly resolution 73/295); no separate label for Northern Cyprus (Security Council resolution 541).

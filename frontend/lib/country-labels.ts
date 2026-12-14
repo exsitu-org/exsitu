@@ -1,5 +1,5 @@
 /**
- * Country labels drawn by Ex Situ instead of the basemap's (see
+ * Country labels drawn by exsitu instead of the basemap's (see
  * etl/build_country_labels.py and METHODOLOGY.md, "Country labels").
  */
 

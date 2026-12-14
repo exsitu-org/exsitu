@@ -20,7 +20,7 @@ describe("cite", () => {
   })
   it("skips missing fields instead of inventing them", () => {
     const t = citationText({ id: 7 }, "2026-10-19")
-    expect(t).toBe("Artifact 7. Ex Situ index: https://exsitu.org/object/7 (accessed 2026-10-19).")
+    expect(t).toBe("Artifact 7. exsitu index: https://exsitu.org/object/7 (accessed 2026-10-19).")
   })
   it("bibtex escapes special characters", () => {
     expect(citationBibtex({ ...a, title: "Cup & saucer_1" }, "2026-10-19")).toContain("Cup \\& saucer\\_1")

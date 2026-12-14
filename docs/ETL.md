@@ -1,4 +1,4 @@
-# Ex Situ — ETL Pipeline Documentation
+# exsitu — ETL Pipeline Documentation
 
 **Last updated:** July 2026  
 **Dataset size:** ~215,980 records (as of July 2026, incl. Art Institute of Chicago)
@@ -7,7 +7,7 @@
 
 ## Overview
 
-The Ex Situ ETL pipeline imports museum object data from JSON, geocodes origin coordinates, enriches institution locality fields, and keeps PostgreSQL materialized views in sync. All scripts live in `backend/scripts/`.
+The exsitu ETL pipeline imports museum object data from JSON, geocodes origin coordinates, enriches institution locality fields, and keeps PostgreSQL materialized views in sync. All scripts live in `backend/scripts/`.
 
 ---
 

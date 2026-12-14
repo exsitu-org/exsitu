@@ -3,9 +3,9 @@ import { MinimalShell } from "@/components/minimal/shell"
 import { Markdown, readContent } from "@/lib/markdown"
 import { pageMeta } from "@/lib/page-meta"
 
-const TITLE = "Methodology | Ex Situ"
+const TITLE = "Methodology | exsitu"
 const DESCRIPTION =
-  "How Ex Situ reads origin places, finds them on the map, states precision and uncertainty, what it leaves out, and how to report a correction."
+  "How exsitu reads origin places, finds them on the map, states precision and uncertainty, what it leaves out, and how to report a correction."
 
 export const metadata: Metadata = pageMeta({ title: TITLE, description: DESCRIPTION, path: "/methodology" })
 

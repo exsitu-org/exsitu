@@ -1,4 +1,4 @@
-# Ex Situ — Collection Roadmap
+# exsitu — Collection Roadmap
 
 Current (14 December 2026, from the public API): **651,005 artifacts indexed · 532,045 on the map · 64 collections**
 
@@ -39,7 +39,7 @@ Korea, "Afrika südlich der Sahara"), no geography, or no point for the country 
 Europeana is the access route, not a collection: each record is attributed to its holding institution
 (`dataProvider`) and links to that institution's own page. Resolver: `etl/scrape_europeana.py`
 (scan of October 2026). Indexed are objects whose origin the institution's own record places outside
-Europe, that can be mapped (origin point and museum location known) and whose image loads on Ex Situ
+Europe, that can be mapped (origin point and museum location known) and whose image loads on exsitu
 (`etl/check_europeana_images.py`), excluding SMB, V&A, Met and AIC (indexed directly), natural-history
 providers, and objects held in their country of origin. Each image is credited with its own licence.
 
@@ -178,7 +178,7 @@ One integration covering many institutions.
 
 ## Scope
 
-Ex Situ indexes artifacts that have been displaced from their origin territories — regardless of region or period. This includes artifacts from Africa, Asia, the Americas, Oceania, the Middle East, and the Mediterranean. The editorial filter is displacement, not geography.
+exsitu indexes artifacts that have been displaced from their origin territories — regardless of region or period. This includes artifacts from Africa, Asia, the Americas, Oceania, the Middle East, and the Mediterranean. The editorial filter is displacement, not geography.
 
 Artifacts are indexed by origin site, not by cultural category. European museums' own classification systems (art, ethnographic, archaeological) are preserved in source labels but do not determine inclusion.
 

@@ -1,6 +1,6 @@
-# Contributing to Ex Situ
+# Contributing to exsitu
 
-Thank you for your interest in Ex Situ — an open-source geospatial index of cultural heritage provenance.
+Thank you for your interest in exsitu — an open-source geospatial index of cultural heritage provenance.
 
 ## Ways to Contribute
 

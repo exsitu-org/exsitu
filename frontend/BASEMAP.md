@@ -1,6 +1,6 @@
 # Basemap: Protomaps + MapLibre GL JS
 
-Ex Situ uses **Protomaps** vector tiles rendered with **MapLibre GL JS**.
+exsitu uses **Protomaps** vector tiles rendered with **MapLibre GL JS**.
 No Mapbox token is required for map tiles.
 
 ## Tile source priority
@@ -43,7 +43,7 @@ The app checks environment variables in this order:
 
 The dark basemap style is defined in `lib/protomaps-dark-style.ts`.
 It uses Protomaps' `pmap:kind` attribute schema with colors matching
-the Ex Situ dark palette (background `#1a1a1a`, water `#0d1117`).
+the exsitu dark palette (background `#1a1a1a`, water `#0d1117`).
 
 ## Geocoding
 

@@ -1,4 +1,4 @@
-# Ex Situ
+# exsitu
 
 **An open-source geospatial infrastructure that transforms institutional hyperlinks into a unified spatial index of cultural heritage provenance.**
 
@@ -7,7 +7,7 @@
 [![Strapi](https://img.shields.io/badge/Strapi-4-2E7EEA)](https://strapi.io)
 [![PostGIS](https://img.shields.io/badge/PostgreSQL-PostGIS-336791)](https://postgis.net)
 
-![Ex Situ — artifacts held by The Metropolitan Museum of Art, each linking to the museum's own record](docs/screenshot-2026-12.jpg)
+![exsitu — artifacts held by The Metropolitan Museum of Art, each linking to the museum's own record](docs/screenshot-2026-12.jpg)
 
 → [exsitu.org](https://exsitu.org)
 
@@ -19,13 +19,13 @@
 
 Museums across Europe and North America hold hundreds of thousands of artifacts whose provenance — where they came from, under what circumstances — remains buried in institutional databases, invisible to researchers and the public.
 
-Ex Situ makes this visible: not by duplicating institutional data, but by indexing the relationships between origin sites and destination collections as a spatial commons — connective tissue between archives that were never designed to speak to each other.
+exsitu makes this visible: not by duplicating institutional data, but by indexing the relationships between origin sites and destination collections as a spatial commons — connective tissue between archives that were never designed to speak to each other.
 
 ---
 
 ## How It Works
 
-Ex Situ is a Relational Spatial Index — an indexer, not a hoster. Images are never duplicated; every artifact's image links directly to its source institution. Structured metadata (place, date, institution, inventory number) is indexed locally to power search and mapping, but always routes back to the institution's own record for full details.
+exsitu is a Relational Spatial Index — an indexer, not a hoster. Images are never duplicated; every artifact's image links directly to its source institution. Structured metadata (place, date, institution, inventory number) is indexed locally to power search and mapping, but always routes back to the institution's own record for full details.
 
 | Concept | Description |
 |---------|-------------|
