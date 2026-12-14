@@ -26,7 +26,7 @@ export function CiteButton({ artifact }: { artifact: CitableArtifact }) {
       ["BibTeX", citationBibtex(artifact, accessed)],
     ]
     box = createPortal(
-      <dialog className="fd-cite" aria-label="Cite" ref={(d) => { if (d && !d.open) d.showModal() }} onClose={close} onClick={(e) => { if (e.target === e.currentTarget) close() }}>
+      <dialog className="fd-cite" aria-label="Cite" tabIndex={-1} ref={(d) => { if (d && !d.open) { d.showModal(); d.focus() } }} onClose={close} onClick={(e) => { if (e.target === e.currentTarget) close() }}>
         <div>
           <p><span>Cite</span><button type="button" onClick={close}>Close</button></p>
           {entries.map(([name, text]) => (

@@ -226,7 +226,7 @@
 @media (max-width: 899px) {
   .fd > .fd-groups { padding: 0 6px; }
   .fd.fd-split > .fd-groups { padding: 0 6px; }
-  .fd > .fd-grid, .fd > .fd-noimg { padding-left: 6px; box-sizing: border-box; }
+  .fd > .fd-grid { padding-left: 6px; box-sizing: border-box; }
 }
 .fd .fd-logo-lower { height: 32px; }
 .fd .fd-foot .fd-copy { font-size: 11px; line-height: 150%; color: var(--fd-g3); pointer-events: auto; }
@@ -276,7 +276,7 @@
 
 /* Colours: light by default; dark is the reader's choice (Accessibility). */
 .fd { --fd-bg: #fff; --fd-bg2: #f3f3f3; --fd-fg: #000; --fd-g1: #767676; --fd-g2: #bbb; --fd-g3: #ccc; --fd-g4: #ddd; --fd-link: #0000ee; }
-.fd[data-a-theme="dark"] { --fd-bg: #0b0b0b; --fd-bg2: #1c1c1c; --fd-fg: #f2f2f2; --fd-g1: #8a8a8a; --fd-g2: #6a6a6a; --fd-g3: #555; --fd-g4: #444; --fd-link: #6ea8ff; color-scheme: dark; }
+.fd[data-a-theme="dark"] { --fd-bg: #0b0b0b; --fd-bg2: #1c1c1c; --fd-fg: #f2f2f2; --fd-g1: #8a8a8a; --fd-g2: #6a6a6a; --fd-g3: #555; --fd-g4: #444; --fd-link: #6ea8ff; --fd-fade: 35%; color-scheme: dark; }
 /* The global stylesheet paints every element black; here text takes its parent's colour. */
 .fd * { color: inherit; }
 .fd[data-a-theme="dark"] .fd-mosaic, .fd[data-a-theme="dark"] .fd-tile { background: var(--fd-bg2); }
@@ -314,12 +314,6 @@
 /* The GitHub link is a nav item like the others: grey, not the link blue. */
 .fd .fd-links a[href^="http"], .fd .fd-links a[href^="http"]:hover { color: var(--fd-g1); text-decoration: none; opacity: 1; }
 .fd .fd-links a[href^="http"]:hover, .fd .fd-links a:hover { color: var(--fd-fg); }
-/* No-image objects: a plain row of IDs after the images. */
-.fd .fd-noimg { list-style: none; display: flex; flex-wrap: wrap; gap: 0 18px; margin: 14px auto 24px; padding: 0 10px; max-width: 1450px; font-size: 13px; line-height: 165%; color: var(--fd-g1); }
-.fd .fd-noimg a { color: var(--fd-g1); }
-.fd .fd-noimg a:hover { color: var(--fd-fg); }
-@media (min-width: 900px) { .fd .fd-noimg { width: calc(100% - 360px); } }
-.fd.fd-split .fd-noimg { width: calc(50% - 20px); max-width: none; margin-left: 10px; }
 
 /* Touch and small screens: nav items are 44px tall (padding only; the type stays the same). */
 @media (max-width: 899px), (pointer: coarse) {
@@ -482,8 +476,6 @@
 .fd .fd-panel-crumbs { display: none; }
 @media (max-width: 899px) { .fd .fd-panel-crumbs { display: flex; } }
 
-.fd .fd-noimg a[href^="http"]:not(.fd-tile), .fd .fd-noimg a[href^="http"]:not(.fd-tile):hover { color: var(--fd-g1); }
-.fd .fd-noimg a[href^="http"]:not(.fd-tile):hover { color: var(--fd-fg); }
 
 /* Desktop: the side panel stays open and says which page you are on. */
 @media (min-width: 900px) {
@@ -491,11 +483,11 @@
   .fd .fd-panel.fd-panel-static { top: 0; bottom: 0; width: 240px; z-index: 97; }
   .fd .fd-panel.fd-panel-static.fd-palette { width: 240px; }
   /* The page makes room for it. */
-  .fd:has(.fd-panel-static) .fd-grid, .fd:has(.fd-panel-static) .fd-groups, .fd:has(.fd-panel-static) .fd-noimg { margin-left: 260px; margin-right: 170px; width: auto; max-width: none; }
+  .fd:has(.fd-panel-static) .fd-grid, .fd:has(.fd-panel-static) .fd-groups { margin-left: 260px; margin-right: 170px; width: auto; max-width: none; }
   .fd:not(.fd-split):has(.fd-panel-static) .fd-listwrap { margin-left: 260px; margin-right: 170px; width: calc(100% - 430px); }
-  .fd.fd-split:has(.fd-panel-static) .fd-grid, .fd.fd-split:has(.fd-panel-static) .fd-groups, .fd.fd-split:has(.fd-panel-static) .fd-noimg, .fd.fd-split:has(.fd-panel-static) .fd-scope, .fd.fd-split:has(.fd-panel-static) .fd-listwrap { margin-left: 250px; margin-right: 10px; width: calc(50% - 260px); max-width: none; }
+  .fd.fd-split:has(.fd-panel-static) .fd-grid, .fd.fd-split:has(.fd-panel-static) .fd-groups, .fd.fd-split:has(.fd-panel-static) .fd-scope, .fd.fd-split:has(.fd-panel-static) .fd-listwrap { margin-left: 250px; margin-right: 10px; width: calc(50% - 260px); max-width: none; }
   /* Panel closed: the content centres in the left half, logo included. */
-  .fd.fd-split:not(:has(.fd-panel-static)) .fd-grid, .fd.fd-split:not(:has(.fd-panel-static)) .fd-groups, .fd.fd-split:not(:has(.fd-panel-static)) .fd-noimg, .fd.fd-split:not(:has(.fd-panel-static)) .fd-scope, .fd.fd-split:not(:has(.fd-panel-static)) .fd-listwrap { margin-left: 10px; margin-right: 10px; width: calc(50% - 20px); max-width: none; }
+  .fd.fd-split:not(:has(.fd-panel-static)) .fd-grid, .fd.fd-split:not(:has(.fd-panel-static)) .fd-groups, .fd.fd-split:not(:has(.fd-panel-static)) .fd-scope, .fd.fd-split:not(:has(.fd-panel-static)) .fd-listwrap { margin-left: 10px; margin-right: 10px; width: calc(50% - 20px); max-width: none; }
   .fd.fd-split:has(.fd-panel-static) header { left: 250px; }
 }
 
@@ -579,7 +571,7 @@
 
 /* Phone and tablet: with the map open the lists keep the full width (the half-width rules are desktop only). */
 @media (max-width: 899px) {
-  .fd.fd-split .fd-grid, .fd.fd-split .fd-groups, .fd.fd-split .fd-listwrap, .fd.fd-split .fd-noimg, .fd.fd-split .fd-scope { width: auto; max-width: none; margin-left: 0; margin-right: 0; }
+  .fd.fd-split .fd-grid, .fd.fd-split .fd-groups, .fd.fd-split .fd-listwrap, .fd.fd-split .fd-scope { width: auto; max-width: none; margin-left: 0; margin-right: 0; }
   .fd.fd-split .fd-groups, .fd.fd-split .fd-listwrap { padding: 0 10px; }
 }
 /* Phone: the map opens from the bottom at 40% of the screen, as on the live map. */
@@ -594,8 +586,6 @@
 }
 
 /* Picked-object line: phone puts it just above the map; in Full the map covers everything, so it waits. */
-@media (max-width: 899px) {
-}
 /* Breadcrumb buttons: a bigger touch area without moving the text. */
 .fd .fd-scope button { position: relative; }
 .fd .fd-scope button::after { content: ""; position: absolute; inset: -8px -6px; }
@@ -628,8 +618,8 @@
 
 /* Desktop, map open: the pictures run right up to the map (no gap); the page links stay where they are. */
 @media (min-width: 900px) {
-  .fd.fd-split:has(.fd-panel-static) .fd-grid, .fd.fd-split:has(.fd-panel-static) .fd-groups, .fd.fd-split:has(.fd-panel-static) .fd-noimg, .fd.fd-split:has(.fd-panel-static) .fd-scope, .fd.fd-split:has(.fd-panel-static) .fd-listwrap { margin-right: 0; width: calc(50% - 250px); }
-  .fd.fd-split:not(:has(.fd-panel-static)) .fd-grid, .fd.fd-split:not(:has(.fd-panel-static)) .fd-groups, .fd.fd-split:not(:has(.fd-panel-static)) .fd-noimg, .fd.fd-split:not(:has(.fd-panel-static)) .fd-scope, .fd.fd-split:not(:has(.fd-panel-static)) .fd-listwrap { margin-right: 0; width: calc(50% - 10px); }
+  .fd.fd-split:has(.fd-panel-static) .fd-grid, .fd.fd-split:has(.fd-panel-static) .fd-groups, .fd.fd-split:has(.fd-panel-static) .fd-scope, .fd.fd-split:has(.fd-panel-static) .fd-listwrap { margin-right: 0; width: calc(50% - 250px); }
+  .fd.fd-split:not(:has(.fd-panel-static)) .fd-grid, .fd.fd-split:not(:has(.fd-panel-static)) .fd-groups, .fd.fd-split:not(:has(.fd-panel-static)) .fd-scope, .fd.fd-split:not(:has(.fd-panel-static)) .fd-listwrap { margin-right: 0; width: calc(50% - 10px); }
 }
 
 /* Map credit: readable at its small size (wider tracking, a little larger, brighter). */
@@ -658,14 +648,14 @@
   .fd .fd-links, .fd.fd-split .fd-links, .fd.fd-full .fd-links, .fd.fd-split:not(.fd-full) .fd-links { left: 10px; right: auto; align-items: flex-start; text-align: left; }
 
   /* No map: the pictures keep the room for the left links and the panel. */
-  .fd:has(.fd-panel-static) .fd-grid, .fd:has(.fd-panel-static) .fd-groups, .fd:has(.fd-panel-static) .fd-noimg { margin-left: 260px; margin-right: 260px; }
+  .fd:has(.fd-panel-static) .fd-grid, .fd:has(.fd-panel-static) .fd-groups { margin-left: 260px; margin-right: 260px; }
   .fd:not(.fd-split):has(.fd-panel-static) .fd-listwrap { margin-left: 260px; margin-right: 260px; width: calc(100% - 520px); }
 
   /* Map open: map on the left half, pictures on the right half up to the panel. */
   .fd .fd-map { left: 0; right: auto; }
-  .fd.fd-split .fd-grid, .fd.fd-split .fd-groups, .fd.fd-split .fd-noimg, .fd.fd-split .fd-scope, .fd.fd-split .fd-listwrap { margin-left: 50%; margin-right: 10px; width: calc(50% - 10px); max-width: none; }
-  .fd.fd-split:has(.fd-panel-static) .fd-grid, .fd.fd-split:has(.fd-panel-static) .fd-groups, .fd.fd-split:has(.fd-panel-static) .fd-noimg, .fd.fd-split:has(.fd-panel-static) .fd-scope, .fd.fd-split:has(.fd-panel-static) .fd-listwrap { margin-left: 50%; margin-right: 0; width: calc(50% - 250px); }
-  .fd.fd-split:not(:has(.fd-panel-static)) .fd-grid, .fd.fd-split:not(:has(.fd-panel-static)) .fd-groups, .fd.fd-split:not(:has(.fd-panel-static)) .fd-noimg, .fd.fd-split:not(:has(.fd-panel-static)) .fd-scope, .fd.fd-split:not(:has(.fd-panel-static)) .fd-listwrap { margin-left: 50%; margin-right: 0; width: calc(50% - 10px); }
+  .fd.fd-split .fd-grid, .fd.fd-split .fd-groups, .fd.fd-split .fd-scope, .fd.fd-split .fd-listwrap { margin-left: 50%; margin-right: 10px; width: calc(50% - 10px); max-width: none; }
+  .fd.fd-split:has(.fd-panel-static) .fd-grid, .fd.fd-split:has(.fd-panel-static) .fd-groups, .fd.fd-split:has(.fd-panel-static) .fd-scope, .fd.fd-split:has(.fd-panel-static) .fd-listwrap { margin-left: 50%; margin-right: 0; width: calc(50% - 250px); }
+  .fd.fd-split:not(:has(.fd-panel-static)) .fd-grid, .fd.fd-split:not(:has(.fd-panel-static)) .fd-groups, .fd.fd-split:not(:has(.fd-panel-static)) .fd-scope, .fd.fd-split:not(:has(.fd-panel-static)) .fd-listwrap { margin-left: 50%; margin-right: 0; width: calc(50% - 10px); }
   .fd.fd-split header, .fd.fd-split:has(.fd-panel-static) header { left: 50%; right: 0; }
   .fd.fd-split:has(.fd-panel-static) header { right: 250px; }
   .fd.fd-full header, .fd.fd-full:has(.fd-panel-static) header { left: 0; right: 0; }
@@ -677,10 +667,10 @@
 
 /* Mirrored desktop, map back on the right: [links | pictures | map | Search panel]. */
 @media (min-width: 900px) {
-  .fd.fd-split .fd-grid, .fd.fd-split .fd-groups, .fd.fd-split .fd-noimg, .fd.fd-split .fd-scope, .fd.fd-split .fd-listwrap,
-  .fd.fd-split:has(.fd-panel-static) .fd-grid, .fd.fd-split:has(.fd-panel-static) .fd-groups, .fd.fd-split:has(.fd-panel-static) .fd-noimg, .fd.fd-split:has(.fd-panel-static) .fd-scope, .fd.fd-split:has(.fd-panel-static) .fd-listwrap,
-  .fd.fd-split:not(:has(.fd-panel-static)) .fd-grid, .fd.fd-split:not(:has(.fd-panel-static)) .fd-groups, .fd.fd-split:not(:has(.fd-panel-static)) .fd-noimg, .fd.fd-split:not(:has(.fd-panel-static)) .fd-scope, .fd.fd-split:not(:has(.fd-panel-static)) .fd-listwrap { margin-left: 100px; margin-right: 0; width: calc(50% - 100px); }
-  .fd.fd-split:has(.fd-panel-static) .fd-grid, .fd.fd-split:has(.fd-panel-static) .fd-groups, .fd.fd-split:has(.fd-panel-static) .fd-noimg, .fd.fd-split:has(.fd-panel-static) .fd-scope, .fd.fd-split:has(.fd-panel-static) .fd-listwrap { width: calc((100% - 240px) / 2 - 100px); }
+.fd.fd-split .fd-grid, .fd.fd-split .fd-groups, .fd.fd-split .fd-scope, .fd.fd-split .fd-listwrap,
+.fd.fd-split:has(.fd-panel-static) .fd-grid, .fd.fd-split:has(.fd-panel-static) .fd-groups, .fd.fd-split:has(.fd-panel-static) .fd-scope, .fd.fd-split:has(.fd-panel-static) .fd-listwrap,
+  .fd.fd-split:not(:has(.fd-panel-static)) .fd-grid, .fd.fd-split:not(:has(.fd-panel-static)) .fd-groups, .fd.fd-split:not(:has(.fd-panel-static)) .fd-scope, .fd.fd-split:not(:has(.fd-panel-static)) .fd-listwrap { margin-left: 100px; margin-right: 0; width: calc(50% - 100px); }
+  .fd.fd-split:has(.fd-panel-static) .fd-grid, .fd.fd-split:has(.fd-panel-static) .fd-groups, .fd.fd-split:has(.fd-panel-static) .fd-scope, .fd.fd-split:has(.fd-panel-static) .fd-listwrap { width: calc((100% - 240px) / 2 - 100px); }
   .fd.fd-split .fd-map { left: 50%; right: 0; width: auto; }
   .fd.fd-split:has(.fd-panel-static) .fd-map { left: calc((100% - 240px) / 2); right: 240px; }
   .fd.fd-full .fd-map, .fd.fd-full:has(.fd-panel-static) .fd-map { left: 0; right: 0; }
@@ -723,27 +713,24 @@
   .fd.fd-full .fd-mapctl { flex-direction: row; gap: 14px; left: auto; right: 130px; bottom: 10px; }
 }
 
-/* Objects without a picture: a square in one of the strip colours with the inventory number in the middle. */
-.fd .fd-noimg { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 0; padding-left: 0; padding-right: 0; }
-.fd .fd-noimg li { aspect-ratio: 1; display: flex; align-items: center; justify-content: center; text-align: center; padding: 8px; box-sizing: border-box; overflow-wrap: anywhere; font-size: 12px; line-height: 150%; }
-.fd .fd-noimg a, .fd .fd-noimg a:hover, .fd .fd-noimg a[href^="http"]:not(.fd-tile), .fd .fd-noimg a[href^="http"]:not(.fd-tile):hover { color: inherit; }
-.fd .fd-noimg a:hover { text-decoration: underline; }
-.fd .fd-noimg { display: flex; flex-wrap: wrap; gap: 0; }
-.fd .fd-noimg li { aspect-ratio: auto; min-width: 0; }
+/* Objects without a picture: a card like the others, in a strip colour with the inventory number in the middle. */
+.fd .fd-tile.fd-blank { display: flex; align-items: center; justify-content: center; text-align: center; padding: 8px; box-sizing: border-box; overflow-wrap: anywhere; font-size: 12px; line-height: 150%; }
+.fd a.fd-tile.fd-blank:hover { text-decoration: underline; }
+.fd .fd-tile.fd-blank .fd-inv, .fd a.fd-tile.fd-blank:hover .fd-inv { color: inherit; }
 .fd .fd-tile img { transition: opacity .35s ease; }
 /* The feed shows one picture at a time at full size: a coloured block that big would shout while it loads, so it stays neutral there. */
-.fd .fd-grid[data-view="column"] .fd-tile { background: var(--fd-bg2) !important; }
+.fd .fd-grid[data-view="column"] .fd-tile:not(.fd-blank) { background: var(--fd-bg2) !important; }
 
 /* Desktop without the map: the pictures, groups and list always keep the room the Search panel needs, so opening it moves nothing. */
 @media (min-width: 900px) {
-  .fd:not(.fd-split) .fd-grid, .fd:not(.fd-split) .fd-groups, .fd:not(.fd-split) .fd-noimg { margin-left: 260px; margin-right: 260px; width: auto; max-width: none; }
+  .fd:not(.fd-split) .fd-grid, .fd:not(.fd-split) .fd-groups { margin-left: 260px; margin-right: 260px; width: auto; max-width: none; }
   .fd:not(.fd-split) .fd-listwrap { margin-left: 260px; margin-right: 260px; width: calc(100% - 520px); }
 }
 
 /* Desktop with the map: the pictures and the map get the same width. */
 @media (min-width: 900px) {
-  .fd.fd-split:not(.fd-full):not(:has(.fd-panel-static)) .fd-grid, .fd.fd-split:not(.fd-full):not(:has(.fd-panel-static)) .fd-groups, .fd.fd-split:not(.fd-full):not(:has(.fd-panel-static)) .fd-noimg, .fd.fd-split:not(.fd-full):not(:has(.fd-panel-static)) .fd-scope, .fd.fd-split:not(.fd-full):not(:has(.fd-panel-static)) .fd-listwrap { width: calc(50% - 50px); }
-  .fd.fd-split:not(.fd-full):has(.fd-panel-static) .fd-grid, .fd.fd-split:not(.fd-full):has(.fd-panel-static) .fd-groups, .fd.fd-split:not(.fd-full):has(.fd-panel-static) .fd-noimg, .fd.fd-split:not(.fd-full):has(.fd-panel-static) .fd-scope, .fd.fd-split:not(.fd-full):has(.fd-panel-static) .fd-listwrap { width: calc(50% - 170px); }
+  .fd.fd-split:not(.fd-full):not(:has(.fd-panel-static)) .fd-grid, .fd.fd-split:not(.fd-full):not(:has(.fd-panel-static)) .fd-groups, .fd.fd-split:not(.fd-full):not(:has(.fd-panel-static)) .fd-scope, .fd.fd-split:not(.fd-full):not(:has(.fd-panel-static)) .fd-listwrap { width: calc(50% - 50px); }
+  .fd.fd-split:not(.fd-full):has(.fd-panel-static) .fd-grid, .fd.fd-split:not(.fd-full):has(.fd-panel-static) .fd-groups, .fd.fd-split:not(.fd-full):has(.fd-panel-static) .fd-scope, .fd.fd-split:not(.fd-full):has(.fd-panel-static) .fd-listwrap { width: calc(50% - 170px); }
   .fd.fd-split:not(.fd-full) .fd-map { left: calc(50% + 50px); right: 0; width: auto; }
   .fd.fd-split:not(.fd-full):has(.fd-panel-static) .fd-map { left: calc(50% - 70px); right: 240px; }
   .fd.fd-split:not(.fd-full) header { left: 100px; right: calc(50% - 50px); }
@@ -756,10 +743,10 @@
 .fd[data-a-theme="dark"] { --fd-g1: #9a9a9a; --fd-g2: #8a8a8a; --fd-g3: #6f6f6f; }
 /* Dark before the page's script runs: the system setting, unless the reader chose Light (html[data-fd-theme], set in app/layout.tsx). */
 @media (prefers-color-scheme: dark) {
-  html:not([data-fd-theme="light"]) .fd { --fd-bg: #0b0b0b; --fd-bg2: #1c1c1c; --fd-fg: #f2f2f2; --fd-g1: #9a9a9a; --fd-g2: #8a8a8a; --fd-g3: #6f6f6f; --fd-g4: #444; --fd-link: #6ea8ff; color-scheme: dark; }
+  html:not([data-fd-theme="light"]) .fd { --fd-bg: #0b0b0b; --fd-bg2: #1c1c1c; --fd-fg: #f2f2f2; --fd-g1: #9a9a9a; --fd-g2: #8a8a8a; --fd-g3: #6f6f6f; --fd-g4: #444; --fd-link: #6ea8ff; --fd-fade: 35%; color-scheme: dark; }
   html:not([data-fd-theme="light"]):has(.fd), html:not([data-fd-theme="light"]):has(.fd) body { background: #0b0b0b; }
 }
-html[data-fd-theme="dark"] .fd { --fd-bg: #0b0b0b; --fd-bg2: #1c1c1c; --fd-fg: #f2f2f2; --fd-g1: #9a9a9a; --fd-g2: #8a8a8a; --fd-g3: #6f6f6f; --fd-g4: #444; --fd-link: #6ea8ff; color-scheme: dark; }
+html[data-fd-theme="dark"] .fd { --fd-bg: #0b0b0b; --fd-bg2: #1c1c1c; --fd-fg: #f2f2f2; --fd-g1: #9a9a9a; --fd-g2: #8a8a8a; --fd-g3: #6f6f6f; --fd-g4: #444; --fd-link: #6ea8ff; --fd-fade: 35%; color-scheme: dark; }
 html[data-fd-theme="dark"]:has(.fd), html[data-fd-theme="dark"]:has(.fd) body { background: #0b0b0b; }
 
 /* Skip link: out of sight until a keyboard reaches it. */
@@ -821,9 +808,6 @@ html[data-fd-theme="dark"]:has(.fd), html[data-fd-theme="dark"]:has(.fd) body { 
 .fd .fd-panel-pages a:hover { color: var(--fd-fg); }
 
 /* The pictureless squares follow the same column count. */
-.fd .fd-noimg.fd-noimg-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; }
-.fd .fd-noimg.fd-noimg-grid li { flex: none; width: 100%; aspect-ratio: 1 !important; font-size: 11px; }
-@media (max-width: 899px) { .fd .fd-noimg.fd-noimg-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* Desktop search lists use their content height up to a viewport-based limit.
    The panel can also scroll when the window is short. */
@@ -921,10 +905,21 @@ html[data-fd-theme="dark"]:has(.fd), html[data-fd-theme="dark"]:has(.fd) body { 
    It steps away while you scroll down and returns as you scroll up, the same on every screen. */
 .fd .fd-top header .fd-dock { display: flex; justify-content: center; margin-top: 2px; }
 .fd .fd-dock .fd-scope { width: auto; margin: 0; padding: 0 8px; pointer-events: auto; }
+/* The split view's column widths are for the page's breadcrumb, not the docked one. */
+.fd.fd .fd-top header .fd-dock .fd-scope { width: auto; max-width: none; margin: 0; }
 .fd.fd-nav-away:not(.fd-full) .fd-dock { visibility: hidden; }
+/* No box behind the logo and breadcrumb: a faint fade of the page colour from the top keeps them
+   readable over pictures. Light over the full map is always a dark fade. */
+.fd .fd-top header::before { content: ""; position: absolute; inset: 0 0 -14px; z-index: -1; pointer-events: none; background: linear-gradient(to bottom, color-mix(in srgb, var(--fd-bg) var(--fd-fade, 18%), transparent), color-mix(in srgb, var(--fd-bg) calc(var(--fd-fade, 18%) / 2), transparent) 55%, transparent); }
+.fd.fd-full .fd-top header::before { background: linear-gradient(to bottom, rgba(0, 0, 0, .2), transparent); }
+.fd.fd-nav-away:not(.fd-full) .fd-top header:has(.fd-dock)::before { bottom: 8px; }
+/* Over pictures the grey of the breadcrumb is lost, so the docked one takes the text colour. */
+.fd .fd-dock .fd-scope button { color: var(--fd-fg); opacity: .75; }
+.fd .fd-dock .fd-scope button.on, .fd .fd-dock .fd-scope button:hover { opacity: 1; }
+.fd .fd-dock .fd-scope i { color: var(--fd-fg); opacity: .5; }
 @media (max-width: 899px) {
-  /* On the text pages the logo keeps its ground, so it never prints over the words. */
-  .fd:has(.fd-doc) .fd-top header, .fd:has(.fd-rec-page) .fd-top header { background: var(--fd-bg); }
+  /* Running text passes under the logo, so the fade is deeper on the text pages. */
+  .fd:has(.fd-doc) .fd-top header::before { background: linear-gradient(to bottom, var(--fd-bg) 62%, transparent); }
   /* The share options span the whole screen, above the bottom menu. */
   .fd .fd-bar .fd-view:has(.fd-export) { position: static; }
   .fd .fd-bar .fd-export { left: 0; right: 0; border-width: 1px 0 0; }
@@ -933,13 +928,6 @@ html[data-fd-theme="dark"]:has(.fd), html[data-fd-theme="dark"]:has(.fd) body { 
 /* Links inside running text are underlined, so they read as links. */
 .fd .fd-doc p a { text-decoration: underline; text-underline-offset: 2px; }
 
-/* Cards of artifacts without a picture follow the view they are in: one below the other in the
-   feed, the same columns and width as the pictures in the grid. */
-.fd .fd-noimg.fd-noimg-column { display: block; }
-.fd .fd-noimg.fd-noimg-column li { width: 100%; max-width: 640px; margin: 0 auto; }
-@media (max-width: 899px) {
-  .fd > .fd-noimg.fd-noimg-column, .fd > .fd-noimg.fd-noimg-grid { width: 100%; max-width: none; margin-left: 0; margin-right: 0; box-sizing: border-box; }
-}
 
 /* The record a picture opens: over the page, the picture first, then the ruled table. */
 .fd .fd-info { position: fixed; inset: 0; z-index: 1100; overflow-y: auto; overscroll-behavior: contain; background: rgba(0, 0, 0, .5); }
@@ -960,7 +948,7 @@ html[data-fd-theme="dark"]:has(.fd), html[data-fd-theme="dark"]:has(.fd) body { 
 /* Map controls are icons: each gets an even box. */
 .fd .fd-mapbox .fd-mapctl button, .fd .fd-mapbox .fd-mapzoom button { justify-content: center; align-items: center; min-width: 32px; min-height: 32px; }
 .fd .fd-mapbox .fd-mapzoom button { display: inline-flex; }
-.fd .fd-mapbox .fd-mapctl button:not(.fd-fullbtn) { display: inline-flex; }
+.fd .fd-mapbox .fd-mapctl button { display: inline-flex; }
 @media (max-width: 899px), (pointer: coarse) { .fd .fd-mapbox .fd-mapctl button, .fd .fd-mapbox .fd-mapzoom button { min-width: 44px; min-height: 44px; } }
 
 .fd .fd-info-logo { display: block; width: max-content; margin: 0 auto 10px; color: var(--fd-fg); line-height: 0; }
@@ -979,12 +967,10 @@ html[data-fd-theme="dark"]:has(.fd), html[data-fd-theme="dark"]:has(.fd) body { 
    need and the pictures get the rest, never less room than at the normal size. */
 @media (min-width: 900px) {
   .fd[data-a-big]:not(.fd-split) .fd-grid,
-  .fd[data-a-big]:not(.fd-split) .fd-groups,
-  .fd[data-a-big]:not(.fd-split) .fd-noimg { margin-left: 110px; margin-right: 110px; width: auto; max-width: none; }
+  .fd[data-a-big]:not(.fd-split) .fd-groups { margin-left: 110px; margin-right: 110px; width: auto; max-width: none; }
   .fd[data-a-big]:not(.fd-split):has(.fd-panel-static) .fd-panel.fd-panel-static { width: 200px; }
   .fd[data-a-big]:not(.fd-split):has(.fd-panel-static) .fd-grid,
   .fd[data-a-big]:not(.fd-split):has(.fd-panel-static) .fd-groups,
-  .fd[data-a-big]:not(.fd-split):has(.fd-panel-static) .fd-noimg,
   .fd[data-a-big]:not(.fd-split):has(.fd-panel-static) .fd-listwrap,
   .fd[data-a-big]:not(.fd-split):has(.fd-panel-static) .fd-scope { margin-left: 110px; margin-right: 215px; width: auto; max-width: none; }
   .fd[data-a-big]:not(.fd-split):has(.fd-panel-static) header { left: 110px; right: 215px; }
@@ -1075,6 +1061,7 @@ html[data-fd-theme="dark"]:has(.fd), html[data-fd-theme="dark"]:has(.fd) body { 
 
 /* The citation box, over the record or the page. */
 .fd .fd-cite { box-sizing: border-box; width: min(560px, calc(100% - 32px)); max-height: calc(100% - 32px); margin: auto; padding: 0; border: 1px solid var(--fd-g4); background: var(--fd-bg); color: var(--fd-fg); }
+.fd .fd-cite:focus, .fd .fd-cite:focus-visible { outline: none; }
 .fd .fd-cite::backdrop { background: rgba(0, 0, 0, .6); }
 .fd .fd-cite > div { padding: 8px 16px 16px; font-size: 13px; line-height: 165%; text-align: left; }
 .fd .fd-cite p, .fd .fd-cite h3 { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 0; min-height: 36px; font-size: 14px; font-weight: 400; }
