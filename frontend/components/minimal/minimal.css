@@ -74,7 +74,7 @@
 .fd .fd-grid[data-view="grid"] .fd-gcol { flex: 1 1 0; min-width: 0; }
 .fd .fd-grid[data-view="grid"]::after { display: none; }
 .fd .fd-grid[data-view="grid"] .fd-tile { width: 100%; break-inside: avoid; }
-.fd .fd-grid[data-view="grid"] .fd-tile img, .fd .fd-single img { width: 100%; height: auto; }
+.fd .fd-grid[data-view="grid"] .fd-tile img, .fd .fd-single img { position: absolute; inset: 0; object-fit: contain; }
 /* Laid on its side: the tile has the picture's height as its width; --fd-r is the picture's width / height. */
 .fd .fd-grid[data-view="grid"] .fd-tile.fd-turned img { position: absolute; left: 50%; top: 50%; max-width: none; width: calc(var(--fd-r) * 100%); height: calc(100% / var(--fd-r)); transform: translate(-50%, -50%) rotate(-90deg); object-fit: cover; object-position: top; }
 .fd .fd-grid[data-view="grid"] .fd-tile.fd-turned img[src*="smb.museum"] { object-fit: contain; object-position: center; }
@@ -214,8 +214,7 @@
 .fd .fd-hit-sub { display: block; font-size: 11px; line-height: 150%; color: var(--fd-g2); }
 .fd .fd-head .spinner { display: inline-block; vertical-align: middle; margin-left: 4px; }
 .fd .fd-single { width: 100%; }
-.fd .fd-single:empty { aspect-ratio: 1; }
-.fd .fd-single img { aspect-ratio: auto 1 / 1; }
+.fd .fd-group-sentinel { grid-column: 1 / -1; height: 1px; }
 /* Flow: justified rows of smaller photos, more rows per screen. */
 .fd .fd-grid[data-view="rows"] { --fd-h: 150px; }
 @media (max-width: 899px) { .fd .fd-grid[data-view="rows"] { --fd-h: 100px; } }

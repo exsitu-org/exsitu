@@ -1,123 +1,170 @@
 "use client"
 
-import { useEffect, useRef, useState } from "react"
+import { useCallback, useEffect, useRef, useState } from "react"
 import type { MuseumObject } from "@/types"
 import { fetchObjectsByCountry } from "@/lib/api"
 import type { EraDateFilters } from "@/lib/era-buckets"
-import { resolveImageSrc } from "@/lib/image-src"
+import { resolveImageSrc, THUMB_WIDTH } from "@/lib/image-src"
 import { cardPhoto, loadCardImages, type Group } from "./group-card-images"
+import { measureImage } from "./measure-image"
 import { inkFor, ratioFor, stripFor } from "./palette"
 
-function SingleCard({ label, object, photo, onClick }: { label: string; object: MuseumObject | null; photo: string | null; onClick: (photo: string | null) => void }) {
+type SingleImage = { photo: string; ratio: number } | null
+type OpenRecord = (object: MuseumObject, photo: string | null) => void
+type GroupScope = { dates: EraDateFilters; institution?: string; country: string | null; site?: string }
+
+async function prepareImage(photo: string | null): Promise<SingleImage> {
+  if (!photo) return null
+  const size = await measureImage(resolveImageSrc(photo, THUMB_WIDTH), "no-referrer")
+  return size ? { photo, ratio: size.ratio } : null
+}
+
+function SingleCard({ label, object, image, onClick }: { label: string; object: MuseumObject | null; image: SingleImage; onClick: (photo: string | null) => void }) {
   const [failed, setFailed] = useState(false)
-  const image = failed ? null : photo
+  const photo = failed ? null : image?.photo
   const number = object?.attributes.inventory_number || (object ? String(object.id) : label)
-  const blank = object && !image
+  const blank = object && !photo
   const colour = stripFor(number)
 
   return (
-    <button type="button" className={`fd-tile fd-single${blank ? " fd-blank" : ""}`} style={blank ? { background: colour, color: inkFor(colour), aspectRatio: String(ratioFor(number)) } : undefined} onClick={() => onClick(image)} aria-label={label}>
-      {image ? (
+    <button
+      type="button"
+      className={`fd-tile fd-single${blank ? " fd-blank" : ""}`}
+      style={{ aspectRatio: String(image?.ratio ?? ratioFor(number)), background: blank ? colour : undefined, color: blank ? inkFor(colour) : undefined }}
+      onClick={() => onClick(photo ?? null)}
+      aria-label={label}
+    >
+      {photo ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={resolveImageSrc(image, 300)} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={() => setFailed(true)} />
+        <img src={resolveImageSrc(photo, THUMB_WIDTH)} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={() => setFailed(true)} />
       ) : blank ? <span className="fd-inv">{number}</span> : null}
     </button>
   )
 }
 
-function Mosaic({ images, label, empty, onClick }: { images: string[]; label: string; empty: boolean; onClick: () => void }) {
-  const [failed, setFailed] = useState<string[]>([])
-  const visible = images.filter((src) => !failed.includes(src))
-  const slot = (src: string, small = false) => (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img key={src} src={resolveImageSrc(src, small ? 120 : 300)} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={() => setFailed((prev) => [...prev, src])} />
-  )
-
-  return (
-    <button type="button" className="fd-mosaic" data-images={visible.length} style={empty && !visible.length ? { background: stripFor(label) } : undefined} onClick={onClick} aria-label={label}>
-      {visible.slice(0, visible.length > 4 ? 3 : 4).map((src) => slot(src))}
-      {visible.length > 4 && <span className="fd-small" data-images={visible.length - 3}>{visible.slice(3).map((src) => slot(src, true))}</span>}
-    </button>
-  )
-}
-
-function Card({ group, dates, institution, country, site, onPick, mapOpen, onInfo }: { group: Group; dates: EraDateFilters; institution?: string; country: string | null; site?: string; onPick: (name: string) => void; mapOpen?: boolean; onInfo: (o: MuseumObject, photo: string | null) => void }) {
+function MosaicCard({ group, dates, institution, country, site, onPick }: GroupScope & { group: Group; onPick: (name: string) => void }) {
   const ref = useRef<HTMLDivElement>(null)
-  const [result, setResult] = useState<Awaited<ReturnType<typeof loadCardImages>> | null>(null)
+  const [images, setImages] = useState<string[] | null>(null)
+  const [failed, setFailed] = useState<string[]>([])
   const { name, count } = group
 
   useEffect(() => {
     const el = ref.current
     if (!el) return
     let active = true
-    const start = () => {
-      loadCardImages({ name, count }, dates, institution, country, site)
-        .then((data) => { if (active) setResult(data) })
-        .catch(() => {})
-    }
     const io = new IntersectionObserver((entries) => {
       if (!entries.some((entry) => entry.isIntersecting)) return
       io.disconnect()
-      start()
+      loadCardImages({ name, count }, dates, institution, country, site)
+        .then(({ urls }) => { if (active) setImages(urls) })
+        .catch(() => {})
     }, { rootMargin: "300px" })
     io.observe(el)
     return () => { active = false; io.disconnect() }
   }, [name, count, country, site, dates, institution])
 
-  const first = result?.first ?? null
-  const label = group.label ?? name
+  const visible = (images ?? []).filter((src) => !failed.includes(src))
+  const slot = (src: string, small = false) => (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img key={src} src={resolveImageSrc(src, small ? 120 : THUMB_WIDTH)} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={() => setFailed((prev) => [...prev, src])} />
+  )
+
   return (
     <div ref={ref} className="fd-card">
-      {count === 1 ? (
-        <SingleCard label={label} object={first} photo={result?.urls[0] ?? null} onClick={(photo) => {
-          if (first && (site || !mapOpen)) onInfo(first, photo)
-          else onPick(name)
-        }} />
-      ) : (
-        <Mosaic label={name} images={result?.urls ?? []} empty={result !== null} onClick={() => onPick(name)} />
-      )}
-      <span className="fd-card-name">{label}</span>
+      <button type="button" className="fd-mosaic" data-images={visible.length} style={images && !visible.length ? { background: stripFor(name) } : undefined} onClick={() => onPick(name)} aria-label={name}>
+        {visible.slice(0, visible.length > 4 ? 3 : 4).map((src) => slot(src))}
+        {visible.length > 4 && <span className="fd-small" data-images={visible.length - 3}>{visible.slice(3).map((src) => slot(src, true))}</span>}
+      </button>
+      <span className="fd-card-name">{group.label ?? name}</span>
     </div>
   )
+}
+
+function BatchSentinel({ load }: { load: () => void }) {
+  const ref = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    let active = true
+    const io = new IntersectionObserver((entries) => {
+      if (!active || !entries.some((entry) => entry.isIntersecting)) return
+      active = false
+      io.disconnect()
+      load()
+    }, { rootMargin: "1200px" })
+    io.observe(el)
+    return () => { active = false; io.disconnect() }
+  }, [load])
+  return <div ref={ref} className="fd-group-sentinel" aria-hidden="true" />
 }
 
 // Objects at the site without a precise place appear after its precise groups.
-const LEFTOVER_PAGE = 60
-function Leftovers({ dates, institution, country, site, onInfo }: { dates: EraDateFilters; institution?: string; country: string; site: string; onInfo: (o: MuseumObject, photo: string | null) => void }) {
-  const [rows, setRows] = useState<{ object: MuseumObject; photo: string | null }[]>([])
-  useEffect(() => {
-    let active = true
-    async function load() {
-      for (let page = 1; active; page++) {
-        const { objects, pagination } = await fetchObjectsByCountry(country, page, LEFTOVER_PAGE, site, institution, false, dates)
-        if (!active) return
-        const own = objects.filter((object) => !object.attributes.precise_place?.trim())
-        const next = await Promise.all(own.map(async (object) => ({ object, photo: await cardPhoto(object) })))
-        if (!active) return
-        setRows((current) => [...current, ...next])
-        if (page >= pagination.pageCount) return
-      }
+const LEFTOVER_PAGE = 20
+function Leftovers({ dates, institution, country, site, onInfo }: { dates: EraDateFilters; institution?: string; country: string; site: string; onInfo: OpenRecord }) {
+  const [rows, setRows] = useState<{ object: MuseumObject; image: SingleImage }[]>([])
+  const [page, setPage] = useState<number | null>(1)
+  const load = useCallback(async () => {
+    if (page === null) return
+    try {
+      const { objects, pagination } = await fetchObjectsByCountry(country, page, LEFTOVER_PAGE, site, institution, false, dates)
+      const own = objects.filter((object) => !object.attributes.precise_place?.trim())
+      const next = await Promise.all(own.map(async (object) => ({ object, image: await prepareImage(await cardPhoto(object)) })))
+      setRows((current) => [...current, ...next])
+      setPage(page < pagination.pageCount ? page + 1 : null)
+    } catch {
+      setPage(null)
     }
-    load().catch(() => {})
-    return () => { active = false }
-  }, [country, site, institution, dates])
+  }, [country, site, institution, dates, page])
 
-  return rows.map(({ object, photo }) => {
-    const number = object.attributes.inventory_number || String(object.id)
-    return (
-      <div key={object.id} className="fd-card">
-        <SingleCard label={object.attributes.title?.trim() || number} object={object} photo={photo} onClick={(image) => onInfo(object, image)} />
-      </div>
-    )
-  })
+  return (
+    <>
+      {rows.map(({ object, image }) => (
+        <div key={object.id} className="fd-card">
+          <SingleCard label={object.attributes.title?.trim() || object.attributes.inventory_number || String(object.id)} object={object} image={image} onClick={(photo) => onInfo(object, photo)} />
+        </div>
+      ))}
+      {page !== null && <BatchSentinel load={load} />}
+    </>
+  )
 }
 
-export function GroupCards({ groups, dates, institution, country, site, onPick, mapOpen, onInfo }: { groups: Group[]; dates: EraDateFilters; institution?: string; country: string | null; site?: string; onPick: (name: string) => void; mapOpen?: boolean; onInfo: (o: MuseumObject, photo: string | null) => void }) {
-  const scope = JSON.stringify([country, site, institution, dates])
+type GroupProps = GroupScope & { groups: Group[]; onPick: (name: string) => void; mapOpen?: boolean; onInfo: OpenRecord }
+const GROUP_BATCH = 12
+
+function GroupGrid({ groups, dates, institution, country, site, onPick, mapOpen, onInfo }: GroupProps) {
+  const [ready, setReady] = useState<{ group: Group; object: MuseumObject | null; image: SingleImage }[]>([])
+  const offset = ready.length
+  const load = useCallback(async () => {
+    // Append in order only after the single tiles have their final proportions.
+    const batch = await Promise.all(groups.slice(offset, offset + GROUP_BATCH).map(async (group) => {
+      if (group.count !== 1) return { group, object: null, image: null }
+      const result = await loadCardImages(group, dates, institution, country, site).catch(() => null)
+      return { group, object: result?.first ?? null, image: await prepareImage(result?.urls[0] ?? null) }
+    }))
+    setReady((current) => current.length === offset ? [...current, ...batch] : current)
+  }, [groups, offset, dates, institution, country, site])
+
   return (
     <div className="fd-groups">
-      {groups.map((group) => <Card key={JSON.stringify([scope, group.name, group.count])} group={group} dates={dates} institution={institution} country={country} site={site} onPick={onPick} mapOpen={mapOpen} onInfo={onInfo} />)}
-      {country && site && <Leftovers key={scope} dates={dates} institution={institution} country={country} site={site} onInfo={onInfo} />}
+      {ready.map(({ group, object, image }) => {
+        if (group.count !== 1) return <MosaicCard key={group.name} group={group} dates={dates} institution={institution} country={country} site={site} onPick={onPick} />
+        const label = group.label ?? group.name
+        return (
+          <div key={group.name} className="fd-card">
+            <SingleCard label={label} object={object} image={image} onClick={(photo) => {
+              if (object && (site || !mapOpen)) onInfo(object, photo)
+              else onPick(group.name)
+            }} />
+            <span className="fd-card-name">{label}</span>
+          </div>
+        )
+      })}
+      {offset < groups.length ? <BatchSentinel load={load} /> : country && site && <Leftovers dates={dates} institution={institution} country={country} site={site} onInfo={onInfo} />}
     </div>
   )
+}
+
+export function GroupCards(props: GroupProps) {
+  const { country, site, institution, dates, groups } = props
+  return <GroupGrid key={JSON.stringify([country, site, institution, dates, groups])} {...props} />
 }

@@ -2,6 +2,7 @@
 
 import { InfoPanel } from "./info-panel"
 import { inkFor, ratioFor, stripFor } from "./palette"
+import { measureImage } from "./measure-image"
 import Link from "next/link"
 import type React from "react"
 import { flushSync } from "react-dom"
@@ -29,13 +30,11 @@ import { track } from "@/lib/analytics"
 const SplitMap = dynamic(() => import("@/components/minimal/split-map"), { ssr: false })
 
 const PAGE_SIZE = 60
-const PRELOAD_TIMEOUT_MS = 8000
 const STALL_MS = 12000 // a tile whose image is still empty after this long moves to the ID row
 const FIRST_SCREEN = 8
 const SLOW_SKIP_MS = 800
 
 type Item = { object: MuseumObject; photo: string | null; sought: boolean; ratio: number | null; width: number }
-type Measured = { ratio: number; width: number } | null
 
 // Images at or above this width are shown full size in Column; smaller ones keep their own size.
 const FULL_MIN_WIDTH = 700
@@ -44,17 +43,6 @@ type Row = { name: string; count: number; label?: string }
 const UNLOCATED = "Unlocated"
 type Hit = { id: number; inventory_number: string | null; institution_name: string | null; place_name: string | null; country_en: string | null; source_link: string | null; object_date: string | null; match?: string; img_url?: string | null }
 type SubArc = { place_name: string; place_name_normalized?: string; institution_name: string; object_count: number; sample_img_url: string | null }
-
-// An image's own proportions, known before its tile appears, so rows never move.
-function measure(src: string): Promise<Measured> {
-  return new Promise((resolve) => {
-    const img = new Image()
-    const timer = setTimeout(() => resolve(null), PRELOAD_TIMEOUT_MS)
-    img.onload = () => { clearTimeout(timer); resolve(img.naturalWidth && img.naturalHeight ? { ratio: img.naturalWidth / img.naturalHeight, width: img.naturalWidth } : null) }
-    img.onerror = () => { clearTimeout(timer); resolve(null) }
-    img.src = src
-  })
-}
 
 // List: the database as a table, in the order and wording of the site's own views: the
 // object, where it comes from, when, who holds it, and the source first; the rest after.
@@ -158,10 +146,10 @@ function Tile({ item, broken, onBroken, selected, onSelect, mapOpen, onInfo, sid
   // Feed pictures differ in width: by a stable hash of the id, landscapes run wide, portraits narrower.
   const pct = (() => { const w = r >= 1 ? [100, 100, 88, 76] : [86, 72, 60, 74]; let h = 3; for (const ch of String(item.object.id)) h = (h * 31 + ch.charCodeAt(0)) | 0; return w[Math.abs(h) % w.length] })()
   const nw = `min(${pct}%, ${blank ? 640 : item.width}px)`
-  const turned = sideways && !blank && 1 / r > GRID_TURN_FROM
+  const turned = sideways && item.ratio !== null && 1 / r > GRID_TURN_FROM
   const across = Math.max(r, 1 / GRID_TURN_MAX)
   const style = { background: blank ? colour : stripFor(String(item.object.id)), color: blank ? inkFor(colour) : undefined, flexGrow: r, flexBasis: `calc(var(--fd-h) * ${r})`, aspectRatio: String(turned ? 1 / across : r), "--fd-nw": nw, "--fd-r": across } as React.CSSProperties
-  const cls = `fd-tile${blank ? " fd-blank" : ""}${selected ? " fd-picked" : ""}${turned ? " fd-turned" : ""}`
+  const cls = `fd-tile${blank ? " fd-blank" : ""}${selected ? " fd-picked" : ""}${turned && !blank ? " fd-turned" : ""}`
   // An artifact looked up by its number has its own page here.
   if (blank && item.sought) return <a className={cls} style={style} href={`/object/${item.object.id}`} title={label}>{inner}</a>
   return a.source_link ? (
@@ -455,7 +443,7 @@ export default function FeedClient({ country, site, precise, institution, era, m
         }
         if (n === 0) return finish()
         out.forEach(async (item) => {
-          const m = item.photo ? await measure(resolveImageSrc(item.photo, LARGE_WIDTH)) : null
+          const m = item.photo ? await measureImage(resolveImageSrc(item.photo, LARGE_WIDTH)) : null
           if (closed) return
           item.ratio = m?.ratio ?? null
           item.width = m?.width ?? 0
