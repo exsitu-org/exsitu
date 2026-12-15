@@ -119,7 +119,7 @@ function Tile({ item, broken, onBroken, selected, onSelect, mapOpen, onInfo, sid
   const a = item.object.attributes
   const label = [a.title || a.inventory_number, a.institution_name].filter(Boolean).join(", ")
   // No picture (none, or it failed): a card of the same kind in its place in the flow, in a strip colour with the inventory number.
-  const blank = !item.ratio || broken
+  const blank = !item.photo || !item.ratio || broken
   const number = a.inventory_number || String(item.object.id)
   const colour = stripFor(number)
   const r = item.ratio ?? ratioFor(number)
@@ -254,12 +254,12 @@ async function fetchSubArcs(country: string, dates: Dates): Promise<SubArc[]> {
   return data as SubArc[]
 }
 
-type RowLevel = { rows: Row[]; active?: string | null; onPick: (name: string) => void; children?: RowLevel; expandedContent?: React.ReactNode }
+type RowLevel = { rows: Row[]; active?: string | null; onPick: (name: string) => void; childLevel?: RowLevel; expandedContent?: React.ReactNode }
 
-function SectionRows({ rows, active, onPick, children, expandedContent, nested }: RowLevel & { nested?: boolean }) {
+function SectionRows({ rows, active, onPick, childLevel, expandedContent, nested }: RowLevel & { nested?: boolean }) {
   // The chosen row moves to the top of the scrolling list, so its sites are in view underneath it.
   const activeRow = useRef<HTMLLIElement>(null)
-  const childCount = children?.rows.length
+  const childCount = childLevel?.rows.length
   useEffect(() => {
     if (!nested && active && childCount) activeRow.current?.scrollIntoView({ block: "start" })
   }, [active, childCount, nested])
@@ -271,7 +271,7 @@ function SectionRows({ rows, active, onPick, children, expandedContent, nested }
           <button type="button" className={active === r.name ? "on" : undefined} aria-expanded={expandedContent !== undefined ? active === r.name : undefined} onClick={() => onPick(r.name)}>
             {r.label ?? r.name} <span>{r.count.toLocaleString("en-US")}</span>
           </button>
-          {active === r.name && children && <SectionRows {...children} nested />}
+          {active === r.name && childLevel && <SectionRows {...childLevel} nested />}
           {active === r.name && expandedContent}
         </li>
       ))}
@@ -712,7 +712,7 @@ export default function FeedClient({ country, site, precise, institution, era, m
       <PreciseArtifactRows key={JSON.stringify([preciseKey, precise])} country={country} site={site} precise={precise} institution={institution} dates={dates} />
     ) : null,
   }
-  const siteLevel = { rows: sites, active: activeSite, onPick: selectSite, children: preciseLevel }
+  const siteLevel = { rows: sites, active: activeSite, onPick: selectSite, childLevel: preciseLevel }
   const pickColl = (name: string) => { closeOnPhone(); if (palette) track("search_pick", { kind: "collection" }); go({ institution: name === institution ? null : name }) }
   const searchCollections = hit(worldColl)
   const pickSearchCollection = (name: string) => {
@@ -748,7 +748,7 @@ export default function FeedClient({ country, site, precise, institution, era, m
     </>
   )
 
-  // Group drills into precise places when a site has them.
+  // Group lists countries, then sites, then precise places. The selected precise place shows its objects.
   const groupList = useMemo(() => {
     if (!country) return places
     if (!site) return sites
@@ -1004,7 +1004,7 @@ export default function FeedClient({ country, site, precise, institution, era, m
       <button type="button" className="fd-link fd-searchbtn" aria-expanded={searchOpen} onClick={openSearch}>Search</button>
       {panelOn && (
         <div className={`fd-panel${palette ? " fd-palette" : ""}${desktop ? " fd-panel-static" : ""}`}>
-          <a href="/" className="fd-panel-logo" aria-label="exsitu"><LogoLower /></a>
+          <Link href="/" className="fd-panel-logo" aria-label="exsitu"><LogoLower /></Link>
           <div className="fd-searchrow">
             <input ref={searchInput} value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={(e) => { if (e.key === "Escape") { if (q) setQ(""); else { setSearchOpen(false); setPanelHidden(true) } } }} placeholder="Search" aria-label="Search places, sites, collections" autoComplete="off" enterKeyHint="search" />
             <button type="button" onClick={() => { setSearchOpen(false); setPanelHidden(true) }}>Close</button>
@@ -1031,7 +1031,7 @@ export default function FeedClient({ country, site, precise, institution, era, m
           )}
           {palette ? (
             <>
-              <Acc id="places" title="Places" meta={placeSearching ? "…" : String(hit(places).length + placeHits.length)} open={!shut.has("places") && hit(places).length + placeHits.length > 0} onToggle={toggleShut}><Section rows={[...hit(places), ...placeHits.filter((r) => !hit(places).some((p) => p.name === r.name))]} active={country} onPick={pickPlaceRow} children={{ ...siteLevel, rows: hit(sites), children: { ...siteLevel.children, rows: hit(siteLevel.children.rows) } }} /></Acc>
+              <Acc id="places" title="Places" meta={placeSearching ? "…" : String(hit(places).length + placeHits.length)} open={!shut.has("places") && hit(places).length + placeHits.length > 0} onToggle={toggleShut}><Section rows={[...hit(places), ...placeHits.filter((r) => !hit(places).some((p) => p.name === r.name))]} active={country} onPick={pickPlaceRow} childLevel={{ ...siteLevel, rows: hit(sites), childLevel: { ...preciseLevel, rows: hit(preciseLevel.rows) } }} /></Acc>
               <Acc id="collections" title="Collections" meta={worldStatus === "loading" ? "…" : String(searchCollections.length)} open={!shut.has("collections") && searchCollections.length > 0} onToggle={toggleShut}><Section rows={searchCollections} active={institution} onPick={pickSearchCollection} /></Acc>
               <Acc id="time" title="Time" meta={String(hit(times).length)} open={!shut.has("time") && hit(times).length > 0} onToggle={toggleShut}><Section rows={hit(times)} active={eraBucket?.label} onPick={pickTime} /></Acc>
               {showMigration && <Acc id="migration" title="Acquisition year" meta={String(hit(migrations).length)} open={!shut.has("migration") && hit(migrations).length > 0} onToggle={toggleShut}>{migrationBody(hit(migrations))}</Acc>}
@@ -1062,7 +1062,7 @@ export default function FeedClient({ country, site, precise, institution, era, m
               <Acc id="places" title="Places" open={drill.has("places")} onToggle={toggleDrill}>
                 {worldStatus === "loading" && <div className="fd-panel-loading"><SpinnerMark size="1" /></div>}
                 <ul className="fd-everywhere"><li><button type="button" className={!country && !institution && !eraBucket && !migrationBucket ? "on" : undefined} aria-label="Everywhere: clear place, collection and date filters" onClick={() => { closeOnPhone(); go({ place: null, site: null, institution: null, era: null, migration: null }) }}>Everywhere</button></li></ul>
-                <Section rows={places} active={country} onPick={pickPlace} children={siteLevel} />
+                <Section rows={places} active={country} onPick={pickPlace} childLevel={siteLevel} />
               </Acc>
               <Acc id="collections" title="Collections" open={drill.has("collections")} onToggle={toggleDrill}>
                 {(country ? localStatus : worldStatus) === "loading" && <div className="fd-panel-loading"><SpinnerMark size="1" /></div>}

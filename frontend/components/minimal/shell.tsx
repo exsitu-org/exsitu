@@ -27,7 +27,7 @@ export function MinimalShell({ left, right, children, split, full, count, dock, 
       <div className="fd-top">
         <header>
           {/* The logo shows everything: a mix of all countries. */}
-          <a href="/" className="fd-logo" aria-label="exsitu"><LogoLower /></a>
+          <Link href="/" className="fd-logo" aria-label="exsitu"><LogoLower /></Link>
           {dock && <div className="fd-dock">{dock}</div>}
           {/* Text pages: the page name sits under the logo, where the feed has its breadcrumb. */}
           {title && <div className="fd-dock"><div className="fd-scope"><span aria-current="page">{title}</span></div></div>}

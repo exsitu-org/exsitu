@@ -1,5 +1,6 @@
 "use client"
 
+import Link from "next/link"
 import { MinimalShell } from "@/components/minimal/shell"
 
 export default function Error({
@@ -15,7 +16,7 @@ export default function Error({
         <p>
           <button type="button" className="fd-lk" onClick={() => reset()}>Refresh</button>
           {" "}
-          <a href="/" className="fd-lk">Home</a>
+          <Link href="/" className="fd-lk">Home</Link>
         </p>
       </main>
     </MinimalShell>

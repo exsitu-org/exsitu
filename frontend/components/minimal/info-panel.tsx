@@ -83,7 +83,7 @@ export function InfoPanel({ object, photo, mapOpen, onClose, onPrev, onNext }: {
         if (Math.abs(dx) > 60 && Math.abs(dx) > 1.5 * Math.abs(dy)) (dx < 0 ? onNext : onPrev)?.()
       }}>
       <div className="fd-info-sheet fd-rec">
-        <a href="/" className="fd-info-logo" aria-label="exsitu"><LogoLower /></a>
+        <Link href="/" className="fd-info-logo" aria-label="exsitu"><LogoLower /></Link>
         {/* Words like the site's menu, always in the same place: top left, on a phone along the foot. */}
         <nav className="fd-info-bar" aria-label="Record">
           <button type="button" className="fd-info-close" onClick={onClose}>Close</button>

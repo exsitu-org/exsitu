@@ -7,10 +7,14 @@ export const PINK = STRIP[4]
 export const BLUE_RGB = hex(BLUE)
 export const PINK_RGB = hex(PINK)
 export const stripFor = (name: string) => { let h = 0; for (let i = 0; i < name.length; i++) h = (h * 31 + name.charCodeAt(i)) | 0; return STRIP[Math.abs(h) % STRIP.length] }
-// Readable text on a strip colour: black on the light ones, white on the dark ones.
-export const inkFor = (hex: string) => {
-  const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16))
-  return 0.299 * r + 0.587 * g + 0.114 * b > 150 ? "#000" : "#fff"
+// Pick the ink with the larger contrast ratio against the strip.
+export const inkFor = (colour: string) => {
+  const [r, g, b] = hex(colour).map((value) => {
+    const channel = value / 255
+    return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4
+  })
+  const luminance = 0.2126 * r + 0.7152 * g + 0.0722 * b
+  return luminance + 0.05 >= Math.sqrt(0.05 * 1.05) ? "#000" : "#fff"
 }
 // Pictureless squares vary in proportion like the pictures do, by a stable hash of the id.
 const RATIOS = [0.75, 1, 1.33, 1.5, 1]
