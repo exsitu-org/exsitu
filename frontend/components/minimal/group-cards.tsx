@@ -106,10 +106,52 @@ function Card({ group, dates, institution, country, site, onPick, mapOpen, onInf
   )
 }
 
+// Objects of a site that have no precise place are not in the precise groups: they follow as single cards at the end.
+const LEFTOVER_PAGE = 60
+const LEFTOVER_PAGES = 5
+function Leftovers({ dates, institution, country, site, onInfo }: { dates: EraDateFilters; institution?: string; country: string; site: string; onInfo: (o: MuseumObject, photo: string | null) => void }) {
+  const [rows, setRows] = useState<{ object: MuseumObject; photo: string | null }[]>([])
+  useEffect(() => {
+    let active = true
+    setRows([])
+    ;(async () => {
+      for (let page = 1; page <= LEFTOVER_PAGES; page++) {
+        const { objects } = await fetchObjectsByCountry(country, page, LEFTOVER_PAGE, site, institution, false, dates)
+        const own = objects.filter((o) => !o.attributes.precise_place?.trim())
+        const next = await Promise.all(own.map(async (object) => {
+          const url = displayImageUrl(object.attributes.img_url)
+          return { object, photo: (await isLouvreSoughtCard(url)) ? null : url }
+        }))
+        if (!active) return
+        setRows((r) => [...r, ...next])
+        if (objects.length < LEFTOVER_PAGE) return
+      }
+    })().catch(() => {})
+    return () => { active = false }
+  }, [country, site, institution, dates])
+  return (
+    <>
+      {rows.map(({ object, photo }) => {
+        const number = object.attributes.inventory_number || String(object.id)
+        const colour = stripFor(number)
+        return (
+          <div key={object.id} className="fd-card">
+            <button type="button" className={`fd-single${photo ? "" : " fd-blank"}`} style={photo ? undefined : { background: colour, color: inkFor(colour) }} onClick={() => onInfo(object, photo)} aria-label={number}>
+              {photo ? /* eslint-disable-next-line @next/next/no-img-element */ <img src={resolveImageSrc(photo, 300)} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" /> : <span className="fd-inv">{number}</span>}
+            </button>
+            <span className="fd-card-name">{number}</span>
+          </div>
+        )
+      })}
+    </>
+  )
+}
+
 export function GroupCards({ groups, dates, institution, country, site, onPick, mapOpen, onInfo }: { groups: Group[]; dates: EraDateFilters; institution?: string; country: string | null; site?: string; onPick: (name: string) => void; mapOpen?: boolean; onInfo: (o: MuseumObject, photo: string | null) => void }) {
   return (
     <div className="fd-groups">
       {groups.map((g) => <Card key={JSON.stringify([country, site, institution, dates, g.name])} group={g} dates={dates} institution={institution} country={country} site={site} onPick={onPick} mapOpen={mapOpen} onInfo={onInfo} />)}
+      {country && site && <Leftovers dates={dates} institution={institution} country={country} site={site} onInfo={onInfo} />}
     </div>
   )
 }
