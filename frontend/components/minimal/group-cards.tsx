@@ -1,6 +1,6 @@
 "use client"
 
-import { stripFor } from "./palette"
+import { inkFor, stripFor } from "./palette"
 import { useEffect, useRef, useState } from "react"
 import type { MuseumObject } from "@/types"
 import { PLACE_CARD_IMAGES } from "@/components/map/place-card"
@@ -82,10 +82,13 @@ function Card({ group, dates, institution, country, site, onPick, mapOpen, onInf
   // One object: its own image in its own proportions, as in the other displays, not a mosaic.
   // With the map closed it opens the record; with the map open it goes to the place, as before.
   if (group.count === 1) {
-    const inner = a ? /* eslint-disable-next-line @next/next/no-img-element */ <img src={resolveImageSrc(a, 300)} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" /> : null
+    // No picture: the same card as in the feed, a strip colour by the inventory number with the number on it.
+    const number = first?.attributes.inventory_number || group.name
+    const colour = stripFor(number)
+    const inner = a ? /* eslint-disable-next-line @next/next/no-img-element */ <img src={resolveImageSrc(a, 300)} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" /> : empty ? <span className="fd-inv">{number}</span> : null
     return (
       <div ref={ref} className="fd-card">
-        <button type="button" className="fd-single" style={empty ? { background: stripFor(group.name) } : undefined} onClick={() => (first && !mapOpen && !site ? onInfo(first, a ?? null) : onPick(group.name))} aria-label={group.name}>{inner}</button>
+        <button type="button" className={`fd-single${empty ? " fd-blank" : ""}`} style={empty ? { background: colour, color: inkFor(colour) } : undefined} onClick={() => (first && !mapOpen && !site ? onInfo(first, a ?? null) : onPick(group.name))} aria-label={group.name}>{inner}</button>
         <span className="fd-card-name">{group.label ?? group.name}</span>
       </div>
     )

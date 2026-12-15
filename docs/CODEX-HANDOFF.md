@@ -21,22 +21,9 @@ Check and fix:
    museum-digital images are shown again); confirm on a fresh build that Abusir cards fill in.
 4. Add a test for each level so they cannot drift apart again.
 
-## Task 2 — Crop the SMB caption bar on unmatched museum-digital images
-
-Currently (`frontend/lib/image-src.ts`, `displayImage`) unmatched `smb.museum-digital.de` images
-are shown as stored, with SMB's caption bar (logo, "Ident. Nr.", © line, CC icon) at the bottom.
-Wanted: cut the bar off, without breaking anything else.
-
-Measured on three Abusir papyrus images (500x556): the bar is the bottom ~60 px (~11%); content
-ends at least ~15 px above it. Not measured on other SMB museums: sample 10-15 unmatched images
-from different SMB collections first and confirm the ratio before cropping.
-
-Constraints:
-- Apply the crop in one place and use it in every display: feed (`feed-client.tsx`, including `measure`),
-  group cards, place card, info panel, record page, entity page, `app/og/route.tsx`, MCP proxy.
-- Matched SMB images (`search.smb.museum`) and every other museum stay untouched.
-- A cropped image changes aspect ratio: layout measurement and og output must use the cropped size.
-- Tests in `frontend/lib/image-src.test.ts`.
+## Decision on SMB caption bars (done, not a task)
+Unmatched `smb.museum-digital.de` images stay hidden (no crop): the card shows a strip colour by inventory number with the number on it, as in the feed. Done in `image-src.ts` and `group-cards.tsx` (single-object cards).
+Remaining for Codex: check that the blank card looks right in every grid type and at country, site and precise levels (colour, ink, number size), and that the mosaic cards with few images look fine.
 
 ## Note
 Commit 0d5b2c8 also deleted `docs/DATA-AUDIT.md` and `docs/DOMAIN-MIGRATION.md`. Restore them unless that was intended:

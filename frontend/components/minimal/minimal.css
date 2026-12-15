@@ -211,6 +211,8 @@
 .fd .fd-hit-sub { display: block; font-size: 11px; line-height: 150%; color: var(--fd-g2); }
 .fd .fd-head .spinner { display: inline-block; vertical-align: middle; margin-left: 4px; }
 .fd .fd-single { display: flex; align-items: center; justify-content: center; width: 100%; aspect-ratio: 1; }
+.fd .fd-single.fd-blank { padding: 8px; box-sizing: border-box; text-align: center; overflow-wrap: anywhere; font-size: 12px; line-height: 150%; }
+.fd .fd-single.fd-blank .fd-inv { color: inherit; }
 .fd .fd-single img { display: block; max-width: 100%; max-height: 100%; object-fit: contain; }
 /* Flow: justified rows of smaller photos, more rows per screen. */
 .fd .fd-grid[data-view="rows"] { --fd-h: 150px; }
