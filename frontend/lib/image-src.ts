@@ -63,7 +63,7 @@ export function displayImage(src: string | null | undefined, rights?: string | n
   }
   if (url.hostname !== "smb.museum-digital.de") return { url: image, rights }
   const [asset, replacementRights] = SMB_DISPLAY_ASSETS[url.pathname] ?? []
-  if (typeof asset !== "number") return null
+  if (typeof asset !== "number") return { url: image, rights }
   return {
     url: smbSearchUrl(asset, "extra_large"),
     rights: typeof replacementRights === "string" || replacementRights === null ? replacementRights : rights,
