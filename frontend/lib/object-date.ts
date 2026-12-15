@@ -20,6 +20,7 @@ const RULES: [RegExp, string | ((...m: string[]) => string)][] = [
   // "1. Hälfte 6. Jh." → "first half of the 6. Jh." (century handled below)
   [/\b([1-4])\.\s?(Hälfte|Viertel|Drittel)\b/g, (_, n, part) =>
     `${PART_WORDS[n]} ${part === "Hälfte" ? "half" : part === "Viertel" ? "quarter" : "third"} of the`],
+  [/\b(\d{2,3}0)er(?:\s+Jahre)?\b/g, (_, y) => `${y}s`],
   [/\b(\d{1,2})\.\s?(?:Jh\.?|Jhs\.?|Jahrhunderts?)/g, (_, n) => `${ordinal(Number(n))} century`],
   [/\b(?:Anfang|frühes|frühe|früh)\s+/g, "early "],
   [/\bMitte\s+/g, "mid-"],

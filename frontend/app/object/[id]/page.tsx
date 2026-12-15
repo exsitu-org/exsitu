@@ -1,3 +1,4 @@
+import { eraOf } from "@/lib/era-buckets"
 import type { ReactNode } from "react"
 import type { Metadata } from "next"
 import Link from "next/link"
@@ -132,9 +133,10 @@ export default async function ObjectPage({ params }: Props) {
       </span>,
     ])
   }
-  if (inventory) rows.push(["Inventory number", inventory])
+  if (inventory) rows.push(["Inventory number", <Link key="i" href={`/object/${o.id}`} className="fd-lk">{inventory}</Link>])
   if (sought) rows.push(["Louvre catalogue status", "Œuvre recherchée"])
-  if (date) rows.push(["Date", date])
+  const era = date ? eraOf(o, date) : null
+  if (date) rows.push(["Date", era ? <Link key="d" href={`/?${new URLSearchParams({ era: era.id })}`} className="fd-lk">{date}</Link> : date])
   if (a.acquisition_year) rows.push(["Acquisition year", String(a.acquisition_year)])
   if (sourceUrl) {
     rows.push([

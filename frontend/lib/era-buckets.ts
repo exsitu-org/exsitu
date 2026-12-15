@@ -238,3 +238,23 @@ export function collapseContiguousBuckets(
   }
   return rows
 }
+
+/** The era bucket a record's date falls in, for a link to it; null without a year. */
+export function eraOf(o: { attributes: unknown }, shown: string) {
+  let year = parseInt(String((o.attributes as { time?: { time_start?: string | null }[] | null }).time?.[0]?.time_start ?? ""), 10)
+  if (Number.isNaN(year)) year = yearFromText(shown)
+  if (Number.isNaN(year)) year = Number((o.attributes as { object_date_earliest?: number | null }).object_date_earliest ?? NaN)
+  if (Number.isNaN(year)) return null
+  return ERA_BUCKETS.find((b) => !b.undated && (b.start === null || year >= b.start) && (b.end === null || year <= b.end)) ?? null
+}
+
+function yearFromText(text: string) {
+  const bce = /\bBCE?\b/.test(text)
+  const century = text.match(/(\d{1,2})(?:st|nd|rd|th)[^\d]{0,12}century/)
+  if (century) return bce ? -Number(century[1]) * 100 : (Number(century[1]) - 1) * 100 + 1
+  const millennium = text.match(/(\d{1,2})(?:st|nd|rd|th)[^\d]{0,12}millennium/)
+  if (millennium) return bce ? -Number(millennium[1]) * 1000 + 1 : (Number(millennium[1]) - 1) * 1000 + 1
+  // "1970er", "1970s", "1880-1890": a year needs no word boundary after it.
+  const year = text.match(bce ? /(?<!\d)\d{1,4}(?!\d)/ : /(?<!\d)[12]\d{3}(?!\d)/)
+  return year ? (bce ? -Number(year[0]) : Number(year[0])) : NaN
+}
