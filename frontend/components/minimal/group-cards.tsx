@@ -16,12 +16,15 @@ function SingleCard({ label, object, photo, onClick }: { label: string; object: 
   const colour = stripFor(number)
 
   return (
-    <button type="button" className={`fd-single${blank ? " fd-blank" : ""}`} style={blank ? { background: colour, color: inkFor(colour) } : undefined} onClick={() => onClick(image)} aria-label={label}>
-      {image ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={resolveImageSrc(image, 300)} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={() => setFailed(true)} />
-      ) : blank ? <span className="fd-inv">{number}</span> : null}
-    </button>
+    <>
+      <button type="button" className={`fd-single${blank ? " fd-blank" : ""}`} style={blank ? { background: colour, color: inkFor(colour) } : undefined} onClick={() => onClick(image)} aria-label={label}>
+        {image ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={resolveImageSrc(image, 300)} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={() => setFailed(true)} />
+        ) : blank ? <span className="fd-inv">{number}</span> : null}
+      </button>
+      {(!blank || label !== number) && <span className="fd-card-name">{label}</span>}
+    </>
   )
 }
 
@@ -74,9 +77,11 @@ function Card({ group, dates, institution, country, site, onPick, mapOpen, onInf
           else onPick(name)
         }} />
       ) : (
-        <Mosaic label={name} images={result?.urls ?? []} empty={result !== null} onClick={() => onPick(name)} />
+        <>
+          <Mosaic label={name} images={result?.urls ?? []} empty={result !== null} onClick={() => onPick(name)} />
+          <span className="fd-card-name">{label}</span>
+        </>
       )}
-      <span className="fd-card-name">{label}</span>
     </div>
   )
 }
@@ -107,7 +112,6 @@ function Leftovers({ dates, institution, country, site, onInfo }: { dates: EraDa
     return (
       <div key={object.id} className="fd-card">
         <SingleCard label={number} object={object} photo={photo} onClick={(image) => onInfo(object, image)} />
-        <span className="fd-card-name">{number}</span>
       </div>
     )
   })
