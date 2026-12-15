@@ -8,7 +8,7 @@ import { flushSync } from "react-dom"
 import { ArrowUpRight } from "lucide-react"
 import { useRouter } from "next/navigation"
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
-import { fetchDateBucketCounts, fetchMuseumObjects, fetchObjectsByCountry, type DateBucket } from "@/lib/api"
+import { fetchDateBucketCounts, fetchMuseumObjects, fetchObjectsByCountry, fetchPrecisePlaces, type DateBucket, type PrecisePlace } from "@/lib/api"
 import { ERA_BUCKETS, eraToDateFilters, type EraBucket, dateParams } from "@/lib/era-buckets"
 import { SITE_URL } from "@/lib/site"
 import { displayObjectDate } from "@/lib/object-date"
@@ -254,36 +254,66 @@ async function fetchSubArcs(country: string, dates: Dates): Promise<SubArc[]> {
   return data as SubArc[]
 }
 
-function Section({ title, rows, active, onPick, nested, nestedActive, onNested }: { title: string; rows: Row[]; active?: string | null; onPick: (name: string) => void; nested?: Row[]; nestedActive?: string | null; onNested?: (name: string) => void }) {
+type RowLevel = { rows: Row[]; active?: string | null; onPick: (name: string) => void; children?: RowLevel; expandedContent?: React.ReactNode }
+
+function SectionRows({ rows, active, onPick, children, expandedContent, nested }: RowLevel & { nested?: boolean }) {
   // The chosen row moves to the top of the scrolling list, so its sites are in view underneath it.
   const activeRow = useRef<HTMLLIElement>(null)
-  useEffect(() => { if (active && nested?.length) activeRow.current?.scrollIntoView({ block: "start" }) }, [active, nested?.length])
+  const childCount = children?.rows.length
+  useEffect(() => {
+    if (!nested && active && childCount) activeRow.current?.scrollIntoView({ block: "start" })
+  }, [active, childCount, nested])
   if (rows.length === 0) return null
   return (
-    <div className="fd-sec">
-      {title && <div className="fd-head">{title}</div>}
-      <ul>
-        {rows.map((r) => (
-          <li key={r.name} ref={active === r.name ? activeRow : undefined}>
-            <button type="button" className={active === r.name ? "on" : undefined} onClick={() => onPick(r.name)}>
-              {r.label ?? r.name} <span>{r.count.toLocaleString("en-US")}</span>
-            </button>
-            {/* The chosen place opens its sites underneath, indented. */}
-            {active === r.name && nested && nested.length > 0 && onNested && (
-              <ul className="fd-nested">
-                {nested.map((n) => (
-                  <li key={n.name}>
-                    <button type="button" className={nestedActive === n.name ? "on" : undefined} onClick={() => onNested(n.name)}>
-                      {n.label ?? n.name} <span>{n.count.toLocaleString("en-US")}</span>
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </li>
-        ))}
-      </ul>
-    </div>
+    <ul className={nested ? "fd-nested" : undefined}>
+      {rows.map((r) => (
+        <li key={r.name} ref={active === r.name ? activeRow : undefined}>
+          <button type="button" className={active === r.name ? "on" : undefined} aria-expanded={expandedContent !== undefined ? active === r.name : undefined} onClick={() => onPick(r.name)}>
+            {r.label ?? r.name} <span>{r.count.toLocaleString("en-US")}</span>
+          </button>
+          {active === r.name && children && <SectionRows {...children} nested />}
+          {active === r.name && expandedContent}
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+function Section(props: RowLevel) {
+  if (props.rows.length === 0) return null
+  return <div className="fd-sec"><SectionRows {...props} /></div>
+}
+
+function PreciseArtifactRows({ country, site, precise, institution, dates }: { country: string; site: string; precise: string; institution?: string; dates: Dates }) {
+  const [objects, setObjects] = useState<MuseumObject[]>([])
+  const [page, setPage] = useState(1)
+  const [pageCount, setPageCount] = useState(1)
+  const [status, setStatus] = useState<"loading" | "ready" | "error">("loading")
+  const [attempt, setAttempt] = useState(0)
+
+  useEffect(() => {
+    let active = true
+    fetchObjectsByCountry(country, page, 20, site, institution, false, dates, precise)
+      .then(({ objects: batch, pagination }) => {
+        if (!active) return
+        setObjects((previous) => page === 1 ? batch : [...previous, ...batch])
+        setPageCount(pagination.pageCount)
+        setStatus("ready")
+      })
+      .catch(() => { if (active) setStatus("error") })
+    return () => { active = false }
+  }, [country, site, precise, institution, dates, page, attempt])
+
+  return (
+    <ul className="fd-nested fd-artifact-rows" aria-label={`Artifacts from ${precise}`}>
+      {objects.map(({ id, attributes }) => (
+        <li key={id}><Link href={`/object/${id}`}>{attributes.inventory_number?.trim() || attributes.title?.trim() || `Artifact ${id}`}</Link></li>
+      ))}
+      {status === "loading" && <li role="status">Loading artifacts…</li>}
+      {status === "error" && <li><button type="button" onClick={() => { setStatus("loading"); setAttempt((n) => n + 1) }}>Could not load artifacts. Retry</button></li>}
+      {status === "ready" && objects.length === 0 && <li>No artifacts found</li>}
+      {status === "ready" && page < pageCount && <li><button type="button" onClick={() => { setStatus("loading"); setPage((n) => n + 1) }}>Show more artifacts</button></li>}
+    </ul>
   )
 }
 
@@ -302,7 +332,7 @@ function Acc({ id, title, meta, open, onToggle, children }: { id: string; title:
 type View = "column" | "rows" | "grid" | "group" | "list"
 const VIEWS: { id: View; label: string }[] = [{ id: "column", label: "Feed" }, { id: "grid", label: "Grid" }, { id: "group", label: "Group" }, { id: "list", label: "List" }]
 
-export default function FeedClient({ country, site, institution, era, migration, view, search }: { country: string | null; site?: string; institution?: string; era?: string; migration?: string; view: View; search?: boolean }) {
+export default function FeedClient({ country, site, precise, institution, era, migration, view, search }: { country: string | null; site?: string; precise?: string; institution?: string; era?: string; migration?: string; view: View; search?: boolean }) {
   const router = useRouter()
   const [items, setItems] = useState<Item[]>([])
   const [total, setTotal] = useState<number | null>(null)
@@ -322,8 +352,8 @@ export default function FeedClient({ country, site, institution, era, migration,
 
   // Umami drops the query string, so every feed page would count as "/": say what is shown.
   useEffect(() => {
-    track("feed_view", { place: country ?? "all", site, institution, era, migration, view })
-  }, [country, site, institution, era, migration, view])
+    track("feed_view", { place: country ?? "all", site, precise, institution, era, migration, view })
+  }, [country, site, precise, institution, era, migration, view])
 
   const eraBucket = useMemo(() => ERA_BUCKETS.find((b) => b.id === era) ?? null, [era])
   // Acquisition year (URL param "migration"): the year an object was acquired ("year-1925"), or undated.
@@ -365,7 +395,7 @@ export default function FeedClient({ country, site, institution, era, migration,
         // One country (or site): the newest import would fill the top. When several museums hold
         // objects from here, each batch takes ten from each museum in turn, so they mix in proportion
         // to nothing but taking turns, and small collections show up early.
-        if (country && !institution) {
+        if (country && !institution && !precise) {
           if (!insts.current || insts.current.key !== `${country}|${site ?? ""}|${JSON.stringify(dates)}`) {
             const arcs = await fetchSubArcs(country, dates).catch(() => [])
             const m = new Map<string, number>()
@@ -376,7 +406,7 @@ export default function FeedClient({ country, site, institution, era, migration,
             insts.current = { key: `${country}|${site ?? ""}|${JSON.stringify(dates)}`, list: [...m.entries()].map(([name, count]) => ({ name, count })).sort((x, y) => y.count - x.count) }
           }
         }
-        const il = country && !institution ? insts.current?.list ?? [] : []
+        const il = country && !institution && !precise ? insts.current?.list ?? [] : []
         if (il.length > 1) {
           const total = il.reduce((n, c) => n + c.count, 0)
           const rounds = Math.ceil(Math.max(...il.map((c) => c.count)) / MIX_PER_COUNTRY)
@@ -398,7 +428,7 @@ export default function FeedClient({ country, site, institution, era, migration,
           }
           r = { objects, pagination: { total, pageCount } } as never
         } else {
-          r = await fetchObjectsByCountry(country, page.current, PAGE_SIZE, site, institution, false, dates)
+          r = await fetchObjectsByCountry(country, page.current, PAGE_SIZE, site, institution, false, dates, precise)
         }
       }
       // Like the map's grid: a batch opens once its first screen of images is measured; a
@@ -447,7 +477,7 @@ export default function FeedClient({ country, site, institution, era, migration,
       busy.current = false
       if (gen === generation.current) setLoading(false)
     }
-  }, [country, site, institution, dates, viewport])
+  }, [country, site, precise, institution, dates, viewport])
 
 
   // ── Search accordion ──
@@ -492,6 +522,18 @@ export default function FeedClient({ country, site, institution, era, migration,
   const [worldStatus, setWorldStatus] = useState<"loading" | "ready" | "error">("loading")
   const [localStatus, setLocalStatus] = useState<"loading" | "ready" | "error">("loading")
   const [indexAttempt, setIndexAttempt] = useState(0)
+  const preciseKey = country && site ? JSON.stringify([country, site, institution, dates]) : null
+  const [preciseIndex, setPreciseIndex] = useState<{ key: string; rows: PrecisePlace[] } | null>(null)
+  const precisePlaces = preciseIndex?.key === preciseKey ? preciseIndex.rows : undefined
+
+  useEffect(() => {
+    if (!preciseKey || !site) return
+    let active = true
+    fetchPrecisePlaces(site, country, institution, dates).then((rows) => {
+      if (active) setPreciseIndex({ key: preciseKey, rows })
+    })
+    return () => { active = false }
+  }, [preciseKey, site, country, institution, dates, indexAttempt])
 
   // Country level of the index: the same arcs the map draws, summed per origin country.
   useEffect(() => {
@@ -523,9 +565,9 @@ export default function FeedClient({ country, site, institution, era, migration,
   }, [country, dates, indexAttempt])
   useEffect(() => {
     let off = false
-    fetchDateBucketCounts({ countries: country ? [country] : undefined, cities: site ? [site] : undefined, institutions: institution ? [institution] : undefined, dates }).then((d) => { if (!off) { setBuckets(d.objectDateBuckets ?? []); setAcqBuckets(d.acquisitionBuckets ?? []); setAcqExact(d.acquisitionExactCount ?? 0) } }).catch(() => {})
+    fetchDateBucketCounts({ countries: country ? [country] : undefined, cities: site ? [site] : undefined, precise, institutions: institution ? [institution] : undefined, dates }).then((d) => { if (!off) { setBuckets(d.objectDateBuckets ?? []); setAcqBuckets(d.acquisitionBuckets ?? []); setAcqExact(d.acquisitionExactCount ?? 0) } }).catch(() => {})
     return () => { off = true }
-  }, [country, site, institution, dates])
+  }, [country, site, precise, institution, dates])
 
   // Places and sites are those of the picked museum, so no choice leads to an empty page.
   const places: Row[] = useMemo(() => {
@@ -605,7 +647,6 @@ export default function FeedClient({ country, site, institution, era, migration,
   const pickPlaceRow = (name: string) => {
     const [c, st] = name.split("\u0001")
     if (!st) { pickPlace(name); return }
-    closeOnPhone()
     track("search_pick", { kind: "site" })
     if (!institution && dateParams(dates).size === 0) { go({ place: c, site: st }); return }
     // A typed site can lie outside the picked museum: then the museum filter goes, not the site.
@@ -641,10 +682,11 @@ export default function FeedClient({ country, site, institution, era, migration,
   }, [desktop])
   const hit = (rows: Row[]) => (needle ? rows.filter((r) => r.name.toLowerCase().includes(needle)) : rows)
 
-  const go = (next: { place?: string | null; site?: string | null; institution?: string | null; era?: string | null; migration?: string | null; view?: string | null }) => {
+  const go = (next: { place?: string | null; site?: string | null; precise?: string | null; institution?: string | null; era?: string | null; migration?: string | null; view?: string | null }) => {
     const p = new URLSearchParams()
-    const v = { place: country, site: site ?? null, institution: institution ?? null, era: era ?? null, migration: migration ?? null, view: view === "column" ? null : view, ...next }
-    if (v.place !== country || v.site !== (site ?? null) || v.institution !== (institution ?? null)) {
+    const v = { place: country, site: site ?? null, precise: precise ?? null, institution: institution ?? null, era: era ?? null, migration: migration ?? null, view: view === "column" ? null : view, ...next }
+    if (!v.site || (next.precise === undefined && (v.place !== country || v.site !== (site ?? null)))) v.precise = null
+    if (v.place !== country || v.site !== (site ?? null) || v.precise !== (precise ?? null) || v.institution !== (institution ?? null)) {
       clearPicked()
       setViewport(null)
     }
@@ -659,7 +701,18 @@ export default function FeedClient({ country, site, institution, era, migration,
   // Picking a country in the drill-down keeps it open: its sites open underneath.
   const closeOnPhone = () => { if (!desktop) setSearchOpen(false) }
   const pickPlace = (name: string) => { if (palette) { closeOnPhone(); track("search_pick", { kind: "place" }) } go({ place: name, site: null }) }
-  const pickSite = (name: string) => { closeOnPhone(); if (palette) track("search_pick", { kind: "site" }); go({ site: name === site ? null : name }) }
+  const selectSite = (name: string) => { if (palette) track("search_pick", { kind: "site" }); go({ site: site && siteKey(name) === siteKey(site) ? null : name }) }
+  const selectPrecise = (name: string) => go({ precise: name === precise ? null : name })
+  const pickSite = (name: string) => { closeOnPhone(); selectSite(name) }
+  const pickPrecise = (name: string) => { closeOnPhone(); selectPrecise(name) }
+  const activeSite = sites.find((r) => site && siteKey(r.name) === siteKey(site))?.name ?? site
+  const preciseLevel = {
+    rows: precisePlaces ?? [], active: precise, onPick: selectPrecise,
+    expandedContent: country && site && precise ? (
+      <PreciseArtifactRows key={JSON.stringify([preciseKey, precise])} country={country} site={site} precise={precise} institution={institution} dates={dates} />
+    ) : null,
+  }
+  const siteLevel = { rows: sites, active: activeSite, onPick: selectSite, children: preciseLevel }
   const pickColl = (name: string) => { closeOnPhone(); if (palette) track("search_pick", { kind: "collection" }); go({ institution: name === institution ? null : name }) }
   const searchCollections = hit(worldColl)
   const pickSearchCollection = (name: string) => {
@@ -691,12 +744,16 @@ export default function FeedClient({ country, site, institution, era, migration,
         <input value={yearInput} onChange={(e) => setYearInput(e.target.value)} inputMode="numeric" pattern="-?[0-9]*" placeholder="Year acquired, e.g. 1925" aria-label="Exact acquisition year" />
         <button type="submit">Go</button>
       </form>
-      <Section title="" rows={rows} active={migrationBucket ? (migrationBucket.undated ? "Undated" : migrationBucket.label) : null} onPick={pickMigration} />
+      <Section rows={rows} active={migrationBucket ? (migrationBucket.undated ? "Undated" : migrationBucket.label) : null} onPick={pickMigration} />
     </>
   )
 
-  // Group opens places, then sites, then the site’s artifacts.
-  const groupList = !country ? places : site ? [] : sites
+  // Group drills into precise places when a site has them.
+  const groupList = useMemo(() => {
+    if (!country) return places
+    if (!site) return sites
+    return precise ? [] : precisePlaces ?? []
+  }, [country, site, precise, places, sites, precisePlaces])
   // The colour bar on the left shows the listed counts as shares: the top eight, the rest as one.
   const barShares = useMemo(() => {
     const c = groupList.map((g) => g.count).filter((n) => n > 0).sort((a, b) => b - a)
@@ -706,7 +763,7 @@ export default function FeedClient({ country, site, institution, era, migration,
     return rest > 0 ? [...top, rest] : top
   }, [groupList])
   const grouped = view === "group" && groupList.length > 0
-  const groupsLoading = view === "group" && !site && (country ? localStatus : worldStatus) === "loading"
+  const groupsLoading = view === "group" && (site ? !!preciseKey && !precise && !precisePlaces : (country ? localStatus : worldStatus) === "loading")
   const feedOff = grouped || groupsLoading
   useEffect(() => {
     generation.current += 1
@@ -731,6 +788,7 @@ export default function FeedClient({ country, site, institution, era, migration,
   const badges: { key: string; label: string; remove: () => void }[] = [
     ...(country ? [{ key: "c", label: country, remove: () => go({ place: null, site: null }) }] : []),
     ...(site ? [{ key: "s", label: siteKey(site) === siteKey(country ?? "") ? UNLOCATED : site, remove: () => go({ site: null }) }] : []),
+    ...(precise ? [{ key: "p", label: precise, remove: () => go({ precise: null }) }] : []),
     ...(institution ? [{ key: "i", label: institution, remove: () => go({ institution: null }) }] : []),
     ...(eraBucket ? [{ key: "e", label: eraBucket.label, remove: () => go({ era: null }) }] : []),
     ...(migrationBucket ? [{ key: "m", label: `Acquisition year ${migrationBucket.label}`, remove: () => go({ migration: null }) }] : []),
@@ -738,7 +796,8 @@ export default function FeedClient({ country, site, institution, era, migration,
   // The breadcrumb under the logo: place / site / collection / period, each one a way back.
   const crumbs: { key: string; node: React.ReactNode }[] = [
     ...(country ? [{ key: "c", node: <button type="button" onClick={() => go({ site: null })} className={site ? undefined : "on"}>{country}</button> }] : []),
-    ...(site ? [{ key: "s", node: <button type="button" className="on">{siteKey(site) === siteKey(country ?? "") ? UNLOCATED : site}</button> }] : []),
+    ...(site ? [{ key: "s", node: <button type="button" className={precise ? undefined : "on"} onClick={precise ? () => go({ precise: null }) : undefined}>{siteKey(site) === siteKey(country ?? "") ? UNLOCATED : site}</button> }] : []),
+    ...(precise ? [{ key: "p", node: <button type="button" className="on">{precise}</button> }] : []),
     ...(institution ? [{ key: "i", node: <button type="button" onClick={() => go({ institution: null })} title="Remove">{institution}</button> }] : []),
     ...(migrationBucket ? [{ key: "m", node: <button type="button" onClick={() => go({ migration: null })} title="Remove">Acquisition year {migrationBucket.label}</button> }] : []),
     ...(eraBucket ? [{ key: "e", node: <button type="button" onClick={() => go({ era: null })} title="Remove">{eraBucket.label}</button> }] : []),
@@ -778,7 +837,7 @@ export default function FeedClient({ country, site, institution, era, migration,
   const openInfo = useCallback((object: MuseumObject, photo: string | null) => setInfo({ object, photo }), [])
   const [picked, setPicked] = useState<MuseumObject | null>(null)
   const [focus, setFocus] = useState<{ lng: number; lat: number; key: number } | null>(null)
-  useEffect(() => { setInfo(null); setPicked(null); setFocus(null) }, [country, site, institution, era, migration, view])
+  useEffect(() => { setInfo(null); setPicked(null); setFocus(null) }, [country, site, precise, institution, era, migration, view])
   const pickObject = (o: MuseumObject) => {
     const position = objectPosition(o)
     if (!position) return
@@ -793,7 +852,7 @@ export default function FeedClient({ country, site, institution, era, migration,
     window.clearTimeout(openTimer.current)
     openTimer.current = window.setTimeout(() => openInfo(o, photo), 900)
   }
-  useEffect(() => () => window.clearTimeout(openTimer.current), [mapOpen, country, site, institution, era, migration, view])
+  useEffect(() => () => window.clearTimeout(openTimer.current), [mapOpen, country, site, precise, institution, era, migration, view])
   useEffect(() => { if (!mapOpen) clearPicked() }, [mapOpen])
   // The search panel lists the places or, inside a place, its sites.
   const [mapFull, setMapFull] = useState(false)
@@ -861,7 +920,7 @@ export default function FeedClient({ country, site, institution, era, migration,
   const runExport = async (format: "csv" | "json" | "geojson" | "md") => {
     if (exportState?.startsWith("Exporting")) return
     if (!country && !institution) { setExportState("Pick a place or a collection to export"); return }
-    const scopeInfo = { territory: country, site, institution, period: eraBucket?.label }
+    const scopeInfo = { territory: country, site: precise ?? site, institution, period: eraBucket?.label }
     setExportState("Exporting…")
     track("export", { format })
     try {
@@ -869,7 +928,7 @@ export default function FeedClient({ country, site, institution, era, migration,
       let pg = 1
       let pageCount = 1
       do {
-        const r = await fetchObjectsByCountry(country, pg, 200, site, institution, false, dates)
+        const r = await fetchObjectsByCountry(country, pg, 200, site, institution, false, dates, precise)
         all.push(...r.objects)
         pageCount = r.pagination.pageCount
         setExportState(`Exporting ${Math.min(all.length, EXPORT_ROW_CAP).toLocaleString("en-US")}…`)
@@ -972,9 +1031,9 @@ export default function FeedClient({ country, site, institution, era, migration,
           )}
           {palette ? (
             <>
-              <Acc id="places" title="Places" meta={placeSearching ? "…" : String(hit(places).length + placeHits.length)} open={!shut.has("places") && hit(places).length + placeHits.length > 0} onToggle={toggleShut}><Section title="" rows={[...hit(places), ...placeHits.filter((r) => !hit(places).some((p) => p.name === r.name))]} active={country} onPick={pickPlaceRow} nested={hit(sites)} nestedActive={site} onNested={pickSite} /></Acc>
-              <Acc id="collections" title="Collections" meta={worldStatus === "loading" ? "…" : String(searchCollections.length)} open={!shut.has("collections") && searchCollections.length > 0} onToggle={toggleShut}><Section title="" rows={searchCollections} active={institution} onPick={pickSearchCollection} /></Acc>
-              <Acc id="time" title="Time" meta={String(hit(times).length)} open={!shut.has("time") && hit(times).length > 0} onToggle={toggleShut}><Section title="" rows={hit(times)} active={eraBucket?.label} onPick={pickTime} /></Acc>
+              <Acc id="places" title="Places" meta={placeSearching ? "…" : String(hit(places).length + placeHits.length)} open={!shut.has("places") && hit(places).length + placeHits.length > 0} onToggle={toggleShut}><Section rows={[...hit(places), ...placeHits.filter((r) => !hit(places).some((p) => p.name === r.name))]} active={country} onPick={pickPlaceRow} children={{ ...siteLevel, rows: hit(sites), children: { ...siteLevel.children, rows: hit(siteLevel.children.rows) } }} /></Acc>
+              <Acc id="collections" title="Collections" meta={worldStatus === "loading" ? "…" : String(searchCollections.length)} open={!shut.has("collections") && searchCollections.length > 0} onToggle={toggleShut}><Section rows={searchCollections} active={institution} onPick={pickSearchCollection} /></Acc>
+              <Acc id="time" title="Time" meta={String(hit(times).length)} open={!shut.has("time") && hit(times).length > 0} onToggle={toggleShut}><Section rows={hit(times)} active={eraBucket?.label} onPick={pickTime} /></Acc>
               {showMigration && <Acc id="migration" title="Acquisition year" meta={String(hit(migrations).length)} open={!shut.has("migration") && hit(migrations).length > 0} onToggle={toggleShut}>{migrationBody(hit(migrations))}</Acc>}
               {(listAll || !!shownHits?.length) && <Acc id="objects" title="Source" meta={searching ? "…" : shownHits ? `${shownHits.length}${shownHits.length === 20 ? "+" : ""}` : ""} open={!shut.has("objects")} onToggle={toggleShut}>
                                 <ul className="fd-hits">
@@ -1003,13 +1062,13 @@ export default function FeedClient({ country, site, institution, era, migration,
               <Acc id="places" title="Places" open={drill.has("places")} onToggle={toggleDrill}>
                 {worldStatus === "loading" && <div className="fd-panel-loading"><SpinnerMark size="1" /></div>}
                 <ul className="fd-everywhere"><li><button type="button" className={!country && !institution && !eraBucket && !migrationBucket ? "on" : undefined} aria-label="Everywhere: clear place, collection and date filters" onClick={() => { closeOnPhone(); go({ place: null, site: null, institution: null, era: null, migration: null }) }}>Everywhere</button></li></ul>
-                <Section title="" rows={places} active={country} onPick={pickPlace} nested={sites} nestedActive={site} onNested={pickSite} />
+                <Section rows={places} active={country} onPick={pickPlace} children={siteLevel} />
               </Acc>
               <Acc id="collections" title="Collections" open={drill.has("collections")} onToggle={toggleDrill}>
                 {(country ? localStatus : worldStatus) === "loading" && <div className="fd-panel-loading"><SpinnerMark size="1" /></div>}
-                <Section title="" rows={collections} active={institution} onPick={pickColl} />
+                <Section rows={collections} active={institution} onPick={pickColl} />
               </Acc>
-              <Acc id="time" title="Time" open={drill.has("time")} onToggle={toggleDrill}><Section title="" rows={times} active={eraBucket?.label} onPick={pickTime} /></Acc>
+              <Acc id="time" title="Time" open={drill.has("time")} onToggle={toggleDrill}><Section rows={times} active={eraBucket?.label} onPick={pickTime} /></Acc>
               {showMigration && <Acc id="migration" title="Acquisition year" open={drill.has("migration")} onToggle={toggleDrill}>{migrationBody(migrations)}</Acc>}
             </>
           )}
@@ -1028,7 +1087,7 @@ export default function FeedClient({ country, site, institution, era, migration,
       {groupsLoading && !grouped ? (
         <div className="fd-loading" role="status" aria-label="Loading groups"><SpinnerMark size="2" /></div>
       ) : grouped ? (
-        <GroupCards groups={groupList} dates={dates} institution={institution} country={country} activeName={country ? site : null} onPick={country ? pickSite : pickPlace} mapOpen={mapOpen} onInfo={openInfo} />
+        <GroupCards groups={groupList} dates={dates} institution={institution} country={country} site={site} onPick={site ? pickPrecise : country ? pickSite : pickPlace} mapOpen={mapOpen} onInfo={openInfo} />
       ) : view === "list" ? (
         <ListView items={items} sentinel={sentinel} onInfo={openInfo} />
       ) : (

@@ -9,7 +9,7 @@ import type { EraDateFilters } from "@/lib/era-buckets"
 import { displayImageUrl, resolveImageSrc } from "@/lib/image-src"
 import { isLouvreSoughtCard } from "@/lib/louvre-image"
 
-// Group display: places (or the sites of a place) as square mosaic cards, the concept of the
+// Group display: places at each level as square mosaic cards, the concept of the
 // map's drill-down cards in the minimal look: three large images and a 2x2 of small ones,
 // no gaps, square corners, the name small and grey underneath. A click opens it.
 export type Group = { name: string; count: number; label?: string }
@@ -26,8 +26,8 @@ function series(inv: string | null | undefined): string {
 // The card's images: from the first objects of the place, at most one per series, so the
 // mosaic shows different objects instead of seven photos of one find. If the place has fewer
 // series than slots, the rest is filled up from the leftovers.
-async function loadCardImages(dates: EraDateFilters, institution: string | undefined, country: string | null, site?: string): Promise<{ urls: string[]; first: MuseumObject | null }> {
-  const { objects } = await fetchObjectsByCountry(country, 1, 40, site, institution, true, dates)
+async function loadCardImages(dates: EraDateFilters, institution: string | undefined, country: string, site?: string, precise?: string): Promise<{ urls: string[]; first: MuseumObject | null }> {
+  const { objects } = await fetchObjectsByCountry(country, 1, 40, site, institution, true, dates, precise)
   const first = objects[0] ?? null
   const seen = new Set<string>()
   const urls: string[] = []
@@ -56,7 +56,7 @@ function Slot({ src, small }: { src?: string; small?: boolean }) {
   )
 }
 
-function Card({ group, dates, institution, country, active, onPick, mapOpen, onInfo }: { group: Group; dates: EraDateFilters; institution?: string; country: string | null; active: boolean; onPick: (name: string) => void; mapOpen?: boolean; onInfo: (o: MuseumObject, photo: string | null) => void }) {
+function Card({ group, dates, institution, country, site, onPick, mapOpen, onInfo }: { group: Group; dates: EraDateFilters; institution?: string; country: string | null; site?: string; onPick: (name: string) => void; mapOpen?: boolean; onInfo: (o: MuseumObject, photo: string | null) => void }) {
   const ref = useRef<HTMLDivElement>(null)
   const [images, setImages] = useState<string[]>([])
   const [empty, setEmpty] = useState(false)
@@ -65,17 +65,19 @@ function Card({ group, dates, institution, country, active, onPick, mapOpen, onI
     const el = ref.current
     if (!el) return
     let started = false
+    let active = true
     const start = () => {
       if (started) return
       started = true
-      // A country card loads that country's images; a site card the site's.
-      const load = country ? loadCardImages(dates, institution, country, group.name) : loadCardImages(dates, institution, group.name)
-      load.then(({ urls: u, first: f }) => { setImages(u.slice(0, PLACE_CARD_IMAGES)); setEmpty(u.length === 0); setFirst(f) }).catch(() => {})
+      const load = loadCardImages(dates, institution, country ?? group.name, site ?? (country ? group.name : undefined), site ? group.name : undefined)
+      load.then(({ urls: u, first: f }) => {
+        if (active) { setImages(u); setEmpty(u.length === 0); setFirst(f) }
+      }).catch(() => {})
     }
     const io = new IntersectionObserver((e) => { if (e.some((x) => x.isIntersecting)) { start(); io.disconnect() } }, { rootMargin: "300px" })
     io.observe(el)
-    return () => io.disconnect()
-  }, [group.name, country, dates, institution])
+    return () => { active = false; io.disconnect() }
+  }, [group.name, country, site, dates, institution])
   const [a, b, c, ...small] = images
   // One object: its own image in its own proportions, as in the other displays, not a mosaic.
   // With the map closed it opens the record; with the map open it goes to the place, as before.
@@ -83,14 +85,14 @@ function Card({ group, dates, institution, country, active, onPick, mapOpen, onI
     const inner = a ? /* eslint-disable-next-line @next/next/no-img-element */ <img src={resolveImageSrc(a, 300)} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" /> : null
     return (
       <div ref={ref} className="fd-card">
-        <button type="button" className="fd-single" style={empty ? { background: stripFor(group.name) } : undefined} onClick={() => (first && !mapOpen ? onInfo(first, a ?? null) : onPick(group.name))} aria-label={group.name}>{inner}</button>
+        <button type="button" className="fd-single" style={empty ? { background: stripFor(group.name) } : undefined} onClick={() => (first && !mapOpen && !site ? onInfo(first, a ?? null) : onPick(group.name))} aria-label={group.name}>{inner}</button>
         <span className="fd-card-name">{group.label ?? group.name}</span>
       </div>
     )
   }
   return (
     <div ref={ref} className="fd-card">
-      <button type="button" className={active ? "fd-mosaic on" : "fd-mosaic"} style={empty ? { background: stripFor(group.name) } : undefined} onClick={() => onPick(group.name)} aria-label={group.name}>
+      <button type="button" className="fd-mosaic" style={empty ? { background: stripFor(group.name) } : undefined} onClick={() => onPick(group.name)} aria-label={group.name}>
         <Slot src={a} />
         <Slot src={b} />
         <Slot src={c} />
@@ -101,10 +103,10 @@ function Card({ group, dates, institution, country, active, onPick, mapOpen, onI
   )
 }
 
-export function GroupCards({ groups, dates, institution, country, activeName, onPick, mapOpen, onInfo }: { groups: Group[]; dates: EraDateFilters; institution?: string; country: string | null; activeName?: string | null; onPick: (name: string) => void; mapOpen?: boolean; onInfo: (o: MuseumObject, photo: string | null) => void }) {
+export function GroupCards({ groups, dates, institution, country, site, onPick, mapOpen, onInfo }: { groups: Group[]; dates: EraDateFilters; institution?: string; country: string | null; site?: string; onPick: (name: string) => void; mapOpen?: boolean; onInfo: (o: MuseumObject, photo: string | null) => void }) {
   return (
     <div className="fd-groups">
-      {groups.map((g) => <Card key={`${institution ?? ""}|${g.name}`} group={g} dates={dates} institution={institution} country={country} active={activeName === g.name} onPick={onPick} mapOpen={mapOpen} onInfo={onInfo} />)}
+      {groups.map((g) => <Card key={JSON.stringify([country, site, institution, dates, g.name])} group={g} dates={dates} institution={institution} country={country} site={site} onPick={onPick} mapOpen={mapOpen} onInfo={onInfo} />)}
     </div>
   )
 }

@@ -40,6 +40,7 @@ export async function generateMetadata({ searchParams }: { searchParams: Promise
   const p = await searchParams
   const place = one(p.place)
   const site = one(p.site)
+  const precise = place && site ? one(p.precise) : undefined
   const institution = one(p.institution)
   if (!place && !institution) {
     return pageMetadata({
@@ -55,10 +56,10 @@ export async function generateMetadata({ searchParams }: { searchParams: Promise
   if (!group) return { robots: { index: false } }
 
   const narrowed = !!site || !!(place && institution)
-  const view = place ? { place: group.name, site, institution } : { institution: group.name }
+  const view = place ? { place: group.name, site, precise, institution } : { institution: group.name }
   const title = withSiteName(mapTitle(view)!)
   // A picked site has no count of its own here: the country's totals would describe the wrong place.
-  const description = site ? `Artifacts from ${site.split("|").length > 1 ? group.name : `${site}, ${group.name}`}` : `${group.count.toLocaleString("en-US")} artifacts · ${names(group.related)}`
+  const description = site ? `Artifacts from ${site.split("|").length > 1 ? group.name : [precise, site, group.name].filter(Boolean).join(", ")}` : `${group.count.toLocaleString("en-US")} artifacts · ${names(group.related)}`
   const image = mapPreviewImage(view)
   const canonical = place ? `/place/${slugify(group.name)}` : `/collection/${slugify(group.name)}`
   return pageMetadata({ title, description, canonical, narrowed, image, robots: narrowed ? { index: false, follow: true } : undefined })
@@ -70,6 +71,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
     <FeedClient
       country={one(p.place) ?? null}
       site={one(p.site)}
+      precise={one(p.place) && one(p.site) ? one(p.precise) : undefined}
       institution={one(p.institution)}
       era={one(p.era)}
       migration={one(p.migration)}
