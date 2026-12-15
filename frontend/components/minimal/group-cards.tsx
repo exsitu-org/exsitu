@@ -6,7 +6,7 @@ import { fetchObjectsByCountry } from "@/lib/api"
 import type { EraDateFilters } from "@/lib/era-buckets"
 import { resolveImageSrc } from "@/lib/image-src"
 import { cardPhoto, loadCardImages, type Group } from "./group-card-images"
-import { inkFor, stripFor } from "./palette"
+import { inkFor, ratioFor, stripFor } from "./palette"
 
 function SingleCard({ label, object, photo, onClick }: { label: string; object: MuseumObject | null; photo: string | null; onClick: (photo: string | null) => void }) {
   const [failed, setFailed] = useState(false)
@@ -16,15 +16,12 @@ function SingleCard({ label, object, photo, onClick }: { label: string; object: 
   const colour = stripFor(number)
 
   return (
-    <>
-      <button type="button" className={`fd-single${blank ? " fd-blank" : ""}`} style={blank ? { background: colour, color: inkFor(colour) } : undefined} onClick={() => onClick(image)} aria-label={label}>
-        {image ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={resolveImageSrc(image, 300)} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={() => setFailed(true)} />
-        ) : blank ? <span className="fd-inv">{number}</span> : null}
-      </button>
-      {(!blank || label !== number) && <span className="fd-card-name">{label}</span>}
-    </>
+    <button type="button" className={`fd-tile fd-single${blank ? " fd-blank" : ""}`} style={blank ? { background: colour, color: inkFor(colour), aspectRatio: String(ratioFor(number)) } : undefined} onClick={() => onClick(image)} aria-label={label}>
+      {image ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={resolveImageSrc(image, 300)} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={() => setFailed(true)} />
+      ) : blank ? <span className="fd-inv">{number}</span> : null}
+    </button>
   )
 }
 
@@ -77,11 +74,9 @@ function Card({ group, dates, institution, country, site, onPick, mapOpen, onInf
           else onPick(name)
         }} />
       ) : (
-        <>
-          <Mosaic label={name} images={result?.urls ?? []} empty={result !== null} onClick={() => onPick(name)} />
-          <span className="fd-card-name">{label}</span>
-        </>
+        <Mosaic label={name} images={result?.urls ?? []} empty={result !== null} onClick={() => onPick(name)} />
       )}
+      <span className="fd-card-name">{label}</span>
     </div>
   )
 }
@@ -111,7 +106,7 @@ function Leftovers({ dates, institution, country, site, onInfo }: { dates: EraDa
     const number = object.attributes.inventory_number || String(object.id)
     return (
       <div key={object.id} className="fd-card">
-        <SingleCard label={number} object={object} photo={photo} onClick={(image) => onInfo(object, image)} />
+        <SingleCard label={object.attributes.title?.trim() || number} object={object} photo={photo} onClick={(image) => onInfo(object, image)} />
       </div>
     )
   })
