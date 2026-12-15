@@ -23,16 +23,9 @@ Every point carries one of these precisions.
 
 {{precision}}
 
-## 3. Country labels
+## 3. Country names
 
-We draw country labels from Natural Earth and follow one rule for every country: the usage of the United Nations and the International Court of Justice.
-
-- UN member states and the State of Palestine (General Assembly resolution 67/19) are labelled as countries.
-- Territories are labelled as UN bodies describe them: Western Sahara as one territory, the Chagos Archipelago under that name (ICJ, 2019), no separate label for Northern Cyprus (Security Council resolution 541).
-- Kashmir is recorded as Kashmir: the Security Council left its status to be settled (resolution 47, 1948).
-- Other contested borders follow Natural Earth.
-
-Countries are not shaded by number of artifacts: today’s borders often differ from those of the time an artifact was made.
+Country names follow the usage of the United Nations and the International Court of Justice, applied to every country alike. The cases are listed in [METHODOLOGY.md](https://github.com/hburakyel/ex-situ/blob/main/METHODOLOGY.md). Countries are not shaded by object count: today's borders often differ from those of the time an object was made.
 
 ## 4. Dates and acquisition year
 
