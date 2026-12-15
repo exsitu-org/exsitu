@@ -1,4 +1,5 @@
 "use client"
+import { eraOf } from "@/lib/era-buckets"
 
 import Link from "next/link"
 import { useEffect, useRef, type ReactNode } from "react"
@@ -17,25 +18,6 @@ const feed = (params: Record<string, string>, mapOpen: boolean) => `/?${new URLS
 
 // The century a record's earliest year falls in, as the Time filter counts it.
 // Records without structured years give a link only where the text states a year or a century.
-function eraOf(o: MuseumObject, shown: string) {
-  let year = parseInt(String((o.attributes as { time?: { time_start?: string | null }[] | null }).time?.[0]?.time_start ?? ""), 10)
-  if (Number.isNaN(year)) year = yearFromText(shown)
-  if (Number.isNaN(year)) year = Number((o.attributes as { object_date_earliest?: number | null }).object_date_earliest ?? NaN)
-  if (Number.isNaN(year)) return null
-  return ERA_BUCKETS.find((b) => !b.undated && (b.start === null || year >= b.start) && (b.end === null || year <= b.end)) ?? null
-}
-
-function yearFromText(text: string) {
-  const bce = /\bBCE?\b/.test(text)
-  const century = text.match(/(\d{1,2})(?:st|nd|rd|th)[^\d]{0,12}century/)
-  if (century) return bce ? -Number(century[1]) * 100 : (Number(century[1]) - 1) * 100 + 1
-  const millennium = text.match(/(\d{1,2})(?:st|nd|rd|th)[^\d]{0,12}millennium/)
-  if (millennium) return bce ? -Number(millennium[1]) * 1000 + 1 : (Number(millennium[1]) - 1) * 1000 + 1
-  // "1970er", "1970s", "1880-1890": a year needs no word boundary after it.
-  const year = text.match(bce ? /(?<!\d)\d{1,4}(?!\d)/ : /(?<!\d)[12]\d{3}(?!\d)/)
-  return year ? (bce ? -Number(year[0]) : Number(year[0])) : NaN
-}
-
 // What a picture in the feed opens: the picture, then its record as a ruled table. Every value
 // leads to its own view, like a wiki; the picture and the source link lead to the museum.
 export function InfoPanel({ object, photo, mapOpen, onClose, onPrev, onNext }: { object: MuseumObject; photo: string | null; mapOpen: boolean; onClose: () => void; onPrev?: () => void; onNext?: () => void }) {
