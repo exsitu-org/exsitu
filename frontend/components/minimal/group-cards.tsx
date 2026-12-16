@@ -7,6 +7,7 @@ import type { EraDateFilters } from "@/lib/era-buckets"
 import { resolveImageSrc, THUMB_WIDTH } from "@/lib/image-src"
 import { cardPhoto, loadCardImages, type Group } from "./group-card-images"
 import { measureImage } from "./measure-image"
+import { turnedImageRatio } from "./grid-image-layout"
 import { inkFor, ratioFor, stripFor } from "./palette"
 
 type SingleImage = { photo: string; ratio: number } | null
@@ -25,12 +26,20 @@ function SingleCard({ label, object, image, onClick }: { label: string; object: 
   const number = object?.attributes.inventory_number || (object ? String(object.id) : label)
   const blank = object && !photo
   const colour = stripFor(number)
+  // Group pairs can leave a tall gap beside a portrait, so turn them a little sooner.
+  const across = turnedImageRatio(image?.ratio ?? null, 3.5)
+  const style = {
+    aspectRatio: String(across ? 1 / across : image?.ratio ?? ratioFor(number)),
+    background: blank ? colour : undefined,
+    color: blank ? inkFor(colour) : undefined,
+    "--fd-r": across,
+  } as React.CSSProperties
 
   return (
     <button
       type="button"
-      className={`fd-tile fd-single${blank ? " fd-blank" : ""}`}
-      style={{ aspectRatio: String(image?.ratio ?? ratioFor(number)), background: blank ? colour : undefined, color: blank ? inkFor(colour) : undefined }}
+      className={`fd-tile fd-single${blank ? " fd-blank" : ""}${photo && across ? " fd-turned" : ""}`}
+      style={style}
       onClick={() => onClick(photo ?? null)}
       aria-label={label}
     >

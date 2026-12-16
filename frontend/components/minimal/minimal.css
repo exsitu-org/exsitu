@@ -76,8 +76,8 @@
 .fd .fd-grid[data-view="grid"] .fd-tile { width: 100%; break-inside: avoid; }
 .fd .fd-grid[data-view="grid"] .fd-tile img, .fd .fd-single img { position: absolute; inset: 0; object-fit: contain; }
 /* Laid on its side: the tile has the picture's height as its width; --fd-r is the picture's width / height. */
-.fd .fd-grid[data-view="grid"] .fd-tile.fd-turned img { position: absolute; left: 50%; top: 50%; max-width: none; width: calc(var(--fd-r) * 100%); height: calc(100% / var(--fd-r)); transform: translate(-50%, -50%) rotate(-90deg); object-fit: cover; object-position: top; }
-.fd .fd-grid[data-view="grid"] .fd-tile.fd-turned img[src*="smb.museum"] { object-fit: contain; object-position: center; }
+.fd .fd-grid[data-view="grid"] .fd-tile.fd-turned img, .fd .fd-single.fd-turned img { position: absolute; left: 50%; top: 50%; max-width: none; width: calc(var(--fd-r) * 100%); height: calc(100% / var(--fd-r)); transform: translate(-50%, -50%) rotate(-90deg); object-fit: cover; object-position: top; }
+.fd .fd-grid[data-view="grid"] .fd-tile.fd-turned img[src*="smb.museum"], .fd .fd-single.fd-turned img { object-fit: contain; object-position: center; }
 
 /* Bottom left, fixed. */
 .fd .fd-links { position: fixed; bottom: 10px; right: 10px; align-items: flex-end; text-align: right; display: flex; flex-direction: column; font-size: 11px; line-height: 165%; z-index: 95; font-family: arial; background: var(--fd-bg); padding: 0 4px; margin: 0 -4px; }

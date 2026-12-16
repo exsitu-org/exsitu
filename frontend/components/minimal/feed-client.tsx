@@ -3,6 +3,7 @@
 import { InfoPanel } from "./info-panel"
 import { inkFor, ratioFor, stripFor } from "./palette"
 import { measureImage } from "./measure-image"
+import { turnedImageRatio } from "./grid-image-layout"
 import Link from "next/link"
 import type React from "react"
 import { flushSync } from "react-dom"
@@ -97,12 +98,6 @@ function ListView({ items, sentinel, onInfo }: { items: Item[]; sentinel: React.
   )
 }
 
-// Grid: a picture taller than this many times its width (spears, arrows, rods) is laid on its side,
-// so it is seen whole and a small file is not stretched across a column.
-const GRID_TURN_FROM = 4
-// A strip on its side is never thinner than this; a longer picture loses its far end.
-const GRID_TURN_MAX = 8
-
 function Tile({ item, broken, onBroken, selected, onSelect, mapOpen, onInfo, sideways }: { sideways?: boolean; item: Item; broken: boolean; onBroken: (id: MuseumObject["id"]) => void; mapOpen: boolean; onInfo: (o: MuseumObject, photo: string | null) => void; selected: boolean; onSelect: (o: MuseumObject, photo: string | null) => void }) {
   const a = item.object.attributes
   const label = [a.title || a.inventory_number, a.institution_name].filter(Boolean).join(", ")
@@ -146,10 +141,9 @@ function Tile({ item, broken, onBroken, selected, onSelect, mapOpen, onInfo, sid
   // Feed pictures differ in width: by a stable hash of the id, landscapes run wide, portraits narrower.
   const pct = (() => { const w = r >= 1 ? [100, 100, 88, 76] : [86, 72, 60, 74]; let h = 3; for (const ch of String(item.object.id)) h = (h * 31 + ch.charCodeAt(0)) | 0; return w[Math.abs(h) % w.length] })()
   const nw = `min(${pct}%, ${blank ? 640 : item.width}px)`
-  const turned = sideways && item.ratio !== null && 1 / r > GRID_TURN_FROM
-  const across = Math.max(r, 1 / GRID_TURN_MAX)
-  const style = { background: blank ? colour : stripFor(String(item.object.id)), color: blank ? inkFor(colour) : undefined, flexGrow: r, flexBasis: `calc(var(--fd-h) * ${r})`, aspectRatio: String(turned ? 1 / across : r), "--fd-nw": nw, "--fd-r": across } as React.CSSProperties
-  const cls = `fd-tile${blank ? " fd-blank" : ""}${selected ? " fd-picked" : ""}${turned && !blank ? " fd-turned" : ""}`
+  const across = sideways ? turnedImageRatio(item.ratio) : undefined
+  const style = { background: blank ? colour : stripFor(String(item.object.id)), color: blank ? inkFor(colour) : undefined, flexGrow: r, flexBasis: `calc(var(--fd-h) * ${r})`, aspectRatio: String(across ? 1 / across : r), "--fd-nw": nw, "--fd-r": across } as React.CSSProperties
+  const cls = `fd-tile${blank ? " fd-blank" : ""}${selected ? " fd-picked" : ""}${across && !blank ? " fd-turned" : ""}`
   // An artifact looked up by its number has its own page here.
   if (blank && item.sought) return <a className={cls} style={style} href={`/object/${item.object.id}`} title={label}>{inner}</a>
   return a.source_link ? (
@@ -816,8 +810,8 @@ export default function FeedClient({ country, site, precise, institution, era, m
       let k = 0
       for (let i = 1; i < gridCols; i++) if (heights[i] < heights[k] - 1e-6) k = i
       cols[k].push(it)
-      const tall = 1 / (it.ratio ?? ratioFor(it.object.attributes.inventory_number || String(it.object.id)))
-      heights[k] += it.ratio && tall > GRID_TURN_FROM ? 1 / Math.min(tall, GRID_TURN_MAX) : tall
+      const ratio = it.ratio ?? ratioFor(it.object.attributes.inventory_number || String(it.object.id))
+      heights[k] += turnedImageRatio(it.ratio) ?? 1 / ratio
     }
     return cols
   }, [items, gridCols])
