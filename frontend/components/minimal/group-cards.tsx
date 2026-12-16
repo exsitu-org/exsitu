@@ -106,23 +106,23 @@ function BatchSentinel({ load }: { load: () => void }) {
   return <div ref={ref} className="fd-group-sentinel" aria-hidden="true" />
 }
 
-// Objects at the site without a precise place appear after its precise groups.
+// Read whole pages in order so the unnamed objects can continue below the place cards.
 const LEFTOVER_PAGE = 20
-function Leftovers({ dates, institution, country, site, onInfo, startRow }: { dates: EraDateFilters; institution?: string; country: string; site: string; onInfo: OpenRecord; startRow: boolean }) {
+function SiteArtifacts({ dates, institution, country, site, onInfo, startRow, includeAll }: { dates: EraDateFilters; institution?: string; country: string; site: string; onInfo: OpenRecord; startRow: boolean; includeAll?: boolean }) {
   const [rows, setRows] = useState<{ object: MuseumObject; image: SingleImage }[]>([])
   const [page, setPage] = useState<number | null>(1)
   const load = useCallback(async () => {
     if (page === null) return
     try {
       const { objects, pagination } = await fetchObjectsByCountry(country, page, LEFTOVER_PAGE, site, institution, false, dates)
-      const own = objects.filter((object) => !object.attributes.precise_place?.trim())
+      const own = includeAll ? objects : objects.filter((object) => !object.attributes.precise_place?.trim())
       const next = await Promise.all(own.map(async (object) => ({ object, image: await prepareImage(await cardPhoto(object)) })))
       setRows((current) => [...current, ...next])
       setPage(page < pagination.pageCount ? page + 1 : null)
     } catch {
       setPage(null)
     }
-  }, [country, site, institution, dates, page])
+  }, [country, site, institution, dates, page, includeAll])
 
   return (
     <>
@@ -136,13 +136,14 @@ function Leftovers({ dates, institution, country, site, onInfo, startRow }: { da
   )
 }
 
-type GroupProps = GroupScope & { groups: Group[]; onPick: (name: string) => void; mapOpen?: boolean; onInfo: OpenRecord }
+type GroupProps = GroupScope & { groups: Group[]; unlocatedSite?: string; onPick: (name: string) => void; mapOpen?: boolean; onInfo: OpenRecord }
 const GROUP_BATCH = 12
 
-function GroupGrid({ groups, dates, institution, country, site, onPick, mapOpen, onInfo }: GroupProps) {
+function GroupGrid({ groups, dates, institution, country, site, unlocatedSite, onPick, mapOpen, onInfo }: GroupProps) {
   const [ready, setReady] = useState<{ group: Group; object: MuseumObject | null; image: SingleImage }[]>([])
   const offset = ready.length
   const firstSingle = site ? ready.findIndex(({ group }) => group.count === 1) : -1
+  const artifactSite = site ?? unlocatedSite
   const load = useCallback(async () => {
     // Append in order only after the single tiles have their final proportions.
     const batch = await Promise.all(groups.slice(offset, offset + GROUP_BATCH).map(async (group) => {
@@ -168,12 +169,12 @@ function GroupGrid({ groups, dates, institution, country, site, onPick, mapOpen,
           </div>
         )
       })}
-      {offset < groups.length ? <BatchSentinel load={load} /> : country && site && <Leftovers dates={dates} institution={institution} country={country} site={site} onInfo={onInfo} startRow={firstSingle === -1} />}
+      {offset < groups.length ? <BatchSentinel load={load} /> : country && artifactSite && <SiteArtifacts dates={dates} institution={institution} country={country} site={artifactSite} onInfo={onInfo} startRow={firstSingle === -1} includeAll={!site} />}
     </div>
   )
 }
 
 export function GroupCards(props: GroupProps) {
-  const { country, site, institution, dates, groups } = props
-  return <GroupGrid key={JSON.stringify([country, site, institution, dates, groups])} {...props} />
+  const { country, site, institution, dates, groups, unlocatedSite } = props
+  return <GroupGrid key={JSON.stringify([country, site, institution, dates, groups, unlocatedSite])} {...props} />
 }

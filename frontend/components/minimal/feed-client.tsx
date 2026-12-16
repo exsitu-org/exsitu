@@ -732,12 +732,13 @@ export default function FeedClient({ country, site, precise, institution, era, m
   )
 
   // Group lists countries, then sites, then precise places. The selected precise place shows its objects.
+  const unlocatedSite = !site && country ? sites.find((entry) => siteKey(entry.name) === siteKey(country))?.name : undefined
   const groupList = useMemo(() => {
     if (!country) return places
-    if (!site) return sites
+    if (!site) return sites.filter((entry) => entry.name !== unlocatedSite)
     if (precise || !precisePlaces) return []
     return [...precisePlaces].sort((a, b) => Number(a.count === 1) - Number(b.count === 1))
-  }, [country, site, precise, places, sites, precisePlaces])
+  }, [country, site, precise, places, sites, precisePlaces, unlocatedSite])
   // The colour bar on the left shows the listed counts as shares: the top eight, the rest as one.
   const barShares = useMemo(() => {
     const c = groupList.map((g) => g.count).filter((n) => n > 0).sort((a, b) => b - a)
@@ -746,7 +747,7 @@ export default function FeedClient({ country, site, precise, institution, era, m
     const rest = c.slice(8).reduce((a, b) => a + b, 0)
     return rest > 0 ? [...top, rest] : top
   }, [groupList])
-  const grouped = view === "group" && groupList.length > 0
+  const grouped = view === "group" && (groupList.length > 0 || !!unlocatedSite)
   const groupsLoading = view === "group" && (site ? !!preciseKey && !precise && !precisePlaces : (country ? localStatus : worldStatus) === "loading")
   const feedOff = grouped || groupsLoading
   useEffect(() => {
@@ -1071,7 +1072,7 @@ export default function FeedClient({ country, site, precise, institution, era, m
       {groupsLoading && !grouped ? (
         <div className="fd-loading" role="status" aria-label="Loading groups"><SpinnerMark size="2" /></div>
       ) : grouped ? (
-        <GroupCards groups={groupList} dates={dates} institution={institution} country={country} site={site} onPick={site ? pickPrecise : country ? pickSite : pickPlace} mapOpen={mapOpen} onInfo={openInfo} />
+        <GroupCards groups={groupList} unlocatedSite={unlocatedSite} dates={dates} institution={institution} country={country} site={site} onPick={site ? pickPrecise : country ? pickSite : pickPlace} mapOpen={mapOpen} onInfo={openInfo} />
       ) : view === "list" ? (
         <ListView items={items} sentinel={sentinel} onInfo={openInfo} />
       ) : (
