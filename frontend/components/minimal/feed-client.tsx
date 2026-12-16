@@ -98,14 +98,15 @@ function ListView({ items, sentinel, onInfo }: { items: Item[]; sentinel: React.
   )
 }
 
-function Tile({ item, broken, onBroken, selected, onSelect, mapOpen, onInfo, sideways }: { sideways?: boolean; item: Item; broken: boolean; onBroken: (id: MuseumObject["id"]) => void; mapOpen: boolean; onInfo: (o: MuseumObject, photo: string | null) => void; selected: boolean; onSelect: (o: MuseumObject, photo: string | null) => void }) {
+function Tile({ item, broken, onBroken, selected, onSelect, mapOpen, onInfo }: { item: Item; broken: boolean; onBroken: (id: MuseumObject["id"]) => void; mapOpen: boolean; onInfo: (o: MuseumObject, photo: string | null) => void; selected: boolean; onSelect: (o: MuseumObject, photo: string | null) => void }) {
   const a = item.object.attributes
   const label = [a.title || a.inventory_number, a.institution_name].filter(Boolean).join(", ")
   // No picture (none, or it failed): a card of the same kind in its place in the flow, in a strip colour with the inventory number.
   const blank = !item.photo || !item.ratio || broken
   const number = a.inventory_number || String(item.object.id)
   const colour = stripFor(number)
-  const r = item.ratio ?? ratioFor(number)
+  const across = turnedImageRatio(item.ratio)
+  const r = across ? 1 / across : item.ratio ?? ratioFor(number)
   const photo = blank ? null : item.photo
   // An image that errors, or has not shown anything after a while, turns into such a card.
   const imgRef = useRef<HTMLImageElement>(null)
@@ -140,9 +141,9 @@ function Tile({ item, broken, onBroken, selected, onSelect, mapOpen, onInfo, sid
   // Column: a sharp image fills the column, a small one stays at its own size.
   // Feed pictures differ in width: by a stable hash of the id, landscapes run wide, portraits narrower.
   const pct = (() => { const w = r >= 1 ? [100, 100, 88, 76] : [86, 72, 60, 74]; let h = 3; for (const ch of String(item.object.id)) h = (h * 31 + ch.charCodeAt(0)) | 0; return w[Math.abs(h) % w.length] })()
-  const nw = `min(${pct}%, ${blank ? 640 : item.width}px)`
-  const across = sideways ? turnedImageRatio(item.ratio) : undefined
-  const style = { background: blank ? colour : stripFor(String(item.object.id)), color: blank ? inkFor(colour) : undefined, flexGrow: r, flexBasis: `calc(var(--fd-h) * ${r})`, aspectRatio: String(across ? 1 / across : r), "--fd-nw": nw, "--fd-r": across } as React.CSSProperties
+  const naturalWidth = across && item.ratio ? Math.round(item.width / item.ratio) : item.width
+  const nw = `min(${pct}%, ${blank ? 640 : naturalWidth}px)`
+  const style = { background: blank ? colour : stripFor(String(item.object.id)), color: blank ? inkFor(colour) : undefined, flexGrow: r, flexBasis: `calc(var(--fd-h) * ${r})`, aspectRatio: String(r), "--fd-nw": nw, "--fd-r": across } as React.CSSProperties
   const cls = `fd-tile${blank ? " fd-blank" : ""}${selected ? " fd-picked" : ""}${across && !blank ? " fd-turned" : ""}`
   // An artifact looked up by its number has its own page here.
   if (blank && item.sought) return <a className={cls} style={style} href={`/object/${item.object.id}`} title={label}>{inner}</a>
@@ -1076,7 +1077,7 @@ export default function FeedClient({ country, site, precise, institution, era, m
       ) : (
         <main className="fd-grid" data-view={view === "group" ? "rows" : view}>
           {view === "grid"
-            ? gridColumns.map((col, i) => <div key={i} className="fd-gcol">{col.map((it) => <Tile key={it.object.id} sideways item={it} broken={broken.has(it.object.id)} onBroken={markBroken} selected={picked?.id === it.object.id} onSelect={showOnMap} mapOpen={mapOpen} onInfo={openInfo} />)}</div>)
+            ? gridColumns.map((col, i) => <div key={i} className="fd-gcol">{col.map((it) => <Tile key={it.object.id} item={it} broken={broken.has(it.object.id)} onBroken={markBroken} selected={picked?.id === it.object.id} onSelect={showOnMap} mapOpen={mapOpen} onInfo={openInfo} />)}</div>)
             : items.map((it) => <Tile key={it.object.id} item={it} broken={broken.has(it.object.id)} onBroken={markBroken} selected={picked?.id === it.object.id} onSelect={showOnMap} mapOpen={mapOpen} onInfo={openInfo} />)}
         </main>
       )}

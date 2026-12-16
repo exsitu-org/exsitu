@@ -7,7 +7,7 @@ import type { EraDateFilters } from "@/lib/era-buckets"
 import { resolveImageSrc, THUMB_WIDTH } from "@/lib/image-src"
 import { cardPhoto, loadCardImages, type Group } from "./group-card-images"
 import { measureImage } from "./measure-image"
-import { GROUP_TURN_HEIGHT_TO_WIDTH, turnedImageRatio } from "./grid-image-layout"
+import { turnedImageRatio } from "./grid-image-layout"
 import { inkFor, ratioFor, stripFor } from "./palette"
 
 type SingleImage = { photo: string; ratio: number } | null
@@ -26,8 +26,7 @@ function SingleCard({ label, object, image, onClick }: { label: string; object: 
   const number = object?.attributes.inventory_number || (object ? String(object.id) : label)
   const blank = object && !photo
   const colour = stripFor(number)
-  // Group pairs can leave a tall gap beside a portrait, so turn them a little sooner.
-  const across = turnedImageRatio(image?.ratio ?? null, GROUP_TURN_HEIGHT_TO_WIDTH)
+  const across = turnedImageRatio(image?.ratio ?? null)
   const style = {
     aspectRatio: String(across ? 1 / across : image?.ratio ?? ratioFor(number)),
     background: blank ? colour : undefined,
