@@ -109,7 +109,7 @@ function BatchSentinel({ load }: { load: () => void }) {
 
 // Objects at the site without a precise place appear after its precise groups.
 const LEFTOVER_PAGE = 20
-function Leftovers({ dates, institution, country, site, onInfo }: { dates: EraDateFilters; institution?: string; country: string; site: string; onInfo: OpenRecord }) {
+function Leftovers({ dates, institution, country, site, onInfo, startRow }: { dates: EraDateFilters; institution?: string; country: string; site: string; onInfo: OpenRecord; startRow: boolean }) {
   const [rows, setRows] = useState<{ object: MuseumObject; image: SingleImage }[]>([])
   const [page, setPage] = useState<number | null>(1)
   const load = useCallback(async () => {
@@ -127,8 +127,8 @@ function Leftovers({ dates, institution, country, site, onInfo }: { dates: EraDa
 
   return (
     <>
-      {rows.map(({ object, image }) => (
-        <div key={object.id} className="fd-card">
+      {rows.map(({ object, image }, index) => (
+        <div key={object.id} className={startRow && index === 0 ? "fd-card fd-group-row-start" : "fd-card"}>
           <SingleCard label={object.attributes.title?.trim() || object.attributes.inventory_number || String(object.id)} object={object} image={image} onClick={(photo) => onInfo(object, photo)} />
         </div>
       ))}
@@ -143,6 +143,7 @@ const GROUP_BATCH = 12
 function GroupGrid({ groups, dates, institution, country, site, onPick, mapOpen, onInfo }: GroupProps) {
   const [ready, setReady] = useState<{ group: Group; object: MuseumObject | null; image: SingleImage }[]>([])
   const offset = ready.length
+  const firstSingle = site ? ready.findIndex(({ group }) => group.count === 1) : -1
   const load = useCallback(async () => {
     // Append in order only after the single tiles have their final proportions.
     const batch = await Promise.all(groups.slice(offset, offset + GROUP_BATCH).map(async (group) => {
@@ -155,20 +156,20 @@ function GroupGrid({ groups, dates, institution, country, site, onPick, mapOpen,
 
   return (
     <div className="fd-groups">
-      {ready.map(({ group, object, image }) => {
+      {ready.map(({ group, object, image }, index) => {
         if (group.count !== 1) return <MosaicCard key={group.name} group={group} dates={dates} institution={institution} country={country} site={site} onPick={onPick} />
         const label = group.label ?? group.name
         return (
-          <div key={group.name} className="fd-card">
+          <div key={group.name} className={index === firstSingle ? "fd-card fd-group-row-start" : "fd-card"}>
             <SingleCard label={label} object={object} image={image} onClick={(photo) => {
               if (object && (site || !mapOpen)) onInfo(object, photo)
               else onPick(group.name)
             }} />
-            <span className="fd-card-name">{label}</span>
+            {!site && <span className="fd-card-name">{label}</span>}
           </div>
         )
       })}
-      {offset < groups.length ? <BatchSentinel load={load} /> : country && site && <Leftovers dates={dates} institution={institution} country={country} site={site} onInfo={onInfo} />}
+      {offset < groups.length ? <BatchSentinel load={load} /> : country && site && <Leftovers dates={dates} institution={institution} country={country} site={site} onInfo={onInfo} startRow={firstSingle === -1} />}
     </div>
   )
 }

@@ -215,6 +215,7 @@
 .fd .fd-head .spinner { display: inline-block; vertical-align: middle; margin-left: 4px; }
 .fd .fd-single { width: 100%; }
 .fd .fd-group-sentinel { grid-column: 1 / -1; height: 1px; }
+.fd .fd-group-row-start { grid-column-start: 1; }
 /* Flow: justified rows of smaller photos, more rows per screen. */
 .fd .fd-grid[data-view="rows"] { --fd-h: 150px; }
 @media (max-width: 899px) { .fd .fd-grid[data-view="rows"] { --fd-h: 100px; } }

@@ -8,6 +8,7 @@ const { PLACE_GROUP_EXPR, PLACE_GROUP_KEY, PLACE_DISPLAY_EXPR, PLACE_VARIANTS_AG
 const { createCoreService } = require('@strapi/strapi').factories;
 const { buildPublicDateFields } = require('./date-display');
 const { buildEraBuckets } = require('./era-buckets');
+const { groupLabels, precisePlaceFilter, isReviewedGroup } = require('./precise-place-groups');
 
 // MUST stay structurally in sync with frontend/lib/era-buckets.ts — same ids
 // and boundaries. Omits 'undated' (handled here as a separate predicate —
@@ -383,9 +384,7 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
       const cityFilter = this.buildSiteFilter(filters.city, 'db_city');
       const countryFilter = this.buildMultiValueFilter('country_en', filters.country, 'db_country');
       // A precise place inside the site ("Kabirion" in Thiva), as getObjectsByCountry filters it.
-      const preciseFilter = filters.precise
-        ? { clause: 'AND LOWER(BTRIM(precise_place)) = LOWER(BTRIM(:db_precise)) ', bindings: { db_precise: filters.precise } }
-        : { clause: '', bindings: {} };
+      const preciseFilter = precisePlaceFilter(filters.country, filters.city, filters.precise);
       const places = this.atPoints(cityFilter, countryFilter, preciseFilter);
 
       const timeSelects = [
@@ -1115,16 +1114,26 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
     const acqDateFilter = this.buildAcquisitionDateRangeFilter(dateFilters, 'pp_acq');
     where += ` ${dateFilter.clause} ${acqDateFilter.clause}`;
     Object.assign(bindings, dateFilter.bindings, acqDateFilter.bindings);
+    const labels = groupLabels(country, site);
     const result = await db.raw(`
-      SELECT mode() WITHIN GROUP (ORDER BY BTRIM(precise_place)) AS name, COUNT(*)::integer AS count,
-             AVG(COALESCE(manual_latitude, latitude)) AS latitude, AVG(COALESCE(manual_longitude, longitude)) AS longitude
-      FROM museum_object_points WHERE ${where}
-      GROUP BY LOWER(BTRIM(precise_place)) ORDER BY count DESC, name LIMIT 200`, bindings);
-    return (result.rows || []).map((r) => ({
-      name: r.name, count: r.count,
-      latitude: r.latitude == null ? null : parseFloat(r.latitude),
-      longitude: r.longitude == null ? null : parseFloat(r.longitude),
-    }));
+      SELECT mode() WITHIN GROUP (ORDER BY label) AS name, COUNT(*)::integer AS count,
+             AVG(latitude) AS latitude, AVG(longitude) AS longitude
+      FROM (
+        SELECT ${labels.expression} AS label, COALESCE(manual_latitude, latitude) AS latitude,
+               COALESCE(manual_longitude, longitude) AS longitude
+        FROM museum_object_points WHERE ${where}
+      ) named
+      GROUP BY LOWER(label) ORDER BY count DESC, name LIMIT 200`, { ...bindings, ...labels.bindings });
+    return (result.rows || []).map((r) => {
+      // The records retain their original coordinates. Their average does not locate a reviewed group.
+      const reviewed = isReviewedGroup(country, site, r.name);
+      return {
+        name: r.name,
+        count: r.count,
+        latitude: reviewed || r.latitude == null ? null : parseFloat(r.latitude),
+        longitude: reviewed || r.longitude == null ? null : parseFloat(r.longitude),
+      };
+    });
   },
 
   getObjectsByCountry(country, options = {}) {
@@ -1164,10 +1173,9 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
       }
 
       // A precise place inside the site ("Dolmabahçe Palace" in Istanbul).
-      if (precise) {
-        whereClause += ` AND LOWER(BTRIM(precise_place)) = LOWER(BTRIM(:precise))`;
-        bindings.precise = precise;
-      }
+      const findspot = precisePlaceFilter(country, site, precise);
+      whereClause += ` ${findspot.clause}`;
+      Object.assign(bindings, findspot.bindings);
 
       if (institution) {
         whereClause += ` AND institution_name ILIKE :institution`;

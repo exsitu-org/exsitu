@@ -734,7 +734,8 @@ export default function FeedClient({ country, site, precise, institution, era, m
   const groupList = useMemo(() => {
     if (!country) return places
     if (!site) return sites
-    return precise ? [] : precisePlaces ?? []
+    if (precise || !precisePlaces) return []
+    return [...precisePlaces].sort((a, b) => Number(a.count === 1) - Number(b.count === 1))
   }, [country, site, precise, places, sites, precisePlaces])
   // The colour bar on the left shows the listed counts as shares: the top eight, the rest as one.
   const barShares = useMemo(() => {
