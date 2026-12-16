@@ -45,6 +45,11 @@ describe("placeDisplayLabel", () => {
 })
 
 describe("originFromLabel", () => {
+  it("preserves a recorded precise findspot and removes a redundant site qualifier", () => {
+    expect(originFromLabel({ place_name_normalized: "Abusir", precise_place: "Pyramid of Neferirkare (Abusir)" })).toBe("Pyramid of Neferirkare, Abusir")
+    expect(originFromLabel({ precise_place: "Pyramid of Neferirkare" })).toBe("Pyramid of Neferirkare")
+  })
+
   it("reads a source's N/A as no place", () => {
     expect(originFromLabel({ place_name: "N/A" })).toBeNull()
     expect(originFromLabel({ place_name: "n/a", place_name_normalized: " " })).toBeNull()

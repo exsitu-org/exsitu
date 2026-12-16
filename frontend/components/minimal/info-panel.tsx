@@ -12,6 +12,7 @@ import { imageCreditLine } from "@/lib/image-rights"
 import { LARGE_WIDTH, resolveImageSrc } from "@/lib/image-src"
 import { displayObjectDate } from "@/lib/object-date"
 import { siteKey } from "@/lib/site-key"
+import { originPlaceParts } from "@/lib/place-label"
 import type { MuseumObject } from "@/types"
 
 const feed = (params: Record<string, string>, mapOpen: boolean) => `/?${new URLSearchParams(mapOpen ? { ...params, map: "1" } : params)}`
@@ -53,8 +54,12 @@ export function InfoPanel({ object, photo, mapOpen, onClose, onPrev, onNext }: {
   const { share, shared } = useShare(object.id, a.inventory_number ?? "Artifact")
   const source = a.source_link || null
   const country = a.country_en?.trim()
-  const site = (a.place_name_normalized || a.place_name || "").trim()
-  const ownSite = country && site && siteKey(site) !== siteKey(country) ? site : null
+  const origin = originPlaceParts(a)
+  const site = a.place_name_normalized?.trim() || a.place_name?.trim() || ""
+  const ownSite = country && origin.site && site && siteKey(site) !== siteKey(country) ? site : null
+  const precise = origin.precise && siteKey(origin.precise) !== siteKey(country) ? origin.precise : null
+  const siteLabel = country && !ownSite ? null : origin.site
+  const from = [precise, siteLabel, country].filter(Boolean).join(", ")
   const date = a.object_date ? displayObjectDate(a.object_date) : ""
   const era = eraOf(object, date)
   const link = (href: string, text: ReactNode) => <Link href={href} className="fd-lk" onClick={onClose}>{text}</Link>
@@ -63,7 +68,11 @@ export function InfoPanel({ object, photo, mapOpen, onClose, onPrev, onNext }: {
   const rows: [string, ReactNode][] = []
   // The credit leads the table so it stands right under the picture, on the first screen.
   if (photo) rows.push(["Image credit", imageCreditLine(a.institution_name ?? "", a.image_rights)])
-  rows.push(["From", country ? <>{ownSite ? <>{link(feed({ place: country, site: ownSite }, mapOpen), ownSite)}, </> : null}{link(feed({ place: country }, mapOpen), country)}</> : site || "Not recorded"])
+  rows.push(["From", from ? <>
+    {precise && <>{country && ownSite && a.precise_place ? link(feed({ place: country, site: ownSite, precise: a.precise_place.trim() }, mapOpen), precise) : precise}{(siteLabel || country) && ", "}</>}
+    {siteLabel && <>{country && ownSite ? link(feed({ place: country, site: ownSite }, mapOpen), siteLabel) : siteLabel}{country && ", "}</>}
+    {country && link(feed({ place: country }, mapOpen), country)}
+  </> : "Not recorded"])
   if (a.institution_name) rows.push(["Institution", link(feed({ institution: a.institution_name }, mapOpen), a.institution_name)])
   if (a.inventory_number) rows.push(["Inventory number", link(`/object/${object.id}`, a.inventory_number)])
   if (date) rows.push(["Date", era ? link(feed({ era: era.id }, mapOpen), date) : date])
@@ -93,7 +102,7 @@ export function InfoPanel({ object, photo, mapOpen, onClose, onPrev, onNext }: {
           <CiteButton key={object.id} artifact={{ id: object.id, inventory_number: a.inventory_number, institution_name: a.institution_name, place_name: a.place_name, source_link: a.source_link }} />
         </nav>
         <RecordBody id={object.id} onNavigate={onClose} links={{ country, site: ownSite, institution: a.institution_name, year: a.acquisition_year }} title={a.inventory_number ?? "Artifact"} source={source} image={image} rows={rows}
-          from={[ownSite, country].filter(Boolean).join(", ") || site || "Place not recorded"} institution={a.institution_name} arc={arcOf(a)} />      </div>
+          from={from || "Place not recorded"} institution={a.institution_name} arc={arcOf(a)} />      </div>
     </div>
   )
 }
