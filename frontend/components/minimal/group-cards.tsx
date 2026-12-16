@@ -1,112 +1,180 @@
 "use client"
 
-import { stripFor } from "./palette"
-import { useEffect, useRef, useState } from "react"
+import { useCallback, useEffect, useRef, useState } from "react"
 import type { MuseumObject } from "@/types"
-import { PLACE_CARD_IMAGES } from "@/components/map/place-card"
 import { fetchObjectsByCountry } from "@/lib/api"
 import type { EraDateFilters } from "@/lib/era-buckets"
-import { displayImageUrl, resolveImageSrc } from "@/lib/image-src"
-import { isLouvreSoughtCard } from "@/lib/louvre-image"
+import { resolveImageSrc, THUMB_WIDTH } from "@/lib/image-src"
+import { cardPhoto, loadCardImages, type Group } from "./group-card-images"
+import { measureImage } from "./measure-image"
+import { turnedImageRatio } from "./grid-image-layout"
+import { inkFor, ratioFor, stripFor } from "./palette"
 
-// Group display: places at each level as square mosaic cards, the concept of the
-// map's drill-down cards in the minimal look: three large images and a 2x2 of small ones,
-// no gaps, square corners, the name small and grey underneath. A click opens it.
-export type Group = { name: string; count: number; label?: string }
+type SingleImage = { photo: string; ratio: number } | null
+type OpenRecord = (object: MuseumObject, photo: string | null) => void
+type GroupScope = { dates: EraDateFilters; institution?: string; country: string | null; site?: string }
 
-// The series an inventory number belongs to: "CA 1056 (11)" and "CA 1056 (12)" are one series,
-// so are "AO 9411 83" and "AO 9411 84", and "RFML.AI.2021.14.1.2" and "...14.1.3".
-function series(inv: string | null | undefined): string {
-  const t = (inv ?? "").replace(/\(.*?\)/g, " ").trim().split(/\s+/).filter(Boolean)
-  if (t.length === 0) return ""
-  if (t.length === 1) return t[0].includes(".") ? t[0].replace(/\.[^.]*$/, "") : t[0]
-  return `${t[0]} ${t[1].replace(/\.\d+[a-z]?$/i, "")}` // "CA 1096.11" and "CA 1096.20": one series
+async function prepareImage(photo: string | null): Promise<SingleImage> {
+  if (!photo) return null
+  const size = await measureImage(resolveImageSrc(photo, THUMB_WIDTH), "no-referrer")
+  return size ? { photo, ratio: size.ratio } : null
 }
 
-// The card's images: from the first objects of the place, at most one per series, so the
-// mosaic shows different objects instead of seven photos of one find. If the place has fewer
-// series than slots, the rest is filled up from the leftovers.
-async function loadCardImages(dates: EraDateFilters, institution: string | undefined, country: string, site?: string, precise?: string): Promise<{ urls: string[]; first: MuseumObject | null }> {
-  const { objects } = await fetchObjectsByCountry(country, 1, 40, site, institution, true, dates, precise)
-  const first = objects[0] ?? null
-  const seen = new Set<string>()
-  const urls: string[] = []
-  const rest: string[] = []
-  const candidates = await Promise.all(objects.map(async ({ attributes }) => {
-    const url = displayImageUrl(attributes.img_url)
-    return { url: await isLouvreSoughtCard(url) ? null : url, inventory: attributes.inventory_number }
-  }))
-  for (const { url: u, inventory } of candidates) {
-    if (!u || urls.includes(u) || rest.includes(u)) continue
-    const k = series(inventory)
-    if (k && seen.has(k)) { rest.push(u); continue }
-    if (k) seen.add(k)
-    urls.push(u)
-    if (urls.length === PLACE_CARD_IMAGES) return { urls, first }
-  }
-  return { urls: [...urls, ...rest].slice(0, PLACE_CARD_IMAGES), first }
-}
-
-function Slot({ src, small }: { src?: string; small?: boolean }) {
+function SingleCard({ label, object, image, onClick }: { label: string; object: MuseumObject | null; image: SingleImage; onClick: (photo: string | null) => void }) {
   const [failed, setFailed] = useState(false)
-  if (!src || failed) return <span />
+  const photo = failed ? null : image?.photo
+  const number = object?.attributes.inventory_number || (object ? String(object.id) : label)
+  const blank = object && !photo
+  const colour = stripFor(number)
+  const across = turnedImageRatio(image?.ratio ?? null)
+  const style = {
+    aspectRatio: String(across ? 1 / across : image?.ratio ?? ratioFor(number)),
+    background: blank ? colour : undefined,
+    color: blank ? inkFor(colour) : undefined,
+    "--fd-r": across,
+  } as React.CSSProperties
+
   return (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img src={resolveImageSrc(src, small ? 120 : 300)} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={() => setFailed(true)} />
+    <button
+      type="button"
+      className={`fd-tile fd-single${blank ? " fd-blank" : ""}${photo && across ? " fd-turned" : ""}`}
+      style={style}
+      onClick={() => onClick(photo ?? null)}
+      aria-label={label}
+    >
+      {photo ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={resolveImageSrc(photo, THUMB_WIDTH)} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={() => setFailed(true)} />
+      ) : blank ? <span className="fd-inv">{number}</span> : null}
+    </button>
   )
 }
 
-function Card({ group, dates, institution, country, site, onPick, mapOpen, onInfo }: { group: Group; dates: EraDateFilters; institution?: string; country: string | null; site?: string; onPick: (name: string) => void; mapOpen?: boolean; onInfo: (o: MuseumObject, photo: string | null) => void }) {
+function MosaicCard({ group, dates, institution, country, site, onPick }: GroupScope & { group: Group; onPick: (name: string) => void }) {
   const ref = useRef<HTMLDivElement>(null)
-  const [images, setImages] = useState<string[]>([])
-  const [empty, setEmpty] = useState(false)
-  const [first, setFirst] = useState<MuseumObject | null>(null)
+  const [images, setImages] = useState<string[] | null>(null)
+  const [failed, setFailed] = useState<string[]>([])
+  const { name, count } = group
+
   useEffect(() => {
     const el = ref.current
     if (!el) return
-    let started = false
     let active = true
-    const start = () => {
-      if (started) return
-      started = true
-      const load = loadCardImages(dates, institution, country ?? group.name, site ?? (country ? group.name : undefined), site ? group.name : undefined)
-      load.then(({ urls: u, first: f }) => {
-        if (active) { setImages(u); setEmpty(u.length === 0); setFirst(f) }
-      }).catch(() => {})
-    }
-    const io = new IntersectionObserver((e) => { if (e.some((x) => x.isIntersecting)) { start(); io.disconnect() } }, { rootMargin: "300px" })
+    const io = new IntersectionObserver((entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return
+      io.disconnect()
+      loadCardImages({ name, count }, dates, institution, country, site)
+        .then(({ urls }) => { if (active) setImages(urls) })
+        .catch(() => {})
+    }, { rootMargin: "300px" })
     io.observe(el)
     return () => { active = false; io.disconnect() }
-  }, [group.name, country, site, dates, institution])
-  const [a, b, c, ...small] = images
-  // One object: its own image in its own proportions, as in the other displays, not a mosaic.
-  // With the map closed it opens the record; with the map open it goes to the place, as before.
-  if (group.count === 1) {
-    const inner = a ? /* eslint-disable-next-line @next/next/no-img-element */ <img src={resolveImageSrc(a, 300)} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" /> : null
-    return (
-      <div ref={ref} className="fd-card">
-        <button type="button" className="fd-single" style={empty ? { background: stripFor(group.name) } : undefined} onClick={() => (first && !mapOpen && !site ? onInfo(first, a ?? null) : onPick(group.name))} aria-label={group.name}>{inner}</button>
-        <span className="fd-card-name">{group.label ?? group.name}</span>
-      </div>
-    )
-  }
+  }, [name, count, country, site, dates, institution])
+
+  const visible = (images ?? []).filter((src) => !failed.includes(src))
+  const slot = (src: string, small = false) => (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img key={src} src={resolveImageSrc(src, small ? 120 : THUMB_WIDTH)} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={() => setFailed((prev) => [...prev, src])} />
+  )
+
   return (
     <div ref={ref} className="fd-card">
-      <button type="button" className="fd-mosaic" style={empty ? { background: stripFor(group.name) } : undefined} onClick={() => onPick(group.name)} aria-label={group.name}>
-        <Slot src={a} />
-        <Slot src={b} />
-        <Slot src={c} />
-        <span className="fd-small">{[0, 1, 2, 3].map((i) => <Slot key={i} src={small[i]} small />)}</span>
+      <button type="button" className="fd-mosaic" data-images={visible.length} style={images && !visible.length ? { background: stripFor(name) } : undefined} onClick={() => onPick(name)} aria-label={group.label ?? name}>
+        {visible.slice(0, visible.length > 4 ? 3 : 4).map((src) => slot(src))}
+        {visible.length > 4 && <span className="fd-small" data-images={visible.length - 3}>{visible.slice(3).map((src) => slot(src, true))}</span>}
       </button>
-      <span className="fd-card-name">{group.label ?? group.name}</span>
+      <span className="fd-card-name">{group.label ?? name}</span>
     </div>
   )
 }
 
-export function GroupCards({ groups, dates, institution, country, site, onPick, mapOpen, onInfo }: { groups: Group[]; dates: EraDateFilters; institution?: string; country: string | null; site?: string; onPick: (name: string) => void; mapOpen?: boolean; onInfo: (o: MuseumObject, photo: string | null) => void }) {
+function BatchSentinel({ load }: { load: () => void }) {
+  const ref = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    let active = true
+    const io = new IntersectionObserver((entries) => {
+      if (!active || !entries.some((entry) => entry.isIntersecting)) return
+      active = false
+      io.disconnect()
+      load()
+    }, { rootMargin: "1200px" })
+    io.observe(el)
+    return () => { active = false; io.disconnect() }
+  }, [load])
+  return <div ref={ref} className="fd-group-sentinel" aria-hidden="true" />
+}
+
+// Read whole pages in order so the unnamed objects can continue below the place cards.
+const LEFTOVER_PAGE = 20
+function SiteArtifacts({ dates, institution, country, site, onInfo, startRow, includeAll }: { dates: EraDateFilters; institution?: string; country: string; site: string; onInfo: OpenRecord; startRow: boolean; includeAll?: boolean }) {
+  const [rows, setRows] = useState<{ object: MuseumObject; image: SingleImage }[]>([])
+  const [page, setPage] = useState<number | null>(1)
+  const load = useCallback(async () => {
+    if (page === null) return
+    try {
+      const { objects, pagination } = await fetchObjectsByCountry(country, page, LEFTOVER_PAGE, site, institution, false, dates)
+      const own = includeAll ? objects : objects.filter((object) => !object.attributes.precise_place?.trim())
+      const next = await Promise.all(own.map(async (object) => ({ object, image: await prepareImage(await cardPhoto(object)) })))
+      setRows((current) => [...current, ...next])
+      setPage(page < pagination.pageCount ? page + 1 : null)
+    } catch {
+      setPage(null)
+    }
+  }, [country, site, institution, dates, page, includeAll])
+
+  return (
+    <>
+      {rows.map(({ object, image }, index) => (
+        <div key={object.id} className={startRow && index === 0 ? "fd-card fd-group-row-start" : "fd-card"}>
+          <SingleCard label={object.attributes.title?.trim() || object.attributes.inventory_number || String(object.id)} object={object} image={image} onClick={(photo) => onInfo(object, photo)} />
+        </div>
+      ))}
+      {page !== null && <BatchSentinel load={load} />}
+    </>
+  )
+}
+
+type GroupProps = GroupScope & { groups: Group[]; unlocatedSite?: string; onPick: (name: string) => void; mapOpen?: boolean; onInfo: OpenRecord }
+const GROUP_BATCH = 12
+
+function GroupGrid({ groups, dates, institution, country, site, unlocatedSite, onPick, mapOpen, onInfo }: GroupProps) {
+  const [ready, setReady] = useState<{ group: Group; object: MuseumObject | null; image: SingleImage }[]>([])
+  const offset = ready.length
+  const firstSingle = site ? ready.findIndex(({ group }) => group.count === 1) : -1
+  const artifactSite = site ?? unlocatedSite
+  const load = useCallback(async () => {
+    // Append in order only after the single tiles have their final proportions.
+    const batch = await Promise.all(groups.slice(offset, offset + GROUP_BATCH).map(async (group) => {
+      if (group.count !== 1) return { group, object: null, image: null }
+      const result = await loadCardImages(group, dates, institution, country, site).catch(() => null)
+      return { group, object: result?.first ?? null, image: await prepareImage(result?.urls[0] ?? null) }
+    }))
+    setReady((current) => current.length === offset ? [...current, ...batch] : current)
+  }, [groups, offset, dates, institution, country, site])
+
   return (
     <div className="fd-groups">
-      {groups.map((g) => <Card key={JSON.stringify([country, site, institution, dates, g.name])} group={g} dates={dates} institution={institution} country={country} site={site} onPick={onPick} mapOpen={mapOpen} onInfo={onInfo} />)}
+      {ready.map(({ group, object, image }, index) => {
+        if (group.count !== 1) return <MosaicCard key={group.name} group={group} dates={dates} institution={institution} country={country} site={site} onPick={onPick} />
+        const label = group.label ?? group.name
+        return (
+          <div key={group.name} className={index === firstSingle ? "fd-card fd-group-row-start" : "fd-card"}>
+            <SingleCard label={label} object={object} image={image} onClick={(photo) => {
+              if (object && (site || !mapOpen)) onInfo(object, photo)
+              else onPick(group.name)
+            }} />
+            {!site && <span className="fd-card-name">{label}</span>}
+          </div>
+        )
+      })}
+      {offset < groups.length ? <BatchSentinel load={load} /> : country && artifactSite && <SiteArtifacts dates={dates} institution={institution} country={country} site={artifactSite} onInfo={onInfo} startRow={firstSingle === -1} includeAll={!site} />}
     </div>
   )
+}
+
+export function GroupCards(props: GroupProps) {
+  const { country, site, institution, dates, groups, unlocatedSite } = props
+  return <GroupGrid key={JSON.stringify([country, site, institution, dates, groups, unlocatedSite])} {...props} />
 }

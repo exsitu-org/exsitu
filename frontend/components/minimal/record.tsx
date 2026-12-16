@@ -1,8 +1,10 @@
 "use client"
 
 import { ArrowRight, ArrowUpRight, Globe } from "lucide-react"
-import Link from "next/link"
+import { useLocale, useTranslations } from "next-intl"
+import { getPathname, Link } from "@/i18n/navigation"
 import { useEffect, useRef, useState, type ReactNode } from "react"
+import { countryDisplay, siteDisplay } from "@/lib/origin-display"
 import { inkFor, stripFor } from "./palette"
 import { RecordMap, type Arc } from "./record-map"
 
@@ -11,28 +13,31 @@ export type Connections = { country?: string | null; site?: string | null; insti
 const feed = (params: Record<string, string>) => `/?${new URLSearchParams(params)}`
 
 // Where a record leads: its places of origin, its museum, its year. Each is its name and what it is.
-function ways({ country, site, institution, year }: Connections) {
+function ways({ country, site, institution, year }: Connections, t: ReturnType<typeof useTranslations<"record">>, locale: string) {
+  const arrow = <ArrowRight className="fd-arrow" size={14} strokeWidth={1.5} role="img" aria-label={t("to")} />
   const list: { href: string; name: ReactNode; kind: string }[] = []
-  if (country && site) list.push({ href: feed({ place: country, site }), name: site, kind: "Site" })
-  if (country) list.push({ href: feed({ place: country }), name: country, kind: "Place" })
-  if (country && institution) list.push({ href: feed({ place: country, institution }), name: <>{country} {arrow} {institution}</>, kind: "Arc" })
-  if (institution) list.push({ href: feed({ institution }), name: institution, kind: "Collection" })
-  if (year) list.push({ href: feed({ migration: `year-${year}` }), name: String(year), kind: "Acquisition year" })
+  if (country && site) list.push({ href: feed({ place: country, site }), name: siteDisplay(site, country, locale), kind: t("site") })
+  if (country) list.push({ href: feed({ place: country }), name: countryDisplay(country, locale), kind: t("place") })
+  if (country && institution) list.push({ href: feed({ place: country, institution }), name: <>{countryDisplay(country, locale)} {arrow} {institution}</>, kind: t("arc") })
+  if (institution) list.push({ href: feed({ institution }), name: institution, kind: t("collection") })
+  if (year) list.push({ href: feed({ migration: `year-${year}` }), name: String(year), kind: t("acquisitionYear") })
   return list
 }
 
 // The arc between two names, drawn with the same line icons as the other arrows.
-const arrow = <ArrowRight className="fd-arrow" size={14} strokeWidth={1.5} role="img" aria-label="to" />
+
 
 // Shares (or copies) the artifact's own address; `shared` says when it was copied.
 export function useShare(id: string | number, title: string) {
+  const t = useTranslations("record")
+  const locale = useLocale()
   const [shared, setShared] = useState("")
   useEffect(() => { setShared("") }, [id])
   const share = async () => {
-    const url = `${window.location.origin}/object/${id}`
+    const url = `${window.location.origin}${getPathname({ href: `/object/${id}`, locale })}`
     try {
       if (navigator.share) await navigator.share({ title, url })
-      else { await navigator.clipboard.writeText(url); setShared("Link copied") }
+      else { await navigator.clipboard.writeText(url); setShared(t("linkCopied")) }
     } catch { /* the share sheet was closed */ }
   }
   return { share, shared }
@@ -54,7 +59,10 @@ export function RecordBody({ id, title, heading: Heading = "h2", from, instituti
   arc?: Arc | null
   onNavigate?: () => void
 }) {
-  const onward = ways(links)
+  const t = useTranslations("record")
+  const locale = useLocale()
+  const onward = ways(links, t, locale)
+  const arrow = <ArrowRight className="fd-arrow" size={14} strokeWidth={1.5} role="img" aria-label={t("to")} />
   const { share, shared } = useShare(id, title)
   // No picture, or one that did not load: the record's colour in the feed takes its place.
   const picture = useRef<HTMLDivElement>(null)
@@ -84,15 +92,15 @@ export function RecordBody({ id, title, heading: Heading = "h2", from, instituti
       </table>
       {/* The panel has Share in its bar; the artifact's own page has no bar, so it is here. */}
       {actions && <div className="fd-info-actions">
-        <button type="button" onClick={share}>Share</button>
+        <button type="button" onClick={share}>{t("share")}</button>
         {actions}
         <span role="status" className="fd-muted">{shared}</span>
       </div>}
-      {onward.length > 0 && <nav className="fd-info-links" aria-label="Related">
-        <h3>Related</h3>
+      {onward.length > 0 && <nav className="fd-info-links" aria-label={t("related")}>
+        <h3>{t("related")}</h3>
         <ul>{onward.map((w) => <li key={w.href}><Link href={w.href} prefetch={false} onClick={onNavigate}><span>{w.name}</span><small>{w.kind}</small></Link></li>)}</ul>
       </nav>}
-      {arc && <RecordMap arc={arc} label={`${from} → ${institution ?? "museum"}`} onNavigate={onNavigate}
+      {arc && <RecordMap arc={arc} label={`${from} → ${institution ?? t("museum")}`} onNavigate={onNavigate}
         href={links.country ? feed({ place: links.country, ...(links.site ? { site: links.site } : {}), map: "1" }) : "/?map=1"} />}
       </div>
     </>

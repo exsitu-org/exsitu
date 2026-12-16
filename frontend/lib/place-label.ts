@@ -61,18 +61,23 @@ interface OriginFields {
 // Sources that write "N/A" where a place would be: no place, not a place called "N/A".
 const NO_PLACE = new Set(["n/a", "n.a.", "n. a."])
 
-export function originFromLabel(o: OriginFields): string | null {
+export function originPlaceParts(o: OriginFields, displayName: (name: string) => string = (name) => name): { site: string | null; precise: string | null } {
   const clean = (v?: string | null) => (v && v.trim() !== "" && !NO_PLACE.has(v.trim().toLowerCase()) ? v.trim() : null)
   const from = clean(o.place_name_normalized) || clean(o.place_name)
-  if (!from) return null
+  if (!from) return { site: null, precise: clean(o.precise_place) }
   const historical = clean(o.historical_name)
   const former = historical && historical.toLowerCase() !== from.toLowerCase() ? historical : null
-  const site = former ? `${from} (${former})` : from
+  const site = former ? `${displayName(from)} (${former})` : displayName(from)
   let precise = clean(o.precise_place)
   const tag = precise ? TRAILING_TAG.exec(precise) : null
   if (tag && [from, former].some((n) => n && n.toLowerCase() === tag[2].trim().toLowerCase())) precise = tag[1]
-  if (!precise || [from, former, site].some((n) => n && n.toLowerCase() === precise!.toLowerCase())) return site
-  return `${precise}, ${site}`
+  const repeatsSite = precise && [from, former, former ? `${from} (${former})` : from, site].some((n) => n?.toLowerCase() === precise?.toLowerCase())
+  return { site, precise: repeatsSite ? null : precise }
+}
+
+export function originFromLabel(o: OriginFields, displayName?: (name: string) => string): string | null {
+  const { site, precise } = originPlaceParts(o, displayName)
+  return [precise, site].filter(Boolean).join(", ") || null
 }
 
 /**

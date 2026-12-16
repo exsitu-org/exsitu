@@ -66,8 +66,6 @@
 @media (max-width: 899px) { .fd { --fd-h: 160px; } }
 .fd .fd-tile { position: relative; display: block; overflow: hidden; background: var(--fd-bg2); }
 .fd .fd-tile img { display: block; width: 100%; height: 100%; }
-.fd .fd-inv { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 4px; text-align: center; font-size: 11px; line-height: 165%; color: var(--fd-g3); overflow-wrap: anywhere; }
-.fd a.fd-tile:hover .fd-inv { color: var(--fd-fg); }
 .fd .fd-grid[data-view="column"] { max-width: 1000px; }
 .fd .fd-grid[data-view="column"]::after { display: none; }
 .fd .fd-grid[data-view="column"] { display: block; }
@@ -76,9 +74,9 @@
 .fd .fd-grid[data-view="grid"] .fd-gcol { flex: 1 1 0; min-width: 0; }
 .fd .fd-grid[data-view="grid"]::after { display: none; }
 .fd .fd-grid[data-view="grid"] .fd-tile { width: 100%; break-inside: avoid; }
-.fd .fd-grid[data-view="grid"] .fd-tile img { width: 100%; height: auto; }
+.fd :where(.fd-grid[data-view="grid"] .fd-tile, .fd-single) img { position: absolute; inset: 0; object-fit: contain; }
 /* Laid on its side: the tile has the picture's height as its width; --fd-r is the picture's width / height. */
-.fd .fd-grid[data-view="grid"] .fd-tile.fd-turned img { position: absolute; left: 50%; top: 50%; max-width: none; width: calc(var(--fd-r) * 100%); height: calc(100% / var(--fd-r)); transform: translate(-50%, -50%) rotate(-90deg); object-fit: cover; object-position: top; }
+.fd .fd-tile.fd-turned img { position: absolute; inset: auto; left: 50%; top: 50%; max-width: none; width: calc(var(--fd-r) * 100%); height: calc(100% / var(--fd-r)); transform: translate(-50%, -50%) rotate(-90deg); object-fit: contain; }
 
 /* Bottom left, fixed. */
 .fd .fd-links { position: fixed; bottom: 10px; right: 10px; align-items: flex-end; text-align: right; display: flex; flex-direction: column; font-size: 11px; line-height: 165%; z-index: 95; font-family: arial; background: var(--fd-bg); padding: 0 4px; margin: 0 -4px; }
@@ -133,7 +131,7 @@
   .fd .fd-doc table.stack td { padding: 0; border: 0; }
   .fd .fd-doc table.stack td .side { margin: 0 0 4px; }
   .fd .fd-doc table.stack td.num { display: inline-block; width: auto; margin-right: 16px; text-align: left; }
-  .fd .fd-doc table.stack td[data-label="Source"], .fd .fd-doc table.stack td[data-label="Licence"] { font-size: 13px; }
+  .fd .fd-doc table.fd-collections-table td:nth-child(n + 4) { font-size: 13px; }
   /* An overflow box on a phone swallows the first swipe that starts on the table. */
   .fd .fd-doc .scroll:has(> table.stack) { overflow: visible; }
   .fd .fd-doc ul.rows:not(.plain) li { grid-template-columns: 1fr; }
@@ -191,11 +189,15 @@
 @media (min-width: 900px) { .fd .fd-groups { width: calc(100% - 340px); padding: 0; } }
 .fd.fd-split .fd-groups { width: calc(50% - 20px); margin-left: 10px; margin-right: auto; padding: 0; }
 .fd .fd-card { min-width: 0; }
-.fd .fd-mosaic { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; width: 100%; aspect-ratio: 1; background: var(--fd-bg2); overflow: hidden; }
+.fd .fd-mosaic { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); width: 100%; aspect-ratio: 1; background: var(--fd-bg2); overflow: hidden; }
 .fd .fd-mosaic.on { outline: 2px solid var(--fd-fg); outline-offset: -2px; }
 .fd .fd-mosaic img { display: block; width: 100%; height: 100%; object-fit: cover; min-width: 0; min-height: 0; }
-.fd .fd-small { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; min-width: 0; min-height: 0; overflow: hidden; }
-.fd .fd-small img { object-fit: cover; }
+.fd .fd-mosaic[data-images="1"] { grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
+.fd .fd-mosaic[data-images="2"], .fd .fd-small[data-images="2"] { grid-template-rows: minmax(0, 1fr); }
+.fd .fd-mosaic[data-images="3"] > :first-child { grid-row: span 2; }
+.fd .fd-small { display: grid; grid-template: repeat(2, minmax(0, 1fr)) / repeat(2, minmax(0, 1fr)); min-width: 0; min-height: 0; overflow: hidden; }
+.fd .fd-small[data-images="3"] > :last-child { grid-column: span 2; }
+.fd .fd-mosaic img[src*="smb.museum"] { object-fit: contain; }
 .fd .fd-card-name { display: block; text-align: center; margin-top: 4px; font-size: 13px; line-height: 165%; color: var(--fd-g1); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .fd .fd-card-name span { color: var(--fd-g3); }
 .fd .fd-mosaic:hover + .fd-card-name { color: var(--fd-fg); }
@@ -210,8 +212,9 @@
 .fd .fd-hit-no { display: block; font-size: 13px; line-height: 165%; }
 .fd .fd-hit-sub { display: block; font-size: 11px; line-height: 150%; color: var(--fd-g2); }
 .fd .fd-head .spinner { display: inline-block; vertical-align: middle; margin-left: 4px; }
-.fd .fd-single { display: flex; align-items: center; justify-content: center; width: 100%; aspect-ratio: 1; }
-.fd .fd-single img { display: block; max-width: 100%; max-height: 100%; object-fit: contain; }
+.fd .fd-single { width: 100%; }
+.fd .fd-group-sentinel { grid-column: 1 / -1; height: 1px; }
+.fd .fd-group-row-start { grid-column-start: 1; }
 /* Flow: justified rows of smaller photos, more rows per screen. */
 .fd .fd-grid[data-view="rows"] { --fd-h: 150px; }
 @media (max-width: 899px) { .fd .fd-grid[data-view="rows"] { --fd-h: 100px; } }
@@ -721,9 +724,9 @@
 }
 
 /* Objects without a picture: a card like the others, in a strip colour with the inventory number in the middle. */
-.fd .fd-tile.fd-blank { display: flex; align-items: center; justify-content: center; text-align: center; padding: 8px; box-sizing: border-box; overflow-wrap: anywhere; font-size: 12px; line-height: 150%; }
+.fd .fd-blank { position: relative; container-type: inline-size; }
+.fd .fd-blank .fd-inv { position: absolute; inset: 0; display: grid; place-items: center; padding: 4px 8px; text-align: center; color: inherit; font-size: clamp(11px, 8cqi, 16px); line-height: 1.3; overflow-wrap: anywhere; }
 .fd a.fd-tile.fd-blank:hover { text-decoration: underline; }
-.fd .fd-tile.fd-blank .fd-inv, .fd a.fd-tile.fd-blank:hover .fd-inv { color: inherit; }
 .fd .fd-tile img { transition: opacity .35s ease; }
 /* The feed shows one picture at a time at full size: a coloured block that big would shout while it loads, so it stays neutral there. */
 .fd .fd-grid[data-view="column"] .fd-tile:not(.fd-blank) { background: var(--fd-bg2) !important; }
@@ -1077,3 +1080,9 @@ html[data-fd-theme="dark"]:has(.fd), html[data-fd-theme="dark"]:has(.fd) body { 
 .fd .fd-cite h3 { margin-top: 8px; font-size: 13px; color: var(--fd-g1); }
 .fd .fd-cite button, .fd .fd-cite h3 a { min-height: 32px; min-width: 64px; text-align: right; font-size: 13px; color: var(--fd-fg); text-decoration: underline; text-underline-offset: 2px; }
 .fd .fd-cite pre { margin: 0; padding: 8px 10px; background: var(--fd-bg2); font-size: 12px; white-space: pre-wrap; overflow-wrap: anywhere; user-select: all; }
+
+/* Language choice: the codes side by side, the current one in the text colour. */
+.fd .fd-lang { display: flex; gap: 10px; }
+.fd .fd-links .fd-lang a.fd-on, .fd .fd-about-sheet .fd-lang a.fd-on { color: var(--fd-fg); }
+/* Phone: the language choice is in the About sheet; the bottom bar has no room for it. */
+@media (max-width: 899px) { .fd .fd-bar .fd-links .fd-lang { display: none; } }

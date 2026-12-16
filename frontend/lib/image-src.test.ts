@@ -9,9 +9,8 @@ describe("displayImageUrl — SMB", () => {
     expect(resolveImageSrc(display)).toBe("https://search.smb.museum/media/images/thumbs/large/118/003/3118339.jpg")
   })
 
-  it("keeps unmatched SMB museum-digital copies (caption bar stays) and official images", () => {
-    const unmatched = "https://smb.museum-digital.de/data/smb/resources/images/other.jpg"
-    expect(displayImageUrl(unmatched)).toBe(unmatched)
+  it("hides unmatched SMB museum-digital copies (caption bar) and keeps official images", () => {
+    expect(displayImageUrl("https://smb.museum-digital.de/data/smb/resources/images/other.jpg")).toBeNull()
     const official = "https://search.smb.museum/media/images/thumbs/extra_large/273/004/4273901.jpg"
     expect(displayImageUrl(official)).toBe(official)
     const otherMuseum = "https://asset.museum-digital.org/example.jpg"

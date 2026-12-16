@@ -146,4 +146,4 @@ const nextConfig = {
   },
 }
 
-module.exports = nextConfig
+module.exports = require("next-intl/plugin")("./i18n/request.ts")(nextConfig)

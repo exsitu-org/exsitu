@@ -63,7 +63,8 @@ export function displayImage(src: string | null | undefined, rights?: string | n
   }
   if (url.hostname !== "smb.museum-digital.de") return { url: image, rights }
   const [asset, replacementRights] = SMB_DISPLAY_ASSETS[url.pathname] ?? []
-  if (typeof asset !== "number") return { url: image, rights }
+  // No clean SMB copy mapped: the museum-digital copy carries SMB's caption bar, so no picture; the card shows the inventory number.
+  if (typeof asset !== "number") return null
   return {
     url: smbSearchUrl(asset, "extra_large"),
     rights: typeof replacementRights === "string" || replacementRights === null ? replacementRights : rights,

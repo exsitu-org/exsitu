@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "next-intl"
 import { useEffect, useRef, useState } from "react"
 import { track } from "@/lib/analytics"
 
@@ -33,6 +34,7 @@ function apply(p: Prefs) {
 }
 
 export function Accessibility({ sheet = false }: { sheet?: boolean } = {}) {
+  const t = useTranslations("access")
   const [open, setOpen] = useState(false)
   const [p, setP] = useState<Prefs>(DEFAULTS)
   const ref = useRef<HTMLDivElement>(null)
@@ -81,33 +83,33 @@ export function Accessibility({ sheet = false }: { sheet?: boolean } = {}) {
     <div className="fd-a-row">
       <span>{label}</span>
       <span>
-        <button type="button" aria-label={`${label}, less`} disabled={list.indexOf(p[key]) <= 0} onClick={() => change({ ...p, [key]: step(list, p[key], -1) })}>−</button>
-        <button type="button" aria-label={`${label}, more`} disabled={list.indexOf(p[key]) >= list.length - 1} onClick={() => change({ ...p, [key]: step(list, p[key], 1) })}>+</button>
+        <button type="button" aria-label={t("less", { label })} disabled={list.indexOf(p[key]) <= 0} onClick={() => change({ ...p, [key]: step(list, p[key], -1) })}>−</button>
+        <button type="button" aria-label={t("more", { label })} disabled={list.indexOf(p[key]) >= list.length - 1} onClick={() => change({ ...p, [key]: step(list, p[key], 1) })}>+</button>
       </span>
     </div>
   )
 
   const controls = (
     <>
-          {row("Size", SIZES, "size")}
-          {row("Line height", LINES, "lh")}
-          {row("Letter spacing", SPACES, "ls")}
+          {row(t("size"), SIZES, "size")}
+          {row(t("lineHeight"), LINES, "lh")}
+          {row(t("letterSpacing"), SPACES, "ls")}
           <div className="fd-a-row">
-            <span>Mode</span>
+            <span>{t("mode")}</span>
             <span>
-              <button type="button" className={p.theme === "system" ? "on" : undefined} aria-pressed={p.theme === "system"} onClick={() => change({ ...p, theme: "system" })}>System</button>
-              <button type="button" className={p.theme === "light" ? "on" : undefined} aria-pressed={p.theme === "light"} onClick={() => change({ ...p, theme: "light" })}>Light</button>
-              <button type="button" className={p.theme === "dark" ? "on" : undefined} aria-pressed={p.theme === "dark"} onClick={() => change({ ...p, theme: "dark" })}>Dark</button>
+              <button type="button" className={p.theme === "system" ? "on" : undefined} aria-pressed={p.theme === "system"} onClick={() => change({ ...p, theme: "system" })}>{t("system")}</button>
+              <button type="button" className={p.theme === "light" ? "on" : undefined} aria-pressed={p.theme === "light"} onClick={() => change({ ...p, theme: "light" })}>{t("light")}</button>
+              <button type="button" className={p.theme === "dark" ? "on" : undefined} aria-pressed={p.theme === "dark"} onClick={() => change({ ...p, theme: "dark" })}>{t("dark")}</button>
             </span>
           </div>
           <div className="fd-a-row">
-            <span>Typeface</span>
+            <span>{t("typeface")}</span>
             <span>
-              <button type="button" className={p.font === "sans" ? "on" : undefined} aria-pressed={p.font === "sans"} onClick={() => change({ ...p, font: "sans" })}>Sans</button>
-              <button type="button" className={p.font === "serif" ? "on" : undefined} aria-pressed={p.font === "serif"} onClick={() => change({ ...p, font: "serif" })}>Serif</button>
+              <button type="button" className={p.font === "sans" ? "on" : undefined} aria-pressed={p.font === "sans"} onClick={() => change({ ...p, font: "sans" })}>{t("sans")}</button>
+              <button type="button" className={p.font === "serif" ? "on" : undefined} aria-pressed={p.font === "serif"} onClick={() => change({ ...p, font: "serif" })}>{t("serif")}</button>
             </span>
           </div>
-          <div className="fd-a-row"><span /><button type="button" onClick={() => change(DEFAULTS)}>Reset</button></div>
+          <div className="fd-a-row"><span /><button type="button" onClick={() => change(DEFAULTS)}>{t("reset")}</button></div>
     </>
   )
 
@@ -115,11 +117,11 @@ export function Accessibility({ sheet = false }: { sheet?: boolean } = {}) {
 
   return (
     <div ref={ref} className="fd-access">
-      <button type="button" className={open ? "fd-link fd-on" : "fd-link"} aria-expanded={open} aria-label="Accessibility" onClick={() => setOpen((o) => !o)}>
-        <span className="fd-long">Accessibility</span><span className="fd-short">Aa</span>
+      <button type="button" className={open ? "fd-link fd-on" : "fd-link"} aria-expanded={open} aria-label={t("title")} onClick={() => setOpen((o) => !o)}>
+        <span className="fd-long">{t("title")}</span><span className="fd-short">Aa</span>
       </button>
       {open && (
-        <div className="fd-a-panel" role="dialog" aria-label="Accessibility">
+        <div className="fd-a-panel" role="dialog" aria-label={t("title")}>
           {controls}
         </div>
       )}
