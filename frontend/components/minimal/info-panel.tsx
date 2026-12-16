@@ -1,7 +1,8 @@
 "use client"
 import { eraOf } from "@/lib/era-buckets"
 
-import Link from "next/link"
+import { useLocale, useTranslations } from "next-intl"
+import { getPathname, Link } from "@/i18n/navigation"
 import { useEffect, useRef, type ReactNode } from "react"
 import { LogoLower } from "./logo"
 import { CiteButton } from "./cite-button"
@@ -11,6 +12,7 @@ import { ERA_BUCKETS } from "@/lib/era-buckets"
 import { imageCreditLine } from "@/lib/image-rights"
 import { LARGE_WIDTH, resolveImageSrc } from "@/lib/image-src"
 import { displayObjectDate } from "@/lib/object-date"
+import { countryDisplay, siteDisplay } from "@/lib/origin-display"
 import { siteKey } from "@/lib/site-key"
 import type { MuseumObject } from "@/types"
 
@@ -21,6 +23,9 @@ const feed = (params: Record<string, string>, mapOpen: boolean) => `/?${new URLS
 // What a picture in the feed opens: the picture, then its record as a ruled table. Every value
 // leads to its own view, like a wiki; the picture and the source link lead to the museum.
 export function InfoPanel({ object, photo, mapOpen, onClose, onPrev, onNext }: { object: MuseumObject; photo: string | null; mapOpen: boolean; onClose: () => void; onPrev?: () => void; onNext?: () => void }) {
+  const t = useTranslations("record")
+  const locale = useLocale()
+  const home = getPathname({ href: "/", locale })
   const box = useRef<HTMLDivElement>(null)
   const keys = useRef({ onClose, onPrev, onNext })
   keys.current = { onClose, onPrev, onNext }
@@ -50,28 +55,30 @@ export function InfoPanel({ object, photo, mapOpen, onClose, onPrev, onNext }: {
   }, [])
 
   const a = object.attributes
-  const { share, shared } = useShare(object.id, a.inventory_number ?? "Artifact")
+  const { share, shared } = useShare(object.id, a.inventory_number ?? t("artifact"))
   const source = a.source_link || null
   const country = a.country_en?.trim()
   const site = (a.place_name_normalized || a.place_name || "").trim()
   const ownSite = country && site && siteKey(site) !== siteKey(country) ? site : null
-  const date = a.object_date ? displayObjectDate(a.object_date) : ""
-  const era = eraOf(object, date)
+  const countryLabel = country ? countryDisplay(country, locale) : null
+  const siteLabel = ownSite ? siteDisplay(ownSite, country, locale) : null
+  const date = displayObjectDate(a.object_date, locale)
+  const era = eraOf(object, displayObjectDate(a.object_date))
   const link = (href: string, text: ReactNode) => <Link href={href} className="fd-lk" onClick={onClose}>{text}</Link>
-  const image = photo ? <img src={resolveImageSrc(photo, LARGE_WIDTH)} alt={a.inventory_number ?? "Artifact"} decoding="async" referrerPolicy="no-referrer" /> : null
+  const image = photo ? <img src={resolveImageSrc(photo, LARGE_WIDTH)} alt={a.inventory_number ?? t("artifact")} decoding="async" referrerPolicy="no-referrer" /> : null
 
   const rows: [string, ReactNode][] = []
   // The credit leads the table so it stands right under the picture, on the first screen.
-  if (photo) rows.push(["Image credit", imageCreditLine(a.institution_name ?? "", a.image_rights)])
-  rows.push(["From", country ? <>{ownSite ? <>{link(feed({ place: country, site: ownSite }, mapOpen), ownSite)}, </> : null}{link(feed({ place: country }, mapOpen), country)}</> : site || "Not recorded"])
-  if (a.institution_name) rows.push(["Institution", link(feed({ institution: a.institution_name }, mapOpen), a.institution_name)])
-  if (a.inventory_number) rows.push(["Inventory number", link(`/object/${object.id}`, a.inventory_number)])
-  if (date) rows.push(["Date", era ? link(feed({ era: era.id }, mapOpen), date) : date])
-  if (a.acquisition_year) rows.push(["Acquisition year", link(feed({ migration: `year-${a.acquisition_year}` }, mapOpen), a.acquisition_year)])
-  if (source) rows.push(["Source", <a key="s" href={source} target="_blank" rel="noopener noreferrer">{new URL(source, "https://exsitu.org").hostname}</a>])
+  if (photo) rows.push([t("imageCredit"), imageCreditLine(a.institution_name ?? "", a.image_rights)])
+  rows.push([t("from"), country ? <>{ownSite ? <>{link(feed({ place: country, site: ownSite }, mapOpen), siteLabel)}, </> : null}{link(feed({ place: country }, mapOpen), countryLabel)}</> : site || t("notRecorded")])
+  if (a.institution_name) rows.push([t("institution"), link(feed({ institution: a.institution_name }, mapOpen), a.institution_name)])
+  if (a.inventory_number) rows.push([t("inventoryNumber"), link(`/object/${object.id}`, a.inventory_number)])
+  if (date) rows.push([t("date"), era ? link(feed({ era: era.id }, mapOpen), date) : date])
+  if (a.acquisition_year) rows.push([t("acquisitionYear"), link(feed({ migration: `year-${a.acquisition_year}` }, mapOpen), a.acquisition_year)])
+  if (source) rows.push([t("source"), <a key="s" href={source} target="_blank" rel="noopener noreferrer">{new URL(source, "https://exsitu.org").hostname}</a>])
 
   return (
-    <div ref={box} className="fd-info" role="dialog" aria-modal="true" aria-label={a.inventory_number ?? "Artifact"} tabIndex={-1} onClick={(e) => { if (e.target === e.currentTarget) onClose() }}
+    <div ref={box} className="fd-info" role="dialog" aria-modal="true" aria-label={a.inventory_number ?? t("artifact")} tabIndex={-1} onClick={(e) => { if (e.target === e.currentTarget) onClose() }}
       onTouchStart={(e) => { touch.current = e.touches.length === 1 && !(e.target as HTMLElement).closest(".fd-rec-map, .fd-cite") ? [e.touches[0].clientX, e.touches[0].clientY] : null }}
       onTouchEnd={(e) => {
         const from = touch.current
@@ -83,17 +90,17 @@ export function InfoPanel({ object, photo, mapOpen, onClose, onPrev, onNext }: {
         if (Math.abs(dx) > 60 && Math.abs(dx) > 1.5 * Math.abs(dy)) (dx < 0 ? onNext : onPrev)?.()
       }}>
       <div className="fd-info-sheet fd-rec">
-        <a href="/" className="fd-info-logo" aria-label="exsitu"><LogoLower /></a>
+        <a href={home} className="fd-info-logo" aria-label="exsitu"><LogoLower /></a>
         {/* Words like the site's menu, always in the same place: top left, on a phone along the foot. */}
-        <nav className="fd-info-bar" aria-label="Record">
-          <button type="button" className="fd-info-close" onClick={onClose}>Close</button>
-          <button type="button" onClick={onPrev} disabled={!onPrev}>Previous</button>
-          <button type="button" onClick={onNext} disabled={!onNext}>Next</button>
-          <button type="button" className="fd-info-share" onClick={share} aria-live="polite">{shared || "Share"}</button>
+        <nav className="fd-info-bar" aria-label={t("record")}>
+          <button type="button" className="fd-info-close" onClick={onClose}>{t("close")}</button>
+          <button type="button" onClick={onPrev} disabled={!onPrev}>{t("previous")}</button>
+          <button type="button" onClick={onNext} disabled={!onNext}>{t("next")}</button>
+          <button type="button" className="fd-info-share" onClick={share} aria-live="polite">{shared || t("share")}</button>
           <CiteButton key={object.id} artifact={{ id: object.id, inventory_number: a.inventory_number, institution_name: a.institution_name, place_name: a.place_name, source_link: a.source_link }} />
         </nav>
-        <RecordBody id={object.id} onNavigate={onClose} links={{ country, site: ownSite, institution: a.institution_name, year: a.acquisition_year }} title={a.inventory_number ?? "Artifact"} source={source} image={image} rows={rows}
-          from={[ownSite, country].filter(Boolean).join(", ") || site || "Place not recorded"} institution={a.institution_name} arc={arcOf(a)} />      </div>
+        <RecordBody id={object.id} onNavigate={onClose} links={{ country, site: ownSite, institution: a.institution_name, year: a.acquisition_year }} title={a.inventory_number ?? t("artifact")} source={source} image={image} rows={rows}
+          from={[siteLabel, countryLabel].filter(Boolean).join(", ") || site || t("placeNotRecorded")} institution={a.institution_name} arc={arcOf(a)} />      </div>
     </div>
   )
 }

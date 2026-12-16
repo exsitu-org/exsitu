@@ -85,14 +85,14 @@ function Card({ group, dates, institution, country, site, onPick, mapOpen, onInf
     const inner = a ? /* eslint-disable-next-line @next/next/no-img-element */ <img src={resolveImageSrc(a, 300)} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" /> : null
     return (
       <div ref={ref} className="fd-card">
-        <button type="button" className="fd-single" style={empty ? { background: stripFor(group.name) } : undefined} onClick={() => (first && !mapOpen && !site ? onInfo(first, a ?? null) : onPick(group.name))} aria-label={group.name}>{inner}</button>
+        <button type="button" className="fd-single" style={empty ? { background: stripFor(group.name) } : undefined} onClick={() => (first && !mapOpen && !site ? onInfo(first, a ?? null) : onPick(group.name))} aria-label={group.label ?? group.name}>{inner}</button>
         <span className="fd-card-name">{group.label ?? group.name}</span>
       </div>
     )
   }
   return (
     <div ref={ref} className="fd-card">
-      <button type="button" className="fd-mosaic" style={empty ? { background: stripFor(group.name) } : undefined} onClick={() => onPick(group.name)} aria-label={group.name}>
+      <button type="button" className="fd-mosaic" style={empty ? { background: stripFor(group.name) } : undefined} onClick={() => onPick(group.name)} aria-label={group.label ?? group.name}>
         <Slot src={a} />
         <Slot src={b} />
         <Slot src={c} />

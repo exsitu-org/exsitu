@@ -1,3 +1,5 @@
+import type en from "@/messages/en.json"
+import { countryDisplay, siteDisplay } from "./origin-display"
 // Exports of a filtered set of artifacts (CSV, JSON, Markdown). The columns, the
 // Markdown layout and the "source: exsitu (host)" header follow the map's object
 // feed's Export (components/minimal) so a file looks the same wherever it was made.
@@ -136,11 +138,16 @@ export function buildGeoJson(all: MuseumObject[]) {
   return JSON.stringify({ type: "FeatureCollection", features }, null, 2)
 }
 
-export function buildMarkdown(all: MuseumObject[], scope: ExportScope) {
+type MarkdownTranslation = (key: keyof typeof en.markdownExport, values?: Record<string, string | number>) => string
+
+export function buildMarkdown(all: MuseumObject[], scope: ExportScope, t: MarkdownTranslation, locale: string) {
   const exportDate = new Date().toISOString().split("T")[0]
   const territory = scope.territory || "all"
   const site = scope.site || "all"
   const institution = scope.institution || "all"
+  const displayTerritory = scope.territory ? countryDisplay(scope.territory, locale) : t("all")
+  const displaySite = scope.site ? siteDisplay(scope.site, scope.territory, locale) : t("all")
+  const displayInstitution = scope.institution || t("all")
   const total = all.length
 
   const siteMap = new Map<string, { count: number; lat?: number | null; lng?: number | null; name: string }>()
@@ -152,13 +159,13 @@ export function buildMarkdown(all: MuseumObject[], scope: ExportScope) {
       e.count++
       if (e.lat == null && typeof a.latitude === "number") e.lat = a.latitude
       if (e.lng == null && typeof a.longitude === "number") e.lng = a.longitude
-    } else siteMap.set(key, { count: 1, lat: a.latitude ?? null, lng: a.longitude ?? null, name: key })
+    } else siteMap.set(key, { count: 1, lat: a.latitude ?? null, lng: a.longitude ?? null, name: key === "Unknown" ? t("unknown") : key })
   }
   const sites = [...siteMap.values()].sort((x, y) => y.count - x.count)
   const recorded = all.filter(hasRecordedDate).length
   const missingPct = total > 0 ? Math.round(((total - recorded) / total) * 100) : 0
   const countryOnly = all.filter(hasCountryOnlyOrigin).length
-  const precision = total === 0 ? "not detected" : countryOnly === total ? "country-level" : countryOnly === 0 ? "city-level" : "mixed country/city-level"
+  const precision = total === 0 ? t("precisionUnknown") : countryOnly === total ? t("precisionCountry") : countryOnly === 0 ? t("precisionCity") : t("precisionMixed")
   const series = [...new Set(all.map((o) => inventorySeries(o.attributes.inventory_number)).filter((v): v is string => Boolean(v)))]
   const sample = all.slice(0, 50)
   const hosts = [...new Set(
@@ -190,44 +197,44 @@ export function buildMarkdown(all: MuseumObject[], scope: ExportScope) {
     `total_artifacts: ${total}`,
     "---",
     "",
-    `# ${site} → ${institution}`,
+    `# ${displaySite} → ${displayInstitution}`,
     "",
-    "## Index Data",
+    `## ${t("indexData")}`,
     "",
     "| | |",
     "|---|---|",
-    `| Origin territory | ${mdCell(territory)} |`,
-    `| Origin site | ${mdCell(site)} |`,
-    `| Holding institution | ${mdCell(institution)} |`,
-    `| Artifacts indexed | ${total} |`,
-    `| Unique origin sites | ${sites.length} |`,
-    `| Inventory series | ${mdCell(series.length > 0 ? series.join(", ") : "—")} |`,
-    `| Dates recorded | ${recorded} / ${total} |`,
-    `| Export date | ${exportDate} |`,
+    `| ${t("territory")} | ${mdCell(displayTerritory)} |`,
+    `| ${t("site")} | ${mdCell(displaySite)} |`,
+    `| ${t("holding")} | ${mdCell(displayInstitution)} |`,
+    `| ${t("indexed")} | ${total} |`,
+    `| ${t("uniqueSites")} | ${sites.length} |`,
+    `| ${t("series")} | ${mdCell(series.length > 0 ? series.join(", ") : "—")} |`,
+    `| ${t("dated")} | ${recorded} / ${total} |`,
+    `| ${t("exportDate")} | ${exportDate} |`,
     "",
-    "## Origin Sites",
+    `## ${t("sites")}`,
     "",
-    "| Place | Lat | Lon | Artifacts |",
+    `| ${t("place")} | ${t("lat")} | ${t("lon")} | ${t("artifactsColumn")} |`,
     "|-------|-----|-----|-----------|",
     ...siteRows,
     "",
-    total > sample.length ? `## Artifacts (sample, first ${sample.length} of ${total})` : `## Artifacts (all ${total})`,
+    total > sample.length ? `## ${t("sample", { sample: sample.length, total })}` : `## ${t("artifacts", { total })}`,
     "",
-    "| Inventory | Origin | Date | Institution | Source |",
+    `| ${t("inventory")} | ${t("origin")} | ${t("date")} | ${t("institution")} | ${t("source")} |`,
     "|-----------|--------|------|-------------|--------|",
     ...artifactRows,
     "",
-    "## Data Notes",
+    `## ${t("notes")}`,
     "",
-    `- Site precision: ${precision}`,
-    `- Date coverage: ${recorded} / ${total} dated (${missingPct}% undated)`,
+    `- ${t("precision")}: ${precision}`,
+    `- ${t("dateCoverage", { recorded, total, missing: missingPct })}`,
     "",
-    "## Source",
+    `## ${t("source")}`,
     "",
-    `- Platform: ${SITE_URL}`,
+    `- ${t("platform")}: ${SITE_URL}`,
     `- API: ${SITE_URL}/api/museum-objects/geospatial`,
     "- GitHub: https://github.com/exsitu-org/exsitu",
-    `- Institutional sources: ${mdCell(hosts.length > 0 ? hosts.join(", ") : "—")} (per-artifact links in the table above)`,
+    `- ${t("institutionalSources", { hosts: mdCell(hosts.length > 0 ? hosts.join(", ") : "—") })}`,
   ].join("\n")
 }
 

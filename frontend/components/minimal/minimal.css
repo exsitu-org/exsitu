@@ -133,7 +133,7 @@
   .fd .fd-doc table.stack td { padding: 0; border: 0; }
   .fd .fd-doc table.stack td .side { margin: 0 0 4px; }
   .fd .fd-doc table.stack td.num { display: inline-block; width: auto; margin-right: 16px; text-align: left; }
-  .fd .fd-doc table.stack td[data-label="Source"], .fd .fd-doc table.stack td[data-label="Licence"] { font-size: 13px; }
+  .fd .fd-doc table.fd-collections-table td:nth-child(n + 4) { font-size: 13px; }
   /* An overflow box on a phone swallows the first swipe that starts on the table. */
   .fd .fd-doc .scroll:has(> table.stack) { overflow: visible; }
   .fd .fd-doc ul.rows:not(.plain) li { grid-template-columns: 1fr; }
@@ -1077,3 +1077,9 @@ html[data-fd-theme="dark"]:has(.fd), html[data-fd-theme="dark"]:has(.fd) body { 
 .fd .fd-cite h3 { margin-top: 8px; font-size: 13px; color: var(--fd-g1); }
 .fd .fd-cite button, .fd .fd-cite h3 a { min-height: 32px; min-width: 64px; text-align: right; font-size: 13px; color: var(--fd-fg); text-decoration: underline; text-underline-offset: 2px; }
 .fd .fd-cite pre { margin: 0; padding: 8px 10px; background: var(--fd-bg2); font-size: 12px; white-space: pre-wrap; overflow-wrap: anywhere; user-select: all; }
+
+/* Language choice: the codes side by side, the current one in the text colour. */
+.fd .fd-lang { display: flex; gap: 10px; }
+.fd .fd-links .fd-lang a.fd-on, .fd .fd-about-sheet .fd-lang a.fd-on { color: var(--fd-fg); }
+/* Phone: the language choice is in the About sheet; the bottom bar has no room for it. */
+@media (max-width: 899px) { .fd .fd-bar .fd-links .fd-lang { display: none; } }

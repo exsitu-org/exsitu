@@ -1,0 +1,881 @@
+{
+  "cities": {
+    "Austria": {
+      "Vienna": [
+        "Wien",
+        "Viyana"
+      ]
+    },
+    "Belgium": {
+      "Brussels": [
+        "Brüssel",
+        "Brüksel"
+      ]
+    },
+    "Czechia": {
+      "Prague": [
+        "Prag",
+        "Prag"
+      ]
+    },
+    "Denmark": {
+      "Copenhagen": [
+        "Kopenhagen",
+        "Kopenhag"
+      ]
+    },
+    "Egypt": {
+      "Alexandria": [
+        "Alexandria",
+        "İskenderiye"
+      ],
+      "Cairo": [
+        "Kairo",
+        "Kahire"
+      ]
+    },
+    "Germany": {
+      "Munich": [
+        "München",
+        "Münih"
+      ]
+    },
+    "Greece": {
+      "Athens": [
+        "Athen",
+        "Atina"
+      ],
+      "Thessaloniki": [
+        "Thessaloniki",
+        "Selanik"
+      ]
+    },
+    "Hungary": {
+      "Budapest": [
+        "Budapest",
+        "Budapeşte"
+      ]
+    },
+    "Iraq": {
+      "Baghdad": [
+        "Bagdad",
+        "Bağdat"
+      ]
+    },
+    "Italy": {
+      "Florence": [
+        "Florenz",
+        "Floransa"
+      ],
+      "Milan": [
+        "Mailand",
+        "Milano"
+      ],
+      "Naples": [
+        "Neapel",
+        "Napoli"
+      ],
+      "Rome": [
+        "Rom",
+        "Roma"
+      ],
+      "Venice": [
+        "Venedig",
+        "Venedik"
+      ]
+    },
+    "Lebanon": {
+      "Beirut": [
+        "Beirut",
+        "Beyrut"
+      ]
+    },
+    "Poland": {
+      "Warsaw": [
+        "Warschau",
+        "Varşova"
+      ]
+    },
+    "Syria": {
+      "Damascus": [
+        "Damaskus",
+        "Şam"
+      ]
+    },
+    "Turkey": {
+      "Istanbul": [
+        "Istanbul",
+        "İstanbul"
+      ],
+      "Izmir": [
+        "Izmir",
+        "İzmir"
+      ]
+    },
+    "United Kingdom": {
+      "London": [
+        "London",
+        "Londra"
+      ]
+    }
+  },
+  "countries": {
+    "Afghanistan": [
+      "Afghanistan",
+      "Afganistan"
+    ],
+    "Albania": [
+      "Albanien",
+      "Arnavutluk"
+    ],
+    "Algeria": [
+      "Algerien",
+      "Cezayir"
+    ],
+    "Angola": [
+      "Angola",
+      "Angola"
+    ],
+    "Antigua and Barbuda": [
+      "Antigua und Barbuda",
+      "Antigua ve Barbuda"
+    ],
+    "Argentina": [
+      "Argentinien",
+      "Arjantin"
+    ],
+    "Armenia": [
+      "Armenien",
+      "Ermenistan"
+    ],
+    "Australia": [
+      "Australien",
+      "Avustralya"
+    ],
+    "Austria": [
+      "Österreich",
+      "Avusturya"
+    ],
+    "Azerbaijan": [
+      "Aserbaidschan",
+      "Azerbaycan"
+    ],
+    "Bahrain": [
+      "Bahrain",
+      "Bahreyn"
+    ],
+    "Bangladesh": [
+      "Bangladesch",
+      "Bangladeş"
+    ],
+    "Barbados": [
+      "Barbados",
+      "Barbados"
+    ],
+    "Belarus": [
+      "Belarus",
+      "Belarus"
+    ],
+    "Belgium": [
+      "Belgien",
+      "Belçika"
+    ],
+    "Belize": [
+      "Belize",
+      "Belize"
+    ],
+    "Benin": [
+      "Benin",
+      "Benin"
+    ],
+    "Bhutan": [
+      "Bhutan",
+      "Butan"
+    ],
+    "Bolivia": [
+      "Bolivien",
+      "Bolivya"
+    ],
+    "Bosnia and Herzegovina": [
+      "Bosnien und Herzegowina",
+      "Bosna Hersek"
+    ],
+    "Botswana": [
+      "Botswana",
+      "Botsvana"
+    ],
+    "Brazil": [
+      "Brasilien",
+      "Brezilya"
+    ],
+    "Brunei": [
+      "Brunei",
+      "Brunei"
+    ],
+    "Bulgaria": [
+      "Bulgarien",
+      "Bulgaristan"
+    ],
+    "Burkina Faso": [
+      "Burkina Faso",
+      "Burkina Faso"
+    ],
+    "Burundi": [
+      "Burundi",
+      "Burundi"
+    ],
+    "Cambodia": [
+      "Kambodscha",
+      "Kamboçya"
+    ],
+    "Cameroon": [
+      "Kamerun",
+      "Kamerun"
+    ],
+    "Canada": [
+      "Kanada",
+      "Kanada"
+    ],
+    "Central African Republic": [
+      "Zentralafrikanische Republik",
+      "Orta Afrika Cumhuriyeti"
+    ],
+    "Chad": [
+      "Tschad",
+      "Çad"
+    ],
+    "Chile": [
+      "Chile",
+      "Şili"
+    ],
+    "China": [
+      "Volksrepublik China",
+      "Çin Halk Cumhuriyeti"
+    ],
+    "Colombia": [
+      "Kolumbien",
+      "Kolombiya"
+    ],
+    "Comoros": [
+      "Komoren",
+      "Komorlar"
+    ],
+    "Costa Rica": [
+      "Costa Rica",
+      "Kosta Rika"
+    ],
+    "Croatia": [
+      "Kroatien",
+      "Hırvatistan"
+    ],
+    "Cuba": [
+      "Kuba",
+      "Küba"
+    ],
+    "Cyprus": [
+      "Zypern",
+      "Kıbrıs"
+    ],
+    "Czechia": [
+      "Tschechien",
+      "Çekya"
+    ],
+    "Côte d'Ivoire": [
+      "Côte d'Ivoire",
+      "Côte d'Ivoire"
+    ],
+    "Democratic Republic of the Congo": [
+      "Demokratische Republik Kongo",
+      "Kongo Demokratik Cumhuriyeti"
+    ],
+    "Denmark": [
+      "Dänemark",
+      "Danimarka"
+    ],
+    "Djibouti": [
+      "Dschibuti",
+      "Cibuti"
+    ],
+    "Dominica": [
+      "Dominica",
+      "Dominika"
+    ],
+    "Dominican Republic": [
+      "Dominikanische Republik",
+      "Dominik Cumhuriyeti"
+    ],
+    "Ecuador": [
+      "Ecuador",
+      "Ekvador"
+    ],
+    "Egypt": [
+      "Ägypten",
+      "Mısır"
+    ],
+    "El Salvador": [
+      "El Salvador",
+      "El Salvador"
+    ],
+    "Equatorial Guinea": [
+      "Äquatorialguinea",
+      "Ekvator Ginesi"
+    ],
+    "Eritrea": [
+      "Eritrea",
+      "Eritre"
+    ],
+    "Estonia": [
+      "Estland",
+      "Estonya"
+    ],
+    "Eswatini": [
+      "Eswatini",
+      "Esvatini"
+    ],
+    "Ethiopia": [
+      "Äthiopien",
+      "Etiyopya"
+    ],
+    "Federated States of Micronesia": [
+      "Föderierte Staaten von Mikronesien",
+      "Mikronezya"
+    ],
+    "Fiji": [
+      "Fidschi",
+      "Fiji"
+    ],
+    "Finland": [
+      "Finnland",
+      "Finlandiya"
+    ],
+    "France": [
+      "Frankreich",
+      "Fransa"
+    ],
+    "Gabon": [
+      "Gabun",
+      "Gabon"
+    ],
+    "Georgia": [
+      "Georgien",
+      "Gürcistan"
+    ],
+    "Germany": [
+      "Deutschland",
+      "Almanya"
+    ],
+    "Ghana": [
+      "Ghana",
+      "Gana"
+    ],
+    "Greece": [
+      "Griechenland",
+      "Yunanistan"
+    ],
+    "Grenada": [
+      "Grenada",
+      "Grenada"
+    ],
+    "Guatemala": [
+      "Guatemala",
+      "Guatemala"
+    ],
+    "Guinea": [
+      "Guinea",
+      "Gine"
+    ],
+    "Guinea-Bissau": [
+      "Guinea-Bissau",
+      "Gine-Bissau"
+    ],
+    "Guyana": [
+      "Guyana",
+      "Guyana"
+    ],
+    "Haiti": [
+      "Haiti",
+      "Haiti"
+    ],
+    "Honduras": [
+      "Honduras",
+      "Honduras"
+    ],
+    "Hungary": [
+      "Ungarn",
+      "Macaristan"
+    ],
+    "Iceland": [
+      "Island",
+      "İzlanda"
+    ],
+    "India": [
+      "Indien",
+      "Hindistan"
+    ],
+    "Indonesia": [
+      "Indonesien",
+      "Endonezya"
+    ],
+    "Iran": [
+      "Iran",
+      "İran"
+    ],
+    "Iraq": [
+      "Irak",
+      "Irak"
+    ],
+    "Ireland": [
+      "Irland",
+      "İrlanda"
+    ],
+    "Israel": [
+      "Israel",
+      "İsrail"
+    ],
+    "Italy": [
+      "Italien",
+      "İtalya"
+    ],
+    "Jamaica": [
+      "Jamaika",
+      "Jamaika"
+    ],
+    "Japan": [
+      "Japan",
+      "Japonya"
+    ],
+    "Jordan": [
+      "Jordanien",
+      "Ürdün"
+    ],
+    "Kazakhstan": [
+      "Kasachstan",
+      "Kazakistan"
+    ],
+    "Kenya": [
+      "Kenia",
+      "Kenya"
+    ],
+    "Kiribati": [
+      "Kiribati",
+      "Kiribati"
+    ],
+    "Kuwait": [
+      "Kuwait",
+      "Kuveyt"
+    ],
+    "Kyrgyzstan": [
+      "Kirgisistan",
+      "Kırgızistan"
+    ],
+    "Laos": [
+      "Laos",
+      "Laos"
+    ],
+    "Latvia": [
+      "Lettland",
+      "Letonya"
+    ],
+    "Lebanon": [
+      "Libanon",
+      "Lübnan"
+    ],
+    "Lesotho": [
+      "Lesotho",
+      "Lesotho"
+    ],
+    "Liberia": [
+      "Liberia",
+      "Liberya"
+    ],
+    "Libya": [
+      "Libyen",
+      "Libya"
+    ],
+    "Lithuania": [
+      "Litauen",
+      "Litvanya"
+    ],
+    "Luxembourg": [
+      "Luxemburg",
+      "Lüksemburg"
+    ],
+    "Madagascar": [
+      "Madagaskar",
+      "Madagaskar"
+    ],
+    "Malawi": [
+      "Malawi",
+      "Malavi"
+    ],
+    "Malaysia": [
+      "Malaysia",
+      "Malezya"
+    ],
+    "Maldives": [
+      "Malediven",
+      "Maldivler"
+    ],
+    "Mali": [
+      "Mali",
+      "Mali"
+    ],
+    "Malta": [
+      "Malta",
+      "Malta"
+    ],
+    "Marshall Islands": [
+      "Marshallinseln",
+      "Marshall Adaları"
+    ],
+    "Mauritania": [
+      "Mauretanien",
+      "Moritanya"
+    ],
+    "Mauritius": [
+      "Mauritius",
+      "Mauritius"
+    ],
+    "Mexico": [
+      "Mexiko",
+      "Meksika"
+    ],
+    "Moldova": [
+      "Moldau",
+      "Moldova"
+    ],
+    "Monaco": [
+      "Monaco",
+      "Monako"
+    ],
+    "Mongolia": [
+      "Mongolei",
+      "Moğolistan"
+    ],
+    "Montenegro": [
+      "Montenegro",
+      "Karadağ"
+    ],
+    "Morocco": [
+      "Marokko",
+      "Fas"
+    ],
+    "Mozambique": [
+      "Mosambik",
+      "Mozambik"
+    ],
+    "Myanmar": [
+      "Myanmar",
+      "Myanmar"
+    ],
+    "Namibia": [
+      "Namibia",
+      "Namibya"
+    ],
+    "Nauru": [
+      "Naoero",
+      "Nauru"
+    ],
+    "Nepal": [
+      "Nepal",
+      "Nepal"
+    ],
+    "Netherlands": [
+      "Niederlande",
+      "Hollanda"
+    ],
+    "New Zealand": [
+      "Neuseeland",
+      "Yeni Zelanda"
+    ],
+    "Nicaragua": [
+      "Nicaragua",
+      "Nikaragua"
+    ],
+    "Niger": [
+      "Niger",
+      "Nijer"
+    ],
+    "Nigeria": [
+      "Nigeria",
+      "Nijerya"
+    ],
+    "North Korea": [
+      "Nordkorea",
+      "Kuzey Kore"
+    ],
+    "North Macedonia": [
+      "Nordmazedonien",
+      "Kuzey Makedonya"
+    ],
+    "Norway": [
+      "Norwegen",
+      "Norveç"
+    ],
+    "Oman": [
+      "Oman",
+      "Umman"
+    ],
+    "Pakistan": [
+      "Pakistan",
+      "Pakistan"
+    ],
+    "Palau": [
+      "Palau",
+      "Palau"
+    ],
+    "Palestine": [
+      "Palästina",
+      "Filistin"
+    ],
+    "Panama": [
+      "Panama",
+      "Panama"
+    ],
+    "Papua New Guinea": [
+      "Papua-Neuguinea",
+      "Papua Yeni Gine"
+    ],
+    "Paraguay": [
+      "Paraguay",
+      "Paraguay"
+    ],
+    "Peru": [
+      "Peru",
+      "Peru"
+    ],
+    "Philippines": [
+      "Philippinen",
+      "Filipinler"
+    ],
+    "Poland": [
+      "Polen",
+      "Polonya"
+    ],
+    "Portugal": [
+      "Portugal",
+      "Portekiz"
+    ],
+    "Qatar": [
+      "Katar",
+      "Katar"
+    ],
+    "Republic of the Congo": [
+      "Republik Kongo",
+      "Kongo"
+    ],
+    "Romania": [
+      "Rumänien",
+      "Romanya"
+    ],
+    "Russia": [
+      "Russland",
+      "Rusya"
+    ],
+    "Rwanda": [
+      "Ruanda",
+      "Ruanda"
+    ],
+    "Saint Kitts and Nevis": [
+      "St. Kitts und Nevis",
+      "Saint Kitts ve Nevis"
+    ],
+    "Saint Lucia": [
+      "St. Lucia",
+      "Saint Lucia"
+    ],
+    "Saint Vincent and the Grenadines": [
+      "St. Vincent und die Grenadinen",
+      "Saint Vincent ve Grenadinler"
+    ],
+    "Samoa": [
+      "Samoa",
+      "Samoa"
+    ],
+    "Saudi Arabia": [
+      "Saudi-Arabien",
+      "Suudi Arabistan"
+    ],
+    "Senegal": [
+      "Senegal",
+      "Senegal"
+    ],
+    "Serbia": [
+      "Serbien",
+      "Sırbistan"
+    ],
+    "Seychelles": [
+      "Seychellen",
+      "Seyşeller"
+    ],
+    "Sierra Leone": [
+      "Sierra Leone",
+      "Sierra Leone"
+    ],
+    "Singapore": [
+      "Singapur",
+      "Singapur"
+    ],
+    "Slovakia": [
+      "Slowakei",
+      "Slovakya"
+    ],
+    "Slovenia": [
+      "Slowenien",
+      "Slovenya"
+    ],
+    "Solomon Islands": [
+      "Salomonen",
+      "Solomon Adaları"
+    ],
+    "Somalia": [
+      "Somalia",
+      "Somali"
+    ],
+    "South Africa": [
+      "Südafrika",
+      "Güney Afrika"
+    ],
+    "South Korea": [
+      "Südkorea",
+      "Güney Kore"
+    ],
+    "South Sudan": [
+      "Südsudan",
+      "Güney Sudan"
+    ],
+    "Spain": [
+      "Spanien",
+      "İspanya"
+    ],
+    "Sri Lanka": [
+      "Sri Lanka",
+      "Sri Lanka"
+    ],
+    "Sudan": [
+      "Sudan",
+      "Sudan"
+    ],
+    "Suriname": [
+      "Suriname",
+      "Surinam"
+    ],
+    "Sweden": [
+      "Schweden",
+      "İsveç"
+    ],
+    "Switzerland": [
+      "Schweiz",
+      "İsviçre"
+    ],
+    "Syria": [
+      "Syrien",
+      "Suriye"
+    ],
+    "Tajikistan": [
+      "Tadschikistan",
+      "Tacikistan"
+    ],
+    "Tanzania": [
+      "Tansania",
+      "Tanzanya"
+    ],
+    "Thailand": [
+      "Thailand",
+      "Tayland"
+    ],
+    "The Bahamas": [
+      "Bahamas",
+      "Bahamalar"
+    ],
+    "The Gambia": [
+      "Gambia",
+      "Gambiya"
+    ],
+    "Timor-Leste": [
+      "Timor-Leste",
+      "Timor-Leste"
+    ],
+    "Togo": [
+      "Togo",
+      "Togo"
+    ],
+    "Tonga": [
+      "Tonga",
+      "Tonga"
+    ],
+    "Trinidad and Tobago": [
+      "Trinidad und Tobago",
+      "Trinidad ve Tobago"
+    ],
+    "Tunisia": [
+      "Tunesien",
+      "Tunus"
+    ],
+    "Turkey": [
+      "Türkiye",
+      "Türkiye",
+      "Türkei"
+    ],
+    "Turkmenistan": [
+      "Turkmenistan",
+      "Türkmenistan"
+    ],
+    "Tuvalu": [
+      "Tuvalu",
+      "Tuvalu"
+    ],
+    "Uganda": [
+      "Uganda",
+      "Uganda"
+    ],
+    "Ukraine": [
+      "Ukraine",
+      "Ukrayna"
+    ],
+    "United Arab Emirates": [
+      "Vereinigte Arabische Emirate",
+      "Birleşik Arap Emirlikleri"
+    ],
+    "United Kingdom": [
+      "Vereinigtes Königreich",
+      "Birleşik Krallık"
+    ],
+    "United States": [
+      "Vereinigte Staaten",
+      "Amerika Birleşik Devletleri"
+    ],
+    "Uruguay": [
+      "Uruguay",
+      "Uruguay"
+    ],
+    "Uzbekistan": [
+      "Usbekistan",
+      "Özbekistan"
+    ],
+    "Vanuatu": [
+      "Vanuatu",
+      "Vanuatu"
+    ],
+    "Venezuela": [
+      "Venezuela",
+      "Venezuela"
+    ],
+    "Vietnam": [
+      "Vietnam",
+      "Vietnam"
+    ],
+    "Yemen": [
+      "Jemen",
+      "Yemen"
+    ],
+    "Zambia": [
+      "Sambia",
+      "Zambiya"
+    ],
+    "Zimbabwe": [
+      "Simbabwe",
+      "Zimbabve"
+    ]
+  }
+}

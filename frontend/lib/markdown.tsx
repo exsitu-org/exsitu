@@ -1,6 +1,6 @@
 import fs from "node:fs"
 import path from "node:path"
-import Link from "next/link"
+import { Link } from "@/i18n/navigation"
 import type { ReactNode } from "react"
 
 // A small Markdown renderer for the plain pages (/about, /methodology), so their text lives in
@@ -13,8 +13,11 @@ import type { ReactNode } from "react"
 //   {{name}}                a block the page supplies (a table, the buttons)
 // Use real typographic characters (’ “ ”), not HTML entities.
 
-export function readContent(name: string): string {
-  return fs.readFileSync(path.join(process.cwd(), "content", name), "utf8")
+// A translation sits beside the English text as name.<locale>.md; without one the English shows.
+export function readContent(name: string, locale = "en"): string {
+  const dir = path.join(process.cwd(), "content")
+  const translated = path.join(dir, name.replace(/\.md$/, `.${locale}.md`))
+  return fs.readFileSync(locale !== "en" && fs.existsSync(translated) ? translated : path.join(dir, name), "utf8")
 }
 
 function inline(text: string, key: string): ReactNode[] {

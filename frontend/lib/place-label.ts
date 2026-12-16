@@ -61,7 +61,7 @@ interface OriginFields {
 // Sources that write "N/A" where a place would be: no place, not a place called "N/A".
 const NO_PLACE = new Set(["n/a", "n.a.", "n. a."])
 
-export function originFromLabel(o: OriginFields): string | null {
+export function originFromLabel(o: OriginFields, displayName: (name: string) => string = (name) => name): string | null {
   const clean = (v?: string | null) => (v && v.trim() !== "" && !NO_PLACE.has(v.trim().toLowerCase()) ? v.trim() : null)
   const from = clean(o.place_name_normalized) || clean(o.place_name)
   if (!from) return null
@@ -71,8 +71,9 @@ export function originFromLabel(o: OriginFields): string | null {
   let precise = clean(o.precise_place)
   const tag = precise ? TRAILING_TAG.exec(precise) : null
   if (tag && [from, former].some((n) => n && n.toLowerCase() === tag[2].trim().toLowerCase())) precise = tag[1]
-  if (!precise || [from, former, site].some((n) => n && n.toLowerCase() === precise!.toLowerCase())) return site
-  return `${precise}, ${site}`
+  const displaySite = former ? `${displayName(from)} (${former})` : displayName(from)
+  if (!precise || [from, former, site].some((n) => n && n.toLowerCase() === precise!.toLowerCase())) return displaySite
+  return `${precise}, ${displaySite}`
 }
 
 /**

@@ -152,3 +152,5 @@ backend/.strapi/
 etl/**/backfill_*.sql
 docs/IMPLEMENTATION_PLAN.md
 docs/screenshot.png
+
+!frontend/CLAUDE.md
