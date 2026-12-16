@@ -1,8 +1,10 @@
 "use client"
 
+import { useLocale, useTranslations } from "next-intl"
 import { useEffect, useRef, useState } from "react"
 import { Maximize2, Minimize2, Minus, Plus, Scan, X } from "lucide-react"
 import type { Map as MapLibreMap } from "maplibre-gl"
+import { countryDisplay, siteDisplay } from "@/lib/origin-display"
 import { dateParams, type EraDateFilters } from "@/lib/era-buckets"
 import { siteKey } from "@/lib/site-key"
 
@@ -54,6 +56,9 @@ function worldArcs(rows: ArcRow[]): Arc[] {
 }
 
 export default function SplitMap({ institution, dates, country, site, onPick, onPickSite, full, onFull, onClose, onViewport, focus }: { institution: string | null; dates: EraDateFilters; focus: { lng: number; lat: number; key: number } | null; country: string | null; site: string | null; onViewport: (b: { north: number; south: number; east: number; west: number } | null) => void; onPick: (place: string) => void; onPickSite: (site: string) => void; full: boolean; onFull: () => void; onClose: () => void }) {
+  const t = useTranslations("map")
+  const locale = useLocale()
+  const mapLabel = t("title")
   const box = useRef<HTMLDivElement>(null)
   const mapRef = useRef<MapLibreMap | null>(null)
   const engineRef = useRef<Engine | null>(null)
@@ -129,7 +134,7 @@ export default function SplitMap({ institution, dates, country, site, onPick, on
           beforeId: engine.ARC_ANCHOR_LAYER,
         } as never),
       ],
-      getTooltip: ({ object }: { object?: Arc }) => (object ? { text: object.place, style: { fontFamily: "Arial", fontSize: "12px", color: "#fff", background: "#000", borderRadius: "0", padding: "3px 6px" } } : null),
+      getTooltip: ({ object }: { object?: Arc }) => (object ? { text: siteMode ? siteDisplay(object.place, c, locale) : countryDisplay(object.place, locale), style: { fontFamily: "Arial", fontSize: "12px", color: "#fff", background: "#000", borderRadius: "0", padding: "3px 6px" } } : null),
     })
   }
 
@@ -203,10 +208,11 @@ export default function SplitMap({ institution, dates, country, site, onPick, on
       restored.current = !!saved
       map = new engine.maplibregl.Map({
         container: box.current,
-        style: sansLabels(engine.DARK_STYLE),
+        style: sansLabels(engine.localizedDarkStyle(locale), locale),
         center: saved?.center ?? [20, 25],
         zoom: saved?.zoom ?? 1.3,
         attributionControl: false,
+        locale: { "Map.Title": mapLabel },
         dragRotate: false,
         pitchWithRotate: false,
       })
@@ -246,7 +252,7 @@ export default function SplitMap({ institution, dates, country, site, onPick, on
       mapRef.current = null
       overlayRef.current = null
     }
-  }, [])
+  }, [locale, mapLabel])
 
   // A changed filter redraws the world arcs.
   useEffect(() => {
@@ -312,13 +318,13 @@ export default function SplitMap({ institution, dates, country, site, onPick, on
       <div ref={box} className="fd-mapcanvas" />
       <p className="fd-mapcredit"><a href="https://protomaps.com" target="_blank" rel="noopener noreferrer">Protomaps</a> | © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a></p>
       <div className="fd-mapzoom">
-        <button type="button" onClick={() => mapRef.current?.zoomIn()} aria-label="Zoom in" title="Zoom in"><Plus {...ICON} /></button>
-        <button type="button" onClick={() => mapRef.current?.zoomOut()} aria-label="Zoom out" title="Zoom out"><Minus {...ICON} /></button>
+        <button type="button" onClick={() => mapRef.current?.zoomIn()} aria-label={t("zoomIn")} title={t("zoomIn")}><Plus {...ICON} /></button>
+        <button type="button" onClick={() => mapRef.current?.zoomOut()} aria-label={t("zoomOut")} title={t("zoomOut")}><Minus {...ICON} /></button>
       </div>
       <div className="fd-mapctl">
-        <button type="button" onClick={() => fit(false)} aria-label="Fit" title="Fit"><Scan {...ICON} /></button>
-        <button type="button" className="fd-fullbtn" onClick={onFull} aria-label={full ? "Half" : "Full"} title={full ? "Half" : "Full"}>{full ? <Minimize2 {...ICON} /> : <Maximize2 {...ICON} />}</button>
-        <button type="button" onClick={onClose} aria-label="Close" title="Close"><X {...ICON} /></button>
+        <button type="button" onClick={() => fit(false)} aria-label={t("fit")} title={t("fit")}><Scan {...ICON} /></button>
+        <button type="button" className="fd-fullbtn" onClick={onFull} aria-label={full ? t("half") : t("full")} title={full ? t("half") : t("full")}>{full ? <Minimize2 {...ICON} /> : <Maximize2 {...ICON} />}</button>
+        <button type="button" onClick={onClose} aria-label={t("close")} title={t("close")}><X {...ICON} /></button>
       </div>
     </div>
   )

@@ -2,6 +2,8 @@ import { notFound } from 'next/navigation'
 import { OBJECTS_PER_SITEMAP, collectionGroups, objectIdsInRange, objectSitemapCount, placeGroups } from '@/lib/entity-data'
 import { siteUrl } from '@/lib/site'
 import { slugify } from '@/lib/slug'
+import { localeUrl } from '@/i18n/alternates'
+import { routing } from '@/i18n/routing'
 
 // One sitemap file per request (/sitemap/0.xml, /sitemap/1.xml …), listed by the index at
 // /sitemap.xml (app/sitemap.xml/route.ts). Written by hand because Next's sitemap.ts
@@ -10,9 +12,18 @@ import { slugify } from '@/lib/slug'
 //   1.xml …   object pages, OBJECTS_PER_SITEMAP ids each (the limit is 50,000 URLs)
 export const revalidate = 86400
 
+const locales = [...routing.locales, "x-default"]
+
 const xml = (urls: { url: string; changefreq: string; priority: number }[]) =>
-  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls
-    .map((u) => `<url><loc>${u.url}</loc><changefreq>${u.changefreq}</changefreq><priority>${u.priority}</priority></url>`)
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">${urls
+    .map((u) => {
+      const path = new URL(u.url).pathname
+      const alternates = locales.map((locale) => {
+        const href = localeUrl(path, locale === "x-default" ? routing.defaultLocale : locale)
+        return `<xhtml:link rel="alternate" hreflang="${locale}" href="${href}" />`
+      }).join('')
+      return `<url><loc>${u.url}</loc><changefreq>${u.changefreq}</changefreq><priority>${u.priority}</priority>${alternates}</url>`
+    })
     .join('')}</urlset>\n`
 
 export async function GET(_req: Request, { params }: { params: Promise<{ file: string }> }) {

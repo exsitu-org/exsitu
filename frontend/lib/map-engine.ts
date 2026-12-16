@@ -14,5 +14,6 @@ maplibregl.addProtocol("pmtiles", new Protocol().tile)
 // https://protomaps.com/downloads and served as a static file from
 // /public/basemap.pmtiles — this eliminates all external tile dependencies.
 export const DARK_STYLE = protomapsDarkStyle()
+export const localizedDarkStyle = (locale: string) => locale === "de" || locale === "tr" ? protomapsDarkStyle(locale) : DARK_STYLE
 
 export { maplibregl, MapboxOverlay, ArcLayer, ScatterplotLayer, ARC_ANCHOR_LAYER }

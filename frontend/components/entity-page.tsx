@@ -1,6 +1,8 @@
 import type { ReactNode } from "react"
 import { ArrowUpRight } from "lucide-react"
-import Link from "next/link"
+import { useLocale, useTranslations } from "next-intl"
+import { getTranslations } from "next-intl/server"
+import { Link } from "@/i18n/navigation"
 import { MinimalShell } from "@/components/minimal/shell"
 import { inkFor, stripFor } from "@/components/minimal/palette"
 import { fetchEntityArtifacts } from "@/lib/entity-data"
@@ -14,6 +16,7 @@ export function EntityPage({ kind, title, mapHref, children }: {
   mapHref: string
   children: ReactNode
 }) {
+  const t = useTranslations("entity")
   return (
     <MinimalShell>
       {/* The artifact page's frame: pictures large on the left, heading, facts and ways on in the
@@ -26,7 +29,7 @@ export function EntityPage({ kind, title, mapHref, children }: {
           </div>
           {children}
           <div className="fd-info-actions">
-            <Link href={mapHref}>Open on map <ArrowUpRight size={14} strokeWidth={1.5} aria-hidden="true" /></Link>
+            <Link href={mapHref}>{t("openOnMap")} <ArrowUpRight size={14} strokeWidth={1.5} aria-hidden="true" /></Link>
           </div>
         </div>
       </main>
@@ -41,20 +44,21 @@ export async function EntityArtifactGrid({ view, path, searchParams }: {
   path: string
   searchParams: EntitySearchParams
 }) {
+  const t = await getTranslations("entity")
   const requested = Number((await searchParams).page)
   const page = Number.isSafeInteger(requested) && requested > 0 ? requested : 1
   const result = await fetchEntityArtifacts(view, page)
   const href = (next: number) => next === 1 ? `${path}#artifacts` : `${path}?page=${next}#artifacts`
   const artifacts = await Promise.all((result?.objects ?? []).map(async (object) => {
     const { attributes } = object
-    const label = attributes.inventory_number?.trim() || `Artifact ${object.id}`
+    const label = attributes.inventory_number?.trim() || t("artifactNumber", { id: String(object.id) })
     const photo = isWithdrawn(object) ? null : displayImageUrl(attributes.img_url)
     const image = await louvreSoughtStatus(photo) ? null : photo
     return { id: object.id, label, image }
   }))
 
   return (
-    <section className="fd-ent-artifacts" id="artifacts" aria-label="Artifacts">
+    <section className="fd-ent-artifacts" id="artifacts" aria-label={t("artifacts")}>
       {result ? (
         result.objects.length ? (
           <div className="fd-ent-grid">
@@ -72,12 +76,12 @@ export async function EntityArtifactGrid({ view, path, searchParams }: {
               )
             })}
           </div>
-        ) : <p className="fd-muted">No artifacts on this page.</p>
-      ) : <p className="fd-muted">Artifacts could not be loaded right now.</p>}
+        ) : <p className="fd-muted">{t("none")}</p>
+      ) : <p className="fd-muted">{t("loadFailed")}</p>}
       {(page > 1 || (result && page < result.pageCount)) && (
-        <nav className="fd-ent-pagination" aria-label="Artifact pages">
-          {page > 1 && <Link href={href(page - 1)} className="fd-lk" prefetch={false}>Previous page</Link>}
-          {result && page < result.pageCount && <Link href={href(page + 1)} className="fd-lk" prefetch={false}>Next page</Link>}
+        <nav className="fd-ent-pagination" aria-label={t("pages")}>
+          {page > 1 && <Link href={href(page - 1)} className="fd-lk" prefetch={false}>{t("previousPage")}</Link>}
+          {result && page < result.pageCount && <Link href={href(page + 1)} className="fd-lk" prefetch={false}>{t("nextPage")}</Link>}
         </nav>
       )}
     </section>
@@ -103,6 +107,7 @@ export function LinkList({ heading, items }: {
   heading: string
   items: { href: string; label: string; count: number }[]
 }) {
+  const locale = useLocale()
   if (items.length === 0) return null
   return (
     <nav className="fd-info-links fd-linklist" aria-label={heading}>
@@ -110,7 +115,7 @@ export function LinkList({ heading, items }: {
       <ul>
         {items.map((i) => (
           <li key={i.href}>
-            <Link href={i.href} prefetch={false}><span>{i.label}</span><small>{i.count.toLocaleString("en-US")}</small></Link>
+            <Link href={i.href} prefetch={false}><span>{i.label}</span><small>{i.count.toLocaleString(locale)}</small></Link>
           </li>
         ))}
       </ul>

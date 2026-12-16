@@ -241,10 +241,6 @@ const exSituLabelLayers: LayerSpecification[] = [
   },
 ]
 
-const blackFinalLayers = layers("protomaps", namedFlavor("black"), { lang: "en" })
-  .filter((l) => !SUPPRESSED_LAYERS.has(l.id))
-  .map(applyBlackTextStyle)
-
 // Protomaps' hosted tile API intermittently returns 504s for the low-zoom
 // "whole world" tiles (z0 and most of z1), which leaves visible gaps in the
 // basemap at the global map view. Those tiles are trivial in size — a local
@@ -254,19 +250,16 @@ const blackFinalLayers = layers("protomaps", namedFlavor("black"), { lang: "en" 
 const LOCAL_LOW_ZOOM_MAXZOOM = 5
 const LOCAL_LOW_ZOOM_PMTILES_URL = "pmtiles:///basemap-global.pmtiles"
 
-const localLowZoomLayers = layers("protomaps-local", namedFlavor("black"), { lang: "en" })
-  .filter((l) => !SUPPRESSED_LAYERS.has(l.id))
-  .map(applyBlackTextStyle)
-  .map((l) => ({ ...l, id: `local-${l.id}`, maxzoom: LOCAL_LOW_ZOOM_MAXZOOM + 1 }))
+function blackLayers(source: string, locale: string) {
+  return layers(source, namedFlavor("black"), { lang: locale })
+    .filter((layer) => !SUPPRESSED_LAYERS.has(layer.id))
+    .map(applyBlackTextStyle)
+}
 
-const cdnLayersAboveLowZoom = blackFinalLayers.map((l) => ({
-  ...l,
-  minzoom: Math.max(l.minzoom ?? 0, LOCAL_LOW_ZOOM_MAXZOOM + 1),
-}))
-
-export function protomapsBlackStyle(): StyleSpecification {
+export function protomapsBlackStyle(locale = "en"): StyleSpecification {
   const tileSource = getTileSource()
   const isCDN = tileSource.startsWith("https://")
+  const finalLayers = blackLayers("protomaps", locale)
 
   if (!isCDN) {
     // Self-hosted full planet PMTiles — a single local source already covers
@@ -283,9 +276,16 @@ export function protomapsBlackStyle(): StyleSpecification {
         },
         ...exSituLabelSources,
       },
-      layers: withArcAnchor([...blackFinalLayers, ...exSituLabelLayers]),
+      layers: withArcAnchor([...finalLayers, ...exSituLabelLayers]),
     } as StyleSpecification
   }
+
+  const localLowZoomLayers = blackLayers("protomaps-local", locale)
+    .map((layer) => ({ ...layer, id: `local-${layer.id}`, maxzoom: LOCAL_LOW_ZOOM_MAXZOOM + 1 }))
+  const cdnLayersAboveLowZoom = finalLayers.map((layer) => ({
+    ...layer,
+    minzoom: Math.max(layer.minzoom ?? 0, LOCAL_LOW_ZOOM_MAXZOOM + 1),
+  }))
 
   return {
     version: 8,

@@ -28,6 +28,11 @@ jobs:
         working-directory: frontend
         run: pnpm install --frozen-lockfile
 
+      - name: Localisation checks
+        working-directory: frontend
+        run: pnpm exec vitest run lib/messages.test.ts lib/origin-display.test.ts
+
+
       - name: Build
         working-directory: frontend
         run: pnpm build

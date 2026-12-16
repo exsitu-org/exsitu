@@ -79,7 +79,7 @@ function MosaicCard({ group, dates, institution, country, site, onPick }: GroupS
 
   return (
     <div ref={ref} className="fd-card">
-      <button type="button" className="fd-mosaic" data-images={visible.length} style={images && !visible.length ? { background: stripFor(name) } : undefined} onClick={() => onPick(name)} aria-label={name}>
+      <button type="button" className="fd-mosaic" data-images={visible.length} style={images && !visible.length ? { background: stripFor(name) } : undefined} onClick={() => onPick(name)} aria-label={group.label ?? name}>
         {visible.slice(0, visible.length > 4 ? 3 : 4).map((src) => slot(src))}
         {visible.length > 4 && <span className="fd-small" data-images={visible.length - 3}>{visible.slice(3).map((src) => slot(src, true))}</span>}
       </button>
