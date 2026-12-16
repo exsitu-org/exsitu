@@ -1,4 +1,6 @@
-import Link from "next/link"
+import { useLocale, useTranslations } from "next-intl"
+import { getPathname, Link } from "@/i18n/navigation"
+import { LanguageSwitch } from "./language-switch"
 import type { ReactNode } from "react"
 import { LogoLower } from "./logo"
 import { STRIP } from "./palette"
@@ -18,16 +20,18 @@ const GITHUB = "https://github.com/exsitu-org/exsitu"
 // The one frame of every minimal page: the logo centred, small grey links in the
 // margins, a fixed link column bottom left. Classes are fd- prefixed on purpose.
 export function MinimalShell({ left, right, children, split, full, count, dock, bar, title }: { title?: string; bar?: number[]; dock?: ReactNode; left?: ReactNode; right?: ReactNode; children: ReactNode; split?: boolean; full?: boolean; count?: string }) {
+  const t = useTranslations("nav")
+  const home = getPathname({ href: "/", locale: useLocale() })
   return (
     <div className={`fd${split ? " fd-split" : ""}${full ? " fd-full" : ""}`}>
       {/* Keyboard: the feed scrolls on without end, so the menu is one key away. */}
-      <a href="#fd-menu" className="fd-skip">Skip to menu</a>
+      <a href="#fd-menu" className="fd-skip">{t("skip")}</a>
       <TrackOutbound />
       <NavAway />
       <div className="fd-top">
         <header>
           {/* The logo shows everything: a mix of all countries. */}
-          <a href="/" className="fd-logo" aria-label="exsitu"><LogoLower /></a>
+          <a href={home} className="fd-logo" aria-label="exsitu"><LogoLower /></a>
           {dock && <div className="fd-dock">{dock}</div>}
           {/* Text pages: the page name sits under the logo, where the feed has its breadcrumb. */}
           {title && <div className="fd-dock"><div className="fd-scope"><span aria-current="page">{title}</span></div></div>}
@@ -37,18 +41,19 @@ export function MinimalShell({ left, right, children, split, full, count, dock, 
       {children}
       <div className="fd-bar" id="fd-menu" tabIndex={-1}>
       {count && <p className="fd-foot"><span>{count}</span></p>}
-      <nav className="fd-side" aria-label="Search">
-        {left ?? <Link href="/?search=1">Search</Link>}
+      <nav className="fd-side" aria-label={t("search")}>
+        {left ?? <Link href="/?search=1">{t("search")}</Link>}
       </nav>
-      <div className="fd-view">{right ?? <><Link href="/?map=1">Map</Link><Link href="/">Feed</Link></>}</div>
-      <nav className="fd-links" aria-label="Pages">
+      <div className="fd-view">{right ?? <><Link href="/?map=1">{t("map")}</Link><Link href="/">{t("feed")}</Link></>}</div>
+      <nav className="fd-links" aria-label={t("pages")}>
+        <LanguageSwitch />
         <Accessibility />
-        <NavLink href="/about">About</NavLink>
-        <NavLink href="/collections">Collections</NavLink>
-        <NavLink href="/methodology">Methodology</NavLink>
-        <NavLink href="/developers">API</NavLink>
+        <NavLink href="/about">{t("about")}</NavLink>
+        <NavLink href="/collections">{t("collections")}</NavLink>
+        <NavLink href="/methodology">{t("methodology")}</NavLink>
+        <NavLink href="/developers">{t("api")}</NavLink>
         <a href={GITHUB} target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="mailto:contact@exsitu.org">Contact</a>
+        <a href="mailto:contact@exsitu.org">{t("contact")}</a>
       </nav>
       <AboutMenu />
       </div>

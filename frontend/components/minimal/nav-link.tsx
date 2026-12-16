@@ -1,7 +1,6 @@
 "use client"
 
-import Link from "next/link"
-import { usePathname } from "next/navigation"
+import { Link, usePathname } from "@/i18n/navigation"
 
 // A page link that says when it is the page you are on.
 export function NavLink({ href, children }: { href: string; children: React.ReactNode }) {

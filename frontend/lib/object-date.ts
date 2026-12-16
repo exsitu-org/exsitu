@@ -36,7 +36,7 @@ const RULES: [RegExp, string | ((...m: string[]) => string)][] = [
   [/(\d)\s?-\s?(\d)/g, "$1–$2"],
 ]
 
-export function displayObjectDate(raw: string | null | undefined): string {
+function englishObjectDate(raw: string | null | undefined): string {
   let s = (raw ?? "").trim()
   if (!s) return ""
   // Some Berlin records carry the museum's own English dating after the German one
@@ -50,4 +50,24 @@ export function displayObjectDate(raw: string | null | undefined): string {
   if (book && book[1]) s = book[1]
   for (const [re, to] of RULES) s = s.replace(re, to as any)
   return s.replace(/\s{2,}/g, " ").trim()
+}
+
+
+// Translate recognized date patterns and let free-text datings pass through with their source wording.
+export function displayObjectDate(raw: string | null | undefined, locale = "en"): string {
+  const english = englishObjectDate(raw)
+  if (locale !== "de" && locale !== "tr") return english
+  if (/^\d{1,4}(?:[–-]\d{1,4})?$/.test(english)) return english
+  const century = /^(\d{1,2})(?:st|nd|rd|th) century(?: (BCE|CE))?$/.exec(english)
+  if (century) {
+    const [, n, era] = century
+    return locale === "de" ? `${n}. Jahrhundert${era === "BCE" ? " v. Chr." : ""}` : `${era === "BCE" ? "MÖ " : ""}${n}. yüzyıl`
+  }
+  const years = /^(c\. )?(\d{1,4}(?:[–-]\d{1,4})?) (BCE|CE)$/.exec(english)
+  if (years) {
+    const [, approx, value, era] = years
+    if (locale === "de") return `${approx ? "ca. " : ""}${value} ${era === "BCE" ? "v. Chr." : "n. Chr."}`
+    return `${approx ? "yaklaşık " : ""}${era === "BCE" ? "MÖ" : "MS"} ${value}`
+  }
+  return (raw ?? "").trim()
 }

@@ -1,0 +1,9 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`localised editorial content > tracks the reviewed English source 1`] = `
+{
+  "../content/about.md": "263cb0278d5750bc31fa701405c160d151e63a108564989eb9caed0e44aca24f",
+  "../content/methodology.md": "4211edb1bf610f26463ab860ddc6bbe98eb2de07089d1000499e43858ec9a65a",
+  "../messages/en.json": "a28c30f5a9d5b86f01d42fd831ddd5f59c34bf38d132fd34f01406e7a1bd99a6",
+}
+`;

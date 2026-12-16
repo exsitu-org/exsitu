@@ -1,3 +1,5 @@
+import { getTranslations } from "next-intl/server"
+
 import { readFile } from "node:fs/promises"
 import path from "node:path"
 import { ImageResponse } from "next/og"
@@ -155,7 +157,7 @@ async function loadImage(src: string, width: number): Promise<Buffer | null> {
   }
 }
 
-async function render(objects: Obj[], title: string, width: number): Promise<Buffer | null> {
+async function render(objects: Obj[], title: string, width: number, creditLabel: string): Promise<Buffer | null> {
   const seen = new Set<string>()
   const candidates = objects
     .flatMap((o) => {
@@ -185,7 +187,7 @@ async function render(objects: Obj[], title: string, width: number): Promise<Buf
   }))
 
   const credits = new Set(shown.map(({ credit }) => `${credit.name} (${credit.licence})`))
-  const credit = `Images: ${[...credits].join(" · ")}`
+  const credit = `${creditLabel}: ${[...credits].join(" · ")}`
   return sharp({ create: { width: W, height: H, channels: 3, background: "#ffffff" } })
     .composite([...tiles, { input: await frame(title, credit), left: 0, top: 0 }])
     .jpeg({ quality: 88 })
@@ -193,6 +195,8 @@ async function render(objects: Obj[], title: string, width: number): Promise<Buf
 }
 
 export async function GET(request: NextRequest) {
+  const requestedLocale = request.nextUrl.searchParams.get("locale")
+  const locale = requestedLocale === "de" || requestedLocale === "tr" ? requestedLocale : "en"
   const objectId = request.nextUrl.searchParams.get("object")
   const q: Record<string, string> = {}
   for (const key of PARAMS) {
@@ -200,19 +204,20 @@ export async function GET(request: NextRequest) {
     if (value && value.length <= 200) q[key] = value
   }
   const objectRequest = objectId !== null && /^\d{1,15}$/.test(objectId)
-  const viewTitle = mapTitle(q)
+  const viewTitle = mapTitle(q, locale)
   if (!objectRequest && ((!q.place && !q.institution) || !viewTitle)) {
     return jpeg(await readFile(path.join(process.cwd(), "public/og-image.jpg")))
   }
 
-  const key = objectRequest ? `object:${objectId}` : JSON.stringify(q)
+  const key = `${locale}:${objectRequest ? `object:${objectId}` : JSON.stringify(q)}`
   const hit = cache.get(key)
   if (hit && Date.now() - hit.at < CACHE_TTL_MS) return jpeg(hit.body)
 
   const result = objectRequest ? await fetchObject(objectId) : null
   if (result?.status === "missing") return new Response(null, { status: 404 })
   const attributes = result?.status === "ok" && !isWithdrawn(result.object) ? result.object.attributes : null
-  const title = objectRequest ? attributes?.inventory_number?.trim() || `Artifact ${objectId}` : viewTitle!
+  const t = await getTranslations({ locale })
+  const title = objectRequest ? attributes?.inventory_number?.trim() || t("record.artifactNumber", { id: objectId }) : viewTitle!
   // Crawlers often ask for the same image several times at once: render it once.
   let pending = rendering.get(key)
   if (!pending) {
@@ -221,7 +226,7 @@ export async function GET(request: NextRequest) {
       institution_name: attributes.institution_name,
       image_rights: attributes.image_rights ?? null,
     }] : []) : fetchObjects(q)
-    pending = objects.then((rows) => render(rows, title, objectRequest ? LARGE_WIDTH : THUMB_WIDTH))
+    pending = objects.then((rows) => render(rows, title, objectRequest ? LARGE_WIDTH : THUMB_WIDTH, t("meta.imageCredit")))
       .catch((err) => {
         console.error("[og] render failed", err)
         return null

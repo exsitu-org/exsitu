@@ -25,7 +25,7 @@ Every point carries one of these precisions.
 
 ## 3. Country names
 
-Country names follow the usage of the United Nations and the International Court of Justice, applied to every country alike. The cases are listed in [METHODOLOGY.md](https://github.com/hburakyel/ex-situ/blob/main/METHODOLOGY.md). Countries are not shaded by object count: today's borders often differ from those of the time an object was made.
+Country names follow the usage of the United Nations and the International Court of Justice, applied to every country alike. The cases are listed in [METHODOLOGY.md](https://github.com/exsitu-org/exsitu/blob/main/METHODOLOGY.md). Countries are not shaded by object count: today's borders often differ from those of the time an object was made.
 
 ## 4. Dates and acquisition year
 

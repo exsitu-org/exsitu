@@ -10,6 +10,7 @@ export type AnalyticsEvent =
   | "export"
   | "outbound_source_click"
   | "access_change"
+  | "language_change"
 
 type EventData = Record<string, string | number | boolean | null | undefined>
 

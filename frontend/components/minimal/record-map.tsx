@@ -1,7 +1,8 @@
 "use client"
 
 import { Maximize2, Minus, Plus, Scan } from "lucide-react"
-import Link from "next/link"
+import { useLocale, useTranslations } from "next-intl"
+import { Link } from "@/i18n/navigation"
 import { useEffect, useRef, useState } from "react"
 import "maplibre-gl/dist/maplibre-gl.css"
 import type { Map as MapLibreMap } from "maplibre-gl"
@@ -19,6 +20,9 @@ const ICON = { size: 20, strokeWidth: 2, "aria-hidden": true } as const
 // It can be dragged, zoomed and turned (two fingers on a phone, so the page still scrolls under
 // one). One map is kept while the panel steps through records; the link opens the full map.
 export function RecordMap({ arc, href, label, onNavigate }: { arc: Arc; href: string; label: string; onNavigate?: () => void }) {
+  const t = useTranslations("map")
+  const locale = useLocale()
+  const mapLabel = t("title")
   const box = useRef<HTMLDivElement>(null)
   const show = useRef<(a: Arc) => void>(() => {})
   const zoom = useRef<(by: 1 | -1) => void>(() => {})
@@ -32,7 +36,7 @@ export function RecordMap({ arc, href, label, onNavigate }: { arc: Arc; href: st
     import("@/lib/map-engine").then((engine) => {
       if (off || !box.current) return
       const overlay = new engine.MapboxOverlay({ interleaved: true, layers: [] } as never)
-      map = new engine.maplibregl.Map({ container: box.current, style: sansLabels(engine.DARK_STYLE), center: latest.current.from, zoom: 1, pitch: PITCH, cooperativeGestures: true, attributionControl: false })
+      map = new engine.maplibregl.Map({ container: box.current, style: sansLabels(engine.localizedDarkStyle(locale), locale), center: latest.current.from, zoom: 1, pitch: PITCH, cooperativeGestures: true, locale: { "Map.Title": mapLabel }, attributionControl: false })
       map.addControl(overlay as never)
       zoom.current = (by) => { if (by > 0) map!.zoomIn(); else map!.zoomOut() }
       show.current = (a) => {
@@ -55,24 +59,24 @@ export function RecordMap({ arc, href, label, onNavigate }: { arc: Arc; href: st
       map.once("load", () => { show.current(latest.current); setReady(true) })
     })
     return () => { off = true; show.current = () => {}; zoom.current = () => {}; map?.remove() }
-  }, [])
+  }, [locale, mapLabel])
 
   useEffect(() => { show.current(arc) }, [arc.from[0], arc.from[1], arc.to[0], arc.to[1]]) // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
-    <section className="fd-rec-mapsection" aria-label="Map">
-    <h3>Map</h3>
+    <section className="fd-rec-mapsection" aria-label={t("title")}>
+    <h3>{t("title")}</h3>
     <div className={ready ? "fd-rec-map ready" : "fd-rec-map"}>
       <div ref={box} />
       {/* The column scrolls on a desktop: the buttons stay with the part of the map in view. */}
       <div className="fd-rec-mapnav"><div>
         <span className="fd-rec-mapctl">
-          <button type="button" onClick={() => show.current(latest.current)} aria-label="Fit" title="Fit"><Scan {...ICON} /></button>
-          <Link href={href} prefetch={false} onClick={onNavigate} aria-label={`${label}: open on the map`} title="Full"><Maximize2 {...ICON} /></Link>
+          <button type="button" onClick={() => show.current(latest.current)} aria-label={t("fit")} title={t("fit")}><Scan {...ICON} /></button>
+          <Link href={href} prefetch={false} onClick={onNavigate} aria-label={t("openOnMap", { label })} title={t("full")}><Maximize2 {...ICON} /></Link>
         </span>
         <span className="fd-rec-mapzoom">
-          <button type="button" onClick={() => zoom.current(1)} aria-label="Zoom in" title="Zoom in"><Plus {...ICON} /></button>
-          <button type="button" onClick={() => zoom.current(-1)} aria-label="Zoom out" title="Zoom out"><Minus {...ICON} /></button>
+          <button type="button" onClick={() => zoom.current(1)} aria-label={t("zoomIn")} title={t("zoomIn")}><Plus {...ICON} /></button>
+          <button type="button" onClick={() => zoom.current(-1)} aria-label={t("zoomOut")} title={t("zoomOut")}><Minus {...ICON} /></button>
         </span>
       </div></div>
       <p>© OpenStreetMap, Protomaps</p>
