@@ -6,7 +6,7 @@ import { isLouvreSoughtCard } from "../../lib/louvre-image"
 
 export type Group = { name: string; count: number; label?: string }
 
-const MOSAIC_IMAGES = 7
+export const MOSAIC_IMAGES = 7
 
 // Keep the mosaic from filling up with different photographs of the same inventory series.
 function series(inv: string | null | undefined): string {

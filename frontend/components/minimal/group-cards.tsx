@@ -5,10 +5,10 @@ import type { MuseumObject } from "@/types"
 import { fetchObjectsByCountry } from "@/lib/api"
 import type { EraDateFilters } from "@/lib/era-buckets"
 import { resolveImageSrc, THUMB_WIDTH } from "@/lib/image-src"
-import { cardPhoto, loadCardImages, type Group } from "./group-card-images"
+import { cardPhoto, loadCardImages, MOSAIC_IMAGES, type Group } from "./group-card-images"
 import { measureImage } from "./measure-image"
 import { turnedImageRatio } from "./grid-image-layout"
-import { inkFor, ratioFor, stripFor } from "./palette"
+import { inkFor, ratioFor, STRIP, stripFor } from "./palette"
 
 type SingleImage = { photo: string; src: string; ratio: number } | null
 type OpenRecord = (object: MuseumObject, photo: string | null) => void
@@ -29,18 +29,21 @@ async function prepareImage(photo: string | null): Promise<SingleImage> {
   return null
 }
 
-function MosaicImage({ photo, width, onUnavailable }: { photo: string; width: number; onUnavailable: () => void }) {
+function MosaicImage({ photo, width }: { photo: string; width: number }) {
   const sources = groupImageSources(photo, width)
   const [attempt, setAttempt] = useState(0)
+  const [loaded, setLoaded] = useState(false)
+  const [unavailable, setUnavailable] = useState(false)
   const retry = useRef<ReturnType<typeof setTimeout> | null>(null)
   useEffect(() => () => { if (retry.current) clearTimeout(retry.current) }, [])
 
   const handleError = () => {
+    setLoaded(false)
     if (retry.current) return
     // SMB can rate-limit either rendition. Try the other size, then let its
     // server recover before one last attempt at the thumbnail.
     if (sources.length === 1 || attempt >= 2) {
-      onUnavailable()
+      setUnavailable(true)
       return
     }
     const delay = attempt === 0 ? 500 : 4500
@@ -50,9 +53,10 @@ function MosaicImage({ photo, width, onUnavailable }: { photo: string; width: nu
     }, delay + Math.random() * 900)
   }
 
+  if (unavailable) return null
   return (
     // eslint-disable-next-line @next/next/no-img-element
-    <img src={sources[attempt % sources.length]} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={handleError} />
+    <img src={sources[attempt % sources.length]} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" style={{ visibility: loaded ? "visible" : "hidden" }} onLoad={() => setLoaded(true)} onError={handleError} />
   )
 }
 
@@ -88,8 +92,7 @@ function SingleCard({ label, object, image, onClick }: { label: string; object: 
 
 function MosaicCard({ group, dates, institution, country, site, onPick }: GroupScope & { group: Group; onPick: (name: string) => void }) {
   const ref = useRef<HTMLDivElement>(null)
-  const [images, setImages] = useState<string[] | null>(null)
-  const [failed, setFailed] = useState<string[]>([])
+  const [images, setImages] = useState<string[]>([])
   const { name, count } = group
 
   useEffect(() => {
@@ -107,16 +110,20 @@ function MosaicCard({ group, dates, institution, country, site, onPick }: GroupS
     return () => { active = false; io.disconnect() }
   }, [name, count, country, site, dates, institution])
 
-  const visible = (images ?? []).filter((src) => !failed.includes(src))
-  const slot = (src: string, small = false) => (
-    <MosaicImage key={src} photo={src} width={small ? 120 : THUMB_WIDTH} onUnavailable={() => setFailed((prev) => [...prev, src])} />
+  const slots = Array.from({ length: Math.min(count, MOSAIC_IMAGES) }, (_, index) => images[index])
+  const groupedSlots = slots.length > 4
+  const colourOffset = STRIP.indexOf(stripFor(name))
+  const slot = (photo: string | undefined, index: number, small = false) => (
+    <span key={index} className="fd-mosaic-slot" aria-hidden="true" style={{ backgroundColor: STRIP[(colourOffset + index) % STRIP.length] }}>
+      {photo && <MosaicImage key={photo} photo={photo} width={small ? 120 : THUMB_WIDTH} />}
+    </span>
   )
 
   return (
     <div ref={ref} className="fd-card">
-      <button type="button" className="fd-mosaic" data-images={visible.length} style={images && !visible.length ? { background: stripFor(name) } : undefined} onClick={() => onPick(name)} aria-label={group.label ?? name}>
-        {visible.slice(0, visible.length > 4 ? 3 : 4).map((src) => slot(src))}
-        {visible.length > 4 && <span className="fd-small" data-images={visible.length - 3}>{visible.slice(3).map((src) => slot(src, true))}</span>}
+      <button type="button" className="fd-mosaic" data-images={slots.length} onClick={() => onPick(name)} aria-label={group.label ?? name}>
+        {slots.slice(0, groupedSlots ? 3 : 4).map((photo, index) => slot(photo, index))}
+        {groupedSlots && <span className="fd-small" data-images={slots.length - 3}>{slots.slice(3).map((photo, index) => slot(photo, index + 3, true))}</span>}
       </button>
       <span className="fd-card-name">{group.label ?? name}</span>
     </div>
