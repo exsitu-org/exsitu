@@ -1,16 +1,19 @@
 "use client"
 
 import { useCallback, useEffect, useRef, useState } from "react"
+import { useTranslations } from "next-intl"
 import type { MuseumObject } from "@/types"
 import { fetchObjectsByCountry } from "@/lib/api"
 import type { EraDateFilters } from "@/lib/era-buckets"
 import { resolveImageSrc, THUMB_WIDTH } from "@/lib/image-src"
 import { cardPhoto, loadCardImages, MOSAIC_IMAGES, type Group } from "./group-card-images"
-import { measureImage } from "./measure-image"
+import { measureImage, withDeadline } from "./measure-image"
+import { SpinnerMark } from "@/components/ui/spinner"
 import { turnedImageRatio } from "./grid-image-layout"
 import { inkFor, ratioFor, STRIP, stripFor } from "./palette"
 
-type SingleImage = { photo: string; src: string; ratio: number } | null
+// ratio is null while a slow picture is still on its way.
+type SingleImage = { photo: string; src: string; ratio: number | null } | null
 type OpenRecord = (object: MuseumObject, photo: string | null) => void
 type GroupScope = { dates: EraDateFilters; institution?: string; country: string | null; site?: string }
 
@@ -20,13 +23,21 @@ function groupImageSources(photo: string, width: number): string[] {
   return [thumbnail, thumbnail.replace("/thumbs/large/", "/thumbs/extra_large/")]
 }
 
-async function prepareImage(photo: string | null): Promise<SingleImage> {
-  if (!photo) return null
-  for (const src of groupImageSources(photo, THUMB_WIDTH)) {
+// A batch waits this long for its pictures; one slow museum server must not leave the page empty.
+const PICTURE_WAIT_MS = 2500
+
+async function measureSources(photo: string, sources: string[]): Promise<SingleImage> {
+  for (const src of sources) {
     const size = await measureImage(src, "no-referrer")
     if (size) return { photo, src, ratio: size.ratio }
   }
   return null
+}
+
+function prepareImage(photo: string | null): Promise<SingleImage> {
+  if (!photo) return Promise.resolve(null)
+  const sources = groupImageSources(photo, THUMB_WIDTH)
+  return withDeadline(measureSources(photo, sources), PICTURE_WAIT_MS, { photo, src: sources[0], ratio: null })
 }
 
 function MosaicImage({ photo, width }: { photo: string; width: number }) {
@@ -62,13 +73,17 @@ function MosaicImage({ photo, width }: { photo: string; width: number }) {
 
 function SingleCard({ label, object, image, onClick }: { label: string; object: MuseumObject | null; image: SingleImage; onClick: (photo: string | null) => void }) {
   const [failed, setFailed] = useState(false)
+  const [src, setSrc] = useState(image?.src)
+  const [loadedRatio, setLoadedRatio] = useState<number | null>(null)
   const photo = failed ? null : image?.photo
+  const ratio = image?.ratio ?? loadedRatio
+  const pending = !!photo && ratio === null
   const number = object?.attributes.inventory_number || (object ? String(object.id) : label)
-  const blank = object && !photo
+  const blank = object && (!photo || pending)
   const colour = stripFor(number)
-  const across = turnedImageRatio(image?.ratio ?? null)
+  const across = turnedImageRatio(ratio)
   const style = {
-    aspectRatio: String(across ? 1 / across : image?.ratio ?? ratioFor(number)),
+    aspectRatio: String(across ? 1 / across : ratio ?? ratioFor(number)),
     background: blank ? colour : undefined,
     color: blank ? inkFor(colour) : undefined,
     "--fd-r": across,
@@ -82,10 +97,24 @@ function SingleCard({ label, object, image, onClick }: { label: string; object: 
       onClick={() => onClick(photo ?? null)}
       aria-label={label}
     >
-      {photo ? (
+      {blank && <span className="fd-inv">{number}</span>}
+      {photo && (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={image?.src} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={() => setFailed(true)} />
-      ) : blank ? <span className="fd-inv">{number}</span> : null}
+        <img
+          src={src} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer"
+          style={{ visibility: pending ? "hidden" : "visible" }}
+          onLoad={(e) => {
+            const { naturalWidth, naturalHeight } = e.currentTarget
+            if (naturalWidth && naturalHeight) setLoadedRatio(naturalWidth / naturalHeight)
+          }}
+          onError={() => {
+            const sources = groupImageSources(photo, THUMB_WIDTH)
+            const next = sources[sources.indexOf(src ?? "") + 1]
+            if (next) setSrc(next)
+            else setFailed(true)
+          }}
+        />
+      )}
     </button>
   )
 }
@@ -131,6 +160,7 @@ function MosaicCard({ group, dates, institution, country, site, onPick }: GroupS
 }
 
 function BatchSentinel({ load }: { load: () => void }) {
+  const label = useTranslations("feed")("loadingGroups")
   const ref = useRef<HTMLDivElement>(null)
   useEffect(() => {
     const el = ref.current
@@ -145,7 +175,8 @@ function BatchSentinel({ load }: { load: () => void }) {
     io.observe(el)
     return () => { active = false; io.disconnect() }
   }, [load])
-  return <div ref={ref} className="fd-group-sentinel" aria-hidden="true" />
+  // Shown for as long as more cards are still to come.
+  return <div ref={ref} className="fd-group-sentinel fd-loading" role="status" aria-label={label}><SpinnerMark size="2" /></div>
 }
 
 // Read whole pages in order so the unnamed objects can continue below the place cards.

@@ -17,3 +17,11 @@ export function measureImage(src: string, referrerPolicy?: ReferrerPolicy): Prom
     img.src = src
   })
 }
+
+// The task's result, or `fallback` if it takes longer than `ms`.
+export function withDeadline<T>(task: Promise<T>, ms: number, fallback: T): Promise<T> {
+  return new Promise((resolve, reject) => {
+    const timer = setTimeout(() => resolve(fallback), ms)
+    task.then(resolve, reject).finally(() => clearTimeout(timer))
+  })
+}
