@@ -2,8 +2,9 @@
 import { eraOf } from "@/lib/era-buckets"
 
 import { useLocale, useTranslations } from "next-intl"
-import { getPathname, Link } from "@/i18n/navigation"
+import { Link } from "@/i18n/navigation"
 import { useEffect, useRef, type ReactNode } from "react"
+import { ArrowLeft } from "lucide-react"
 import { LogoLower } from "./logo"
 import { CiteButton } from "./cite-button"
 import { RecordBody, useShare } from "./record"
@@ -23,22 +24,14 @@ const feed = (params: Record<string, string>, mapOpen: boolean) => `/?${new URLS
 // Records without structured years give a link only where the text states a year or a century.
 // What a picture in the feed opens: the picture, then its record as a ruled table. Every value
 // leads to its own view, like a wiki; the picture and the source link lead to the museum.
-export function InfoPanel({ object, photo, mapOpen, onClose, onPrev, onNext }: { object: MuseumObject; photo: string | null; mapOpen: boolean; onClose: () => void; onPrev?: () => void; onNext?: () => void }) {
+export function InfoPanel({ object, photo, mapOpen, onClose, onNavigate, onPrev, onNext }: { object: MuseumObject; photo: string | null; mapOpen: boolean; onClose: () => void; onNavigate: () => void; onPrev?: () => void; onNext?: () => void }) {
   const t = useTranslations("record")
   const locale = useLocale()
-  const home = getPathname({ href: "/", locale })
   const box = useRef<HTMLDivElement>(null)
   const keys = useRef({ onClose, onPrev, onNext })
   keys.current = { onClose, onPrev, onNext }
   const touch = useRef<[number, number] | null>(null)
   useEffect(() => { box.current?.scrollTo(0, 0) }, [object.id])
-  // While a record is open the address is the record's own, so copying it gives that artifact.
-  // Only the address changes (the router keeps the feed); closing puts the feed's back.
-  useEffect(() => {
-    const before = window.location.pathname + window.location.search + window.location.hash
-    return () => { if (window.location.pathname.startsWith("/object/")) window.history.replaceState(window.history.state, "", before) }
-  }, [])
-  useEffect(() => { window.history.replaceState(window.history.state, "", `/object/${object.id}`) }, [object.id])
   useEffect(() => {
     const before = document.activeElement as HTMLElement | null
     box.current?.focus()
@@ -68,7 +61,7 @@ export function InfoPanel({ object, photo, mapOpen, onClose, onPrev, onNext }: {
   const from = [precise, siteLabel, countryLabel].filter(Boolean).join(", ")
   const date = displayObjectDate(a.object_date, locale)
   const era = eraOf(object, displayObjectDate(a.object_date))
-  const link = (href: string, text: ReactNode) => <Link href={href} className="fd-lk" onClick={onClose}>{text}</Link>
+  const link = (href: string, text: ReactNode) => <Link href={href} className="fd-lk" replace onNavigate={onNavigate}>{text}</Link>
   const image = photo ? <img src={resolveImageSrc(photo, LARGE_WIDTH)} alt={a.inventory_number ?? t("artifact")} decoding="async" referrerPolicy="no-referrer" /> : null
 
   const rows: [string, ReactNode][] = []
@@ -98,16 +91,15 @@ export function InfoPanel({ object, photo, mapOpen, onClose, onPrev, onNext }: {
         if (Math.abs(dx) > 60 && Math.abs(dx) > 1.5 * Math.abs(dy)) (dx < 0 ? onNext : onPrev)?.()
       }}>
       <div className="fd-info-sheet fd-rec">
-        <a href={home} className="fd-info-logo" aria-label="exsitu"><LogoLower /></a>
-        {/* Words like the site's menu, always in the same place: top left, on a phone along the foot. */}
+        <Link href="/" replace onNavigate={onNavigate} className="fd-info-logo" aria-label="exsitu"><LogoLower /></Link>
         <nav className="fd-info-bar" aria-label={t("record")}>
-          <button type="button" className="fd-info-close" onClick={onClose}>{t("close")}</button>
+          <button type="button" className="fd-info-close" onClick={onClose}><ArrowLeft size={16} aria-hidden="true" />{t("back")}</button>
           <button type="button" onClick={onPrev} disabled={!onPrev}>{t("previous")}</button>
           <button type="button" onClick={onNext} disabled={!onNext}>{t("next")}</button>
           <button type="button" className="fd-info-share" onClick={share} aria-live="polite">{shared || t("share")}</button>
           <CiteButton key={object.id} artifact={{ id: object.id, inventory_number: a.inventory_number, institution_name: a.institution_name, place_name: a.place_name, source_link: a.source_link }} />
         </nav>
-        <RecordBody id={object.id} onNavigate={onClose} links={{ country, site: ownSite, institution: a.institution_name, year: a.acquisition_year }} title={a.inventory_number ?? t("artifact")} source={source} image={image} rows={rows}
+        <RecordBody id={object.id} onNavigate={onNavigate} links={{ country, site: ownSite, institution: a.institution_name, year: a.acquisition_year }} title={a.inventory_number ?? t("artifact")} source={source} image={image} rows={rows}
           from={from || t("placeNotRecorded")} institution={a.institution_name} arc={arcOf(a)} />      </div>
     </div>
   )

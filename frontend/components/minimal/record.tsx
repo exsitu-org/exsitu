@@ -98,7 +98,7 @@ export function RecordBody({ id, title, heading: Heading = "h2", from, instituti
       </div>}
       {onward.length > 0 && <nav className="fd-info-links" aria-label={t("related")}>
         <h3>{t("related")}</h3>
-        <ul>{onward.map((w) => <li key={w.href}><Link href={w.href} prefetch={false} onClick={onNavigate}><span>{w.name}</span><small>{w.kind}</small></Link></li>)}</ul>
+        <ul>{onward.map((w) => <li key={w.href}><Link href={w.href} prefetch={false} replace={!!onNavigate} onNavigate={onNavigate}><span>{w.name}</span><small>{w.kind}</small></Link></li>)}</ul>
       </nav>}
       {arc && <RecordMap arc={arc} label={`${from} → ${institution ?? t("museum")}`} onNavigate={onNavigate}
         href={links.country ? feed({ place: links.country, ...(links.site ? { site: links.site } : {}), map: "1" }) : "/?map=1"} />}

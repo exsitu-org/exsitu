@@ -72,7 +72,7 @@ export function RecordMap({ arc, href, label, onNavigate }: { arc: Arc; href: st
       <div className="fd-rec-mapnav"><div>
         <span className="fd-rec-mapctl">
           <button type="button" onClick={() => show.current(latest.current)} aria-label={t("fit")} title={t("fit")}><Scan {...ICON} /></button>
-          <Link href={href} prefetch={false} onClick={onNavigate} aria-label={t("openOnMap", { label })} title={t("full")}><Maximize2 {...ICON} /></Link>
+          <Link href={href} prefetch={false} replace={!!onNavigate} onNavigate={onNavigate} aria-label={t("openOnMap", { label })} title={t("full")}><Maximize2 {...ICON} /></Link>
         </span>
         <span className="fd-rec-mapzoom">
           <button type="button" onClick={() => zoom.current(1)} aria-label={t("zoomIn")} title={t("zoomIn")}><Plus {...ICON} /></button>

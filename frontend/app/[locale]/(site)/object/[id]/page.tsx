@@ -1,5 +1,5 @@
 import { eraOf } from "@/lib/era-buckets"
-import type { ReactNode } from "react"
+import { Suspense, type ReactNode } from "react"
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import { getTranslations, setRequestLocale } from "next-intl/server"
@@ -7,6 +7,7 @@ import { localeAlternates, localeUrl, openGraphLocale } from "@/i18n/alternates"
 import { Link } from "@/i18n/navigation"
 import { EntityPage } from "@/components/entity-page"
 import { CiteButton } from "@/components/minimal/cite-button"
+import { RecordBackLink } from "@/components/minimal/record-back-link"
 import { RecordBody } from "@/components/minimal/record"
 import { MinimalShell } from "@/components/minimal/shell"
 import { fetchObject } from "@/lib/entity-data"
@@ -109,6 +110,7 @@ export default async function ObjectPage({ params }: Props) {
   if (result.status === "error") {
     return (
       <EntityPage kind={t("artifact")} title={t("artifactNumber", { id })} mapHref={objectFeedUrl(null)}>
+        <Suspense><RecordBackLink /></Suspense>
         <p className="fd-muted">{t("loadFailed")}</p>
       </EntityPage>
     )
@@ -157,6 +159,7 @@ export default async function ObjectPage({ params }: Props) {
   return (
     <MinimalShell>
       <main className="fd-rec-page">
+        <Suspense><RecordBackLink /></Suspense>
         <div className="fd-info-sheet fd-rec">
           <RecordBody id={id} links={{ country, site: ownSite, institution, year: a.acquisition_year }} title={label} heading="h1" source={sourceUrl} image={image} rows={rows}
             from={originText && !/^n\/?a$/i.test(originText) ? originText : t("placeNotRecorded")} institution={institution} arc={arcOf(a)}

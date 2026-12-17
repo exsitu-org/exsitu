@@ -24,7 +24,7 @@ import { isWithdrawn } from "@/lib/withdrawn"
 import { MinimalShell } from "@/components/minimal/shell"
 import { LogoLower } from "@/components/minimal/logo"
 import dynamic from "next/dynamic"
-import { GroupCards } from "@/components/minimal/group-cards"
+import { GroupCards, type RestItem } from "@/components/minimal/group-cards"
 import { SpinnerMark } from "@/components/ui/spinner"
 import { EXPORT_ROW_CAP, buildGeoJson, buildCsv, buildJson, buildMarkdown, exportFilename, triggerDownload } from "@/lib/object-export"
 import type { MuseumObject } from "@/types"
@@ -37,7 +37,8 @@ const STALL_MS = 12000 // a tile whose image is still empty after this long move
 const FIRST_SCREEN = 8
 const SLOW_SKIP_MS = 800
 
-type Item = { object: MuseumObject; photo: string | null; sought: boolean; ratio: number | null; width: number }
+type OpenRecord = { object: MuseumObject; photo: string | null }
+type Item = RestItem & { sought: boolean }
 
 // Images at or above this width are shown full size in Column; smaller ones keep their own size.
 const FULL_MIN_WIDTH = 700
@@ -105,7 +106,7 @@ function ListView({ items, sentinel, onInfo }: { items: Item[]; sentinel: React.
   )
 }
 
-function Tile({ item, broken, onBroken, selected, onSelect, mapOpen, onInfo }: { item: Item; broken: boolean; onBroken: (id: MuseumObject["id"]) => void; mapOpen: boolean; onInfo: (o: MuseumObject, photo: string | null) => void; selected: boolean; onSelect: (o: MuseumObject, photo: string | null) => void }) {
+function Tile({ item, broken, onBroken, selected, onSelect, mapOpen, onInfo }: { item: RestItem & { sought?: boolean }; broken: boolean; onBroken: (id: MuseumObject["id"]) => void; mapOpen: boolean; onInfo: (o: MuseumObject, photo: string | null) => void; selected: boolean; onSelect: (o: MuseumObject, photo: string | null) => void }) {
   const a = item.object.attributes
   const label = [a.title || a.inventory_number, a.institution_name].filter(Boolean).join(", ")
   // No picture (none, or it failed): a card of the same kind in its place in the flow, in a strip colour with the inventory number.
@@ -275,7 +276,7 @@ function Section(props: RowLevel) {
   return <div className="fd-sec"><SectionRows {...props} /></div>
 }
 
-function PreciseArtifactRows({ country, site, precise, institution, dates }: { country: string; site: string; precise: string; institution?: string; dates: Dates }) {
+function PreciseArtifactRows({ country, site, precise, institution, dates, resultLink }: { country: string; site: string; precise: string; institution?: string; dates: Dates; resultLink: (id: MuseumObject["id"]) => { href: string; onNavigate: () => void } }) {
   const [objects, setObjects] = useState<MuseumObject[]>([])
   const [page, setPage] = useState(1)
   const [pageCount, setPageCount] = useState(1)
@@ -302,7 +303,7 @@ function PreciseArtifactRows({ country, site, precise, institution, dates }: { c
   return (
     <ul className="fd-nested fd-artifact-rows" aria-label={fromLabel}>
       {objects.map(({ id, attributes }) => (
-        <li key={id}><Link href={`/object/${id}`}>{attributes.inventory_number?.trim() || tr("artifactNumber", { id })}</Link></li>
+        <li key={id}><Link {...resultLink(id)} prefetch={false}>{attributes.inventory_number?.trim() || tr("artifactNumber", { id })}</Link></li>
       ))}
       {status === "loading" && <li role="status">{t("loadingArtifacts")}</li>}
       {status === "error" && <li><button type="button" onClick={() => { setStatus("loading"); setAttempt((n) => n + 1) }}>{t("retryArtifacts")}</button></li>}
@@ -327,7 +328,7 @@ function Acc({ id, title, meta, open, onToggle, children }: { id: string; title:
 type View = "column" | "rows" | "grid" | "group" | "list"
 const VIEWS = [{ id: "column", label: "viewColumn" }, { id: "grid", label: "viewGrid" }, { id: "group", label: "viewGroup" }, { id: "list", label: "viewList" }] as const
 
-export default function FeedClient({ country, site, precise, institution, era, migration, view, search }: { country: string | null; site?: string; precise?: string; institution?: string; era?: string; migration?: string; view: View; search?: boolean }) {
+export default function FeedClient({ country, site, precise, institution, era, migration, view, search, searchQuery }: { country: string | null; site?: string; precise?: string; institution?: string; era?: string; migration?: string; view: View; search?: boolean; searchQuery?: string }) {
   const router = useRouter()
   const t = useTranslations("feed")
   const tNav = useTranslations("nav")
@@ -483,24 +484,30 @@ export default function FeedClient({ country, site, precise, institution, era, m
   }, [country, site, precise, institution, dates, viewport])
 
 
+  const [mapOpen, setMapOpen] = useState(false)
+  const [mapFull, setMapFull] = useState(false)
+
   // ── Search accordion ──
   const [searchOpen, setSearchOpen] = useState(!!search)
-  // Desktop: the side panel is always there, showing the page you are on.
   const [desktop, setDesktop] = useState(false)
   useEffect(() => {
     const mq = window.matchMedia("(min-width: 900px)")
     const on = () => setDesktop(mq.matches)
     on()
-    // Phone: a classic accordion, Places open, the rest closed (the panel is the whole screen).
-    if (!mq.matches) setDrill(new Set(["places"]))
     mq.addEventListener("change", on)
     return () => mq.removeEventListener("change", on)
   }, [])
-  // On desktop the panel can be closed too; the Search link brings it back.
-  // Closed at first: the pictures come first; Search (or ?search=1) opens it.
-  const [panelHidden, setPanelHidden] = useState(true)
-  const panelOn = desktop ? !panelHidden || searchOpen : searchOpen
-  const [q, setQ] = useState("")
+  const [desktopSearchOpen, setDesktopSearchOpen] = useState(true)
+  const panelOn = desktop ? desktopSearchOpen : searchOpen
+  const [q, setQ] = useState(searchQuery ?? "")
+  useEffect(() => {
+    // Back from a full record may restore a cached feed whose server props predate the search.
+    const params = new URLSearchParams(window.location.search)
+    if (params.get("search") === "1") {
+      setSearchOpen(true)
+      setQ(params.get("q") ?? "")
+    }
+  }, [])
   const searchInput = useRef<HTMLInputElement>(null)
   // Detailed search: the words typed, plus the place, site and collection already chosen
   // (every word must match the place or museum fields), so the chosen filters narrow it.
@@ -509,10 +516,11 @@ export default function FeedClient({ country, site, precise, institution, era, m
   const [placeHits, setPlaceHits] = useState<Row[]>([])
   const [placeSearching, setPlaceSearching] = useState(false)
   // Desktop focuses the box at once; a phone doesn't, so the keyboard stays down until the box is tapped.
-  const openSearch = () => {
-    if (searchOpen) { setSearchOpen(false); setPanelHidden(true); return }
-    flushSync(() => { setSearchOpen(true); setPanelHidden(false) })
-    if (desktop) searchInput.current?.focus()
+  const setPanelOpen = desktop ? setDesktopSearchOpen : setSearchOpen
+  const toggleSearch = () => {
+    if (!desktop || panelOn) { setPanelOpen(!panelOn); return }
+    flushSync(() => setPanelOpen(true))
+    searchInput.current?.focus()
   }
   const countryLabel = country ? countryDisplay(country, locale) : null
   const siteLabel = site ? siteDisplay(site, country, locale) : null
@@ -726,23 +734,31 @@ export default function FeedClient({ country, site, precise, institution, era, m
   }
   const searchPlaces = [...countryResults, ...catalogSites, ...remoteSites.values()]
 
-  const go = (next: { place?: string | null; site?: string | null; precise?: string | null; institution?: string | null; era?: string | null; migration?: string | null; view?: string | null }) => {
-    const p = new URLSearchParams()
-    const v = { place: country, site: site ?? null, precise: precise ?? null, institution: institution ?? null, era: era ?? null, migration: migration ?? null, view: view === "column" ? null : view, ...next }
+  const filters = { place: country, site: site ?? null, precise: precise ?? null, institution: institution ?? null, era: era ?? null, migration: migration ?? null, view: view === "column" ? null : view }
+  const feedParams = (values: Record<string, string | null>) => {
+    const params = new URLSearchParams()
+    for (const [key, value] of Object.entries(values)) if (value) params.set(key, value)
+    if (mapOpen) params.set("map", mapFull ? "full" : "1")
+    return params
+  }
+  const go = (next: Partial<Record<keyof typeof filters, string | null>>) => {
+    const v = { ...filters, ...next }
     if (!v.site || (next.precise === undefined && (v.place !== country || v.site !== (site ?? null)))) v.precise = null
     if (v.place !== country || v.site !== (site ?? null) || v.precise !== (precise ?? null) || v.institution !== (institution ?? null)) {
       clearPicked()
       setViewport(null)
     }
-    for (const [k, val] of Object.entries(v)) if (val) p.set(k, val)
-    if (mapOpen) p.set("map", mapFull ? "full" : "1")
     // A pick from typed search clears the box, so every section shows again.
     if (palette) setQ("")
-    const query = p.toString()
+    const query = feedParams(v).toString()
     router.push(query ? `/?${query}` : "/")
   }
-  // Phone: a choice that narrows the feed closes the search panel, so the result is in view.
-  // Picking a country in the drill-down keeps it open: its sites open underneath.
+  const resultsHref = `/?${feedParams({ ...filters, search: "1", q: q.trim() })}`
+  const resultLink = (id: string | number) => ({
+    href: `/object/${id}?${new URLSearchParams({ results: resultsHref })}`,
+    onNavigate: () => window.history.replaceState(window.history.state, "", getPathname({ href: resultsHref, locale })),
+  })
+  // On phones, most filter choices close Search so the feed is visible.
   const closeOnPhone = () => { if (!desktop) setSearchOpen(false) }
   const pickPlace = (name: string) => { if (palette) { closeOnPhone(); track("search_pick", { kind: "place" }) } go({ place: name, site: null }) }
   const selectSite = (name: string) => { if (palette) track("search_pick", { kind: "site" }); go({ site: site && siteKey(name) === siteKey(site) ? null : name }) }
@@ -753,7 +769,7 @@ export default function FeedClient({ country, site, precise, institution, era, m
   const preciseLevel = {
     rows: precisePlaces ?? [], active: precise, onPick: selectPrecise,
     expandedContent: country && site && precise ? (
-      <PreciseArtifactRows key={JSON.stringify([preciseKey, precise])} country={country} site={site} precise={precise} institution={institution} dates={dates} />
+      <PreciseArtifactRows key={JSON.stringify([preciseKey, precise])} country={country} site={site} precise={precise} institution={institution} dates={dates} resultLink={resultLink} />
     ) : null,
   }
   const siteLevel = { rows: sites, active: activeSite, onPick: selectSite, childLevel: preciseLevel }
@@ -849,8 +865,6 @@ export default function FeedClient({ country, site, precise, institution, era, m
     ...(eraBucket ? [{ key: "e", node: <button type="button" onClick={() => go({ era: null })} title="Remove">{eraBucket.label}</button> }] : []),
   ]
 
-  // ── Export: the whole filtered set, 200 per request, capped at EXPORT_ROW_CAP ──
-  const [mapOpen, setMapOpen] = useState(false)
   // Other pages link here with ?map=1 to land on the map.
   useEffect(() => {
     const m = new URLSearchParams(window.location.search).get("map")
@@ -879,8 +893,33 @@ export default function FeedClient({ country, site, precise, institution, era, m
     }
     return cols
   }, [items, gridCols])
-  const [info, setInfo] = useState<{ object: MuseumObject; photo: string | null } | null>(null)
-  const openInfo = useCallback((object: MuseumObject, photo: string | null) => setInfo({ object, photo }), [])
+  const [info, setInfo] = useState<OpenRecord | null>(null)
+  const lastRecord = useRef<OpenRecord | null>(null)
+  const openInfo = useCallback((object: MuseumObject, photo: string | null) => {
+    const record = { object, photo }
+    const href = getPathname({ href: `/object/${object.id}`, locale })
+    const state = { ...window.history.state, exsituRecord: href }
+    // Keep the filtered feed underneath the record in browser history.
+    if (window.history.state?.exsituRecord) window.history.replaceState(state, "", href)
+    else window.history.pushState(state, "", href)
+    lastRecord.current = record
+    setInfo(record)
+  }, [locale])
+  useEffect(() => {
+    const restoreRecord = (event: PopStateEvent) => {
+      const record = lastRecord.current
+      const href = record && getPathname({ href: `/object/${record.object.id}`, locale })
+      const target = event.state?.exsituRecord
+      if (target && target !== href) {
+        // After a feed reload, open the permanent page if its preview is no longer in memory.
+        window.location.reload()
+        return
+      }
+      setInfo(target ? record : null)
+    }
+    window.addEventListener("popstate", restoreRecord)
+    return () => window.removeEventListener("popstate", restoreRecord)
+  }, [locale])
   const [picked, setPicked] = useState<MuseumObject | null>(null)
   const [focus, setFocus] = useState<{ lng: number; lat: number; key: number } | null>(null)
   useEffect(() => { setInfo(null); setPicked(null); setFocus(null) }, [country, site, precise, institution, era, migration, view])
@@ -900,8 +939,6 @@ export default function FeedClient({ country, site, precise, institution, era, m
   }
   useEffect(() => () => window.clearTimeout(openTimer.current), [mapOpen, country, site, precise, institution, era, migration, view])
   useEffect(() => { if (!mapOpen) clearPicked() }, [mapOpen])
-  // The search panel lists the places or, inside a place, its sites.
-  const [mapFull, setMapFull] = useState(false)
   // The map's state lives in the address too (?map=1, ?map=full), so a shared link opens it the same way.
   const mapSeen = useRef(false)
   useEffect(() => {
@@ -913,11 +950,11 @@ export default function FeedClient({ country, site, precise, institution, era, m
   }, [mapOpen, mapFull])
   // Phone: the map is a full-screen overlay, so the page behind it stops scrolling.
   useEffect(() => {
-    if (!((mapOpen && mapFull) || searchOpen) || !window.matchMedia("(max-width: 899px)").matches) return
+    if (desktop || !((mapOpen && mapFull) || searchOpen)) return
     const prev = document.body.style.overflow
     document.body.style.overflow = "hidden"
     return () => { document.body.style.overflow = prev }
-  }, [mapOpen, mapFull, searchOpen])
+  }, [desktop, mapOpen, mapFull, searchOpen])
   // The chosen place is brought into view when the panel opens.
   useEffect(() => {
     if (!panelOn) return
@@ -1051,13 +1088,13 @@ export default function FeedClient({ country, site, precise, institution, era, m
   // Search is the first side panel and drills down like the map's: all places → a place → a site.
   const left = (
     <>
-      <button type="button" className="fd-link fd-searchbtn" aria-expanded={searchOpen} onClick={openSearch}>{tNav("search")}</button>
+      <button type="button" className="fd-link fd-searchbtn" aria-expanded={panelOn} onClick={toggleSearch}>{tNav("search")}</button>
       {panelOn && (
         <div className={`fd-panel${palette ? " fd-palette" : ""}${desktop ? " fd-panel-static" : ""}`}>
           <a href={home} className="fd-panel-logo" aria-label="exsitu"><LogoLower /></a>
           <div className="fd-searchrow">
-            <input ref={searchInput} value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={(e) => { if (e.key === "Escape") { if (q) setQ(""); else { setSearchOpen(false); setPanelHidden(true) } } }} placeholder={t("searchPlaceholder")} aria-label={t("searchLabel")} autoComplete="off" enterKeyHint="search" />
-            <button type="button" onClick={() => { setSearchOpen(false); setPanelHidden(true) }}>{t("close")}</button>
+            <input ref={searchInput} value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={(e) => { if (e.key === "Escape") { if (q) setQ(""); else setPanelOpen(false) } }} placeholder={t("searchPlaceholder")} aria-label={t("searchLabel")} autoComplete="off" enterKeyHint="search" />
+            <button type="button" onClick={() => setPanelOpen(false)}>{t("close")}</button>
           </div>
           <div className="fd-here">
             <ul className="fd-badges" aria-label={t("currentFilters")}>
@@ -1092,7 +1129,7 @@ export default function FeedClient({ country, site, precise, institution, era, m
                     const photo = desktop ? null : displayImageUrl(h.img_url)
                     return (
                       <li key={h.id}>
-                        <Link href={`/object/${h.id}`} className="fd-hit">
+                        <Link {...resultLink(h.id)} prefetch={false} className="fd-hit">
                           {photo && <img src={resolveImageSrc(photo, 160)} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={(e) => { e.currentTarget.style.display = "none" }} />}
                           <span>
                             <span className="fd-hit-no">{h.inventory_number ?? "—"}</span>
@@ -1165,7 +1202,7 @@ export default function FeedClient({ country, site, precise, institution, era, m
         const sequence = items
         const at = sequence.findIndex((it) => it.object.id === info.object.id)
         const step = (to: number) => (at >= 0 && sequence[to] ? () => { if (mapOpen) pickObject(sequence[to].object); openInfo(sequence[to].object, sequence[to].photo) } : undefined)
-        return <InfoPanel object={info.object} photo={info.photo} mapOpen={mapOpen} onClose={() => setInfo(null)} onPrev={step(at - 1)} onNext={step(at + 1)} />
+        return <InfoPanel object={info.object} photo={info.photo} mapOpen={mapOpen} onClose={() => window.history.back()} onNavigate={() => setInfo(null)} onPrev={step(at - 1)} onNext={step(at + 1)} />
       })()}
       {grouped && <div ref={sentinel} aria-hidden="true" />}
     </MinimalShell>
