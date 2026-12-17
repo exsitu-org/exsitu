@@ -38,6 +38,8 @@ etl/
 │   └── …                        # Origin points, region points, split origins, present-day names
 ├── audit/                       # Checks against the source records and GeoNames
 │   ├── audit_places.py          # Finds wrong labels (Lagos → Laos) and wrong-country coordinates
+│   ├── audit_site_qids.py       # One place listed as several sites, through Wikidata (review only)
+│   ├── audit_inventory_series.py # Unlocated objects whose inventory series points to one site (review only)
 │   └── …
 ├── wikidata/                    # Wikidata/GeoNames identifiers for the linked-data API
 ├── fixes/                       # One-off corrections, kept for the record
@@ -269,6 +271,21 @@ values and `place_name` are never changed. The rules are shared with the MCP
 server (`frontend/lib/mcp/origins.ts`) through
 `frontend/lib/mcp/place-normalization-cases.json`; both sides test against it
 (`python normalize/fill_place_name_normalized.py --self-test`, `pnpm test` in `frontend/`).
+
+Two read-only checks list candidates for review; neither writes to the database:
+
+```bash
+python audit/audit_site_qids.py            # reports/site_qid_groups.csv (needs wikidata/match_wikidata.py reports)
+python audit/audit_inventory_series.py     # reports/inventory_series.csv
+```
+
+`audit_site_qids.py` finds sites that the spelling check (`audit_site_variants.py`) cannot:
+names that share nothing but a Wikidata item or a Pleiades id ("Dali" and "Idalion"), a site
+whose item lies inside another site's ("inside": a findspot candidate, not a duplicate), and
+places stored without a country whose name equals a site's. `audit_inventory_series.py` lists
+unlocated objects in an inventory series that is otherwise located at one site
+("FA-Perg11b-0001" among Pergamon photographs). Both are review queues: an origin is placed
+only where the record itself names it.
 
 ---
 
