@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { bySlug, slugify } from "./slug"
+import { bySlug, slugify, withOwnSlug } from "./slug"
 
 describe("slugify", () => {
   it("lowercases, drops accents and joins words with hyphens", () => {
@@ -23,5 +23,12 @@ describe("bySlug", () => {
   it("is undefined for an unknown slug", () => expect(bySlug(items, "peru")).toBeUndefined())
   it("is undefined when two names share the slug", () => {
     expect(bySlug([{ name: "Côte" }, { name: "Cote" }], "cote")).toBeUndefined()
+  })
+})
+
+describe("withOwnSlug", () => {
+  it("drops names that have no slug or share one", () => {
+    const names = [{ name: "Çorum" }, { name: "Corum" }, { name: "Swat Valley" }, { name: "?" }]
+    expect(withOwnSlug(names).map((i) => i.name)).toEqual(["Swat Valley"])
   })
 })

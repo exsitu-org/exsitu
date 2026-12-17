@@ -1,14 +1,14 @@
 import { notFound } from 'next/navigation'
-import { OBJECTS_PER_SITEMAP, collectionGroups, objectIdsInRange, objectSitemapCount, placeGroups } from '@/lib/entity-data'
+import { OBJECTS_PER_SITEMAP, collectionGroups, objectIdsInRange, objectSitemapCount, placeGroups, placeSites } from '@/lib/entity-data'
 import { siteUrl } from '@/lib/site'
-import { slugify } from '@/lib/slug'
+import { slugify, withOwnSlug } from '@/lib/slug'
 import { localeUrl } from '@/i18n/alternates'
 import { routing } from '@/i18n/routing'
 
 // One sitemap file per request (/sitemap/0.xml, /sitemap/1.xml …), listed by the index at
 // /sitemap.xml (app/sitemap.xml/route.ts). Written by hand because Next's sitemap.ts
 // takes over /sitemap.xml and leaves no room for an index.
-//   0.xml     home, the info pages, every place and collection page
+//   0.xml     home, the info pages, every place, site and collection page
 //   1.xml …   object pages, OBJECTS_PER_SITEMAP ids each (the limit is 50,000 URLs)
 export const revalidate = 86400
 
@@ -26,6 +26,18 @@ const xml = (urls: { url: string; changefreq: string; priority: number }[]) =>
     })
     .join('')}</urlset>\n`
 
+// /place/<country>/site/<site>. One request per country, a few at a time to spare the API.
+async function sitePaths(places: { name: string }[]) {
+  const countries = withOwnSlug(places)
+  const paths: string[] = []
+  for (let i = 0; i < countries.length; i += 8) {
+    const batch = await Promise.all(countries.slice(i, i + 8).map(async (c) =>
+      withOwnSlug(await placeSites(c.name)).map((s) => `/place/${slugify(c.name)}/site/${slugify(s.name)}`)))
+    paths.push(...batch.flat())
+  }
+  return paths
+}
+
 export async function GET(_req: Request, { params }: { params: Promise<{ file: string }> }) {
   const match = /^(\d+)\.xml$/.exec((await params).file)
   if (!match) notFound()
@@ -37,6 +49,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ file: s
       { url: siteUrl('/'), changefreq: 'weekly', priority: 1 },
       ...['/about', '/collections', '/methodology', '/developers'].map((path) => ({ url: siteUrl(path), changefreq: 'monthly', priority: 0.6 })),
       ...places.filter((g) => slugify(g.name)).map((g) => ({ url: siteUrl(`/place/${slugify(g.name)}`), changefreq: 'weekly', priority: 0.7 })),
+      ...(await sitePaths(places)).map((path) => ({ url: siteUrl(path), changefreq: 'weekly', priority: 0.6 })),
       ...collections.filter((g) => slugify(g.name)).map((g) => ({ url: siteUrl(`/collection/${slugify(g.name)}`), changefreq: 'weekly', priority: 0.7 })),
       // One museum's objects from one country: /collection/<museum>/<country>
       ...collections.filter((g) => slugify(g.name)).flatMap((g) => g.related.filter((r) => slugify(r.name)).map((r) => ({ url: siteUrl(`/collection/${slugify(g.name)}/${slugify(r.name)}`), changefreq: 'weekly', priority: 0.6 }))),

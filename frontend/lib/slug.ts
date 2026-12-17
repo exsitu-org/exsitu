@@ -19,3 +19,10 @@ export function bySlug<T extends { name: string }>(items: T[], slug: string): T 
   const hits = items.filter((i) => slugify(i.name) === slug)
   return hits.length === 1 ? hits[0] : undefined
 }
+
+/** The items that have a page: a slug of their own, shared with no other (see bySlug). */
+export function withOwnSlug<T extends { name: string }>(items: T[]): T[] {
+  const uses = new Map<string, number>()
+  for (const i of items) uses.set(slugify(i.name), (uses.get(slugify(i.name)) ?? 0) + 1)
+  return items.filter((i) => slugify(i.name) && uses.get(slugify(i.name)) === 1)
+}
