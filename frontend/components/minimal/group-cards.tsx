@@ -10,14 +10,50 @@ import { measureImage } from "./measure-image"
 import { turnedImageRatio } from "./grid-image-layout"
 import { inkFor, ratioFor, stripFor } from "./palette"
 
-type SingleImage = { photo: string; ratio: number } | null
+type SingleImage = { photo: string; src: string; ratio: number } | null
 type OpenRecord = (object: MuseumObject, photo: string | null) => void
 type GroupScope = { dates: EraDateFilters; institution?: string; country: string | null; site?: string }
 
+function groupImageSources(photo: string, width: number): string[] {
+  const thumbnail = resolveImageSrc(photo, width)
+  if (!thumbnail.startsWith("https://search.smb.museum/media/images/thumbs/large/")) return [thumbnail]
+  return [thumbnail, thumbnail.replace("/thumbs/large/", "/thumbs/extra_large/")]
+}
+
 async function prepareImage(photo: string | null): Promise<SingleImage> {
   if (!photo) return null
-  const size = await measureImage(resolveImageSrc(photo, THUMB_WIDTH), "no-referrer")
-  return size ? { photo, ratio: size.ratio } : null
+  for (const src of groupImageSources(photo, THUMB_WIDTH)) {
+    const size = await measureImage(src, "no-referrer")
+    if (size) return { photo, src, ratio: size.ratio }
+  }
+  return null
+}
+
+function MosaicImage({ photo, width, onUnavailable }: { photo: string; width: number; onUnavailable: () => void }) {
+  const sources = groupImageSources(photo, width)
+  const [attempt, setAttempt] = useState(0)
+  const retry = useRef<ReturnType<typeof setTimeout> | null>(null)
+  useEffect(() => () => { if (retry.current) clearTimeout(retry.current) }, [])
+
+  const handleError = () => {
+    if (retry.current) return
+    // SMB can rate-limit either rendition. Try the other size, then let its
+    // server recover before one last attempt at the thumbnail.
+    if (sources.length === 1 || attempt >= 2) {
+      onUnavailable()
+      return
+    }
+    const delay = attempt === 0 ? 500 : 4500
+    retry.current = setTimeout(() => {
+      retry.current = null
+      setAttempt(attempt + 1)
+    }, delay + Math.random() * 900)
+  }
+
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img src={sources[attempt % sources.length]} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={handleError} />
+  )
 }
 
 function SingleCard({ label, object, image, onClick }: { label: string; object: MuseumObject | null; image: SingleImage; onClick: (photo: string | null) => void }) {
@@ -44,7 +80,7 @@ function SingleCard({ label, object, image, onClick }: { label: string; object: 
     >
       {photo ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={resolveImageSrc(photo, THUMB_WIDTH)} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={() => setFailed(true)} />
+        <img src={image?.src} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={() => setFailed(true)} />
       ) : blank ? <span className="fd-inv">{number}</span> : null}
     </button>
   )
@@ -73,8 +109,7 @@ function MosaicCard({ group, dates, institution, country, site, onPick }: GroupS
 
   const visible = (images ?? []).filter((src) => !failed.includes(src))
   const slot = (src: string, small = false) => (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img key={src} src={resolveImageSrc(src, small ? 120 : THUMB_WIDTH)} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={() => setFailed((prev) => [...prev, src])} />
+    <MosaicImage key={src} photo={src} width={small ? 120 : THUMB_WIDTH} onUnavailable={() => setFailed((prev) => [...prev, src])} />
   )
 
   return (
