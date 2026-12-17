@@ -4,7 +4,6 @@ import { eraOf } from "@/lib/era-buckets"
 import { useLocale, useTranslations } from "next-intl"
 import { Link } from "@/i18n/navigation"
 import { useEffect, useRef, type ReactNode } from "react"
-import { ArrowLeft } from "lucide-react"
 import { LogoLower } from "./logo"
 import { CiteButton } from "./cite-button"
 import { RecordBody, useShare } from "./record"
@@ -93,7 +92,7 @@ export function InfoPanel({ object, photo, mapOpen, onClose, onNavigate, onPrev,
       <div className="fd-info-sheet fd-rec">
         <Link href="/" replace onNavigate={onNavigate} className="fd-info-logo" aria-label="exsitu"><LogoLower /></Link>
         <nav className="fd-info-bar" aria-label={t("record")}>
-          <button type="button" className="fd-info-close" onClick={onClose}><ArrowLeft size={16} aria-hidden="true" />{t("back")}</button>
+          <button type="button" className="fd-info-close" onClick={onClose}>{t("close")}</button>
           <button type="button" onClick={onPrev} disabled={!onPrev}>{t("previous")}</button>
           <button type="button" onClick={onNext} disabled={!onNext}>{t("next")}</button>
           <button type="button" className="fd-info-share" onClick={share} aria-live="polite">{shared || t("share")}</button>
