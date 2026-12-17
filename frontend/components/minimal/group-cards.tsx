@@ -1,11 +1,11 @@
 "use client"
 
-import { useCallback, useEffect, useRef, useState } from "react"
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react"
 import { useTranslations } from "next-intl"
 import type { MuseumObject } from "@/types"
 import { fetchObjectsByCountry } from "@/lib/api"
 import type { EraDateFilters } from "@/lib/era-buckets"
-import { resolveImageSrc, THUMB_WIDTH } from "@/lib/image-src"
+import { LARGE_WIDTH, resolveImageSrc, THUMB_WIDTH } from "@/lib/image-src"
 import { cardPhoto, loadCardImages, MOSAIC_IMAGES, type Group } from "./group-card-images"
 import { measureImage, withDeadline } from "./measure-image"
 import { SpinnerMark } from "@/components/ui/spinner"
@@ -179,17 +179,28 @@ function BatchSentinel({ load }: { load: () => void }) {
   return <div ref={ref} className="fd-group-sentinel fd-loading" role="status" aria-label={label}><SpinnerMark size="2" /></div>
 }
 
+// An artifact with no place of its own, ready for the attached rows of the feed.
+export type RestItem = { object: MuseumObject; photo: string | null; ratio: number | null; width: number }
+type RenderRest = (items: RestItem[]) => ReactNode
+
+async function prepareRest(object: MuseumObject): Promise<RestItem> {
+  const photo = await cardPhoto(object)
+  // A picture still on its way takes a square tile; only one that errors has no ratio.
+  const size = photo ? await withDeadline(measureImage(resolveImageSrc(photo, LARGE_WIDTH)), PICTURE_WAIT_MS, { ratio: 1, width: 0 }) : null
+  return { object, photo, ratio: size?.ratio ?? null, width: size?.width ?? 0 }
+}
+
 // Read whole pages in order so the unnamed objects can continue below the place cards.
 const LEFTOVER_PAGE = 20
-function SiteArtifacts({ dates, institution, country, site, onInfo, startRow, includeAll }: { dates: EraDateFilters; institution?: string; country: string; site: string; onInfo: OpenRecord; startRow: boolean; includeAll?: boolean }) {
-  const [rows, setRows] = useState<{ object: MuseumObject; image: SingleImage }[]>([])
+function SiteArtifacts({ dates, institution, country, site, includeAll, renderRest }: { dates: EraDateFilters; institution?: string; country: string; site: string; includeAll?: boolean; renderRest: RenderRest }) {
+  const [rows, setRows] = useState<RestItem[]>([])
   const [page, setPage] = useState<number | null>(1)
   const load = useCallback(async () => {
     if (page === null) return
     try {
       const { objects, pagination } = await fetchObjectsByCountry(country, page, LEFTOVER_PAGE, site, institution, false, dates)
       const own = includeAll ? objects : objects.filter((object) => !object.attributes.precise_place?.trim())
-      const next = await Promise.all(own.map(async (object) => ({ object, image: await prepareImage(await cardPhoto(object)) })))
+      const next = await Promise.all(own.map(prepareRest))
       setRows((current) => [...current, ...next])
       setPage(page < pagination.pageCount ? page + 1 : null)
     } catch {
@@ -199,20 +210,16 @@ function SiteArtifacts({ dates, institution, country, site, onInfo, startRow, in
 
   return (
     <>
-      {rows.map(({ object, image }, index) => (
-        <div key={object.id} className={startRow && index === 0 ? "fd-card fd-group-row-start" : "fd-card"}>
-          <SingleCard label={object.attributes.title?.trim() || object.attributes.inventory_number || String(object.id)} object={object} image={image} onClick={(photo) => onInfo(object, photo)} />
-        </div>
-      ))}
+      {rows.length > 0 && renderRest(rows)}
       {page !== null && <BatchSentinel load={load} />}
     </>
   )
 }
 
-type GroupProps = GroupScope & { groups: Group[]; unlocatedSite?: string; onPick: (name: string) => void; mapOpen?: boolean; onInfo: OpenRecord }
+type GroupProps = GroupScope & { groups: Group[]; unlocatedSite?: string; onPick: (name: string) => void; mapOpen?: boolean; onInfo: OpenRecord; renderRest: RenderRest }
 const GROUP_BATCH = 12
 
-function GroupGrid({ groups, dates, institution, country, site, unlocatedSite, onPick, mapOpen, onInfo }: GroupProps) {
+function GroupGrid({ groups, dates, institution, country, site, unlocatedSite, onPick, mapOpen, onInfo, renderRest }: GroupProps) {
   const [ready, setReady] = useState<{ group: Group; object: MuseumObject | null; image: SingleImage }[]>([])
   const offset = ready.length
   const firstSingle = site ? ready.findIndex(({ group }) => group.count === 1) : -1
@@ -228,6 +235,7 @@ function GroupGrid({ groups, dates, institution, country, site, unlocatedSite, o
   }, [groups, offset, dates, institution, country, site])
 
   return (
+    <>
     <div className="fd-groups">
       {ready.map(({ group, object, image }, index) => {
         if (group.count !== 1) return <MosaicCard key={group.name} group={group} dates={dates} institution={institution} country={country} site={site} onPick={onPick} />
@@ -238,12 +246,14 @@ function GroupGrid({ groups, dates, institution, country, site, unlocatedSite, o
               if (object && (site || !mapOpen)) onInfo(object, photo)
               else onPick(group.name)
             }} />
-            {!site && <span className="fd-card-name">{label}</span>}
+            <span className="fd-card-name">{label}</span>
           </div>
         )
       })}
-      {offset < groups.length ? <BatchSentinel load={load} /> : country && artifactSite && <SiteArtifacts dates={dates} institution={institution} country={country} site={artifactSite} onInfo={onInfo} startRow={firstSingle === -1} includeAll={!site} />}
+      {offset < groups.length && <BatchSentinel load={load} />}
     </div>
+    {offset >= groups.length && country && artifactSite && <SiteArtifacts dates={dates} institution={institution} country={country} site={artifactSite} includeAll={!site} renderRest={renderRest} />}
+    </>
   )
 }
 

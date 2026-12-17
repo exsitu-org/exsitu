@@ -1137,7 +1137,11 @@ export default function FeedClient({ country, site, precise, institution, era, m
       {groupsLoading && !grouped ? (
         <div className="fd-loading" role="status" aria-label={t("loadingGroups")}><SpinnerMark size="2" /></div>
       ) : grouped ? (
-        <GroupCards groups={groupList} unlocatedSite={unlocatedSite} dates={dates} institution={institution} country={country} site={site} onPick={site ? pickPrecise : country ? pickSite : pickPlace} mapOpen={mapOpen} onInfo={openInfo} />
+        <GroupCards groups={groupList} unlocatedSite={unlocatedSite} dates={dates} institution={institution} country={country} site={site} onPick={site ? pickPrecise : country ? pickSite : pickPlace} mapOpen={mapOpen} onInfo={openInfo} renderRest={(rest) => (
+          <main className="fd-grid" data-view="rows">
+            {rest.map((it) => <Tile key={it.object.id} item={it} broken={broken.has(it.object.id)} onBroken={markBroken} selected={picked?.id === it.object.id} onSelect={showOnMap} mapOpen={mapOpen} onInfo={openInfo} />)}
+          </main>
+        )} />
       ) : view === "list" ? (
         <ListView items={items} sentinel={sentinel} onInfo={openInfo} />
       ) : (
