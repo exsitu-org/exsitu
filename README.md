@@ -228,3 +228,5 @@ Thanks to Lea Steinkampf and A. Erdem Şentürk for their contributions to this 
 
 Copyright © 2026 Hüseyin Burak Yel
 [GNU Affero General Public License v3.0](LICENSE)
+
+Code is AGPL-3.0. Written content and Ex Situ's own data are proposed under CC BY 4.0 and ODbL 1.0; museum records and images keep their sources' terms. See [LICENSING.md](LICENSING.md).
