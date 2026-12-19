@@ -2,6 +2,7 @@ import createIntlMiddleware from "next-intl/middleware"
 import { NextResponse, type NextRequest } from "next/server"
 import { routing } from "@/i18n/routing"
 import { renamedCountry } from "@/lib/country-names.server"
+import { canonicalSlugPath } from "@/lib/slug"
 
 // The old map lives on the home page now: /map?place=…&site=…&institution=… opens the
 // feed with the map open on the same view; /map?artifactId=… opens the object page; a bare
@@ -14,6 +15,12 @@ const LOCALE_PREFIX = new RegExp(`^/(${routing.locales.filter((l) => l !== routi
 
 export function middleware(request: NextRequest) {
   const url = request.nextUrl.clone()
+  // /place/Ethiopia or /collection/Weltmuseum%20Wien (old /research/… links land here): the page is at its slug.
+  const slugPath = canonicalSlugPath(url.pathname)
+  if (slugPath) {
+    url.pathname = slugPath
+    return NextResponse.redirect(url, 308)
+  }
   const prefix = LOCALE_PREFIX.exec(url.pathname)?.[0] ?? ""
   const path = url.pathname.slice(prefix.length) || "/"
   if (path !== "/map") {
