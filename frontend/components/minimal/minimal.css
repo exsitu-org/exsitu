@@ -725,8 +725,8 @@
 }
 
 /* Objects without a picture: a card like the others, in a strip colour with the inventory number in the middle. */
-.fd .fd-blank { position: relative; container-type: inline-size; }
-.fd .fd-blank .fd-inv { position: absolute; inset: 0; display: grid; place-items: center; padding: 4px 8px; text-align: center; color: inherit; font-size: clamp(11px, 8cqi, 16px); line-height: 1.3; overflow-wrap: anywhere; }
+.fd .fd-blank { position: relative; }
+.fd .fd-blank .fd-inv { position: absolute; inset: 0; display: grid; place-items: center; padding: 4px 8px; text-align: center; color: inherit; font-size: 12px; line-height: 1.3; overflow-wrap: anywhere; }
 .fd a.fd-tile.fd-blank:hover { text-decoration: underline; }
 .fd .fd-tile img { transition: opacity .35s ease; }
 /* The feed shows one picture at a time at full size: a coloured block that big would shout while it loads, so it stays neutral there. */
