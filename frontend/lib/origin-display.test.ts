@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { countryDisplay, findPlaces, loosePlaceKey, siteDisplay } from "./origin-display"
+import { countryDisplay, countryOriginDisplay, findPlaces, localizedCountryLabels, storedCountryName, loosePlaceKey, siteDisplay } from "./origin-display"
 import { findMappedSites } from "./mapped-site-search"
 import { originFromLabel } from "./place-label"
 import { displayObjectDate } from "./object-date"
@@ -11,6 +11,21 @@ describe("localized places", () => {
       expect(findPlaces(query)[0]?.place).toEqual({ country: "Egypt" })
     },
   )
+  it.each(["Turkey", "turkey", "Türkiye", "turkiye", "TÜRKİYE", "Türkei"])("finds Türkiye by %s", (query) => {
+    expect(findPlaces(query)[0]).toMatchObject({ place: { country: "Turkey" }, rank: expect.toSatisfy((r: number) => r <= 1) })
+  })
+  it("shows Türkiye in English and keeps the stored name", () => {
+    expect(countryDisplay("Turkey", "en")).toBe("Türkiye")
+    expect(countryDisplay("Turkey", "de")).toBe("Türkiye")
+    expect(countryDisplay("Turkmenistan", "en")).toBe("Turkmenistan")
+    expect(localizedCountryLabels("en")).toEqual([["Turkey", "Türkiye"]])
+    expect(siteDisplay("Turkey or Syria", null, "en")).toBe("Türkiye or Syria")
+    expect(siteDisplay("Turkey", "Turkey", "en")).toBe("Türkiye")
+    for (const origin of ["Turkey", "Türkiye"]) expect(countryOriginDisplay(origin, "Turkey", "de")).toBe("Türkiye")
+    expect(countryOriginDisplay("Istanbul, Turkey", "Turkey", "tr")).toBe("İstanbul, Türkiye")
+    expect(storedCountryName("turkiye")).toBe("Turkey")
+    expect(storedCountryName("Egypt")).toBe("Egypt")
+  })
   it("uses country-qualified city identities and leaves historic names in place", () => {
     expect(findPlaces("KAHIRE")[0]?.place).toEqual({ country: "Egypt", site: "Cairo" })
     expect(siteDisplay("Cairo", "United States", "tr")).toBe("Cairo")

@@ -1,3 +1,4 @@
+import { storedCountryName } from "@/lib/origin-display"
 import { type NextRequest, NextResponse } from "next/server"
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js"
 import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js"
@@ -65,7 +66,7 @@ type Params = Record<string, string | number | undefined>
 async function strapiGet(path: string, params: Params = {}): Promise<any> {
   const url = new URL(`${API_BASE}${path}`)
   for (const [key, value] of Object.entries(params)) {
-    if (value !== undefined && value !== "") url.searchParams.set(key, String(value))
+    if (value !== undefined && value !== "") url.searchParams.set(key, key === "country" ? storedCountryName(String(value)) : String(value))
   }
   const controller = new AbortController()
   const timeout = setTimeout(() => controller.abort(), UPSTREAM_TIMEOUT_MS)
@@ -85,7 +86,7 @@ async function strapiGet(path: string, params: Params = {}): Promise<any> {
 
 function mapUrl(filters: { country?: string; institution?: string }): string {
   const params = new URLSearchParams()
-  if (filters.country) params.set("place", filters.country)
+  if (filters.country) params.set("place", storedCountryName(filters.country))
   if (filters.institution) params.set("institution", filters.institution)
   const query = params.toString()
   return `${SITE_URL}/${query ? `?${query}&map=1` : "?map=1"}`

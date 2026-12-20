@@ -65,8 +65,9 @@ function cell(o: MuseumObject, col: (typeof LIST_COLUMNS)[number], locale: strin
   if (col === "linked_art") return `${SITE_URL}/api/linked-data/objects/${o.id}`
   const a = o.attributes as unknown as Record<string, string | number | null | undefined>
   if (col === "place_name") {
-    const origin = originFromLabel(o.attributes)
-    return (locale === "en" ? origin : countryOriginDisplay(origin, o.attributes.country_en ?? null, locale)) || "—"
+    const country = o.attributes.country_en ?? null
+    const origin = originFromLabel(o.attributes, locale === "en" ? (name) => siteDisplay(name, country, locale) : undefined)
+    return (locale === "en" ? origin : countryOriginDisplay(origin, country, locale)) || "—"
   }
   if (col === "country_en" && o.attributes.country_en) return countryDisplay(o.attributes.country_en, locale)
   if (col === "city_en" && o.attributes.city_en) return siteDisplay(o.attributes.city_en, o.attributes.country_en, locale)
@@ -1192,7 +1193,7 @@ export default function FeedClient({ country, site, precise, institution, era, m
                           {photo && <img src={resolveImageSrc(photo, 160)} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={(e) => { e.currentTarget.style.display = "none" }} />}
                           <span>
                             <span className="fd-hit-no">{h.inventory_number ?? "—"}</span>
-                            <span className="fd-hit-sub">{[locale === "en" ? h.place_name : countryOriginDisplay(h.place_name, h.country_en, locale), h.institution_name, displayObjectDate(h.object_date, locale)].filter(Boolean).join(" · ")}</span>
+                            <span className="fd-hit-sub">{[locale === "en" ? h.place_name && siteDisplay(h.place_name, h.country_en, locale) : countryOriginDisplay(h.place_name, h.country_en, locale), h.institution_name, displayObjectDate(h.object_date, locale)].filter(Boolean).join(" · ")}</span>
                           </span>
                         </Link>
                         {h.source_link && <a href={h.source_link} target="_blank" rel="noopener noreferrer" className="fd-hit-out" aria-label={t("atMuseum", { name: h.inventory_number ?? t("artifact") })}><ArrowUpRight size={14} strokeWidth={1.5} aria-hidden="true" /></a>}

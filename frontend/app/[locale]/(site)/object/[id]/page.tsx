@@ -18,7 +18,7 @@ import { louvreSoughtStatus } from "@/lib/louvre-image-server"
 import { MAP_DEFAULT_TITLE, objectPreviewImage, withSiteName } from "@/lib/map-title"
 import { objectFeedUrl } from "@/lib/object-map-url"
 import { displayObjectDate } from "@/lib/object-date"
-import { countryOriginDisplay, siteDisplay } from "@/lib/origin-display"
+import { countryDisplay, countryOriginDisplay, siteDisplay } from "@/lib/origin-display"
 import { originFromLabel } from "@/lib/place-label"
 import { siteUrl } from "@/lib/site"
 import { siteKey } from "@/lib/site-key"
@@ -42,7 +42,8 @@ function facts(o: MuseumObject, locale: string) {
   const a = o.attributes
   const country = clean(a.country_en)
   const origin = originFromLabel(a, (name) => siteDisplay(name, country, locale))
-  const originText = locale !== "en" ? countryOriginDisplay(origin, country, locale) : origin && country && !origin.toLowerCase().includes(country.toLowerCase()) ? `${origin}, ${country}` : origin ?? country
+  const label = country && countryDisplay(country, locale)
+  const originText = locale !== "en" ? countryOriginDisplay(origin, country, locale) : origin && label && !origin.toLowerCase().includes(label.toLowerCase()) ? `${origin}, ${label}` : origin ?? label
   const institution = clean(a.institution_name)
   const institutionCity = clean(a.institution_city_en)
   return { a, originText, institution, institutionCity, inventory: clean(a.inventory_number) }
@@ -52,30 +53,34 @@ function facts(o: MuseumObject, locale: string) {
 type Origin = { label: string; country_en: string | null }
 
 /** A record naming several places ("Egypt or Syria"): each place the map draws is a link. */
-function splitOriginLinks(text: string, origins: Origin[]): ReactNode {
+function splitOriginLinks(text: string, origins: Origin[], locale: string): ReactNode {
   const parts: ReactNode[] = []
   let rest = text
   for (const o of origins) {
-    const name = o.label.replace(/\?$/, "")
+    const stored = o.label.replace(/\?$/, "")
+    // The text names places without their country, so only names it spells the same way are found.
+    const name = siteDisplay(stored, null, locale)
     const at = rest.indexOf(name)
     if (!o.country_en || at < 0) continue
     const params: Record<string, string> = { place: o.country_en }
-    if (name !== o.country_en) params.site = o.label
+    if (stored !== o.country_en) params.site = o.label
     parts.push(rest.slice(0, at), <Link key={parts.length} href={`/?${new URLSearchParams(params)}`} className="fd-lk">{name}</Link>)
     rest = rest.slice(at + name.length)
   }
   return parts.length ? <span key="o">{parts}{rest}</span> : text
 }
 
-function originLinks(text: string, country: string | null, site: string | null): ReactNode {
+function originLinks(text: string, country: string | null, site: string | null, locale: string): ReactNode {
   const link = (params: Record<string, string>, name: string) => <Link href={`/?${new URLSearchParams(params)}`} className="fd-lk">{name}</Link>
-  const at = country ? text.lastIndexOf(country) : -1
+  const countryLabel = country ? countryDisplay(country, locale) : ""
+  const siteLabel = site ? siteDisplay(site, country, locale) : ""
+  const at = country ? text.lastIndexOf(countryLabel) : -1
   if (!country || at < 0) return text
   const head = text.slice(0, at)
-  const s = site ? head.indexOf(site) : -1
+  const s = site ? head.indexOf(siteLabel) : -1
   return <span key="o">
-    {site && s >= 0 ? <>{head.slice(0, s)}{link({ place: country, site }, site)}{head.slice(s + site.length)}</> : head}
-    {link({ place: country }, country)}{text.slice(at + country.length)}
+    {site && s >= 0 ? <>{head.slice(0, s)}{link({ place: country, site }, siteLabel)}{head.slice(s + siteLabel.length)}</> : head}
+    {link({ place: country }, countryLabel)}{text.slice(at + countryLabel.length)}
   </span>
 }
 
@@ -131,7 +136,7 @@ export default async function ObjectPage({ params }: Props) {
   const siteName = clean(a.place_name_normalized) ?? clean(a.place_name)
   const ownSite = siteName && country && siteKey(siteName) !== siteKey(country) ? siteName : null
   const splitOrigins: Origin[] = (a as { origins?: Origin[] }).origins ?? []
-  rows.push([t("from"), originText && !/^n\/?a$/i.test(originText) ? (!country && splitOrigins.length ? splitOriginLinks(originText, splitOrigins) : originLinks(originText, country, ownSite)) : t("notRecorded")])
+  rows.push([t("from"), originText && !/^n\/?a$/i.test(originText) ? (!country && splitOrigins.length ? splitOriginLinks(originText, splitOrigins, locale) : originLinks(originText, country, ownSite, locale)) : t("notRecorded")])
   if (institution) {
     rows.push([
       t("institution"),

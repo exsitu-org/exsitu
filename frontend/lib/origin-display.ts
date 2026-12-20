@@ -13,10 +13,23 @@ function display(name: string, labels: Names | undefined, locale: string): strin
   return (locale === "de" ? labels?.[0] : locale === "tr" ? labels?.[1] : undefined) ?? name
 }
 
-export const countryDisplay = (name: string, locale: string) => display(name, countries[name], locale)
+// Countries whose English name on the site differs from the stored one (UN usage). Filters, slugs,
+// exports and the API keep the stored name.
+const english: Record<string, string | undefined> = names.english
+const ENGLISH_NAMES = new RegExp(`\\b(${Object.keys(names.english).join("|")})\\b`, "g")
+
+/** "Türkiye", "turkiye" → "Turkey", the name the data uses; anything else unchanged. */
+export const storedCountryName = (name: string) =>
+  Object.keys(english).find((stored) => loosePlaceKey(english[stored]!) === loosePlaceKey(name)) ?? name
+
+/** "Turkey or Syria" → "Türkiye or Syria". */
+const currentNames = (text: string) => text.replace(ENGLISH_NAMES, (name) => english[name] ?? name)
+
+export const countryDisplay = (name: string, locale: string) => display(english[name] ?? name, countries[name], locale)
 
 export function siteDisplay(name: string, country: string | null | undefined, locale: string): string {
-  return country ? display(name, cities[country]?.[name], locale) : name
+  if (country && name === country) return countryDisplay(country, locale)
+  return display(currentNames(name), country ? cities[country]?.[name] : undefined, locale)
 }
 
 /** Entries for the custom country-label layer. The source properties stay canonical. */
@@ -61,9 +74,9 @@ export function findPlaces(query: string): { place: Place; rank: number }[] {
 export function countryOriginDisplay(origin: string | null, country: string | null, locale: string): string | null {
   if (!country) return origin
   const label = countryDisplay(country, locale)
-  if (!origin || key(origin, "en") === key(country, "en")) return label
-  const suffix = `, ${country}`
-  if (origin.endsWith(suffix)) {
+  if (!origin || [country, label].some((name) => key(origin, "en") === key(name, "en"))) return label
+  const suffix = [country, english[country]].map((name) => `, ${name}`).find((end) => origin.endsWith(end))
+  if (suffix) {
     const site = origin.slice(0, -suffix.length)
     return `${siteDisplay(site, country, locale)}, ${label}`
   }

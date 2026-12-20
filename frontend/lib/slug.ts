@@ -3,6 +3,7 @@
 // Accents are dropped ("Çorum" → "corum"), "&" reads "and", everything else non-alphanumeric
 // becomes one hyphen. Two names with the same slug would share a page, so `bySlug` reports
 // a clash instead of picking one.
+import { storedCountryName } from "./origin-display"
 
 export function slugify(name: string): string {
   return name
@@ -37,6 +38,7 @@ export function canonicalSlugPath(pathname: string): string | null {
   if (!m) return null
   let name: string
   try { name = decodeURIComponent(m[3]) } catch { return null }
-  const slug = slugify(name)
+  // /place/turkiye → /place/turkey: the address keeps the stored name.
+  const slug = slugify(m[2] === "place" ? storedCountryName(name) : name)
   return slug && slug !== m[3] ? `${m[1] ?? ""}/${m[2]}/${slug}` : null
 }

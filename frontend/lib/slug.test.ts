@@ -43,9 +43,14 @@ describe("canonicalSlugPath", () => {
     expect(canonicalSlugPath("/de/place/Ethiopia")).toBe("/de/place/ethiopia")
     expect(canonicalSlugPath("/tr/collection/Weltmuseum%20Wien")).toBe("/tr/collection/weltmuseum-wien")
   })
+  it("leads a country's current name to the page at its stored name", () => {
+    expect(canonicalSlugPath("/place/turkiye")).toBe("/place/turkey")
+    expect(canonicalSlugPath("/tr/place/T%C3%BCrkiye")).toBe("/tr/place/turkey")
+  })
   it("leaves right slugs and other paths alone", () => {
     expect(canonicalSlugPath("/place/ethiopia")).toBeNull()
     expect(canonicalSlugPath("/place/ethiopia/site/axum")).toBeNull()
+    expect(canonicalSlugPath("/place/turkey")).toBeNull()
     expect(canonicalSlugPath("/object/12")).toBeNull()
     expect(canonicalSlugPath("/place/%E0%A4%A")).toBeNull()
   })
