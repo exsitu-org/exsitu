@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { bySlug, slugify, withOwnSlug } from "./slug"
+import { bySlug, canonicalSlugPath, slugify, withOwnSlug } from "./slug"
 
 describe("slugify", () => {
   it("lowercases, drops accents and joins words with hyphens", () => {
@@ -30,5 +30,23 @@ describe("withOwnSlug", () => {
   it("drops names that have no slug or share one", () => {
     const names = [{ name: "Çorum" }, { name: "Corum" }, { name: "Swat Valley" }, { name: "?" }]
     expect(withOwnSlug(names).map((i) => i.name)).toEqual(["Swat Valley"])
+  })
+})
+
+describe("canonicalSlugPath", () => {
+  it("lowercases and slugs place and collection names", () => {
+    expect(canonicalSlugPath("/place/Ethiopia")).toBe("/place/ethiopia")
+    expect(canonicalSlugPath("/place/United%20States")).toBe("/place/united-states")
+    expect(canonicalSlugPath("/collection/Weltmuseum%20Wien")).toBe("/collection/weltmuseum-wien")
+  })
+  it("keeps the locale prefix", () => {
+    expect(canonicalSlugPath("/de/place/Ethiopia")).toBe("/de/place/ethiopia")
+    expect(canonicalSlugPath("/tr/collection/Weltmuseum%20Wien")).toBe("/tr/collection/weltmuseum-wien")
+  })
+  it("leaves right slugs and other paths alone", () => {
+    expect(canonicalSlugPath("/place/ethiopia")).toBeNull()
+    expect(canonicalSlugPath("/place/ethiopia/site/axum")).toBeNull()
+    expect(canonicalSlugPath("/object/12")).toBeNull()
+    expect(canonicalSlugPath("/place/%E0%A4%A")).toBeNull()
   })
 })

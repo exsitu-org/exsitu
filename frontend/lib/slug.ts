@@ -26,3 +26,17 @@ export function withOwnSlug<T extends { name: string }>(items: T[]): T[] {
   for (const i of items) uses.set(slugify(i.name), (uses.get(slugify(i.name)) ?? 0) + 1)
   return items.filter((i) => slugify(i.name) && uses.get(slugify(i.name)) === 1)
 }
+
+/**
+ * The address a mis-cased or unslugged place/collection path should lead to:
+ * /place/Ethiopia → /place/ethiopia, /collection/Weltmuseum%20Wien → /collection/weltmuseum-wien.
+ * Null when the path is not such a page or its slug is already right. Locale prefix is kept.
+ */
+export function canonicalSlugPath(pathname: string): string | null {
+  const m = /^(\/(?:de|tr))?\/(place|collection)\/([^/]+)$/.exec(pathname)
+  if (!m) return null
+  let name: string
+  try { name = decodeURIComponent(m[3]) } catch { return null }
+  const slug = slugify(name)
+  return slug && slug !== m[3] ? `${m[1] ?? ""}/${m[2]}/${slug}` : null
+}
