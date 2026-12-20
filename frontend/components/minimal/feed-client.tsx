@@ -2,7 +2,7 @@
 
 import { InfoPanel } from "./info-panel"
 import { inkFor, ratioFor, stripFor } from "./palette"
-import { measureImage } from "./measure-image"
+import { bringForward, loadPicture } from "./image-queue"
 import { turnedImageRatio } from "./grid-image-layout"
 import { useLocale, useTranslations } from "next-intl"
 import { getPathname, Link, useRouter } from "@/i18n/navigation"
@@ -35,10 +35,12 @@ const SplitMap = dynamic(() => import("@/components/minimal/split-map"), { ssr: 
 const PAGE_SIZE = 60
 const STALL_MS = 12000 // a tile whose image is still empty after this long moves to the ID row
 const FIRST_SCREEN = 8
-const SLOW_SKIP_MS = 800
+const SLOW_SKIP_MS = 300
+const FIRST_WAIT_MS = 1500 // a batch opens after this long even if a museum server has sent nothing
 
 type OpenRecord = { object: MuseumObject; photo: string | null }
-type Item = RestItem & { sought: boolean }
+// late: still loading when its batch opened. It shows its inventory number until the picture is in.
+type Item = RestItem & { sought: boolean; src?: string; late?: boolean }
 
 // Images at or above this width are shown full size in Column; smaller ones keep their own size.
 const FULL_MIN_WIDTH = 700
@@ -108,7 +110,7 @@ function ListView({ items, sentinel, onInfo }: { items: Item[]; sentinel: React.
   )
 }
 
-function Tile({ item, broken, onBroken, selected, onSelect, mapOpen, onInfo }: { item: RestItem & { sought?: boolean }; broken: boolean; onBroken: (id: MuseumObject["id"]) => void; mapOpen: boolean; onInfo: (o: MuseumObject, photo: string | null) => void; selected: boolean; onSelect: (o: MuseumObject, photo: string | null) => void }) {
+function Tile({ item, broken, onBroken, selected, onSelect, mapOpen, onInfo }: { item: RestItem & Partial<Pick<Item, "sought" | "src" | "late">>; broken: boolean; onBroken: (id: MuseumObject["id"]) => void; mapOpen: boolean; onInfo: (o: MuseumObject, photo: string | null) => void; selected: boolean; onSelect: (o: MuseumObject, photo: string | null) => void }) {
   const a = item.object.attributes
   const label = [a.title || a.inventory_number, a.institution_name].filter(Boolean).join(", ")
   // No picture (none, or it failed): a card of the same kind in its place in the flow, in a strip colour with the inventory number.
@@ -143,10 +145,20 @@ function Tile({ item, broken, onBroken, selected, onSelect, mapOpen, onInfo }: {
     io.observe(el)
     return () => { io.disconnect(); if (t) clearTimeout(t) }
   }, [item.ratio, item.object.id, onBroken])
+  // A late picture is asked for sooner once its card is in view.
+  const cardRef = useRef<HTMLSpanElement>(null)
+  const awaited = item.late && !item.ratio && item.photo ? resolveImageSrc(item.photo, LARGE_WIDTH) : null
+  useEffect(() => {
+    const el = cardRef.current
+    if (!awaited || !el) return
+    const io = new IntersectionObserver((e) => { if (e.some((x) => x.isIntersecting)) { bringForward(awaited); io.disconnect() } })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [awaited])
   const inner = !blank && item.photo ? (
-    <img ref={imgRef} src={resolveImageSrc(item.photo, LARGE_WIDTH)} alt={a.title ?? ""} loading="lazy" decoding="async" style={{ opacity: loaded ? 1 : 0 }} onLoad={() => setLoaded(true)} onError={() => onBroken(item.object.id)} />
+    <img ref={imgRef} src={item.src ?? resolveImageSrc(item.photo, LARGE_WIDTH)} alt={a.title ?? ""} loading="lazy" decoding="async" style={{ opacity: loaded ? 1 : 0 }} onLoad={() => setLoaded(true)} onError={() => onBroken(item.object.id)} />
   ) : (
-    <span className="fd-inv">{number}</span>
+    <span ref={cardRef} className="fd-inv">{number}</span>
   )
   // Column: a sharp image fills the column, a small one stays at its own size.
   // Feed pictures differ in width: by a stable hash of the id, landscapes run wide, portraits narrower.
@@ -443,13 +455,13 @@ export default function FeedClient({ country, site, precise, institution, era, m
           r = await fetchObjectsByCountry(country, page.current, PAGE_SIZE, site, institution, false, dates, precise)
         }
       }
-      // Like the map's grid: a batch opens once its first screen of images is measured; a
-      // straggler gets a short grace period, then shows as its inventory number.
+      // A batch opens once its first screen of images is measured, or after a short wait. A
+      // straggler shows as its inventory number and gets its picture when that arrives.
       const out: Item[] = await Promise.all(r.objects.map(async (object) => {
         const url = isWithdrawn(object) ? null : displayImageUrl(object.attributes.img_url)
         const sought = await isLouvreSoughtCard(url)
         const photo = sought ? null : url
-        return { object, photo, sought, ratio: photo ? 1 : null, width: 0 }
+        return { object, photo, sought, ratio: null, width: 0 }
       }))
       if (gen !== generation.current) return
       const measured = await new Promise<Item[]>((resolve) => {
@@ -460,17 +472,21 @@ export default function FeedClient({ country, site, precise, institution, era, m
         const finish = () => {
           if (closed) return
           closed = true
-          if (timer) clearTimeout(timer)
-          // Still loading when the grace ran out (a slow museum server): not a failure, so it
-          // stays a tile (square until its image is in) and only moves to the ID row if it errors.
+          clearTimeout(timer)
+          clearTimeout(latest)
           resolve(out)
         }
+        const latest = setTimeout(finish, FIRST_WAIT_MS)
         if (n === 0) return finish()
         out.forEach(async (item) => {
-          const m = item.photo ? await measureImage(resolveImageSrc(item.photo, LARGE_WIDTH)) : null
-          if (closed) return
-          item.ratio = m?.ratio ?? null
-          item.width = m?.width ?? 0
+          item.late = !!item.photo
+          const picture = item.photo ? await loadPicture(resolveImageSrc(item.photo, LARGE_WIDTH), () => gen === generation.current) : null
+          if (closed) {
+            if (picture && gen === generation.current) setItems((prev) => prev.map((it) => it.object.id === item.object.id ? { ...it, ...picture } : it))
+            return
+          }
+          item.late = false
+          if (picture) Object.assign(item, picture)
           count += 1
           if (count === n) finish()
           else if (count >= Math.min(FIRST_SCREEN, n) && !timer) timer = setTimeout(finish, SLOW_SKIP_MS)
@@ -877,6 +893,8 @@ export default function FeedClient({ country, site, precise, institution, era, m
     setLoading(true)
     load()
   }, [load, feedOff])
+  // Leaving the feed drops the pictures still waiting in line.
+  useEffect(() => () => { generation.current += 1 }, [])
 
   useEffect(() => {
     const el = sentinel.current
@@ -927,8 +945,10 @@ export default function FeedClient({ country, site, precise, institution, era, m
       let k = 0
       for (let i = 1; i < gridCols; i++) if (heights[i] < heights[k] - 1e-6) k = i
       cols[k].push(it)
-      const ratio = it.ratio ?? ratioFor(it.object.attributes.inventory_number || String(it.object.id))
-      heights[k] += turnedImageRatio(it.ratio) ?? 1 / ratio
+      // A late picture keeps its card's place, so tiles never change columns when it arrives.
+      const known = it.late ? null : it.ratio
+      const ratio = known ?? ratioFor(it.object.attributes.inventory_number || String(it.object.id))
+      heights[k] += turnedImageRatio(known) ?? 1 / ratio
     }
     return cols
   }, [items, gridCols])
