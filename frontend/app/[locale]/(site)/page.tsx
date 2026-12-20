@@ -30,7 +30,8 @@ function pageMetadata(o: {
   return {
     title: { absolute: o.title },
     ...(o.description ? { description: o.description } : {}),
-    alternates: localeAlternates(o.canonical, o.locale),
+    // A narrowed view is noindex and names no canonical: apps that follow canonical (Telegram) would show the country's preview instead of this view's.
+    ...(o.narrowed ? {} : { alternates: localeAlternates(o.canonical, o.locale) }),
     ...(o.robots ? { robots: o.robots } : {}),
     openGraph: { locale: openGraphLocale(o.locale), title: o.title, ...(o.description ? { description: o.description } : {}), ...(o.narrowed ? {} : { url: localeUrl(o.canonical, o.locale) }), siteName: MAP_DEFAULT_TITLE, type: "website", images: [o.image] },
     twitter: { card: o.image.width === o.image.height ? "summary" : "summary_large_image", title: o.title, ...(o.description ? { description: o.description } : {}), images: [o.image.url] },
