@@ -246,6 +246,26 @@ module.exports = createCoreController('api::museum-object.museum-object', ({ str
   },
 
   /**
+   * GET /api/museum-objects/place-list?level=sites|spots&institution=...
+   * All sites, or all precise places inside sites, for the Group display.
+   */
+  async placeList(ctx) {
+    try {
+      const { level, institution } = ctx.query;
+      if (level !== 'sites' && level !== 'spots') return ctx.badRequest('level must be sites or spots');
+      if (institution && String(institution).length > 200) return ctx.badRequest('institution parameter is too long');
+      const { filters: dateFilters, error: dateError } = parseDateQueryFilters(ctx.query);
+      if (dateError) return ctx.badRequest(dateError);
+      const data = await strapi.service('api::museum-object.museum-object')
+        .getPlaceList({ level, institution: institution ? String(institution) : null, ...dateFilters });
+      ctx.send({ data });
+    } catch (error) {
+      strapi.log.error('placeList endpoint error:', error.message);
+      ctx.internalServerError('Query failed');
+    }
+  },
+
+  /**
    * GET /api/museum-objects/precise-places?site=Istanbul&country=Turkey&institution=...
    * Precise places inside a site, for the drill-down below a city.
    */

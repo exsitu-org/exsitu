@@ -86,6 +86,7 @@ export default async function HomePage({ params, searchParams }: Props) {
       era={one(p.era)}
       migration={one(p.migration)}
       search={one(p.search) === "1"}
+      level={one(p.level) === "places" || one(p.level) === "sites" || one(p.level) === "spots" ? (one(p.level) as "places" | "sites" | "spots") : undefined}
       searchQuery={one(p.search) === "1" ? one(p.q) : undefined}
       view={one(p.view) === "rows" || one(p.view) === "grid" || one(p.view) === "group" || one(p.view) === "list" ? (one(p.view) as "rows" | "grid" | "group" | "list") : "column"}
     />

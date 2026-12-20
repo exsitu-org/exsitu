@@ -58,8 +58,14 @@ function precisePlaceFilter(country, site, precise) {
   };
 }
 
+/** The name a precise place is listed under: its reviewed group's, or its own. */
+function groupName(country, site, name) {
+  const group = groupsAt(country, site).find(([label, aliases]) => [label, ...aliases].some((n) => key(n) === key(name)));
+  return group ? group[0] : name;
+}
+
 function isReviewedGroup(country, site, name) {
   return groupsAt(country, site).some(([label]) => label === name);
 }
 
-module.exports = { groupLabels, precisePlaceFilter, isReviewedGroup };
+module.exports = { groupLabels, groupName, precisePlaceFilter, isReviewedGroup };

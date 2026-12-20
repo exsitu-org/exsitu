@@ -70,6 +70,8 @@
     "loadFailed": "Filter konnten nicht geladen werden. Erneut versuchen",
     "noResults": "Keine Ergebnisse für „{query}“. Versuchen Sie einen Ort, ein Museum, einen Titel oder eine Inventarnummer.",
     "places": "Orte",
+    "sites": "Stätten",
+    "spots": "Stellen",
     "collections": "Sammlungen",
     "time": "Zeit",
     "acquisitionYear": "Erwerbungsjahr",

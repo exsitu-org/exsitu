@@ -38,6 +38,16 @@ module.exports = {
     },
     {
       method: 'GET',
+      path: '/museum-objects/place-list',
+      handler: 'museum-object.placeList',
+      config: {
+        auth: false,
+        policies: [],
+        middlewares: [],
+      },
+    },
+    {
+      method: 'GET',
       path: '/museum-objects/precise-places',
       handler: 'museum-object.precisePlaces',
       config: {

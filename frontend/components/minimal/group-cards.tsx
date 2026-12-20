@@ -119,10 +119,12 @@ function SingleCard({ label, object, image, onClick }: { label: string; object: 
   )
 }
 
-function MosaicCard({ group, dates, institution, country, site, onPick }: GroupScope & { group: Group; onPick: (name: string) => void }) {
+function MosaicCard({ group, dates, institution, country: scopeCountry, site: scopeSite, onPick }: GroupScope & { group: Group; onPick: (name: string, group: Group) => void }) {
   const ref = useRef<HTMLDivElement>(null)
   const [images, setImages] = useState<string[]>([])
   const { name, count } = group
+  const country = group.country ?? scopeCountry
+  const site = group.site ?? scopeSite
 
   useEffect(() => {
     const el = ref.current
@@ -150,7 +152,7 @@ function MosaicCard({ group, dates, institution, country, site, onPick }: GroupS
 
   return (
     <div ref={ref} className="fd-card">
-      <button type="button" className="fd-mosaic" data-images={slots.length} onClick={() => onPick(name)} aria-label={group.label ?? name}>
+      <button type="button" className="fd-mosaic" data-images={slots.length} onClick={() => onPick(name, group)} aria-label={group.label ?? name}>
         {slots.slice(0, groupedSlots ? 3 : 4).map((photo, index) => slot(photo, index))}
         {groupedSlots && <span className="fd-small" data-images={slots.length - 3}>{slots.slice(3).map((photo, index) => slot(photo, index + 3, true))}</span>}
       </button>
@@ -216,8 +218,9 @@ function SiteArtifacts({ dates, institution, country, site, includeAll, renderRe
   )
 }
 
-type GroupProps = GroupScope & { groups: Group[]; unlocatedSite?: string; onPick: (name: string) => void; mapOpen?: boolean; onInfo: OpenRecord; renderRest: RenderRest }
+type GroupProps = GroupScope & { groups: Group[]; unlocatedSite?: string; onPick: (name: string, group: Group) => void; mapOpen?: boolean; onInfo: OpenRecord; renderRest: RenderRest }
 const GROUP_BATCH = 12
+const groupKey = (g: Group) => JSON.stringify([g.country, g.site, g.name])
 
 function GroupGrid({ groups, dates, institution, country, site, unlocatedSite, onPick, mapOpen, onInfo, renderRest }: GroupProps) {
   const [ready, setReady] = useState<{ group: Group; object: MuseumObject | null; image: SingleImage }[]>([])
@@ -228,7 +231,7 @@ function GroupGrid({ groups, dates, institution, country, site, unlocatedSite, o
     // Append in order only after the single tiles have their final proportions.
     const batch = await Promise.all(groups.slice(offset, offset + GROUP_BATCH).map(async (group) => {
       if (group.count !== 1) return { group, object: null, image: null }
-      const result = await loadCardImages(group, dates, institution, country, site).catch(() => null)
+      const result = await loadCardImages(group, dates, institution, group.country ?? country, group.site ?? site).catch(() => null)
       return { group, object: result?.first ?? null, image: await prepareImage(result?.urls[0] ?? null) }
     }))
     setReady((current) => current.length === offset ? [...current, ...batch] : current)
@@ -238,13 +241,13 @@ function GroupGrid({ groups, dates, institution, country, site, unlocatedSite, o
     <>
     <div className="fd-groups">
       {ready.map(({ group, object, image }, index) => {
-        if (group.count !== 1) return <MosaicCard key={group.name} group={group} dates={dates} institution={institution} country={country} site={site} onPick={onPick} />
+        if (group.count !== 1) return <MosaicCard key={groupKey(group)} group={group} dates={dates} institution={institution} country={country} site={site} onPick={onPick} />
         const label = group.label ?? group.name
         return (
-          <div key={group.name} className={index === firstSingle ? "fd-card fd-group-row-start" : "fd-card"}>
+          <div key={groupKey(group)} className={index === firstSingle ? "fd-card fd-group-row-start" : "fd-card"}>
             <SingleCard label={label} object={object} image={image} onClick={(photo) => {
               if (object && (site || !mapOpen)) onInfo(object, photo)
-              else onPick(group.name)
+              else onPick(group.name, group)
             }} />
             <span className="fd-card-name">{label}</span>
           </div>

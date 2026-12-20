@@ -875,6 +875,20 @@ export async function fetchSpatialDocuments(
 
 export interface PrecisePlace { name: string; count: number; latitude: number | null; longitude: number | null }
 
+export type PlaceLevel = "sites" | "spots"
+export interface ListedPlace { name: string; country: string; site?: string; count: number }
+
+/** Every site, or every precise place with its site: the Group display's Sites and Spots. */
+export async function fetchPlaceList(level: PlaceLevel, institution?: string | null, dateFilters?: ByCountryDateFilters): Promise<ListedPlace[]> {
+  const params = new URLSearchParams({ level })
+  if (institution) params.set("institution", institution)
+  for (const [k, v] of Object.entries(dateFilters || {})) if (v !== undefined && v !== false) params.set(k, String(v))
+  const res = await fetch(`/api/proxy/place-list?${params.toString()}`)
+  if (!res.ok) throw new Error("Could not load places")
+  const { data } = await res.json()
+  return Array.isArray(data) ? data : []
+}
+
 /** Precise places inside a site (Istanbul → Dolmabahçe Palace …); empty for most sites. */
 export async function fetchPrecisePlaces(site: string, country?: string | null, institution?: string | null, dateFilters?: ByCountryDateFilters): Promise<PrecisePlace[]> {
   const params = new URLSearchParams({ site })

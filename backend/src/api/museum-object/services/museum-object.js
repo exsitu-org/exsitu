@@ -8,7 +8,7 @@ const { PLACE_GROUP_EXPR, PLACE_GROUP_KEY, PLACE_DISPLAY_EXPR, PLACE_VARIANTS_AG
 const { createCoreService } = require('@strapi/strapi').factories;
 const { buildPublicDateFields } = require('./date-display');
 const { buildEraBuckets } = require('./era-buckets');
-const { groupLabels, precisePlaceFilter, isReviewedGroup } = require('./precise-place-groups');
+const { groupLabels, groupName, precisePlaceFilter, isReviewedGroup } = require('./precise-place-groups');
 
 // MUST stay structurally in sync with frontend/lib/era-buckets.ts — same ids
 // and boundaries. Omits 'undated' (handled here as a separate predicate —
@@ -1134,6 +1134,75 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
         longitude: reviewed || r.longitude == null ? null : parseFloat(r.longitude),
       };
     });
+  },
+
+  /**
+   * Group's Sites and Spots lists: every site, or every precise place inside a site, with its
+   * country: [{ name, country, count }] and, for a precise place, its site. Largest first.
+   */
+  getPlaceList(options) {
+    const key = `place-list:${JSON.stringify(options)}`;
+    return singleFlight(key, () =>
+      cachedUntilDataChanges(strapi.db.connection, key, () => this._placeList(options)));
+  },
+
+  async _placeList({ level, institution, ...dateFilters }) {
+    const spots = level === 'spots';
+    const db = strapi.db.connection;
+    const hasManual = await hasManualCoords(db);
+    const located = ['latitude', 'longitude'].map((c) => `${hasManual ? `COALESCE(manual_${c}, ${c})` : c} IS NOT NULL`).join(' AND ');
+    const bindings = {};
+    let where = `published_at IS NOT NULL AND NULLIF(country_en::text, '') IS NOT NULL`;
+    // Sites count what the map and a country's own Sites list count: artifacts with a point.
+    if (spots) where += ` AND NULLIF(BTRIM(precise_place), '') IS NOT NULL`;
+    else where += ` AND ${located} AND institution_latitude IS NOT NULL AND institution_longitude IS NOT NULL`;
+    if (institution) { where += ` AND institution_name = :institution`; bindings.institution = institution; }
+    const dateFilter = this.buildDateRangeFilter(dateFilters, 'pl_date');
+    const acqDateFilter = this.buildAcquisitionDateRangeFilter(dateFilters, 'pl_acq');
+    where += ` ${dateFilter.clause} ${acqDateFilter.clause}`;
+    Object.assign(bindings, dateFilter.bindings, acqDateFilter.bindings);
+    const spot = spots ? ', spot' : '';
+    // Without dates the sites are already summed per museum in the map's view.
+    if (!spots && !dateFilter.clause && !acqDateFilter.clause && await this._materializedViewExists(db, 'mv_city_institution_stats')) {
+      const summed = await db.raw(`
+        WITH keyed AS (
+          SELECT country_en AS country, ${SITE_KEY('origin_city')} AS site_key, ${SITE_KEY('country_en')} AS country_key,
+                 origin_city AS site, object_count AS n
+          FROM mv_city_institution_stats
+          WHERE NULLIF(country_en::text, '') IS NOT NULL ${institution ? 'AND institution_name = :institution' : ''}
+        )
+        SELECT country, (array_agg(site ORDER BY n DESC, site))[1] AS name, SUM(n)::integer AS count
+        FROM keyed WHERE site_key <> country_key
+        GROUP BY country, site_key ORDER BY count DESC, name LIMIT 1000`, institution ? { institution } : {});
+      return (summed.rows || []).map((r) => ({ name: r.name, country: r.country, count: r.count }));
+    }
+    // The site key is costly to compute: rows are summed by their raw columns first, so it
+    // runs once per distinct name. Artifacts known only by their country are not a site.
+    const result = await db.raw(`
+      WITH named AS (
+        SELECT country_en, place_name_normalized, city_en${spots ? ', BTRIM(precise_place) AS spot' : ''}, COUNT(*)::integer AS n
+        FROM museum_object_points WHERE ${where}
+        GROUP BY country_en, place_name_normalized, city_en${spot}
+      ), keyed AS (
+        SELECT country_en AS country, ${PLACE_GROUP_KEY} AS site_key, ${PLACE_DISPLAY_EXPR} AS site, n${spot}
+        FROM named WHERE ${PLACE_GROUP_KEY} <> ${SITE_KEY('country_en')}
+      )
+      SELECT country, (array_agg(site ORDER BY n DESC, site))[1] AS site, ${spots ? '(array_agg(spot ORDER BY n DESC, spot))[1] AS spot,' : ''}
+             SUM(n)::integer AS count
+      FROM keyed GROUP BY country, site_key${spots ? ', LOWER(spot)' : ''}
+      ORDER BY count DESC, site LIMIT ${spots ? 2000 : 1000}`, bindings);
+    const rows = result.rows || [];
+    if (!spots) return rows.map((r) => ({ name: r.site, country: r.country, count: r.count }));
+    // Spellings of one reviewed place are one entry, as in the list inside its site.
+    const merged = new Map();
+    for (const r of rows) {
+      const name = groupName(r.country, r.site, r.spot);
+      const key = JSON.stringify([r.country, r.site, name]);
+      const entry = merged.get(key);
+      if (entry) entry.count += r.count;
+      else merged.set(key, { name, country: r.country, site: r.site, count: r.count });
+    }
+    return [...merged.values()].sort((a, b) => b.count - a.count);
   },
 
   getObjectsByCountry(country, options = {}) {

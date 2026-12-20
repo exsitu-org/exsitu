@@ -70,6 +70,8 @@
     "loadFailed": "Could not load filters. Retry",
     "noResults": "No results for “{query}”. Try a place, a museum, a title or an inventory number.",
     "places": "Places",
+    "sites": "Sites",
+    "spots": "Spots",
     "collections": "Collections",
     "time": "Time",
     "acquisitionYear": "Acquisition year",

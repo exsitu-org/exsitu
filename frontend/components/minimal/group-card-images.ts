@@ -4,7 +4,8 @@ import type { EraDateFilters } from "../../lib/era-buckets"
 import { displayImageUrl } from "../../lib/image-src"
 import { isLouvreSoughtCard } from "../../lib/louvre-image"
 
-export type Group = { name: string; count: number; label?: string }
+// A group listed outside its parent (Sites, Spots) carries its own country and site.
+export type Group = { name: string; count: number; label?: string; country?: string; site?: string }
 
 export const MOSAIC_IMAGES = 7
 

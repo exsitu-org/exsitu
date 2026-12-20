@@ -11,7 +11,7 @@ import type React from "react"
 import { flushSync } from "react-dom"
 import { ArrowUpRight } from "lucide-react"
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
-import { fetchDateBucketCounts, fetchMuseumObjects, fetchObjectsByCountry, fetchPrecisePlaces, type DateBucket, type PrecisePlace } from "@/lib/api"
+import { fetchDateBucketCounts, fetchMuseumObjects, fetchObjectsByCountry, fetchPlaceList, fetchPrecisePlaces, type DateBucket, type ListedPlace, type PlaceLevel, type PrecisePlace } from "@/lib/api"
 import { ERA_BUCKETS, eraToDateFilters, type EraBucket, dateParams } from "@/lib/era-buckets"
 import { SITE_URL } from "@/lib/site"
 import { displayObjectDate } from "@/lib/object-date"
@@ -43,6 +43,8 @@ type Item = RestItem & { sought: boolean }
 // Images at or above this width are shown full size in Column; smaller ones keep their own size.
 const FULL_MIN_WIDTH = 700
 type Row = { name: string; count: number; label?: string }
+// A site (no `site`) or a spot (inside `site`), with its country.
+type LevelGroup = Row & { country: string; site?: string }
 type Hit = { id: number; inventory_number: string | null; institution_name: string | null; place_name: string | null; country_en: string | null; source_link: string | null; object_date: string | null; match?: string; img_url?: string | null }
 type SubArc = { place_name: string; place_name_normalized?: string; institution_name: string; object_count: number; sample_img_url: string | null }
 
@@ -327,8 +329,14 @@ function Acc({ id, title, meta, open, onToggle, children }: { id: string; title:
 
 type View = "column" | "rows" | "grid" | "group" | "list"
 const VIEWS = [{ id: "column", label: "viewColumn" }, { id: "grid", label: "viewGrid" }, { id: "group", label: "viewGroup" }, { id: "list", label: "viewList" }] as const
+// What Group and the search panel list: countries, sites, or the precise places inside sites.
+// Spots come first on the open index; a picked country opens with its own sites (Places).
+type LevelChoice = "places" | PlaceLevel
+const LEVELS = [{ id: "places", label: "places" }, { id: "sites", label: "sites" }, { id: "spots", label: "spots" }] as const
 
-export default function FeedClient({ country, site, precise, institution, era, migration, view, search, searchQuery }: { country: string | null; site?: string; precise?: string; institution?: string; era?: string; migration?: string; view: View; search?: boolean; searchQuery?: string }) {
+export default function FeedClient({ country, site, precise, institution, era, migration, view, level: levelChoice, search, searchQuery }: { country: string | null; site?: string; precise?: string; institution?: string; era?: string; migration?: string; view: View; level?: LevelChoice; search?: boolean; searchQuery?: string }) {
+  const shownLevel: LevelChoice = site ? "places" : levelChoice ?? (country ? "places" : "spots")
+  const level = shownLevel === "places" ? undefined : shownLevel
   const router = useRouter()
   const t = useTranslations("feed")
   const tNav = useTranslations("nav")
@@ -678,7 +686,9 @@ export default function FeedClient({ country, site, precise, institution, era, m
     return () => { off = true; clearTimeout(t) }
   }, [q, needle, panelOn, locale, countryQuery])
   const pickPlaceRow = (name: string) => {
-    const [c, st] = name.split("\u0001")
+    const [c, st, spot] = name.split("\u0001")
+    // Spots are counted under the current museum and dates, so those stay.
+    if (spot) { closeOnPhone(); track("search_pick", { kind: "spot" }); go({ place: c, site: st, precise: spot, level: null }); return }
     if (!st) { pickPlace(name); return }
     track("search_pick", { kind: "site" })
     if (!institution && dateParams(dates).size === 0) { go({ place: c, site: st }); return }
@@ -699,6 +709,31 @@ export default function FeedClient({ country, site, precise, institution, era, m
   const shownHits = listAll ? hits : hits?.filter((h) => h.match === "title") ?? null
   // Search opens as the drill-down side panel; typing opens the detailed palette on the same spot.
   const palette = panelOn && needle.length >= 2
+  // All sites or spots at once, each with its country; typing looks through the spots too.
+  const listLevel = palette ? "spots" : panelOn || view === "group" ? level : undefined
+  const listKey = listLevel ? JSON.stringify([listLevel, institution, dates]) : null
+  const [placeList, setPlaceList] = useState<{ key: string; rows: ListedPlace[] | null } | null>(null)
+  const listed = placeList && placeList.key === listKey ? placeList : null
+  useEffect(() => {
+    if (!listLevel || !listKey) return
+    let active = true
+    fetchPlaceList(listLevel, institution, dates).catch(() => null).then((rows) => { if (active) setPlaceList({ key: listKey, rows }) })
+    return () => { active = false }
+  }, [listLevel, listKey, institution, dates, indexAttempt])
+  const listedGroups: LevelGroup[] = useMemo(() => (listed?.rows ?? []).map((r) => ({
+    ...r,
+    label: r.site ? `${r.name}, ${siteDisplay(r.site, r.country, locale)}` : `${siteDisplay(r.name, r.country, locale)}, ${countryDisplay(r.country, locale)}`,
+  })), [listed, locale])
+  const levelGroups = useMemo(() => {
+    if (!level || listLevel !== level) return []
+    return country ? listedGroups.filter((g) => g.country === country) : listedGroups
+  }, [level, listLevel, country, listedGroups])
+  const levelLoading = !!level && !listed
+  const levelRow = (g: LevelGroup): Row => ({ name: [g.country, g.site ?? g.name, ...(g.site ? [g.name] : [])].join("\u0001"), count: g.count, label: g.label })
+  const pickLevel = (g: LevelGroup) => {
+    closeOnPhone()
+    go(g.site ? { place: g.country, site: g.site, precise: g.name, level: null } : { place: g.country, site: g.name, level: null })
+  }
   const [drill, setDrill] = useState<Set<string>>(new Set(["places"])) // desktop opens all (effect below)
   const [shut, setShut] = useState<Set<string>>(new Set())
   const flip = (set: Set<string>, id: string) => { const n = new Set(set); if (n.has(id)) n.delete(id); else n.add(id); return n }
@@ -732,9 +767,10 @@ export default function FeedClient({ country, site, precise, institution, era, m
     remoteSites.delete(key)
     if (catalogSites.length === 12) break
   }
-  const searchPlaces = [...countryResults, ...catalogSites, ...remoteSites.values()]
+  const spotHits = palette ? listedGroups.filter((g) => g.site && loosePlaceKey(g.name, locale).includes(needle)).slice(0, 12).map(levelRow) : []
+  const searchPlaces = [...countryResults, ...catalogSites, ...remoteSites.values(), ...spotHits]
 
-  const filters = { place: country, site: site ?? null, precise: precise ?? null, institution: institution ?? null, era: era ?? null, migration: migration ?? null, view: view === "column" ? null : view }
+  const filters = { place: country, site: site ?? null, precise: precise ?? null, institution: institution ?? null, era: era ?? null, migration: migration ?? null, view: view === "column" ? null : view, level: levelChoice ?? null }
   const feedParams = (values: Record<string, string | null>) => {
     const params = new URLSearchParams()
     for (const [key, value] of Object.entries(values)) if (value) params.set(key, value)
@@ -743,6 +779,8 @@ export default function FeedClient({ country, site, precise, institution, era, m
   }
   const go = (next: Partial<Record<keyof typeof filters, string | null>>) => {
     const v = { ...filters, ...next }
+    // Inside a site its own spots are listed.
+    if (v.site) v.level = null
     if (!v.site || (next.precise === undefined && (v.place !== country || v.site !== (site ?? null)))) v.precise = null
     if (v.place !== country || v.site !== (site ?? null) || v.precise !== (precise ?? null) || v.institution !== (institution ?? null)) {
       clearPicked()
@@ -809,13 +847,14 @@ export default function FeedClient({ country, site, precise, institution, era, m
   )
 
   // Group lists countries, then sites, then precise places. The selected precise place shows its objects.
-  const unlocatedSite = !site && country ? sites.find((entry) => siteKey(entry.name) === siteKey(country))?.name : undefined
+  const unlocatedSite = !level && !site && country ? sites.find((entry) => siteKey(entry.name) === siteKey(country))?.name : undefined
   const groupList = useMemo(() => {
+    if (level) return levelGroups
     if (!country) return displayPlaces
     if (!site) return sites.filter((entry) => entry.name !== unlocatedSite)
     if (precise || !precisePlaces) return []
     return [...precisePlaces].sort((a, b) => Number(a.count === 1) - Number(b.count === 1))
-  }, [country, site, precise, displayPlaces, sites, precisePlaces, unlocatedSite])
+  }, [level, levelGroups, country, site, precise, displayPlaces, sites, precisePlaces, unlocatedSite])
   // The colour bar on the left shows the listed counts as shares: the top eight, the rest as one.
   const barShares = useMemo(() => {
     const c = groupList.map((g) => g.count).filter((n) => n > 0).sort((a, b) => b - a)
@@ -825,7 +864,7 @@ export default function FeedClient({ country, site, precise, institution, era, m
     return rest > 0 ? [...top, rest] : top
   }, [groupList])
   const grouped = view === "group" && (groupList.length > 0 || !!unlocatedSite)
-  const groupsLoading = view === "group" && (site ? !!preciseKey && !precise && !precisePlaces : (country ? localStatus : worldStatus) === "loading")
+  const groupsLoading = view === "group" && (level ? levelLoading : site ? !!preciseKey && !precise && !precisePlaces : (country ? localStatus : worldStatus) === "loading")
   const feedOff = grouped || groupsLoading
   useEffect(() => {
     generation.current += 1
@@ -1148,8 +1187,18 @@ export default function FeedClient({ country, site, precise, institution, era, m
             <>
               <Acc id="places" title={t("places")} open={drill.has("places")} onToggle={toggleDrill}>
                 {worldStatus === "loading" && <div className="fd-panel-loading"><SpinnerMark size="1" /></div>}
+                <div className="fd-levels" role="group" aria-label={t("places")}>
+                  {LEVELS.map((l) => <button key={l.label} type="button" className={shownLevel === l.id ? "on" : undefined} aria-pressed={shownLevel === l.id} onClick={() => go(l.id === "places" ? { level: l.id } : { level: l.id, site: null })}>{t(l.label)}</button>)}
+                </div>
                 <ul className="fd-everywhere"><li><button type="button" className={!country && !institution && !eraBucket && !migrationBucket ? "on" : undefined} aria-label={t("everywhereLabel")} onClick={() => { closeOnPhone(); go({ place: null, site: null, institution: null, era: null, migration: null }) }}>{t("everywhere")}</button></li></ul>
-                <Section rows={displayPlaces} active={country} onPick={pickPlace} childLevel={siteLevel} />
+                {level ? (
+                  <>
+                    {levelLoading && <div className="fd-panel-loading"><SpinnerMark size="1" /></div>}
+                    {listed && !listed.rows && <div className="fd-panel-loading"><button type="button" onClick={() => setIndexAttempt((attempt) => attempt + 1)}>{t("loadFailed")}</button></div>}
+                    {listed?.rows && levelGroups.length === 0 && <p className="fd-muted">{t("noArtifacts")}</p>}
+                    <Section rows={levelGroups.map(levelRow)} onPick={(name) => { const g = levelGroups.find((x) => levelRow(x).name === name); if (g) pickLevel(g) }} />
+                  </>
+                ) : <Section rows={displayPlaces} active={country} onPick={pickPlace} childLevel={siteLevel} />}
               </Acc>
               <Acc id="collections" title={t("collections")} open={drill.has("collections")} onToggle={toggleDrill}>
                 {(country ? localStatus : worldStatus) === "loading" && <div className="fd-panel-loading"><SpinnerMark size="1" /></div>}
@@ -1174,7 +1223,7 @@ export default function FeedClient({ country, site, precise, institution, era, m
       {groupsLoading && !grouped ? (
         <div className="fd-loading" role="status" aria-label={t("loadingGroups")}><SpinnerMark size="2" /></div>
       ) : grouped ? (
-        <GroupCards groups={groupList} unlocatedSite={unlocatedSite} dates={dates} institution={institution} country={country} site={site} onPick={site ? pickPrecise : country ? pickSite : pickPlace} mapOpen={mapOpen} onInfo={openInfo} renderRest={(rest) => (
+        <GroupCards groups={groupList} unlocatedSite={unlocatedSite} dates={dates} institution={institution} country={country} site={site} onPick={level ? (_, g) => pickLevel(g as LevelGroup) : site ? pickPrecise : country ? pickSite : pickPlace} mapOpen={mapOpen} onInfo={openInfo} renderRest={(rest) => (
           <main className="fd-grid" data-view="rows">
             {rest.map((it) => <Tile key={it.object.id} item={it} broken={broken.has(it.object.id)} onBroken={markBroken} selected={picked?.id === it.object.id} onSelect={showOnMap} mapOpen={mapOpen} onInfo={openInfo} />)}
           </main>

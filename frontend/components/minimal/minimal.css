@@ -371,6 +371,11 @@
 
 .fd .fd-panel li > button { gap: 8px; }
 
+/* Stays put while the list scrolls: a picked country scrolls itself to the top. */
+.fd .fd-levels { position: sticky; top: 0; z-index: 1; display: flex; gap: 12px; padding: 2px 0 6px; background: var(--fd-bg); }
+.fd .fd-panel .fd-acc-places .fd-acc-body { scroll-padding-top: 40px; }
+.fd .fd-levels button { color: var(--fd-g2); font-size: 13px; line-height: 165%; }
+.fd .fd-levels button:hover, .fd .fd-levels button.on { color: var(--fd-fg); }
 .fd .fd-year { display: flex; gap: 10px; align-items: baseline; margin: 2px 0 6px; }
 .fd .fd-year input { flex: 1 1 auto; min-width: 0; border: 0; border-bottom: 1px solid var(--fd-g3); background: transparent; color: var(--fd-fg); font-size: 13px; padding: 2px 0; outline: none; }
 .fd .fd-year input::placeholder { color: var(--fd-g3); }
