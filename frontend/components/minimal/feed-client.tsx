@@ -291,43 +291,6 @@ function Section(props: RowLevel) {
   return <div className="fd-sec"><SectionRows {...props} /></div>
 }
 
-function PreciseArtifactRows({ country, site, precise, institution, dates, resultLink }: { country: string; site: string; precise: string; institution?: string; dates: Dates; resultLink: (id: MuseumObject["id"]) => { href: string; onNavigate: () => void } }) {
-  const [objects, setObjects] = useState<MuseumObject[]>([])
-  const [page, setPage] = useState(1)
-  const [pageCount, setPageCount] = useState(1)
-  const [status, setStatus] = useState<"loading" | "ready" | "error">("loading")
-  const [attempt, setAttempt] = useState(0)
-
-  useEffect(() => {
-    let active = true
-    fetchObjectsByCountry(country, page, 20, site, institution, false, dates, precise)
-      .then(({ objects: batch, pagination }) => {
-        if (!active) return
-        setObjects((previous) => page === 1 ? batch : [...previous, ...batch])
-        setPageCount(pagination.pageCount)
-        setStatus("ready")
-      })
-      .catch(() => { if (active) setStatus("error") })
-    return () => { active = false }
-  }, [country, site, precise, institution, dates, page, attempt])
-
-  const meta = useTranslations("meta")
-  const t = useTranslations("feed")
-  const tr = useTranslations("record")
-  const fromLabel = meta("from", { place: precise })
-  return (
-    <ul className="fd-nested fd-artifact-rows" aria-label={fromLabel}>
-      {objects.map(({ id, attributes }) => (
-        <li key={id}><Link {...resultLink(id)} prefetch={false}>{attributes.inventory_number?.trim() || tr("artifactNumber", { id })}</Link></li>
-      ))}
-      {status === "loading" && <li role="status">{t("loadingArtifacts")}</li>}
-      {status === "error" && <li><button type="button" onClick={() => { setStatus("loading"); setAttempt((n) => n + 1) }}>{t("retryArtifacts")}</button></li>}
-      {status === "ready" && objects.length === 0 && <li>{t("noArtifacts")}</li>}
-      {status === "ready" && page < pageCount && <li><button type="button" onClick={() => { setStatus("loading"); setPage((n) => n + 1) }}>{t("moreArtifacts")}</button></li>}
-    </ul>
-  )
-}
-
 // An accordion group: a header you open and close, the rows under it.
 function Acc({ id, title, meta, open, onToggle, children }: { id: string; title: string; meta?: string; open: boolean; onToggle: (id: string) => void; children: React.ReactNode }) {
   return (
@@ -823,9 +786,6 @@ export default function FeedClient({ country, site, precise, institution, era, m
   const activeSite = sites.find((r) => site && siteKey(r.name) === siteKey(site))?.name ?? site
   const preciseLevel = {
     rows: precisePlaces ?? [], active: precise, onPick: selectPrecise,
-    expandedContent: country && site && precise ? (
-      <PreciseArtifactRows key={JSON.stringify([preciseKey, precise])} country={country} site={site} precise={precise} institution={institution} dates={dates} resultLink={resultLink} />
-    ) : null,
   }
   const siteLevel = { rows: sites, active: activeSite, onPick: selectSite, childLevel: preciseLevel }
   const pickColl = (name: string) => { closeOnPhone(); if (palette) track("search_pick", { kind: "collection" }); go({ institution: name === institution ? null : name }) }

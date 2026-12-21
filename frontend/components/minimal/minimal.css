@@ -350,9 +350,6 @@
 .fd .fd-acc-body > .fd-sec > ul,
 .fd .fd-acc-body > ul.fd-everywhere,
 .fd .fd-sec ul.fd-nested { padding-inline-start: 10px; }
-.fd .fd-artifact-rows li { font-size: 13px; line-height: 165%; color: var(--fd-g2); }
-.fd .fd-artifact-rows a { display: block; overflow-wrap: anywhere; }
-.fd .fd-artifact-rows a:hover, .fd .fd-artifact-rows a:focus-visible { color: var(--fd-fg); text-decoration: underline; }
 .fd .fd-panel-logo { display: none; }
 @media (max-width: 899px) {
   /* Phone: the search panel is the whole screen, so it carries the name itself. */
