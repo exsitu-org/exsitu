@@ -246,13 +246,14 @@ module.exports = createCoreController('api::museum-object.museum-object', ({ str
   },
 
   /**
-   * GET /api/museum-objects/place-list?level=sites|spots&institution=...
-   * All sites, or all precise places inside sites, for the Group display.
+   * GET /api/museum-objects/place-list?level=sites|spots|site-arcs|spot-arcs&institution=...
+   * All sites, or all precise places inside sites, for the Group display; site-arcs and spot-arcs:
+   * one arc per site (or precise place) and museum, for the map at the Sites and Spots levels.
    */
   async placeList(ctx) {
     try {
       const { level, institution } = ctx.query;
-      if (level !== 'sites' && level !== 'spots') return ctx.badRequest('level must be sites or spots');
+      if (!['sites', 'spots', 'site-arcs', 'spot-arcs'].includes(level)) return ctx.badRequest('level must be sites, spots, site-arcs or spot-arcs');
       if (institution && String(institution).length > 200) return ctx.badRequest('institution parameter is too long');
       const { filters: dateFilters, error: dateError } = parseDateQueryFilters(ctx.query);
       if (dateError) return ctx.badRequest(dateError);

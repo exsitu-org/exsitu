@@ -1152,6 +1152,39 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
     const hasManual = await hasManualCoords(db);
     const located = ['latitude', 'longitude'].map((c) => `${hasManual ? `COALESCE(manual_${c}, ${c})` : c} IS NOT NULL`).join(' AND ');
     const bindings = {};
+    if (level === 'site-arcs' || level === 'spot-arcs') {
+      const spotArcs = level === 'spot-arcs';
+      const noDates = !this.buildDateRangeFilter(dateFilters, 'sa_date').clause && !this.buildAcquisitionDateRangeFilter(dateFilters, 'sa_acq').clause;
+      // Sites without dates: the map's own per-museum view, as the country map draws them.
+      if (!spotArcs && noDates && await this._materializedViewExists(db, 'mv_city_institution_stats')) {
+        const res = await db.raw(`
+          SELECT country_en AS country, origin_city AS site, institution_name AS institution,
+                 ROUND(origin_lat::numeric, 4)::float AS lat, ROUND(origin_lon::numeric, 4)::float AS lng,
+                 ROUND(inst_lat::numeric, 4)::float AS ilat, ROUND(inst_lon::numeric, 4)::float AS ilng, object_count AS count
+          FROM mv_city_institution_stats
+          WHERE NULLIF(country_en::text, '') IS NOT NULL AND place_key <> country_key
+            AND origin_lat IS NOT NULL AND inst_lat IS NOT NULL ${institution ? 'AND institution_name = :institution' : ''}
+          ORDER BY object_count DESC`, institution ? { institution } : {});
+        return res.rows || [];
+      }
+      const at = (c) => (hasManual ? `COALESCE(manual_${c}, ${c})` : c);
+      let w = `published_at IS NOT NULL AND NULLIF(country_en::text, '') IS NOT NULL ${spotArcs ? "AND NULLIF(BTRIM(precise_place), '') IS NOT NULL" : ''}
+        AND NULLIF(BTRIM(place_name_normalized), '') IS NOT NULL AND LOWER(BTRIM(place_name_normalized)) <> LOWER(BTRIM(country_en))
+        AND ${located} AND institution_latitude IS NOT NULL AND institution_longitude IS NOT NULL`;
+      if (institution) { w += ` AND institution_name = :institution`; bindings.institution = institution; }
+      const df = this.buildDateRangeFilter(dateFilters, 'sa_date');
+      const af = this.buildAcquisitionDateRangeFilter(dateFilters, 'sa_acq');
+      w += ` ${df.clause} ${af.clause}`;
+      Object.assign(bindings, df.bindings, af.bindings);
+      const res = await db.raw(`
+        SELECT country_en AS country, place_name_normalized AS site, ${spotArcs ? 'BTRIM(precise_place) AS spot,' : ''} institution_name AS institution,
+               ROUND(AVG(${at('latitude')})::numeric, 4)::float AS lat, ROUND(AVG(${at('longitude')})::numeric, 4)::float AS lng,
+               ROUND(MIN(institution_latitude)::numeric, 4)::float AS ilat, ROUND(MIN(institution_longitude)::numeric, 4)::float AS ilng, COUNT(*)::integer AS count
+        FROM museum_object_points WHERE ${w}
+        GROUP BY country_en, place_name_normalized, ${spotArcs ? 'BTRIM(precise_place),' : ''} institution_name
+        ORDER BY count DESC LIMIT 20000`, bindings);
+      return res.rows || [];
+    }
     let where = `published_at IS NOT NULL AND NULLIF(country_en::text, '') IS NOT NULL`;
     // Sites count what the map and a country's own Sites list count: artifacts with a point.
     if (spots) where += ` AND NULLIF(BTRIM(precise_place), '') IS NOT NULL`;
