@@ -15,6 +15,7 @@ import { displayObjectDate } from "@/lib/object-date"
 import { countryDisplay, siteDisplay } from "@/lib/origin-display"
 import { siteKey } from "@/lib/site-key"
 import { originPlaceParts } from "@/lib/place-label"
+import { placeSearchHref } from "@/lib/place-search-href"
 import type { MuseumObject } from "@/types"
 
 const feed = (params: Record<string, string>, mapOpen: boolean) => `/?${new URLSearchParams(mapOpen ? { ...params, map: "1" } : params)}`
@@ -66,7 +67,8 @@ export function InfoPanel({ object, photo, mapOpen, onClose, onNavigate, onPrev,
   const rows: [string, ReactNode][] = []
   // The credit leads the table so it stands right under the picture, on the first screen.
   if (photo) rows.push([t("imageCredit"), imageCreditLine(a.institution_name ?? "", a.image_rights)])
-  rows.push([t("from"), from ? <>
+  // No country, so no place view: the name opens the search for it (a full load, so the panel opens).
+  rows.push([t("from"), from && !country ? <a href={placeSearchHref(from, locale)} className="fd-lk">{from}</a> : from ? <>
     {precise && <>{country && ownSite && a.precise_place ? link(feed({ place: country, site: ownSite, precise: a.precise_place.trim() }, mapOpen), precise) : precise}{(siteLabel || country) && ", "}</>}
     {siteLabel && <>{country && ownSite ? link(feed({ place: country, site: ownSite }, mapOpen), siteLabel) : siteLabel}{country && ", "}</>}
     {country && link(feed({ place: country }, mapOpen), countryLabel)}

@@ -686,7 +686,6 @@ export default function FeedClient({ country, site, precise, institution, era, m
   // Artifacts are listed for an inventory-number style search (it has a digit) or "unlocated";
   // for other words, only those found by their title (which is not shown).
   const listAll = !!countryQuery || /\d/.test(needle) || (needle.length >= 3 && ("unlocated".startsWith(needle) || loosePlaceKey(UNLOCATED, locale).startsWith(needle)))
-  const shownHits = listAll ? hits : hits?.filter((h) => h.match === "title") ?? null
   // Search opens as the drill-down side panel; typing opens the detailed palette on the same spot.
   const palette = panelOn && needle.length >= 2
   // All sites or spots at once, each with its country; typing looks through the spots too.
@@ -749,6 +748,9 @@ export default function FeedClient({ country, site, precise, institution, era, m
   }
   const spotHits = palette ? listedGroups.filter((g) => g.site && loosePlaceKey(g.name, locale).includes(needle)).slice(0, 12).map(levelRow) : []
   const searchPlaces = [...countryResults, ...catalogSites, ...remoteSites.values(), ...spotHits]
+  // A place with no point on the map (Casas Grandes, "Egypt or Syria") lists no place above, so
+  // its artifacts are listed instead of an empty panel.
+  const shownHits = listAll || (!placeSearching && searchPlaces.length === 0) ? hits : hits?.filter((h) => h.match === "title") ?? null
 
   const filters = { place: country, site: site ?? null, precise: precise ?? null, institution: institution ?? null, era: era ?? null, migration: migration ?? null, view: view === "column" ? null : view, level: levelChoice ?? null }
   const feedParams = (values: Record<string, string | null>) => {
