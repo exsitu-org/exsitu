@@ -845,7 +845,11 @@ html[data-fd-theme="dark"]:has(.fd), html[data-fd-theme="dark"]:has(.fd) body { 
   .fd .fd-searchrow input { min-height: 44px; }
   .fd .fd-searchrow button { min-height: 44px; }
   .fd .fd-export { left: 8px; right: 8px; z-index: 1020; align-items: stretch; padding: 0 4px; border: 1px solid var(--fd-g4); }
-  .fd .fd-export .fd-formats { display: grid; grid-template-columns: 1fr 1fr 1fr 1.5fr 1.7fr; align-items: stretch; }
+  /* Link left and Cite right on the first row, the downloads under them. */
+  .fd .fd-export .fd-formats { display: grid; grid-template-columns: 1fr 1fr 1.5fr 1.7fr; align-items: stretch; }
+  .fd .fd-export .fd-formats > .fd-share-link { grid-column: 1 / -1; justify-content: flex-start; padding-left: 12px; }
+  .fd .fd-export .fd-formats:has(> .fd-share-cite) > .fd-share-link { grid-column: 1 / 3; }
+  .fd .fd-export .fd-formats > .fd-share-cite { grid-column: 3 / 5; grid-row: 1; justify-content: flex-end; padding-right: 12px; }
   .fd .fd-export .fd-formats button { display: flex; align-items: center; justify-content: center; min-height: 44px; min-width: 0; margin: 0; padding: 0; white-space: nowrap; }
   .fd .fd-export .fd-note { width: auto; text-align: center; margin: 0; padding: 0 8px 10px; }
   .fd .fd-viewmenu { border: 1px solid var(--fd-g4); }
