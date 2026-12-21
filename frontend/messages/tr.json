@@ -282,7 +282,7 @@
     "licence": "Lisans",
     "asCredited": "Her kayıtta belirtildiği gibi",
     "aggregator": "Sayılar, kurumun tüm koleksiyonunu değil, Ex Situ’nun dizinlediği eserleri gösterir. Bazı kayıtlar Europeana ya da museum-digital üzerinden gelir. Kayıtları yeniden kullanırsanız eseri elinde bulunduran kurumu ve erişim yolunu belirtin. Koşullar için kaynak bağlantısına bakın.",
-    "aggregatorRule": "Europeana’dan yalnızca kökeni Avrupa dışında olan, kökeni ve kurumu haritada gösterilebilen ve görseli yüklenen eserleri dizinliyoruz. Doğa tarihi kapsam dışı.",
+    "aggregatorRule": "Europeana’dan: kökeni Avrupa dışında olan ve görseli yüklenen eserler.",
     "tellUs": "Kurumunuz burada yer almayan açık veri yayımlıyorsa ya da koşullarınızı yanlış aktarıyorsak lütfen <mail>bize yazın</mail>.",
     "licenceImages": "Görseller {terms}",
     "licenceOpenData": "Açık veri",

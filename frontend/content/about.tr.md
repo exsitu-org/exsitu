@@ -10,14 +10,13 @@ Kurumların kamuya açık kayıtlarını okur, eserlerin kökenini haritada bulu
 
 ## Neden yaptık
 
-Bir yere ait kayıtlar, çoğu zaman koleksiyoncuların ya da sömürge yönetimlerinin kullandığı adlarla farklı veri tabanlarına dağılmıştır. “Irak” araması, yalnızca “Assur” yazan bir kaydı bulmaz. Ex Situ bu kayıtları Al-Shirqat (Assur) olarak tek bir dizinde toplar. İade ve telafi üzerine çalışanlar, araştırmacılar, öğretmenler ve bir yeri merak eden herkes içindir. Dizin, bir eserin yer değiştirmesi gerekip gerekmediğine dair bir görüş belirtmez.
+Bir yere ait kayıtlar, çoğu zaman koleksiyoncuların ya da sömürge yönetimlerinin kullandığı adlarla farklı veri tabanlarına dağılmıştır. “Irak” araması, yalnızca “Assur” yazan bir kaydı bulmaz. Ex Situ bu kayıtları Al-Shirqat (Assur) olarak tek bir dizinde toplar. İade ve telafi üzerine çalışanlar, araştırmacılar, öğretmenler ve bir yeri merak eden herkes içindir.
 
 ## Neyi yapmıyoruz
 
 - Hukuk ya da provenans konusunda otorite olduğumuzu öne sürmüyoruz. Kurumların kaydettiklerini gösteriyoruz.
-- Görsel barındırmıyoruz. Her kaydın birkaç alanını alır, geri kalanına kurumun sayfasından bağlantı veririz.
+- Her kaydın birkaç alanını alır, geri kalanına kurumun sayfasından bağlantı veririz.
 - Ziyaretçilerin profilini çıkarmıyoruz. Kendi sunucumuzdaki Umami ile çerez kullanmadan, IP adresi veya kişisel veri toplamadan sayfa görüntülemelerini ve birkaç etkileşimi sayıyoruz. [Ayrıntılar](https://github.com/exsitu-org/exsitu/blob/main/docs/ANALYTICS.md).
-- Her kurumu kapsamıyoruz. Haritada bir bölgede az bağlantı görünmesi genellikle açık veri eksikliğinden kaynaklanır.
 
 > [Yöntemi](/methodology) okuyun ya da [koleksiyonlara](/collections) bakın.
 

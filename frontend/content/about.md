@@ -10,14 +10,13 @@ We read institutions’ public records, find each origin place on the map and gi
 
 ## Why we built it
 
-The records for one place are spread over many databases, often under names a collector or a colonial administration used. A search for Iraq will not find a record that only says “Assur”. exsitu brings these records into one index, as Al-Shirqat (Assur). It is for people working on restitution and reparation, researchers, teachers and anyone curious about a place. It does not say whether an artifact should move.
+The records for one place are spread over many databases, often under names a collector or a colonial administration used. A search for Iraq will not find a record that only says “Assur”. exsitu brings these records into one index, as Al-Shirqat (Assur). It is for people working on restitution and reparation, researchers, teachers and anyone curious about a place.
 
 ## What we do not do
 
 - We do not claim legal or provenance authority. We show what institutions have recorded.
-- We do not host images. We keep a few fields of each record and link to the rest.
+- We keep a few fields of each record and link to the rest.
 - We do not profile visitors. Page views and a few events are counted with self-hosted Umami: no cookies, no IP addresses, no personal data. [Details](https://github.com/exsitu-org/exsitu/blob/main/docs/ANALYTICS.md).
-- We do not cover every institution. A thin area on the map usually means open data is missing.
 
 > Read the [methodology](/methodology) or see the [collections](/collections).
 
