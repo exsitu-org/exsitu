@@ -8,6 +8,7 @@ import europeanaImageHosts from "./europeana-image-hosts.json"
 // NO localhost/127.0.0.1 here
 const ALLOWED_IMAGE_DOMAINS = new Set([
   "images.metmuseum.org",
+  "images2.metmuseum.org", // images.metmuseum.org redirects here (2026-12)
   "collectionapi.metmuseum.org",
   "www.britishmuseum.org",
   "recherche.smb.museum",
