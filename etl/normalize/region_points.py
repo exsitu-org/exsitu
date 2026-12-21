@@ -99,6 +99,8 @@ ALIASES = {
     "vorderer orient": "Southwest Asia and North Africa (SWANA)",
     "naher osten": "Southwest Asia and North Africa (SWANA)",
     "swana": "Southwest Asia and North Africa (SWANA)",
+    # The Met's term for Arabia, Iraq, Syria, Iran and Egypt; geocoded to the Kaaba in Mecca.
+    "central islamic lands": "Southwest Asia and North Africa (SWANA)",
     "levant": "Eastern Mediterranean",
     "levante": "Eastern Mediterranean",
     "mediterranean region": "Mediterranean",

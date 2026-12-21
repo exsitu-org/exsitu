@@ -49,6 +49,7 @@ SUPRANATIONAL = {
     "central america", "south america", "mesoamerica", "andes", "andean region", "oceania",
     "melanesia", "polynesia", "micronesia region", "caribbean", "balkans", "caucasus",
     "ottoman empire", "byzantine empire", "roman empire", "persian empire", "islamic world",
+    "central islamic lands",
     "arabian peninsula", "anatolia or iran", "iran or turkey", "egypt or syria",
 }
 
