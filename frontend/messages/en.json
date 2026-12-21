@@ -282,7 +282,7 @@
     "licence": "Licence",
     "asCredited": "As credited on each record",
     "aggregator": "Counts show what Ex Situ has indexed, not an institution’s full holdings. Some records come through Europeana or museum-digital; if you reuse them, credit the holding institution and the route. Check each source link for its terms.",
-    "aggregatorRule": "From Europeana we index only artifacts with an origin outside Europe, a mappable origin and institution, and an image that loads; natural history is left out.",
+    "aggregatorRule": "From Europeana: artifacts with an origin outside Europe and an image that loads.",
     "tellUs": "If your institution publishes open data that is not listed here, or if we state your terms wrongly, please <mail>tell us</mail>.",
     "licenceImages": "Images {terms}",
     "licenceOpenData": "Open data",

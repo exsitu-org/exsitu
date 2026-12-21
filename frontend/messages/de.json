@@ -282,7 +282,7 @@
     "licence": "Lizenz",
     "asCredited": "Wie bei jedem Datensatz angegeben",
     "aggregator": "Die Zahlen zeigen, was Ex Situ erfasst hat, nicht den gesamten Bestand einer Institution. Manche Datensätze kommen über Europeana oder museum-digital; wenn Sie sie weiterverwenden, nennen Sie die aufbewahrende Institution und den Zugangsweg. Die Bedingungen finden Sie über den Quellenlink.",
-    "aggregatorRule": "Aus Europeana erfassen wir nur Objekte, deren Herkunftsort außerhalb Europas liegt, deren Herkunftsort und Institution sich auf der Karte verorten lassen und deren Bild geladen werden kann. Naturkunde bleibt außen vor.",
+    "aggregatorRule": "Aus Europeana: Objekte mit einem Herkunftsort außerhalb Europas und einem Bild, das lädt.",
     "tellUs": "Bitte <mail>schreiben Sie uns</mail>, wenn Ihre Institution hier noch nicht aufgeführte offene Daten veröffentlicht oder wenn wir Ihre Bedingungen falsch wiedergeben.",
     "licenceImages": "Bilder {terms}",
     "licenceOpenData": "Offene Daten",
