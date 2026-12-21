@@ -19,6 +19,7 @@ function apply(p: Prefs) {
   const el = document.querySelector<HTMLElement>(".fd")
   if (!el) return
   ;(el.style as CSSStyleDeclaration & { zoom: string }).zoom = p.size === 1 ? "" : String(p.size)
+  el.style.setProperty("--fd-a-size", String(p.size)) // the phone tab bar shrinks its type back to fit
   const set = (attr: string, v: string | null) => (v === null ? el.removeAttribute(attr) : el.setAttribute(attr, v))
   set("data-a-big", p.size > 1 ? "1" : null)
   set("data-a-lh", p.lh ? "1" : null)

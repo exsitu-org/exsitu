@@ -1093,3 +1093,12 @@ html[data-fd-theme="dark"]:has(.fd), html[data-fd-theme="dark"]:has(.fd) body { 
 .fd .fd-links .fd-lang a.fd-on, .fd .fd-about-sheet .fd-lang a.fd-on { color: var(--fd-fg); }
 /* Phone: the language choice is in the About sheet; the bottom bar has no room for it. */
 @media (max-width: 899px) { .fd .fd-bar .fd-links .fd-lang { display: none; } }
+
+/* Phone tab bar at the larger text sizes: five equal columns, type grown at most to 1.15×,
+   so the five tabs stay on screen at every size. */
+@media (max-width: 899px) {
+  .fd[data-a-big] .fd-bar:has(.fd-viewbtn) { grid-template-columns: repeat(5, minmax(0, 1fr)); padding-inline: 4px; }
+  .fd[data-a-big] .fd-bar .fd-side > a, .fd[data-a-big] .fd-bar .fd-side > button,
+  .fd[data-a-big] .fd-bar .fd-view > a, .fd[data-a-big] .fd-bar .fd-view > button,
+  .fd[data-a-big] .fd-bar .fd-access > button { min-width: 0; padding: 0 2px; white-space: nowrap; font-size: calc(14px * min(1, 1.15 / var(--fd-a-size, 1))); }
+}
