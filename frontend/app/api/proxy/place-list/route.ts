@@ -1,6 +1,7 @@
 import { type NextRequest, NextResponse } from "next/server"
 
-// All sites, or all precise places inside sites, for the Group display, cached briefly.
+// All sites, or all precise places inside sites, for the Group display (site-arcs, spot-arcs:
+// their arcs for the map), cached briefly.
 const cache: Map<string, { data: unknown; timestamp: number }> = new Map()
 const CACHE_DURATION = 5 * 60 * 1000
 
@@ -9,7 +10,7 @@ export async function GET(request: NextRequest) {
   if (!rawUrl) return NextResponse.json({ error: "API_BASE_URL is not configured" }, { status: 500 })
   const sp = request.nextUrl.searchParams
   const level = sp.get("level")
-  if (level !== "sites" && level !== "spots") return NextResponse.json({ error: "level must be sites or spots" }, { status: 400 })
+  if (level !== "sites" && level !== "spots" && level !== "site-arcs" && level !== "spot-arcs") return NextResponse.json({ error: "level must be sites, spots, site-arcs or spot-arcs" }, { status: 400 })
   const params = new URLSearchParams({ level })
   const institution = sp.get("institution")
   if (institution && institution.length <= 200) params.set("institution", institution)

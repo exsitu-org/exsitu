@@ -373,6 +373,8 @@
 
 /* Stays put while the list scrolls: a picked country scrolls itself to the top. */
 .fd .fd-levels { position: sticky; top: 0; z-index: 1; display: flex; gap: 12px; padding: 2px 0 6px; background: var(--fd-bg); }
+/* iOS Safari leaves a gap above a stuck row while it scrolls: cover it so rows don't show through. */
+.fd .fd-levels::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 24px; background: var(--fd-bg); pointer-events: none; }
 .fd .fd-panel .fd-acc-places .fd-acc-body { scroll-padding-top: 40px; }
 .fd .fd-levels button { color: var(--fd-g2); font-size: 13px; line-height: 165%; }
 .fd .fd-levels button:hover, .fd .fd-levels button.on { color: var(--fd-fg); }

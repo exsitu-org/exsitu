@@ -21,7 +21,8 @@ type ArcRow = {
   institution_longitude: number
   object_count: number
 }
-type Arc = { place: string; from: [number, number]; to: [number, number]; count: number }
+type Arc = { place: string; label?: string; from: [number, number]; to: [number, number]; count: number }
+type LevelArcRow = { country: string; site: string; spot?: string; lat: number; lng: number; ilat: number; ilng: number; count: number }
 type Engine = typeof import("@/lib/map-engine")
 
 // Where the camera was when the map was last closed: opening it again on the same pick
@@ -44,6 +45,23 @@ async function loadArcs(institution: string | null, dates: EraDateFilters, count
     && [r.latitude, r.longitude, r.institution_latitude, r.institution_longitude].every((v) => typeof v === "number"))
 }
 
+// The world view follows the search level: Places draws one arc per country and museum,
+// Sites one per site and museum, Spots one per precise place and museum.
+export type MapLevel = "places" | "sites" | "spots"
+async function loadLevelArcs(level: "sites" | "spots", institution: string | null, dates: EraDateFilters, locale: string): Promise<Arc[]> {
+  const params = dateParams(dates, new URLSearchParams({ level: level === "spots" ? "spot-arcs" : "site-arcs", ...(institution ? { institution } : {}) }))
+  const res = await fetch(`/api/proxy/place-list?${params}`)
+  const rows: LevelArcRow[] = res.ok ? (await res.json()).data ?? [] : []
+  return rows.filter((r) => [r.lat, r.lng, r.ilat, r.ilng].every((v) => typeof v === "number"))
+    .map((r) => {
+      const site = siteDisplay(r.site, r.country, locale)
+      return { place: r.country, label: r.spot ? `${r.spot}, ${site}` : site, from: [r.lng, r.lat], to: [r.ilng, r.ilat], count: r.count }
+    })
+}
+
+const loadWorld = async (level: MapLevel, institution: string | null, dates: EraDateFilters, locale: string) =>
+  level === "places" ? worldArcs(await loadArcs(institution, dates, null)) : loadLevelArcs(level, institution, dates, locale)
+
 function worldArcs(rows: ArcRow[]): Arc[] {
   const sum = new Map<string, Arc>()
   for (const r of rows) {
@@ -55,7 +73,7 @@ function worldArcs(rows: ArcRow[]): Arc[] {
   return [...sum.values()]
 }
 
-export default function SplitMap({ institution, dates, country, site, onPick, onPickSite, full, onFull, onClose, onViewport, focus }: { institution: string | null; dates: EraDateFilters; focus: { lng: number; lat: number; key: number } | null; country: string | null; site: string | null; onViewport: (b: { north: number; south: number; east: number; west: number } | null) => void; onPick: (place: string) => void; onPickSite: (site: string) => void; full: boolean; onFull: () => void; onClose: () => void }) {
+export default function SplitMap({ level = "places", institution, dates, country, site, onPick, onPickSite, full, onFull, onClose, onViewport, focus }: { level?: MapLevel; institution: string | null; dates: EraDateFilters; focus: { lng: number; lat: number; key: number } | null; country: string | null; site: string | null; onViewport: (b: { north: number; south: number; east: number; west: number } | null) => void; onPick: (place: string) => void; onPickSite: (site: string) => void; full: boolean; onFull: () => void; onClose: () => void }) {
   const t = useTranslations("map")
   const locale = useLocale()
   const mapLabel = t("title")
@@ -67,9 +85,9 @@ export default function SplitMap({ institution, dates, country, site, onPick, on
   const countryRef = useRef(country)
   const siteRef = useRef(site)
   const viewportRef = useRef(onViewport)
-  const filterKey = `${institution ?? ""}|${dateParams(dates)}`
-  const filterRef = useRef({ institution, dates, key: filterKey })
-  filterRef.current = { institution, dates, key: filterKey }
+  const filterKey = `${institution ?? ""}|${dateParams(dates)}|${level}`
+  const filterRef = useRef({ institution, dates, level, key: filterKey })
+  filterRef.current = { institution, dates, level, key: filterKey }
   const worldFor = useRef("")
   const [worldVersion, setWorldVersion] = useState(0)
   const hoverRef = useRef<string | null>(null)
@@ -134,7 +152,7 @@ export default function SplitMap({ institution, dates, country, site, onPick, on
           beforeId: engine.ARC_ANCHOR_LAYER,
         } as never),
       ],
-      getTooltip: ({ object }: { object?: Arc }) => (object ? { text: siteMode ? siteDisplay(object.place, c, locale) : countryDisplay(object.place, locale), style: { fontFamily: "Arial", fontSize: "12px", color: "#fff", background: "#000", borderRadius: "0", padding: "3px 6px" } } : null),
+      getTooltip: ({ object }: { object?: Arc }) => (object ? { text: siteMode ? siteDisplay(object.place, c, locale) : object.label ?? countryDisplay(object.place, locale), style: { fontFamily: "Arial", fontSize: "12px", color: "#fff", background: "#000", borderRadius: "0", padding: "3px 6px" } } : null),
     })
   }
 
@@ -198,10 +216,10 @@ export default function SplitMap({ institution, dates, country, site, onPick, on
     let map: MapLibreMap | undefined
     ;(async () => {
       const first = filterRef.current
-      const [engine, rows] = await Promise.all([import("@/lib/map-engine"), loadArcs(first.institution, first.dates, null)])
+      const [engine, world] = await Promise.all([import("@/lib/map-engine"), loadWorld(first.level, first.institution, first.dates, locale).catch(() => [] as Arc[])])
       if (cancelled || !box.current) return
       engineRef.current = engine
-      arcsRef.current = worldArcs(rows)
+      arcsRef.current = world
       worldFor.current = first.key
       openedWith.current = pickKey()
       const saved = lastCamera?.key === openedWith.current ? lastCamera : null
@@ -258,9 +276,9 @@ export default function SplitMap({ institution, dates, country, site, onPick, on
   useEffect(() => {
     if (!ready || worldFor.current === filterKey) return
     let off = false
-    loadArcs(institution, dates, null).then((rows) => {
+    loadWorld(level, institution, dates, locale).then((world) => {
       if (off) return
-      arcsRef.current = worldArcs(rows)
+      arcsRef.current = world
       worldFor.current = filterKey
       setWorldVersion((v) => v + 1)
     }).catch(() => {})

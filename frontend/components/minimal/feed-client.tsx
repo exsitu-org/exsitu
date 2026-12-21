@@ -1264,7 +1264,7 @@ export default function FeedClient({ country, site, precise, institution, era, m
       )}
       {mapOpen && (
         <aside className="fd-map" aria-label={tNav("map")}>
-          <SplitMap focus={focus} onViewport={setViewport} institution={institution ?? null} dates={dates} country={country} site={site ?? null} onPick={pickPlace} onPickSite={pickSite} full={mapFull} onFull={() => setMapFull((f) => !f)} onClose={() => { setMapOpen(false); setMapFull(false) }} />
+          <SplitMap level={country ? "places" : shownLevel} focus={focus} onViewport={setViewport} institution={institution ?? null} dates={dates} country={country} site={site ?? null} onPick={pickPlace} onPickSite={pickSite} full={mapFull} onFull={() => setMapFull((f) => !f)} onClose={() => { setMapOpen(false); setMapFull(false) }} />
         </aside>
       )}
       {info && (() => {
