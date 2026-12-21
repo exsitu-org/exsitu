@@ -75,3 +75,37 @@ export function citationCslJson(a: CitableArtifact, accessed = accessedOn()) {
     accessed: { "date-parts": [[y, m, d]] },
   }
 }
+
+/** A place (or museum) as the feed shows it: its name, address and counts. */
+export interface CitablePlace {
+  label: string
+  url: string
+  count: number | null
+  collections: string[]
+}
+
+const placeCounts = (p: CitablePlace) => [
+  p.count !== null && `${p.count.toLocaleString("en")} ${p.count === 1 ? "artifact" : "artifacts"}`,
+  p.collections.length > 0 && `in ${p.collections.length === 1 ? "1 collection" : `${p.collections.length} collections`}`,
+].filter(Boolean).join(" ")
+
+const placeCollections = (p: CitablePlace) =>
+  p.collections.length > 0 && p.collections.length <= 5 ? ` (${p.collections.join("; ")})` : ""
+
+export function placeCitationText(p: CitablePlace, accessed = accessedOn()): string {
+  const counts = placeCounts(p)
+  return `exsitu. ${p.label}${counts ? `: ${counts}${placeCollections(p)}` : ""}. ${p.url} (accessed ${accessed}).`
+}
+
+export function placeCitationBibtex(p: CitablePlace, accessed = accessedOn()): string {
+  const key = p.label.normalize("NFKD").replace(/[^A-Za-z0-9]+/g, "").slice(0, 40) || "place"
+  const fields: [string, string][] = [
+    ["title", p.label],
+    ["howpublished", `\\url{${p.url}}`],
+    ["organization", "exsitu"],
+    ["note", [placeCounts(p), placeCollections(p).replace(/^ \((.*)\)$/, "$1")].filter(Boolean).join(". ")],
+    ["urldate", accessed],
+  ]
+  // The address stays as it is inside \url{}; the other fields are escaped.
+  return `@misc{exsitu${key},\n${fields.filter(([, v]) => v).map(([k, v]) => `  ${k} = {${k === "howpublished" ? v : bibEscape(v)}}`).join(",\n")}\n}`
+}
