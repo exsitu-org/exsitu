@@ -88,7 +88,7 @@ export function PlaceCiteButton({ place }: { place: CitablePlace }) {
   }
   return (
     <>
-      <button type="button" onClick={(e) => setHost(e.currentTarget.closest(".fd"))}>{t("title")}</button>
+      <button type="button" className="fd-share-cite" onClick={(e) => setHost(e.currentTarget.closest(".fd"))}>{t("title")}</button>
       {box}
     </>
   )

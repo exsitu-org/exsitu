@@ -1114,7 +1114,7 @@ export default function FeedClient({ country, site, precise, institution, era, m
       {shareOpen && (
         <div className="fd-export" role="group" aria-label={t("shareOptions")}>
           <div className="fd-formats">
-            <button type="button" aria-label={t("shareLink")} onClick={shareLink}>{t("link")}</button>
+            <button type="button" className="fd-share-link" aria-label={t("shareLink")} onClick={shareLink}>{t("link")}</button>
             <button type="button" aria-label={t("download", { format: "CSV" })} disabled={!canExport} onClick={() => runExport("csv")}>CSV</button>
             <button type="button" aria-label={t("download", { format: "JSON" })} disabled={!canExport} onClick={() => runExport("json")}>JSON</button>
             <button type="button" aria-label={t("download", { format: "GeoJSON" })} disabled={!canExport} onClick={() => runExport("geojson")}>GeoJSON</button>
