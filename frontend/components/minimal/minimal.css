@@ -1100,5 +1100,5 @@ html[data-fd-theme="dark"]:has(.fd), html[data-fd-theme="dark"]:has(.fd) body { 
   .fd[data-a-big] .fd-bar:has(.fd-viewbtn) { grid-template-columns: repeat(5, minmax(0, 1fr)); padding-inline: 4px; }
   .fd[data-a-big] .fd-bar .fd-side > a, .fd[data-a-big] .fd-bar .fd-side > button,
   .fd[data-a-big] .fd-bar .fd-view > a, .fd[data-a-big] .fd-bar .fd-view > button,
-  .fd[data-a-big] .fd-bar .fd-access > button { min-width: 0; padding: 0 2px; white-space: nowrap; font-size: calc(14px * min(1, 1.15 / var(--fd-a-size, 1))); }
+  .fd[data-a-big] .fd-bar .fd-access > button, .fd[data-a-big] .fd-bar .fd-about > button { min-width: 0; padding: 0 2px; white-space: nowrap; font-size: calc(14px * min(1, 1.15 / var(--fd-a-size, 1))); }
 }
