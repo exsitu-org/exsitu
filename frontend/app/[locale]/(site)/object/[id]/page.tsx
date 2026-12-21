@@ -20,6 +20,7 @@ import { objectFeedUrl } from "@/lib/object-map-url"
 import { displayObjectDate } from "@/lib/object-date"
 import { countryDisplay, countryOriginDisplay, siteDisplay } from "@/lib/origin-display"
 import { originFromLabel } from "@/lib/place-label"
+import { placeSearchHref } from "@/lib/place-search-href"
 import { siteUrl } from "@/lib/site"
 import { siteKey } from "@/lib/site-key"
 import { arcOf } from "@/lib/record-arc"
@@ -67,15 +68,17 @@ function splitOriginLinks(text: string, origins: Origin[], locale: string): Reac
     parts.push(rest.slice(0, at), <Link key={parts.length} href={`/?${new URLSearchParams(params)}`} className="fd-lk">{name}</Link>)
     rest = rest.slice(at + name.length)
   }
-  return parts.length ? <span key="o">{parts}{rest}</span> : text
+  return parts.length ? <span key="o">{parts}{rest}</span> : <a key="o" href={placeSearchHref(text, locale)} className="fd-lk">{text}</a>
 }
 
 function originLinks(text: string, country: string | null, site: string | null, locale: string): ReactNode {
   const link = (params: Record<string, string>, name: string) => <Link href={`/?${new URLSearchParams(params)}`} className="fd-lk">{name}</Link>
   const countryLabel = country ? countryDisplay(country, locale) : ""
   const siteLabel = site ? siteDisplay(site, country, locale) : ""
-  const at = country ? text.lastIndexOf(countryLabel) : -1
-  if (!country || at < 0) return text
+  // No country, so no place view: the name opens the search for it.
+  if (!country) return <a key="o" href={placeSearchHref(text, locale)} className="fd-lk">{text}</a>
+  const at = text.lastIndexOf(countryLabel)
+  if (at < 0) return text
   const head = text.slice(0, at)
   const s = site ? head.indexOf(siteLabel) : -1
   return <span key="o">
