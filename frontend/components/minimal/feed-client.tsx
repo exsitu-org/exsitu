@@ -20,6 +20,8 @@ import { countryDisplay, countryOriginDisplay, findPlaces, loosePlaceKey, siteDi
 import { displayImageUrl, LARGE_WIDTH, resolveImageSrc } from "@/lib/image-src"
 import { isLouvreSoughtCard } from "@/lib/louvre-image"
 import { siteKey } from "@/lib/site-key"
+import { OTHER_PLACES } from "@/lib/other-places"
+import { PlaceCiteButton } from "@/components/minimal/cite-button"
 import { isWithdrawn } from "@/lib/withdrawn"
 import { MinimalShell } from "@/components/minimal/shell"
 import { LogoLower } from "@/components/minimal/logo"
@@ -570,6 +572,16 @@ export default function FeedClient({ country, site, precise, institution, era, m
     return () => { off = true }
   }, [country, site, precise, institution, dates])
 
+  // "Other places": the records with no country, listed after the countries. Loaded once the
+  // panel or Group is open (a few thousand named places).
+  const [otherArcs, setOtherArcs] = useState<SubArc[]>([])
+  const wantOther = panelOn || view === "group"
+  useEffect(() => {
+    if (!wantOther) return
+    let off = false
+    fetchSubArcs(OTHER_PLACES, dates).then((d) => { if (!off) setOtherArcs(d) }).catch(() => {})
+    return () => { off = true }
+  }, [wantOther, dates])
   // Places and sites are those of the picked museum, so no choice leads to an empty page.
   const places: Row[] = useMemo(() => {
     const m = new Map<string, number>()
@@ -577,8 +589,10 @@ export default function FeedClient({ country, site, precise, institution, era, m
       if (institution && a.institution_name !== institution) continue
       m.set(a.place_name, (m.get(a.place_name) ?? 0) + a.object_count)
     }
-    return [...m.entries()].map(([name, count]) => ({ name, count })).sort((a, b) => b.count - a.count)
-  }, [world, institution])
+    const rows = [...m.entries()].map(([name, count]) => ({ name, count })).sort((a, b) => b.count - a.count)
+    const other = otherArcs.reduce((n, a) => n + (institution && a.institution_name !== institution ? 0 : a.object_count), 0)
+    return other > 0 ? [...rows, { name: OTHER_PLACES, count: other }] : rows
+  }, [world, institution, otherArcs])
   const sites = useMemo(() => {
     const m = new Map<string, { name: string; count: number }>()
     for (const a of subArcs) {
@@ -1022,6 +1036,14 @@ export default function FeedClient({ country, site, precise, institution, era, m
     }
   }
   const canExport = !!(country || institution)
+  // The place (or museum) on screen as one citation, in English like the record's citation.
+  const citePlace = () => {
+    // "Other places" is a list, not a place: its sites are cited by their own name.
+    const where = [precise, site ? siteDisplay(site, country, "en") : null, country && !(site && country === OTHER_PLACES) ? countryDisplay(country, "en") : null].filter(Boolean).join(", ")
+    const label = [where, institution && (where ? `held by ${institution}` : institution)].filter(Boolean).join(", ")
+    const params = new URLSearchParams(Object.entries({ place: country, site, precise, institution, era, migration }).filter(([, v]) => v) as [string, string][])
+    return { label, url: `${SITE_URL}/?${params}`, count: total, collections: collections.map((c) => c.name) }
+  }
   const capped = total !== null && total > EXPORT_ROW_CAP
   const runExport = async (format: "csv" | "json" | "geojson" | "md") => {
     if (exporting.current) return
@@ -1097,6 +1119,7 @@ export default function FeedClient({ country, site, precise, institution, era, m
             <button type="button" aria-label={t("download", { format: "JSON" })} disabled={!canExport} onClick={() => runExport("json")}>JSON</button>
             <button type="button" aria-label={t("download", { format: "GeoJSON" })} disabled={!canExport} onClick={() => runExport("geojson")}>GeoJSON</button>
             <button type="button" aria-label={t("download", { format: "Markdown" })} disabled={!canExport} onClick={() => runExport("md")}>Markdown</button>
+            {canExport && <PlaceCiteButton place={citePlace()} />}
           </div>
           {shareStatus && <span className="fd-note" role="status">{shareStatus}</span>}
           {!canExport && <span className="fd-note">{t("pickToExport")}</span>}

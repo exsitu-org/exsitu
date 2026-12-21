@@ -21,6 +21,7 @@ import { displayObjectDate } from "@/lib/object-date"
 import { countryDisplay, countryOriginDisplay, siteDisplay } from "@/lib/origin-display"
 import { originFromLabel } from "@/lib/place-label"
 import { placeSearchHref } from "@/lib/place-search-href"
+import { OTHER_PLACES, otherPlaceSite } from "@/lib/other-places"
 import { siteUrl } from "@/lib/site"
 import { siteKey } from "@/lib/site-key"
 import { arcOf } from "@/lib/record-arc"
@@ -71,8 +72,10 @@ function splitOriginLinks(text: string, origins: Origin[], locale: string): Reac
   return parts.length ? <span key="o">{parts}{rest}</span> : <a key="o" href={placeSearchHref(text, locale)} className="fd-lk">{text}</a>
 }
 
-function originLinks(text: string, country: string | null, site: string | null, locale: string): ReactNode {
+function originLinks(text: string, country: string | null, site: string | null, locale: string, otherSite: string | null = null): ReactNode {
   const link = (params: Record<string, string>, name: string) => <Link href={`/?${new URLSearchParams(params)}`} className="fd-lk">{name}</Link>
+  // No country: its group under "Other places", else the search for the name.
+  if (!country && otherSite) return <span key="o">{link({ place: OTHER_PLACES, site: otherSite }, text)}</span>
   const countryLabel = country ? countryDisplay(country, locale) : ""
   const siteLabel = site ? siteDisplay(site, country, locale) : ""
   // No country, so no place view: the name opens the search for it.
@@ -139,7 +142,7 @@ export default async function ObjectPage({ params }: Props) {
   const siteName = clean(a.place_name_normalized) ?? clean(a.place_name)
   const ownSite = siteName && country && siteKey(siteName) !== siteKey(country) ? siteName : null
   const splitOrigins: Origin[] = (a as { origins?: Origin[] }).origins ?? []
-  rows.push([t("from"), originText && !/^n\/?a$/i.test(originText) ? (!country && splitOrigins.length ? splitOriginLinks(originText, splitOrigins, locale) : originLinks(originText, country, ownSite, locale)) : t("notRecorded")])
+  rows.push([t("from"), originText && !/^n\/?a$/i.test(originText) ? (!country && splitOrigins.length ? splitOriginLinks(originText, splitOrigins, locale) : originLinks(originText, country, ownSite, locale, otherPlaceSite(a))) : t("notRecorded")])
   if (institution) {
     rows.push([
       t("institution"),

@@ -5,6 +5,7 @@
  */
 
 const { PLACE_GROUP_EXPR, PLACE_GROUP_KEY, PLACE_DISPLAY_EXPR, PLACE_VARIANTS_AGG, HISTORICAL_NAMES_AGG, SITE_KEY } = require('./place-group');
+const { OTHER_PLACES, NO_COUNTRY, OTHER_PLACES_WHERE } = require('./other-places');
 const { createCoreService } = require('@strapi/strapi').factories;
 const { buildPublicDateFields } = require('./date-display');
 const { buildEraBuckets } = require('./era-buckets');
@@ -169,6 +170,10 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
       .slice(0, 50); // cap at 50 values to prevent abuse
 
     if (values.length === 0) return { clause: '', bindings: {} };
+    // "Other places" is the records with no country (place-group.js).
+    if (fieldName === 'country_en' && values.length === 1 && values[0] === OTHER_PLACES) {
+      return { clause: `AND ${NO_COUNTRY} `, bindings: {} };
+    }
 
     const bindings = {};
     if (values.length === 1) {
@@ -584,6 +589,11 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
       return await this.getCountryStatistics(db, filters);
     }
 
+    // "Other places": its named places, most without a point (getOtherPlaces).
+    if (filters.country === OTHER_PLACES && zoom >= 4) {
+      return await this.getOtherPlaces(db, filters);
+    }
+
     // Zoom 4-7: Return clustered data (city level)
     if (zoom >= 4 && zoom < 7) {
       return await this.getClusteredData(db, zoom, bbox, filters);
@@ -757,6 +767,49 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
    * Returns ONE arc per city → institution pair
    * Uses materialized view when available for instant response.
    */
+  /**
+   * "Other places" as sites: one row per named place and collection among the records
+   * with no country, in the shape getClusteredData gives a country's sites. Most have no
+   * point; latitude/longitude are null then (never invented), and the map leaves them out.
+   */
+  async getOtherPlaces(db, filters = {}) {
+    const institutionFilter = this.buildMultiValueFilter('institution_name', filters.institution, 'op_inst');
+    const dateFilter = this.buildDateRangeFilter(filters, 'op_date');
+    const acqDateFilter = this.buildAcquisitionDateRangeFilter(filters, 'op_acq');
+    const result = await db.raw(`
+      SELECT mode() WITHIN GROUP (ORDER BY ${PLACE_DISPLAY_EXPR}) AS place_name, institution_name,
+             COUNT(DISTINCT CASE WHEN NULLIF(inventory_number, '') IS NOT NULL THEN inventory_number ELSE id::text END)::integer AS object_count,
+             AVG(COALESCE(manual_latitude, latitude)) AS lat, AVG(COALESCE(manual_longitude, longitude)) AS lon,
+             AVG(institution_latitude) AS ilat, AVG(institution_longitude) AS ilon,
+             (array_agg(img_url ORDER BY id) FILTER (WHERE NULLIF(BTRIM(img_url), '') IS NOT NULL))[1] AS sample_img_url
+      FROM museum_object_points
+      WHERE published_at IS NOT NULL AND ${OTHER_PLACES_WHERE}
+        ${institutionFilter.clause} ${dateFilter.clause} ${acqDateFilter.clause}
+      GROUP BY ${PLACE_GROUP_KEY}, institution_name
+      ORDER BY object_count DESC
+      LIMIT 5000`, { ...institutionFilter.bindings, ...dateFilter.bindings, ...acqDateFilter.bindings });
+    return {
+      type: 'clusters',
+      data: this.getRows(result).map((row) => ({
+        place_name: row.place_name,
+        place_variants: [],
+        historical_names: [],
+        country: null,
+        latitude: row.lat == null ? null : parseFloat(row.lat),
+        longitude: row.lon == null ? null : parseFloat(row.lon),
+        institution_name: row.institution_name,
+        institution_place: row.institution_name,
+        institution_latitude: row.ilat == null ? null : parseFloat(row.ilat),
+        institution_longitude: row.ilon == null ? null : parseFloat(row.ilon),
+        object_count: parseInt(row.object_count) || 0,
+        primary_count: parseInt(row.object_count) || 0,
+        sample_img_url: row.sample_img_url || null,
+        type: 'arc',
+        cluster_id: `arc_other_${row.place_name}_${row.institution_name}`,
+      })),
+    };
+  },
+
   async getClusteredData(db, zoom, bbox, filters = {}) {
     try {
       // Default bbox if not provided (global view). 0 is a valid edge (equator,
@@ -1262,7 +1315,9 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
       let whereClause = `WHERE published_at IS NOT NULL`;
       const bindings = {};
 
-      if (country) {
+      if (country === OTHER_PLACES) {
+        whereClause += ` AND ${OTHER_PLACES_WHERE}`;
+      } else if (country) {
         whereClause += ` AND (country_en ILIKE :country OR COALESCE(place_name_normalized, place_name) ILIKE :country)`;
         bindings.country = `%${country}%`;
       }
