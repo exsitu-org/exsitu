@@ -45,9 +45,10 @@ async function loadArcs(institution: string | null, dates: EraDateFilters, count
     && [r.latitude, r.longitude, r.institution_latitude, r.institution_longitude].every((v) => typeof v === "number"))
 }
 
-// The world view follows the search level: Places draws one arc per country and museum,
-// Sites one per site and museum, Spots one per precise place and museum.
-export type MapLevel = "places" | "sites" | "spots"
+// The world view adds detail as it zooms in: one arc per country and museum, then per site
+// and museum (from zoom 4), then per precise place and museum (from zoom 9).
+type MapLevel = "places" | "sites" | "spots"
+const levelAt = (zoom: number): MapLevel => (zoom < 4 ? "places" : zoom < 9 ? "sites" : "spots")
 async function loadLevelArcs(level: "sites" | "spots", institution: string | null, dates: EraDateFilters, locale: string): Promise<Arc[]> {
   const params = dateParams(dates, new URLSearchParams({ level: level === "spots" ? "spot-arcs" : "site-arcs", ...(institution ? { institution } : {}) }))
   const res = await fetch(`/api/proxy/place-list?${params}`)
@@ -59,8 +60,7 @@ async function loadLevelArcs(level: "sites" | "spots", institution: string | nul
     })
 }
 
-const loadWorld = async (level: MapLevel, institution: string | null, dates: EraDateFilters, locale: string) =>
-  level === "places" ? worldArcs(await loadArcs(institution, dates, null)) : loadLevelArcs(level, institution, dates, locale)
+const loadWorld = async (institution: string | null, dates: EraDateFilters) => worldArcs(await loadArcs(institution, dates, null))
 
 function worldArcs(rows: ArcRow[]): Arc[] {
   const sum = new Map<string, Arc>()
@@ -73,7 +73,7 @@ function worldArcs(rows: ArcRow[]): Arc[] {
   return [...sum.values()]
 }
 
-export default function SplitMap({ level = "places", institution, dates, country, site, onPick, onPickSite, full, onFull, onClose, onViewport, focus }: { level?: MapLevel; institution: string | null; dates: EraDateFilters; focus: { lng: number; lat: number; key: number } | null; country: string | null; site: string | null; onViewport: (b: { north: number; south: number; east: number; west: number } | null) => void; onPick: (place: string) => void; onPickSite: (site: string) => void; full: boolean; onFull: () => void; onClose: () => void }) {
+export default function SplitMap({ institution, dates, country, site, onPick, onPickSite, full, onFull, onClose, onViewport, focus }: { institution: string | null; dates: EraDateFilters; focus: { lng: number; lat: number; key: number } | null; country: string | null; site: string | null; onViewport: (b: { north: number; south: number; east: number; west: number } | null) => void; onPick: (place: string) => void; onPickSite: (site: string) => void; full: boolean; onFull: () => void; onClose: () => void }) {
   const t = useTranslations("map")
   const locale = useLocale()
   const mapLabel = t("title")
@@ -82,12 +82,16 @@ export default function SplitMap({ level = "places", institution, dates, country
   const engineRef = useRef<Engine | null>(null)
   const overlayRef = useRef<{ setProps: (p: object) => void } | null>(null)
   const arcsRef = useRef<Arc[]>([])
+  const placesRef = useRef<Arc[]>([])
+  const levelArcs = useRef(new Map<string, Promise<Arc[]>>())
+  const levelFor = useRef("")
+  const applyLevelRef = useRef<() => void>(() => {})
   const countryRef = useRef(country)
   const siteRef = useRef(site)
   const viewportRef = useRef(onViewport)
-  const filterKey = `${institution ?? ""}|${dateParams(dates)}|${level}`
-  const filterRef = useRef({ institution, dates, level, key: filterKey })
-  filterRef.current = { institution, dates, level, key: filterKey }
+  const filterKey = `${institution ?? ""}|${dateParams(dates)}`
+  const filterRef = useRef({ institution, dates, key: filterKey })
+  filterRef.current = { institution, dates, key: filterKey }
   const worldFor = useRef("")
   const [worldVersion, setWorldVersion] = useState(0)
   const hoverRef = useRef<string | null>(null)
@@ -189,6 +193,24 @@ export default function SplitMap({ level = "places", institution, dates, country
     map.flyTo({ center: [focus.lng, focus.lat], zoom: Math.max(map.getZoom(), 5), duration: 1400, essential: true })
   }, [focus, ready])
 
+  // The world view's arcs for the current zoom: loaded once per level and filter, then kept.
+  applyLevelRef.current = () => {
+    const map = mapRef.current
+    if (!map || countryRef.current) return
+    const level = levelAt(map.getZoom())
+    const key = `${level}|${filterRef.current.key}`
+    if (levelFor.current === key) return
+    levelFor.current = key
+    if (level === "places") { arcsRef.current = placesRef.current; draw(); return }
+    let arcs = levelArcs.current.get(key)
+    if (!arcs) {
+      arcs = loadLevelArcs(level, filterRef.current.institution, filterRef.current.dates, locale)
+      arcs.catch(() => levelArcs.current.delete(key))
+      levelArcs.current.set(key, arcs)
+    }
+    arcs.then((rows) => { if (levelFor.current === key && !countryRef.current) { arcsRef.current = rows; draw() } }).catch(() => {})
+  }
+
   const fitRef = useRef<() => void>(() => {})
   const fit = (auto = true) => {
     const opening = auto && openedWith.current === pickKey()
@@ -198,7 +220,7 @@ export default function SplitMap({ level = "places", institution, dates, country
     if (Date.now() - flownAt.current < 3000) return // an arc click keeps its zoom
     const c = countryRef.current
     const siteMode = !!c && sitesFor === c && siteArcsRef.current.length > 0
-    const pts = siteMode ? siteArcsRef.current.flatMap((a) => [a.from, a.to]) : arcsRef.current.filter((a) => !c || a.place === c).flatMap((a) => [a.from, a.to])
+    const pts = siteMode ? siteArcsRef.current.flatMap((a) => [a.from, a.to]) : (c ? arcsRef.current.filter((a) => a.place === c) : placesRef.current).flatMap((a) => [a.from, a.to])
     if (pts.length === 0) return
     const xs = pts.map((p) => p[0])
     const ys = pts.map((p) => p[1])
@@ -216,9 +238,10 @@ export default function SplitMap({ level = "places", institution, dates, country
     let map: MapLibreMap | undefined
     ;(async () => {
       const first = filterRef.current
-      const [engine, world] = await Promise.all([import("@/lib/map-engine"), loadWorld(first.level, first.institution, first.dates, locale).catch(() => [] as Arc[])])
+      const [engine, world] = await Promise.all([import("@/lib/map-engine"), loadWorld(first.institution, first.dates).catch(() => [] as Arc[])])
       if (cancelled || !box.current) return
       engineRef.current = engine
+      placesRef.current = world
       arcsRef.current = world
       worldFor.current = first.key
       openedWith.current = pickKey()
@@ -247,6 +270,7 @@ export default function SplitMap({ level = "places", institution, dates, country
       let timer: ReturnType<typeof setTimeout> | undefined
       map.on("moveend", () => {
         if (map) { const at = map.getCenter(); lastCamera = { key: pickKey(), center: [at.lng, at.lat], zoom: map.getZoom() } }
+        applyLevelRef.current()
         if (timer) clearTimeout(timer)
         timer = setTimeout(() => {
           if (focusRef.current) return // selecting an artifact does not reload the grid under it
@@ -276,9 +300,12 @@ export default function SplitMap({ level = "places", institution, dates, country
   useEffect(() => {
     if (!ready || worldFor.current === filterKey) return
     let off = false
-    loadWorld(level, institution, dates, locale).then((world) => {
+    loadWorld(institution, dates).then((world) => {
       if (off) return
+      placesRef.current = world
       arcsRef.current = world
+      levelFor.current = ""
+      applyLevelRef.current()
       worldFor.current = filterKey
       setWorldVersion((v) => v + 1)
     }).catch(() => {})
@@ -289,7 +316,10 @@ export default function SplitMap({ level = "places", institution, dates, country
   useEffect(() => {
     siteArcsRef.current = []
     setSitesFor(null)
-    if (!country) return
+    // A picked country draws its sites over the countries; cleared, the zoom picks the arcs again.
+    levelFor.current = ""
+    if (!country) { applyLevelRef.current(); return }
+    arcsRef.current = placesRef.current
     let off = false
     loadArcs(institution, dates, country)
       .then((rows) => {
