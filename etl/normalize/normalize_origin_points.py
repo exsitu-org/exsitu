@@ -124,8 +124,20 @@ SKIP = {
     "Puerto González Víquez, Costa Rica, Burica Peninsula",
     "Kailahun (Liberia)",          # Kailahun is in Sierra Leone; source and point disagree — for review
     "Benin",                       # Weltmuseum "Nigeria/Benin": the Benin Kingdom, Benin City (2026-10-28)
+    # Cleveland: the state of the time; the place lies in another country today (2026-12-23).
+    "Iran, Achaemenid (550–330 BCE), minted at Tarsos (Kilikia)",
+    "Afghanistan, Gandhara, probably Taxila or environs, early Kushan",
+    "India, Gandhara, Taxila, Palera period",
+    "India, Sind, Kach tribe",
+    "Iran, Herat",
+    "China, excavated at Lolang, Xin dynasty (9–23 CE)",
+    "India, Karachi",
+    "India, Lahore",
+    "India, East Bengal, 19th century",
+    "Indonesia, Borneo, Sarawak Region, Iban Dyak tribe, late 19th-early 20th century",
 }
 SKIP_PREFIXES = (
+    "Greek, Seleukid, minted at Antioch (Syria)",  # Antakya, in Turkey today (Cleveland)
     "Republic of the Congo or Cabinda",        # Chiloango river, on the border
     "Northwest Territories and Nunavut, Canada",  # Melville Island; beyond GeoNames' town extent
 )

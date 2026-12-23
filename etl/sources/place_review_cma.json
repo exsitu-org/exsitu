@@ -1,0 +1,10475 @@
+{
+ "_about": "Desk review (2026-12-23) of place names in the Cleveland Museum of Art's culture and find_spot text. terms: a name in the text and the present-day place it stands for; without a point it only names the country; not_in: a country the text also names, which the place is not in today. note: why it was not placed. broad: areas of several present-day countries (value: the label, if exsitu has one). not_places: peoples, styles, periods and rulers, never looked up. communities: Indigenous names the museum gives as maker or culture. europe: European areas that are not a country name. texts: whole source texts read by hand. region_points: the point existing records use for a region GeoNames finds. photographs: the photographed place, read from the title (quote; album: from the title of the album), because the culture gives only the photographer's country. Not verified.",
+ "terms": {
+  "Arizona": {
+   "cc": "US",
+   "label": "Arizona",
+   "level": "region",
+   "point": [
+    34.5003,
+    -111.501
+   ],
+   "source": "point of existing records"
+  },
+  "California": {
+   "cc": "US",
+   "label": "California",
+   "level": "region",
+   "point": [
+    37.0,
+    -120.0
+   ],
+   "source": "point of existing records"
+  },
+  "New Mexico": {
+   "cc": "US",
+   "label": "New Mexico",
+   "level": "region",
+   "point": [
+    34.0,
+    -106.0
+   ],
+   "source": "point of existing records"
+  },
+  "Alaska": {
+   "cc": "US",
+   "label": "Alaska",
+   "level": "region",
+   "point": [
+    64.0,
+    -150.0
+   ],
+   "source": "point of existing records"
+  },
+  "Washington": {
+   "cc": "US",
+   "label": "Washington",
+   "level": "region",
+   "point": [
+    47.5001,
+    -120.5015
+   ],
+   "source": "GeoNames 5815135 (ADM1)"
+  },
+  "America": {
+   "cc": "US",
+   "reason": "names the country only: an area or people without a reviewed point"
+  },
+  "Ohio": {
+   "cc": "US",
+   "reason": "names the country only: an area or people without a reviewed point"
+  },
+  "Connecticut": {
+   "cc": "US",
+   "reason": "names the country only: an area or people without a reviewed point"
+  },
+  "Massachusetts": {
+   "cc": "US",
+   "reason": "names the country only: an area or people without a reviewed point"
+  },
+  "New York": {
+   "cc": "US",
+   "reason": "names the country only: an area or people without a reviewed point"
+  },
+  "Pennsylvania": {
+   "cc": "US",
+   "reason": "names the country only: an area or people without a reviewed point"
+  },
+  "New Jersey": {
+   "cc": "US",
+   "reason": "names the country only: an area or people without a reviewed point"
+  },
+  "Tennessee area": {
+   "cc": "US",
+   "reason": "names the country only: an area or people without a reviewed point"
+  },
+  "Boston": {
+   "cc": "US",
+   "reason": "names the country only: an area or people without a reviewed point"
+  },
+  "Hawaii": {
+   "cc": "US",
+   "label": "Hawaii",
+   "level": "region",
+   "point": [
+    19.594,
+    -155.428
+   ],
+   "source": "point of existing records"
+  },
+  "Watertown": {
+   "cc": "US",
+   "reason": "names the country only: an area or people without a reviewed point"
+  },
+  "Steubenville": {
+   "cc": "US",
+   "reason": "names the country only: an area or people without a reviewed point"
+  },
+  "Attu": {
+   "cc": "US",
+   "label": "Attu Island",
+   "level": "region",
+   "point": [
+    52.9025,
+    172.9094
+   ],
+   "source": "GeoNames 4045501 (ISL)"
+  },
+  "British Columbia": {
+   "cc": "CA",
+   "label": "British Columbia",
+   "level": "region",
+   "point": [
+    53.9998,
+    -125.0032
+   ],
+   "source": "point of existing records"
+  },
+  "Vancouver Island": {
+   "cc": "CA",
+   "label": "Vancouver Island",
+   "level": "region",
+   "point": [
+    49.593,
+    -125.703
+   ],
+   "source": "point of existing records"
+  },
+  "Death Valley": {
+   "cc": "US",
+   "label": "Death Valley",
+   "level": "region",
+   "point": [
+    36.4619,
+    -116.8667
+   ],
+   "source": "GeoNames 5342049 (BLDG)"
+  },
+  "Acoma Pueblo": {
+   "cc": "US",
+   "label": "Acoma Pueblo",
+   "level": "settlement",
+   "point": [
+    34.8964,
+    -107.5817
+   ],
+   "source": "GeoNames 5454217 (PPL)"
+  },
+  "Santa Clara Pueblo": {
+   "cc": "US",
+   "label": "Santa Clara Pueblo",
+   "level": "settlement",
+   "point": [
+    35.9656,
+    -106.0886
+   ],
+   "source": "GeoNames 5490234 (PPL)"
+  },
+  "Island of San Nicolas": {
+   "cc": "US",
+   "label": "San Nicolas Island",
+   "level": "region",
+   "point": [
+    33.2495,
+    -119.5004
+   ],
+   "source": "GeoNames 5392487 (ISL)"
+  },
+  "Humboldt County": {
+   "cc": "US",
+   "label": "Humboldt County",
+   "level": "region",
+   "point": [
+    40.705,
+    -123.9158
+   ],
+   "source": "GeoNames 5565500 (ADM2)"
+  },
+  "Kern County": {
+   "cc": "US",
+   "label": "Kern County",
+   "level": "region",
+   "point": [
+    35.3428,
+    -118.7299
+   ],
+   "source": "GeoNames 5362932 (ADM2)"
+  },
+  "Cape Flattery": {
+   "cc": "US",
+   "label": "Cape Flattery",
+   "level": "region",
+   "point": [
+    48.3861,
+    -124.727
+   ],
+   "source": "GeoNames 5794609 (CAPE)"
+  },
+  "Pala Mission": {
+   "cc": "US",
+   "label": "Pala",
+   "level": "settlement",
+   "point": [
+    33.3653,
+    -117.0767
+   ],
+   "source": "GeoNames 5380548 (PPL)"
+  },
+  "Teotihuacan": {
+   "cc": "MX",
+   "label": "Teotihuacan",
+   "level": "settlement",
+   "point": [
+    19.6886,
+    -98.8611
+   ],
+   "source": "point of existing records"
+  },
+  "Teotihuacán": {
+   "cc": "MX",
+   "label": "Teotihuacan",
+   "level": "settlement",
+   "point": [
+    19.6886,
+    -98.8611
+   ],
+   "source": "point of existing records"
+  },
+  "Valley of Mexico near Teotihuacan": {
+   "cc": "MX",
+   "label": "Teotihuacan",
+   "level": "settlement",
+   "point": [
+    19.6886,
+    -98.8611
+   ],
+   "source": "point of existing records"
+  },
+  "Tlacuilapaxco apartment compound": {
+   "cc": "MX",
+   "label": "Teotihuacan",
+   "level": "settlement",
+   "point": [
+    19.6886,
+    -98.8611
+   ],
+   "source": "point of existing records"
+  },
+  "Tlatilco": {
+   "cc": "MX",
+   "label": "Tlatilco",
+   "level": "settlement",
+   "point": [
+    19.5,
+    -99.25
+   ],
+   "source": "point of existing records"
+  },
+  "Jaina Island": {
+   "cc": "MX",
+   "label": "Jaina Island",
+   "level": "settlement",
+   "point": [
+    20.2083,
+    -90.4858
+   ],
+   "source": "point of existing records"
+  },
+  "Jaina Island region": {
+   "cc": "MX",
+   "label": "Jaina Island",
+   "level": "settlement",
+   "point": [
+    20.2083,
+    -90.4858
+   ],
+   "source": "point of existing records"
+  },
+  "El Tajín": {
+   "cc": "MX",
+   "label": "El Tajín",
+   "level": "settlement",
+   "point": [
+    20.4302,
+    -97.3813
+   ],
+   "source": "point of existing records"
+  },
+  "Chichén Itzá": {
+   "cc": "MX",
+   "label": "Chichén Itzá",
+   "level": "settlement",
+   "point": [
+    20.6831,
+    -88.5686
+   ],
+   "source": "point of existing records"
+  },
+  "Palenque region": {
+   "cc": "MX",
+   "label": "Palenque",
+   "level": "settlement",
+   "point": [
+    17.4842,
+    -92.0464
+   ],
+   "source": "point of existing records"
+  },
+  "Cholula": {
+   "cc": "MX",
+   "label": "Cholula",
+   "level": "settlement",
+   "point": [
+    19.0641,
+    -98.3035
+   ],
+   "source": "GeoNames 3530757 (PPL)"
+  },
+  "Xochicalco": {
+   "cc": "MX",
+   "label": "Xochicalco",
+   "level": "settlement",
+   "point": [
+    18.7863,
+    -99.2987
+   ],
+   "source": "GeoNames 13433739 (PPL)"
+  },
+  "Tetzcoco": {
+   "cc": "MX",
+   "label": "Texcoco",
+   "level": "settlement",
+   "point": [
+    19.5119,
+    -98.8829
+   ],
+   "source": "GeoNames 3515715 (PPLA2)"
+  },
+  "Tacuba": {
+   "cc": "MX",
+   "label": "Mexico City",
+   "level": "settlement",
+   "point": [
+    19.4285,
+    -99.1277
+   ],
+   "source": "GeoNames 3530597 (PPLC)",
+   "precise_place": "Tacuba"
+  },
+  "San Jerónimo de Juárez": {
+   "cc": "MX",
+   "label": "San Jerónimo de Juárez",
+   "level": "settlement",
+   "point": [
+    17.1366,
+    -100.4692
+   ],
+   "source": "GeoNames 3986553 (PPLA2)"
+  },
+  "Ichcatiopan": {
+   "cc": "MX",
+   "label": "Ixcateopan",
+   "level": "settlement",
+   "point": [
+    18.5014,
+    -99.7914
+   ],
+   "source": "GeoNames 3526730 (PPL)"
+  },
+  "District of Tlaxiaco": {
+   "cc": "MX",
+   "label": "Tlaxiaco",
+   "level": "settlement",
+   "point": [
+    17.2687,
+    -97.6803
+   ],
+   "source": "GeoNames 3517285 (PPLA2)"
+  },
+  "Region of Tilantongo": {
+   "cc": "MX",
+   "label": "Tlaxiaco",
+   "level": "settlement",
+   "point": [
+    17.2687,
+    -97.6803
+   ],
+   "source": "GeoNames 3517285 (PPLA2)"
+  },
+  "Xoxo": {
+   "cc": "MX",
+   "label": "Santa Cruz Xoxocotlán",
+   "level": "settlement",
+   "point": [
+    17.0296,
+    -96.7352
+   ],
+   "source": "GeoNames 3517517 (PPL)"
+  },
+  "San Andrés Tuxtla": {
+   "cc": "MX",
+   "label": "San Andrés Tuxtla",
+   "level": "settlement",
+   "point": [
+    18.4487,
+    -95.2133
+   ],
+   "source": "GeoNames 3519907 (PPLA2)"
+  },
+  "San Andres Tuxtla": {
+   "cc": "MX",
+   "label": "San Andrés Tuxtla",
+   "level": "settlement",
+   "point": [
+    18.4487,
+    -95.2133
+   ],
+   "source": "GeoNames 3519907 (PPLA2)"
+  },
+  "Saltillo": {
+   "cc": "MX",
+   "label": "Saltillo",
+   "level": "settlement",
+   "point": [
+    25.426,
+    -100.9796
+   ],
+   "source": "GeoNames 3988086 (PPLA)"
+  },
+  "Saltillo Region": {
+   "cc": "MX",
+   "label": "Saltillo",
+   "level": "settlement",
+   "point": [
+    25.426,
+    -100.9796
+   ],
+   "source": "GeoNames 3988086 (PPLA)"
+  },
+  "Coahuila state": {
+   "cc": "MX",
+   "label": "Coahuila",
+   "level": "region",
+   "point": [
+    27.3333,
+    -102.0
+   ],
+   "source": "GeoNames 4013674 (ADM1)"
+  },
+  "Xalitla": {
+   "cc": "MX",
+   "label": "Xalitla",
+   "level": "settlement",
+   "point": [
+    17.9987,
+    -99.5418
+   ],
+   "source": "GeoNames 3514599 (PPL)"
+  },
+  "Oaxaca": {
+   "cc": "MX",
+   "label": "Oaxaca",
+   "level": "region",
+   "point": [
+    17.0,
+    -96.5
+   ],
+   "source": "GeoNames 3522509 (ADM1)"
+  },
+  "Veracruz": {
+   "cc": "MX",
+   "label": "Veracruz",
+   "level": "region",
+   "point": [
+    19.3333,
+    -96.6667
+   ],
+   "source": "GeoNames 3514780 (ADM1)"
+  },
+  "Southern Veracruz": {
+   "cc": "MX",
+   "label": "Veracruz",
+   "level": "region",
+   "point": [
+    19.3333,
+    -96.6667
+   ],
+   "source": "GeoNames 3514780 (ADM1)"
+  },
+  "South-central Veracruz": {
+   "cc": "MX",
+   "label": "Veracruz",
+   "level": "region",
+   "point": [
+    19.3333,
+    -96.6667
+   ],
+   "source": "GeoNames 3514780 (ADM1)"
+  },
+  "Central Veracruz": {
+   "cc": "MX",
+   "label": "Veracruz",
+   "level": "region",
+   "point": [
+    19.3333,
+    -96.6667
+   ],
+   "source": "GeoNames 3514780 (ADM1)"
+  },
+  "Guanajuato": {
+   "cc": "MX",
+   "label": "Guanajuato",
+   "level": "region",
+   "point": [
+    21.0,
+    -101.0
+   ],
+   "source": "GeoNames 4005267 (ADM1)"
+  },
+  "Colima": {
+   "cc": "MX",
+   "label": "Colima",
+   "level": "region",
+   "point": [
+    19.1333,
+    -103.9
+   ],
+   "source": "GeoNames 4013513 (ADM1)"
+  },
+  "Colima state": {
+   "cc": "MX",
+   "label": "Colima",
+   "level": "region",
+   "point": [
+    19.1333,
+    -103.9
+   ],
+   "source": "GeoNames 4013513 (ADM1)"
+  },
+  "Campeche": {
+   "cc": "MX",
+   "label": "Campeche",
+   "level": "region",
+   "point": [
+    18.8333,
+    -90.25
+   ],
+   "source": "GeoNames 3531730 (ADM1)"
+  },
+  "Southern Campeche": {
+   "cc": "MX",
+   "label": "Campeche",
+   "level": "region",
+   "point": [
+    18.8333,
+    -90.25
+   ],
+   "source": "GeoNames 3531730 (ADM1)"
+  },
+  "Puebla": {
+   "cc": "MX",
+   "label": "Puebla",
+   "level": "region",
+   "point": [
+    18.75,
+    -97.9167
+   ],
+   "source": "GeoNames 3521082 (ADM1)"
+  },
+  "Nayarit": {
+   "cc": "MX",
+   "label": "Nayarit",
+   "level": "region",
+   "point": [
+    22.0,
+    -105.0
+   ],
+   "source": "point of existing records"
+  },
+  "Western Nyarit": {
+   "cc": "MX",
+   "label": "Nayarit",
+   "level": "region",
+   "point": [
+    22.0,
+    -105.0
+   ],
+   "source": "point of existing records"
+  },
+  "Guerrero": {
+   "cc": "MX",
+   "label": "Guerrero",
+   "level": "region",
+   "point": [
+    17.6131,
+    -99.95
+   ],
+   "source": "point of existing records"
+  },
+  "Michoacán": {
+   "cc": "MX",
+   "label": "Michoacán",
+   "level": "region",
+   "point": [
+    19.21,
+    -101.91
+   ],
+   "source": "point of existing records"
+  },
+  "Jalisco": {
+   "cc": "MX",
+   "label": "Jalisco",
+   "level": "region",
+   "point": [
+    20.3333,
+    -103.6667
+   ],
+   "source": "point of existing records"
+  },
+  "Jalisco state": {
+   "cc": "MX",
+   "label": "Jalisco",
+   "level": "region",
+   "point": [
+    20.3333,
+    -103.6667
+   ],
+   "source": "point of existing records"
+  },
+  "Chiapas": {
+   "cc": "MX",
+   "label": "Chiapas",
+   "level": "region",
+   "point": [
+    16.5,
+    -92.5
+   ],
+   "source": "GeoNames 3531011 (ADM1)"
+  },
+  "Yucatán": {
+   "cc": "MX",
+   "label": "Yucatán",
+   "level": "region",
+   "point": [
+    20.75,
+    -88.833
+   ],
+   "source": "point of existing records"
+  },
+  "Yucatan": {
+   "cc": "MX",
+   "label": "Yucatán",
+   "level": "region",
+   "point": [
+    20.75,
+    -88.833
+   ],
+   "source": "point of existing records"
+  },
+  "Yucatán Peninsula": {
+   "cc": "MX",
+   "label": "Yucatán",
+   "level": "region",
+   "point": [
+    20.75,
+    -88.833
+   ],
+   "source": "point of existing records"
+  },
+  "Petén region": {
+   "cc": "GT",
+   "label": "Petén",
+   "level": "region",
+   "point": [
+    16.8333,
+    -90.0
+   ],
+   "source": "GeoNames 3591410 (ADM1)"
+  },
+  "Department of the Petén": {
+   "cc": "GT",
+   "label": "Petén",
+   "level": "region",
+   "point": [
+    16.8333,
+    -90.0
+   ],
+   "source": "GeoNames 3591410 (ADM1)"
+  },
+  "Northern Peten": {
+   "cc": "GT",
+   "label": "Petén",
+   "level": "region",
+   "point": [
+    16.8333,
+    -90.0
+   ],
+   "source": "GeoNames 3591410 (ADM1)"
+  },
+  "Quiché": {
+   "cc": "GT",
+   "label": "Quiché",
+   "level": "region",
+   "point": [
+    15.5,
+    -90.9167
+   ],
+   "source": "GeoNames 3590964 (ADM1)"
+  },
+  "San Juan Cotzal": {
+   "cc": "GT",
+   "label": "San Juan Cotzal",
+   "level": "settlement",
+   "point": [
+    15.4337,
+    -91.0348
+   ],
+   "source": "GeoNames 3589913 (PPLA2)"
+  },
+  "Quirigua": {
+   "cc": "GT",
+   "label": "Quiriguá",
+   "level": "settlement",
+   "point": [
+    15.2724,
+    -89.0774
+   ],
+   "source": "point of existing records"
+  },
+  "Escuintla": {
+   "cc": "GT",
+   "label": "Escuintla",
+   "level": "region",
+   "point": [
+    14.1667,
+    -91.0
+   ],
+   "source": "GeoNames 3595802 (ADM1)"
+  },
+  "Escuintla Region": {
+   "cc": "GT",
+   "label": "Escuintla",
+   "level": "region",
+   "point": [
+    14.1667,
+    -91.0
+   ],
+   "source": "GeoNames 3595802 (ADM1)"
+  },
+  "Nebaj region": {
+   "cc": "GT",
+   "label": "Nebaj",
+   "level": "settlement",
+   "point": [
+    15.4061,
+    -91.1468
+   ],
+   "source": "GeoNames 3592237 (PPLA2)"
+  },
+  "Copan": {
+   "cc": "HN",
+   "label": "Copán Ruinas",
+   "level": "settlement",
+   "point": [
+    14.8959,
+    -88.9256
+   ],
+   "source": "point of existing records",
+   "former_name": "Copán"
+  },
+  "Copán": {
+   "cc": "HN",
+   "label": "Copán Ruinas",
+   "level": "settlement",
+   "point": [
+    14.8959,
+    -88.9256
+   ],
+   "source": "point of existing records",
+   "former_name": "Copán"
+  },
+  "Veraguas": {
+   "cc": "PA",
+   "label": "Veraguas",
+   "level": "region",
+   "point": [
+    8.25,
+    -81.1333
+   ],
+   "source": "GeoNames 3700159 (ADM1)"
+  },
+  "Coclé": {
+   "cc": "PA",
+   "label": "Coclé",
+   "level": "region",
+   "point": [
+    8.5667,
+    -80.4167
+   ],
+   "source": "GeoNames 3712162 (ADM1)"
+  },
+  "Cocle": {
+   "cc": "PA",
+   "label": "Coclé",
+   "level": "region",
+   "point": [
+    8.5667,
+    -80.4167
+   ],
+   "source": "GeoNames 3712162 (ADM1)"
+  },
+  "Filadelphia": {
+   "cc": "CR",
+   "label": "Filadelfia",
+   "level": "settlement",
+   "point": [
+    10.4446,
+    -85.5515
+   ],
+   "source": "GeoNames 3623733 (PPL)"
+  },
+  "Highland Nariño region": {
+   "cc": "CO",
+   "label": "Nariño",
+   "level": "region",
+   "point": [
+    1.5,
+    -78.0
+   ],
+   "source": "GeoNames 3674021 (ADM1)"
+  },
+  "Tolima": {
+   "cc": "CO",
+   "label": "Tolima",
+   "level": "region",
+   "point": [
+    4.0,
+    -75.25
+   ],
+   "source": "GeoNames 3666951 (ADM1)"
+  },
+  "Esmeraldas": {
+   "cc": "EC",
+   "label": "Esmeraldas",
+   "level": "region",
+   "point": [
+    0.8333,
+    -79.25
+   ],
+   "source": "GeoNames 3657986 (ADM1)"
+  },
+  "Chavín de Huantar": {
+   "cc": "PE",
+   "label": "Chavín de Huántar",
+   "level": "settlement",
+   "point": [
+    -9.5791,
+    -77.1776
+   ],
+   "source": "GeoNames 3698404 (PPL)"
+  },
+  "Paramonga": {
+   "cc": "PE",
+   "label": "Paramonga",
+   "level": "settlement",
+   "point": [
+    -10.6667,
+    -77.8333
+   ],
+   "source": "GeoNames 3933024 (PPLA3)"
+  },
+  "Chongoyape": {
+   "cc": "PE",
+   "label": "Chongoyape",
+   "level": "settlement",
+   "point": [
+    -6.6406,
+    -79.3892
+   ],
+   "source": "GeoNames 3698176 (PPLA3)"
+  },
+  "Ocucaje site": {
+   "cc": "PE",
+   "label": "Ocucaje",
+   "level": "settlement",
+   "point": [
+    -14.3486,
+    -75.6692
+   ],
+   "source": "GeoNames 3934103 (PPLA3)"
+  },
+  "Ica Valley": {
+   "cc": "PE",
+   "label": "Ica",
+   "level": "region",
+   "point": [
+    -14.2333,
+    -75.5667
+   ],
+   "source": "GeoNames 3938526 (ADM1)"
+  },
+  "Chincha-Ica Valley area": {
+   "cc": "PE",
+   "label": "Ica",
+   "level": "region",
+   "point": [
+    -14.2333,
+    -75.5667
+   ],
+   "source": "GeoNames 3938526 (ADM1)"
+  },
+  "Lambayeque Valley": {
+   "cc": "PE",
+   "label": "Lambayeque",
+   "level": "region",
+   "point": [
+    -6.3333,
+    -80.0
+   ],
+   "source": "GeoNames 3695753 (ADM1)"
+  },
+  "Chiclaya": {
+   "cc": "PE",
+   "label": "Chiclayo",
+   "level": "settlement",
+   "point": [
+    -6.7701,
+    -79.855
+   ],
+   "source": "GeoNames 3698350 (PPLA)"
+  },
+  "Kumasi": {
+   "cc": "GH",
+   "label": "Kumasi",
+   "level": "settlement",
+   "point": [
+    6.683,
+    -1.617
+   ],
+   "source": "point of existing records"
+  },
+  "Harar": {
+   "cc": "ET",
+   "label": "Harar",
+   "level": "settlement",
+   "point": [
+    9.3139,
+    42.1182
+   ],
+   "source": "point of existing records"
+  },
+  "Gondär": {
+   "cc": "ET",
+   "label": "Gondar",
+   "level": "settlement",
+   "point": [
+    12.6,
+    37.4667
+   ],
+   "source": "point of existing records"
+  },
+  "Djenné-Djenno": {
+   "cc": "ML",
+   "label": "Djenné",
+   "level": "settlement",
+   "point": [
+    13.9061,
+    -4.5533
+   ],
+   "source": "point of existing records",
+   "precise_place": "Djenné-Djenno"
+  },
+  "Benin Kingdom": {
+   "cc": "NG",
+   "label": "Benin City",
+   "level": "settlement",
+   "point": [
+    6.3382,
+    5.6258
+   ],
+   "source": "point of existing records",
+   "former_name": "Kingdom of Benin"
+  },
+  "Bandjoun Kingdom": {
+   "cc": "CM",
+   "label": "Bandjoun",
+   "level": "settlement",
+   "point": [
+    5.3757,
+    10.4133
+   ],
+   "source": "GeoNames 2234904 (PPL)"
+  },
+  "Sherbro Island": {
+   "cc": "SL",
+   "label": "Sherbro Island",
+   "level": "region",
+   "point": [
+    7.5633,
+    -12.6623
+   ],
+   "source": "GeoNames 2403864 (ISL)"
+  },
+  "Èkìtì State": {
+   "cc": "NG",
+   "label": "Ekiti",
+   "level": "region",
+   "point": [
+    7.6667,
+    5.25
+   ],
+   "source": "GeoNames 2595346 (ADM1)"
+  },
+  "Korhogo area": {
+   "cc": "CI",
+   "label": "Korhogo",
+   "level": "settlement",
+   "point": [
+    9.458,
+    -5.6296
+   ],
+   "source": "point of existing records"
+  },
+  "Bondoukou region": {
+   "cc": "CI",
+   "label": "Bondoukou",
+   "level": "settlement",
+   "point": [
+    8.0402,
+    -2.8
+   ],
+   "source": "GeoNames 2291136 (PPLA)"
+  },
+  "Darfur": {
+   "cc": "SD",
+   "label": "Darfur",
+   "level": "region",
+   "point": [
+    13.0,
+    25.0
+   ],
+   "source": "point of existing records"
+  },
+  "Cabinda": {
+   "cc": "AO",
+   "reason": "names the country only: an area or people without a reviewed point"
+  },
+  "Zanzibar": {
+   "cc": "TZ",
+   "label": "Zanzibar",
+   "level": "region",
+   "point": [
+    -6.1639,
+    39.1979
+   ],
+   "source": "point of existing records"
+  },
+  "Jingdezhen": {
+   "cc": "CN",
+   "label": "Jingdezhen",
+   "level": "settlement",
+   "point": [
+    29.2942,
+    117.2036
+   ],
+   "source": "point of existing records"
+  },
+  "Jingdezhen kilns": {
+   "cc": "CN",
+   "label": "Jingdezhen",
+   "level": "settlement",
+   "point": [
+    29.2942,
+    117.2036
+   ],
+   "source": "point of existing records"
+  },
+  "Suzhou": {
+   "cc": "CN",
+   "label": "Suzhou",
+   "level": "settlement",
+   "point": [
+    31.304,
+    120.6164
+   ],
+   "source": "point of existing records"
+  },
+  "Nanjing": {
+   "cc": "CN",
+   "label": "Nanjing",
+   "level": "settlement",
+   "point": [
+    32.0608,
+    118.7789
+   ],
+   "source": "point of existing records"
+  },
+  "Jiaxing": {
+   "cc": "CN",
+   "label": "Jiaxing",
+   "level": "settlement",
+   "point": [
+    30.7522,
+    120.75
+   ],
+   "source": "GeoNames 1805953 (PPLA2)"
+  },
+  "Jaixing": {
+   "cc": "CN",
+   "label": "Jiaxing",
+   "level": "settlement",
+   "point": [
+    30.7522,
+    120.75
+   ],
+   "source": "GeoNames 1805953 (PPLA2)"
+  },
+  "Longquan region": {
+   "cc": "CN",
+   "label": "Longquan",
+   "level": "settlement",
+   "point": [
+    28.0808,
+    119.1206
+   ],
+   "source": "GeoNames 1802257 (PPL)"
+  },
+  "Longquan kilns": {
+   "cc": "CN",
+   "label": "Longquan",
+   "level": "settlement",
+   "point": [
+    28.0808,
+    119.1206
+   ],
+   "source": "GeoNames 1802257 (PPL)"
+  },
+  "Longquan": {
+   "cc": "CN",
+   "label": "Longquan",
+   "level": "settlement",
+   "point": [
+    28.0808,
+    119.1206
+   ],
+   "source": "GeoNames 1802257 (PPL)"
+  },
+  "Quyang": {
+   "cc": "CN",
+   "label": "Quyang",
+   "level": "settlement",
+   "point": [
+    38.6219,
+    114.7254
+   ],
+   "source": "point of existing records"
+  },
+  "Chuyang District": {
+   "cc": "CN",
+   "label": "Quyang",
+   "level": "settlement",
+   "point": [
+    38.6219,
+    114.7254
+   ],
+   "source": "point of existing records"
+  },
+  "Chuyang xian": {
+   "cc": "CN",
+   "label": "Quyang",
+   "level": "settlement",
+   "point": [
+    38.6219,
+    114.7254
+   ],
+   "source": "point of existing records"
+  },
+  "Ordos Region": {
+   "cc": "CN",
+   "label": "Ordos",
+   "level": "region",
+   "point": [
+    39.0,
+    109.0
+   ],
+   "source": "point of existing records"
+  },
+  "Yuxian": {
+   "cc": "CN",
+   "label": "Yuzhou",
+   "level": "settlement",
+   "point": [
+    34.1547,
+    113.4681
+   ],
+   "source": "GeoNames 1785566 (PPLA3)",
+   "former_name": "Yuxian"
+  },
+  "Juntai": {
+   "cc": "CN",
+   "label": "Yuzhou",
+   "level": "settlement",
+   "point": [
+    34.1547,
+    113.4681
+   ],
+   "source": "GeoNames 1785566 (PPLA3)",
+   "former_name": "Yuxian",
+   "precise_place": "Juntai"
+  },
+  "Hangzhou": {
+   "cc": "CN",
+   "label": "Hangzhou",
+   "level": "settlement",
+   "point": [
+    30.25,
+    120.1675
+   ],
+   "source": "point of existing records"
+  },
+  "Hangchou": {
+   "cc": "CN",
+   "label": "Hangzhou",
+   "level": "settlement",
+   "point": [
+    30.25,
+    120.1675
+   ],
+   "source": "point of existing records"
+  },
+  "Gongxian kilns": {
+   "cc": "CN",
+   "label": "Gongyi",
+   "level": "settlement",
+   "point": [
+    34.7553,
+    113.0114
+   ],
+   "source": "GeoNames 1789897 (PPLA3)",
+   "former_name": "Gongxian"
+  },
+  "Yaozhou kilns": {
+   "cc": "CN",
+   "label": "Tongchuan",
+   "level": "settlement",
+   "point": [
+    35.0747,
+    109.085
+   ],
+   "source": "GeoNames 1795196 (PPL)"
+  },
+  "Tongchuan": {
+   "cc": "CN",
+   "label": "Tongchuan",
+   "level": "settlement",
+   "point": [
+    35.0747,
+    109.085
+   ],
+   "source": "GeoNames 1795196 (PPL)"
+  },
+  "Huangbaozhen": {
+   "cc": "CN",
+   "label": "Tongchuan",
+   "level": "settlement",
+   "point": [
+    35.0747,
+    109.085
+   ],
+   "source": "GeoNames 1795196 (PPL)"
+  },
+  "Baofeng": {
+   "cc": "CN",
+   "label": "Baofeng",
+   "level": "settlement",
+   "point": [
+    33.8688,
+    113.0606
+   ],
+   "source": "GeoNames 1816964 (PPLA3)"
+  },
+  "Qingliangsi": {
+   "cc": "CN",
+   "label": "Baofeng",
+   "level": "settlement",
+   "point": [
+    33.8688,
+    113.0606
+   ],
+   "source": "GeoNames 1816964 (PPLA3)"
+  },
+  "Yu-yao District": {
+   "cc": "CN",
+   "label": "Yuyao",
+   "level": "settlement",
+   "point": [
+    30.05,
+    121.1494
+   ],
+   "source": "GeoNames 1785545 (PPLA3)"
+  },
+  "Shang-lin-hu kilns": {
+   "cc": "CN",
+   "label": "Yuyao",
+   "level": "settlement",
+   "point": [
+    30.05,
+    121.1494
+   ],
+   "source": "GeoNames 1785545 (PPLA3)"
+  },
+  "Anxi xian": {
+   "cc": "CN",
+   "label": "Anxi",
+   "level": "settlement",
+   "point": [
+    25.0571,
+    118.182
+   ],
+   "source": "GeoNames 1811417 (PPLA3)"
+  },
+  "Xi'an": {
+   "cc": "CN",
+   "label": "Xi'an",
+   "level": "settlement",
+   "point": [
+    34.2583,
+    108.9286
+   ],
+   "source": "point of existing records"
+  },
+  "Jincun": {
+   "cc": "CN",
+   "label": "Luoyang",
+   "level": "settlement",
+   "point": [
+    34.6735,
+    112.4368
+   ],
+   "source": "GeoNames 1801792 (PPLA2)",
+   "precise_place": "Jincun"
+  },
+  "Lung-mên": {
+   "cc": "CN",
+   "label": "Luoyang",
+   "level": "settlement",
+   "point": [
+    34.6735,
+    112.4368
+   ],
+   "source": "GeoNames 1801792 (PPLA2)",
+   "precise_place": "Longmen Grottoes"
+  },
+  "Jizhou kilns": {
+   "cc": "CN",
+   "label": "Ji'an",
+   "level": "settlement",
+   "point": [
+    27.1172,
+    114.9793
+   ],
+   "source": "GeoNames 1806445 (PPLA2)"
+  },
+  "Yonghe kilns": {
+   "cc": "CN",
+   "label": "Ji'an",
+   "level": "settlement",
+   "point": [
+    27.1172,
+    114.9793
+   ],
+   "source": "GeoNames 1806445 (PPLA2)"
+  },
+  "Yonghezhen": {
+   "cc": "CN",
+   "label": "Ji'an",
+   "level": "settlement",
+   "point": [
+    27.1172,
+    114.9793
+   ],
+   "source": "GeoNames 1806445 (PPLA2)"
+  },
+  "Ji'an": {
+   "cc": "CN",
+   "label": "Ji'an",
+   "level": "settlement",
+   "point": [
+    27.1172,
+    114.9793
+   ],
+   "source": "GeoNames 1806445 (PPLA2)"
+  },
+  "Jizhou": {
+   "cc": "CN",
+   "label": "Ji'an",
+   "level": "settlement",
+   "point": [
+    27.1172,
+    114.9793
+   ],
+   "source": "GeoNames 1806445 (PPLA2)"
+  },
+  "Tianlongshan caves": {
+   "cc": "CN",
+   "label": "Taiyuan",
+   "level": "settlement",
+   "point": [
+    37.8733,
+    112.5424
+   ],
+   "source": "point of existing records",
+   "precise_place": "Tianlongshan Grottoes"
+  },
+  "Xiangtangshan caves": {
+   "cc": "CN",
+   "label": "Handan",
+   "level": "settlement",
+   "point": [
+    36.61,
+    114.4876
+   ],
+   "source": "GeoNames 1808963 (PPLA2)",
+   "precise_place": "Xiangtangshan Caves"
+  },
+  "Xiangtangshan": {
+   "cc": "CN",
+   "label": "Handan",
+   "level": "settlement",
+   "point": [
+    36.61,
+    114.4876
+   ],
+   "source": "GeoNames 1808963 (PPLA2)",
+   "precise_place": "Xiangtangshan Caves"
+  },
+  "North cave": {
+   "cc": "CN",
+   "label": "Handan",
+   "level": "settlement",
+   "point": [
+    36.61,
+    114.4876
+   ],
+   "source": "GeoNames 1808963 (PPLA2)",
+   "precise_place": "Xiangtangshan Caves"
+  },
+  "South cave": {
+   "cc": "CN",
+   "label": "Handan",
+   "level": "settlement",
+   "point": [
+    36.61,
+    114.4876
+   ],
+   "source": "GeoNames 1808963 (PPLA2)",
+   "precise_place": "Xiangtangshan Caves"
+  },
+  "Yungang": {
+   "cc": "CN",
+   "label": "Datong",
+   "level": "settlement",
+   "point": [
+    40.0936,
+    113.2914
+   ],
+   "source": "GeoNames 2037799 (PPL)",
+   "precise_place": "Yungang Grottoes"
+  },
+  "Xiudingsi pagoda": {
+   "cc": "CN",
+   "label": "Anyang",
+   "level": "settlement",
+   "point": [
+    36.096,
+    114.3828
+   ],
+   "source": "point of existing records",
+   "precise_place": "Xiuding Temple Pagoda"
+  },
+  "Anyang": {
+   "cc": "CN",
+   "label": "Anyang",
+   "level": "settlement",
+   "point": [
+    36.096,
+    114.3828
+   ],
+   "source": "point of existing records"
+  },
+  "Tongguan": {
+   "cc": "CN",
+   "label": "Changsha",
+   "level": "settlement",
+   "point": [
+    28.1987,
+    112.9709
+   ],
+   "source": "point of existing records",
+   "precise_place": "Tongguan kilns"
+  },
+  "Changsha": {
+   "cc": "CN",
+   "label": "Changsha",
+   "level": "settlement",
+   "point": [
+    28.1987,
+    112.9709
+   ],
+   "source": "point of existing records"
+  },
+  "Meixian": {
+   "cc": "CN",
+   "label": "Meixian",
+   "level": "settlement",
+   "point": [
+    34.2777,
+    107.7462
+   ],
+   "source": "GeoNames 7352544 (PPLA3)"
+  },
+  "Fuzhou": {
+   "cc": "CN",
+   "label": "Fuzhou",
+   "level": "settlement",
+   "point": [
+    26.0614,
+    119.3061
+   ],
+   "source": "point of existing records"
+  },
+  "Dehua": {
+   "cc": "CN",
+   "label": "Dehua",
+   "level": "settlement",
+   "point": [
+    25.495,
+    118.236
+   ],
+   "source": "point of existing records"
+  },
+  "Yixing": {
+   "cc": "CN",
+   "label": "Yixing",
+   "level": "settlement",
+   "point": [
+    31.3496,
+    119.8173
+   ],
+   "source": "point of existing records"
+  },
+  "Taiyuan": {
+   "cc": "CN",
+   "label": "Taiyuan",
+   "level": "settlement",
+   "point": [
+    37.8733,
+    112.5424
+   ],
+   "source": "point of existing records"
+  },
+  "Daidu": {
+   "cc": "CN",
+   "label": "Beijing",
+   "level": "settlement",
+   "point": [
+    39.904,
+    116.4075
+   ],
+   "source": "point of existing records",
+   "former_name": "Dadu"
+  },
+  "Kizil": {
+   "cc": "CN",
+   "label": "Kizil",
+   "level": "settlement",
+   "point": [
+    41.8206,
+    82.4347
+   ],
+   "source": "GeoNames 1529388 (PPLA4)"
+  },
+  "Lolang": {
+   "cc": "KP",
+   "label": "Pyongyang",
+   "level": "settlement",
+   "point": [
+    39.0339,
+    125.7543
+   ],
+   "source": "GeoNames 1871859 (PPLC)",
+   "former_name": "Lolang",
+   "not_in": [
+    "CN"
+   ]
+  },
+  "Tibet": {
+   "cc": "CN",
+   "label": "Tibet",
+   "level": "region",
+   "point": [
+    29.8556,
+    90.875
+   ],
+   "source": "point of existing records"
+  },
+  "Mewar": {
+   "cc": "IN",
+   "label": "Mewar",
+   "level": "region",
+   "point": [
+    25.0001,
+    73.3723
+   ],
+   "source": "point of existing records"
+  },
+  "Marwar": {
+   "cc": "IN",
+   "label": "Marwar",
+   "level": "region",
+   "point": [
+    26.3,
+    73.0
+   ],
+   "source": "point of existing records"
+  },
+  "Marwar region": {
+   "cc": "IN",
+   "label": "Marwar",
+   "level": "region",
+   "point": [
+    26.3,
+    73.0
+   ],
+   "source": "point of existing records"
+  },
+  "Kota": {
+   "cc": "IN",
+   "label": "Kota",
+   "level": "settlement",
+   "point": [
+    25.18,
+    75.83
+   ],
+   "source": "point of existing records"
+  },
+  "Bundi": {
+   "cc": "IN",
+   "label": "Bundi",
+   "level": "settlement",
+   "point": [
+    25.4383,
+    75.6372
+   ],
+   "source": "point of existing records"
+  },
+  "Bundi-Kota": {
+   "cc": "IN",
+   "label": "Bundi",
+   "level": "settlement",
+   "point": [
+    25.4383,
+    75.6372
+   ],
+   "source": "point of existing records"
+  },
+  "Jaipur": {
+   "cc": "IN",
+   "label": "Jaipur",
+   "level": "settlement",
+   "point": [
+    26.9155,
+    75.819
+   ],
+   "source": "point of existing records"
+  },
+  "Udaipur": {
+   "cc": "IN",
+   "label": "Udaipur",
+   "level": "settlement",
+   "point": [
+    24.5787,
+    73.6863
+   ],
+   "source": "point of existing records"
+  },
+  "Bikaner": {
+   "cc": "IN",
+   "label": "Bikaner",
+   "level": "settlement",
+   "point": [
+    28.0176,
+    73.315
+   ],
+   "source": "point of existing records"
+  },
+  "Jodhpur": {
+   "cc": "IN",
+   "label": "Jodhpur",
+   "level": "settlement",
+   "point": [
+    26.2968,
+    73.0351
+   ],
+   "source": "point of existing records"
+  },
+  "Kishangarh": {
+   "cc": "IN",
+   "label": "Kishangarh",
+   "level": "settlement",
+   "point": [
+    26.5901,
+    74.854
+   ],
+   "source": "point of existing records"
+  },
+  "Amber": {
+   "cc": "IN",
+   "label": "Amer",
+   "level": "settlement",
+   "point": [
+    26.9879,
+    75.8588
+   ],
+   "source": "GeoNames 1278809 (PPL)",
+   "former_name": "Amber"
+  },
+  "Sirohi": {
+   "cc": "IN",
+   "label": "Sirohi",
+   "level": "settlement",
+   "point": [
+    24.8884,
+    72.8479
+   ],
+   "source": "GeoNames 1256067 (PPL)"
+  },
+  "Devgarh": {
+   "cc": "IN",
+   "label": "Devgarh",
+   "level": "settlement",
+   "point": [
+    25.5253,
+    73.9081
+   ],
+   "source": "GeoNames 1273098 (PPL)"
+  },
+  "Sawar": {
+   "cc": "IN",
+   "label": "Sawar",
+   "level": "settlement",
+   "point": [
+    25.7557,
+    75.2229
+   ],
+   "source": "GeoNames 1257093 (PPL)"
+  },
+  "Raghogarh": {
+   "cc": "IN",
+   "label": "Raghogarh",
+   "level": "settlement",
+   "point": [
+    24.4432,
+    77.1977
+   ],
+   "source": "GeoNames 1259056 (PPL)"
+  },
+  "Datia": {
+   "cc": "IN",
+   "label": "Datia",
+   "level": "settlement",
+   "point": [
+    25.67,
+    78.47
+   ],
+   "source": "point of existing records"
+  },
+  "Alwar": {
+   "cc": "IN",
+   "label": "Alwar",
+   "level": "settlement",
+   "point": [
+    27.5625,
+    76.625
+   ],
+   "source": "GeoNames 1278946 (PPL)"
+  },
+  "Uniara": {
+   "cc": "IN",
+   "label": "Uniara",
+   "level": "settlement",
+   "point": [
+    25.915,
+    76.026
+   ],
+   "source": "GeoNames 1253752 (PPL)"
+  },
+  "Guler": {
+   "cc": "IN",
+   "label": "Guler",
+   "level": "settlement",
+   "point": [
+    32.0,
+    76.16
+   ],
+   "source": "point of existing records"
+  },
+  "Kangra": {
+   "cc": "IN",
+   "label": "Kangra",
+   "level": "settlement",
+   "point": [
+    32.0914,
+    76.2627
+   ],
+   "source": "point of existing records"
+  },
+  "Chamba": {
+   "cc": "IN",
+   "label": "Chamba",
+   "level": "settlement",
+   "point": [
+    32.5553,
+    76.1265
+   ],
+   "source": "point of existing records"
+  },
+  "Mandi": {
+   "cc": "IN",
+   "label": "Mandi",
+   "level": "settlement",
+   "point": [
+    31.7119,
+    76.9327
+   ],
+   "source": "point of existing records"
+  },
+  "Nurpur": {
+   "cc": "IN",
+   "label": "Nurpur",
+   "level": "settlement",
+   "point": [
+    32.2997,
+    75.884
+   ],
+   "source": "point of existing records"
+  },
+  "Basohli": {
+   "cc": "IN",
+   "label": "Basohli",
+   "level": "settlement",
+   "point": [
+    32.568,
+    75.8017
+   ],
+   "source": "GeoNames 12685247 (ADM3)",
+   "country": "Kashmir"
+  },
+  "Kashmir": {
+   "cc": "IN",
+   "label": "Kashmir",
+   "level": "country",
+   "point": [
+    34.5,
+    76.0
+   ],
+   "source": "point of existing records",
+   "country": "Kashmir"
+  },
+  "Jammu and Kashmir": {
+   "cc": "IN",
+   "label": "Kashmir",
+   "level": "country",
+   "point": [
+    34.5,
+    76.0
+   ],
+   "source": "point of existing records",
+   "country": "Kashmir"
+  },
+  "Northern Kashmir": {
+   "cc": "IN",
+   "label": "Kashmir",
+   "level": "country",
+   "point": [
+    34.5,
+    76.0
+   ],
+   "source": "point of existing records",
+   "country": "Kashmir"
+  },
+  "Harwan": {
+   "cc": "IN",
+   "label": "Harwan",
+   "level": "settlement",
+   "point": [
+    34.1568,
+    74.8931
+   ],
+   "source": "GeoNames 1270262 (PPL)",
+   "country": "Kashmir"
+  },
+  "Ladakh": {
+   "cc": "IN",
+   "label": "Ladakh",
+   "level": "region",
+   "point": [
+    34.0971,
+    77.3469
+   ],
+   "source": "GeoNames 12096464 (ADM1)",
+   "country": "Kashmir"
+  },
+  "Bijapur": {
+   "cc": "IN",
+   "label": "Vijayapura",
+   "level": "settlement",
+   "point": [
+    16.8244,
+    75.7154
+   ],
+   "source": "point of existing records",
+   "former_name": "Bijapur"
+  },
+  "Golconda": {
+   "cc": "IN",
+   "label": "Golconda",
+   "level": "settlement",
+   "point": [
+    17.3833,
+    78.4042
+   ],
+   "source": "point of existing records"
+  },
+  "Hyderabad": {
+   "cc": "IN",
+   "label": "Hyderabad",
+   "level": "settlement",
+   "point": [
+    17.3841,
+    78.4564
+   ],
+   "source": "point of existing records"
+  },
+  "Allahabad": {
+   "cc": "IN",
+   "label": "Prayagraj",
+   "level": "settlement",
+   "point": [
+    25.45,
+    81.85
+   ],
+   "source": "point of existing records",
+   "former_name": "Allahabad"
+  },
+  "Benares": {
+   "cc": "IN",
+   "label": "Varanasi",
+   "level": "settlement",
+   "point": [
+    25.3167,
+    83.0104
+   ],
+   "source": "point of existing records"
+  },
+  "Kolkata": {
+   "cc": "IN",
+   "label": "Kolkata",
+   "level": "settlement",
+   "point": [
+    22.5626,
+    88.363
+   ],
+   "source": "point of existing records"
+  },
+  "Calcutta": {
+   "cc": "IN",
+   "label": "Kolkata",
+   "level": "settlement",
+   "point": [
+    22.5626,
+    88.363
+   ],
+   "source": "point of existing records"
+  },
+  "Kalighat": {
+   "cc": "IN",
+   "label": "Kolkata",
+   "level": "settlement",
+   "point": [
+    22.5203,
+    88.3421
+   ],
+   "source": "point of existing records",
+   "precise_place": "Kalighat"
+  },
+  "Lucknow": {
+   "cc": "IN",
+   "label": "Lucknow",
+   "level": "settlement",
+   "point": [
+    26.8393,
+    80.9231
+   ],
+   "source": "point of existing records"
+  },
+  "Palanpur": {
+   "cc": "IN",
+   "label": "Palanpur",
+   "level": "settlement",
+   "point": [
+    24.1713,
+    72.4383
+   ],
+   "source": "GeoNames 1260777 (PPL)"
+  },
+  "Prahladanapura": {
+   "cc": "IN",
+   "label": "Palanpur",
+   "level": "settlement",
+   "point": [
+    24.1713,
+    72.4383
+   ],
+   "source": "GeoNames 1260777 (PPL)"
+  },
+  "Kachchh": {
+   "cc": "IN",
+   "label": "Kutch",
+   "level": "region",
+   "point": [
+    23.5833,
+    70.0
+   ],
+   "source": "point of existing records"
+  },
+  "Kutch": {
+   "cc": "IN",
+   "label": "Kutch",
+   "level": "region",
+   "point": [
+    23.5833,
+    70.0
+   ],
+   "source": "point of existing records"
+  },
+  "Kathiawar": {
+   "cc": "IN",
+   "label": "Kathiawar",
+   "level": "region",
+   "point": [
+    21.9667,
+    70.5
+   ],
+   "source": "GeoNames 1267501 (PEN)"
+  },
+  "Malwa": {
+   "cc": "IN",
+   "label": "Malwa",
+   "level": "region",
+   "point": [
+    23.0,
+    75.5
+   ],
+   "source": "point of existing records"
+  },
+  "Malwa Region": {
+   "cc": "IN",
+   "label": "Malwa",
+   "level": "region",
+   "point": [
+    23.0,
+    75.5
+   ],
+   "source": "point of existing records"
+  },
+  "Deccan": {
+   "cc": "IN",
+   "label": "Deccan",
+   "level": "region",
+   "point": [
+    17.36,
+    78.43
+   ],
+   "source": "point of existing records"
+  },
+  "North East Deccan": {
+   "cc": "IN",
+   "label": "Deccan",
+   "level": "region",
+   "point": [
+    17.36,
+    78.43
+   ],
+   "source": "point of existing records"
+  },
+  "Coromandel Coast": {
+   "cc": "IN",
+   "label": "Coromandel Coast",
+   "level": "region",
+   "point": [
+    12.5,
+    80.25
+   ],
+   "source": "point of existing records"
+  },
+  "Pudokkatai": {
+   "cc": "IN",
+   "label": "Pudukkottai",
+   "level": "settlement",
+   "point": [
+    10.3813,
+    78.8214
+   ],
+   "source": "GeoNames 1259297 (PPL)"
+  },
+  "Bharhut": {
+   "cc": "IN",
+   "label": "Bharhut",
+   "level": "settlement",
+   "point": [
+    24.4469,
+    80.845
+   ],
+   "source": "point of existing records"
+  },
+  "Sikar": {
+   "cc": "IN",
+   "label": "Sikar",
+   "level": "settlement",
+   "point": [
+    27.6121,
+    75.14
+   ],
+   "source": "GeoNames 1256320 (PPL)"
+  },
+  "Harshagiri": {
+   "cc": "IN",
+   "label": "Sikar",
+   "level": "settlement",
+   "point": [
+    27.6121,
+    75.14
+   ],
+   "source": "GeoNames 1256320 (PPL)",
+   "precise_place": "Harshagiri"
+  },
+  "Nathdwara": {
+   "cc": "IN",
+   "label": "Nathdwara",
+   "level": "settlement",
+   "point": [
+    24.9381,
+    73.8239
+   ],
+   "source": "GeoNames 1261711 (PPL)"
+  },
+  "Aurangabad": {
+   "cc": "IN",
+   "label": "Aurangabad",
+   "level": "settlement",
+   "point": [
+    19.8773,
+    75.339
+   ],
+   "source": "point of existing records"
+  },
+  "Gulbarga": {
+   "cc": "IN",
+   "label": "Kalaburagi",
+   "level": "settlement",
+   "point": [
+    17.3358,
+    76.8376
+   ],
+   "source": "GeoNames 1270752 (PPL)",
+   "former_name": "Gulbarga"
+  },
+  "Mysore": {
+   "cc": "IN",
+   "label": "Mysuru",
+   "level": "settlement",
+   "point": [
+    12.2979,
+    76.6393
+   ],
+   "source": "GeoNames 1262321 (PPLA2)",
+   "former_name": "Mysore"
+  },
+  "Tanjore": {
+   "cc": "IN",
+   "label": "Thanjavur",
+   "level": "settlement",
+   "point": [
+    10.7852,
+    79.1391
+   ],
+   "source": "GeoNames 1254649 (PPL)"
+  },
+  "Madras": {
+   "cc": "IN",
+   "label": "Chennai",
+   "level": "settlement",
+   "point": [
+    13.0878,
+    80.2785
+   ],
+   "source": "GeoNames 1264527 (PPLA)"
+  },
+  "Ajmer": {
+   "cc": "IN",
+   "label": "Ajmer",
+   "level": "settlement",
+   "point": [
+    26.4521,
+    74.6387
+   ],
+   "source": "GeoNames 1279159 (PPL)"
+  },
+  "Ajmere": {
+   "cc": "IN",
+   "label": "Ajmer",
+   "level": "settlement",
+   "point": [
+    26.4521,
+    74.6387
+   ],
+   "source": "GeoNames 1279159 (PPL)"
+  },
+  "Ajmer area": {
+   "cc": "IN",
+   "label": "Ajmer",
+   "level": "settlement",
+   "point": [
+    26.4521,
+    74.6387
+   ],
+   "source": "GeoNames 1279159 (PPL)"
+  },
+  "Almoral": {
+   "cc": "IN",
+   "label": "Almora",
+   "level": "settlement",
+   "point": [
+    29.5971,
+    79.6591
+   ],
+   "source": "GeoNames 1278974 (PPL)"
+  },
+  "Uttaranchal": {
+   "cc": "IN",
+   "label": "Uttarakhand",
+   "level": "region",
+   "point": [
+    30.25,
+    79.25
+   ],
+   "source": "GeoNames 1444366 (ADM1)"
+  },
+  "Konarak": {
+   "cc": "IN",
+   "label": "Konark",
+   "level": "settlement",
+   "point": [
+    19.8902,
+    86.0976
+   ],
+   "source": "GeoNames 1266220 (PPL)"
+  },
+  "Bulandibagh": {
+   "cc": "IN",
+   "label": "Patna",
+   "level": "settlement",
+   "point": [
+    25.5941,
+    85.1356
+   ],
+   "source": "GeoNames 1260086 (PPLA)",
+   "precise_place": "Bulandi Bagh"
+  },
+  "Patna": {
+   "cc": "IN",
+   "label": "Patna",
+   "level": "settlement",
+   "point": [
+    25.5941,
+    85.1356
+   ],
+   "source": "GeoNames 1260086 (PPLA)"
+  },
+  "Patan": {
+   "cc": "IN",
+   "label": "Patan",
+   "level": "settlement",
+   "point": [
+    23.8507,
+    72.1296
+   ],
+   "source": "GeoNames 1260173 (PPL)",
+   "former_name": "Anahilapataka"
+  },
+  "Anahillapura": {
+   "cc": "IN",
+   "label": "Patan",
+   "level": "settlement",
+   "point": [
+    23.8507,
+    72.1296
+   ],
+   "source": "GeoNames 1260173 (PPL)",
+   "former_name": "Anahilapataka"
+  },
+  "Ahmadabad": {
+   "cc": "IN",
+   "label": "Ahmedabad",
+   "level": "settlement",
+   "point": [
+    23.0258,
+    72.5873
+   ],
+   "source": "GeoNames 1279233 (PPL)"
+  },
+  "Ahmedabad": {
+   "cc": "IN",
+   "label": "Ahmedabad",
+   "level": "settlement",
+   "point": [
+    23.0258,
+    72.5873
+   ],
+   "source": "GeoNames 1279233 (PPL)"
+  },
+  "Delhi": {
+   "cc": "IN",
+   "label": "Delhi",
+   "level": "settlement",
+   "point": [
+    28.6519,
+    77.2315
+   ],
+   "source": "GeoNames 1273294 (PPLA)"
+  },
+  "Delhi in the Punjab": {
+   "cc": "IN",
+   "label": "Delhi",
+   "level": "settlement",
+   "point": [
+    28.6519,
+    77.2315
+   ],
+   "source": "GeoNames 1273294 (PPLA)"
+  },
+  "Surat": {
+   "cc": "IN",
+   "label": "Surat",
+   "level": "settlement",
+   "point": [
+    21.205,
+    72.84
+   ],
+   "source": "point of existing records"
+  },
+  "Murshidabad": {
+   "cc": "IN",
+   "label": "Murshidabad",
+   "level": "settlement",
+   "point": [
+    24.1746,
+    88.2721
+   ],
+   "source": "point of existing records"
+  },
+  "Farrukhabad": {
+   "cc": "IN",
+   "label": "Farrukhabad",
+   "level": "settlement",
+   "point": [
+    27.3914,
+    79.5792
+   ],
+   "source": "point of existing records"
+  },
+  "Mathura": {
+   "cc": "IN",
+   "label": "Mathura",
+   "level": "settlement",
+   "point": [
+    27.5035,
+    77.6722
+   ],
+   "source": "point of existing records"
+  },
+  "Sarnath": {
+   "cc": "IN",
+   "label": "Sarnath",
+   "level": "settlement",
+   "point": [
+    25.3811,
+    83.0214
+   ],
+   "source": "point of existing records"
+  },
+  "Bidar": {
+   "cc": "IN",
+   "label": "Bidar",
+   "level": "settlement",
+   "point": [
+    17.908,
+    77.5152
+   ],
+   "source": "point of existing records"
+  },
+  "Madurai": {
+   "cc": "IN",
+   "label": "Madurai",
+   "level": "settlement",
+   "point": [
+    9.919,
+    78.1195
+   ],
+   "source": "point of existing records"
+  },
+  "Amaravati": {
+   "cc": "IN",
+   "label": "Amaravati",
+   "level": "settlement",
+   "point": [
+    16.5733,
+    80.3575
+   ],
+   "source": "point of existing records"
+  },
+  "Nagarjunakonda": {
+   "cc": "IN",
+   "label": "Nagarjunakonda",
+   "level": "settlement",
+   "point": [
+    16.5224,
+    79.2416
+   ],
+   "source": "point of existing records"
+  },
+  "Khajuraho": {
+   "cc": "IN",
+   "label": "Khajuraho",
+   "level": "settlement",
+   "point": [
+    24.8528,
+    79.9255
+   ],
+   "source": "point of existing records"
+  },
+  "Bodhgaya": {
+   "cc": "IN",
+   "label": "Bodh Gaya",
+   "level": "settlement",
+   "point": [
+    24.695,
+    84.9925
+   ],
+   "source": "point of existing records"
+  },
+  "Nalanda": {
+   "cc": "IN",
+   "label": "Nalanda",
+   "level": "settlement",
+   "point": [
+    25.1368,
+    85.4438
+   ],
+   "source": "point of existing records"
+  },
+  "Chingleput district": {
+   "cc": "IN",
+   "label": "Chengalpattu",
+   "level": "settlement",
+   "point": [
+    12.6918,
+    79.9766
+   ],
+   "source": "GeoNames 1274430 (PPLA2)"
+  },
+  "Visakhapatnam": {
+   "cc": "IN",
+   "label": "Visakhapatnam",
+   "level": "settlement",
+   "point": [
+    17.6801,
+    83.2016
+   ],
+   "source": "point of existing records"
+  },
+  "Visakhapatnam district": {
+   "cc": "IN",
+   "label": "Visakhapatnam",
+   "level": "settlement",
+   "point": [
+    17.6801,
+    83.2016
+   ],
+   "source": "point of existing records"
+  },
+  "Warangal": {
+   "cc": "IN",
+   "label": "Warangal",
+   "level": "settlement",
+   "point": [
+    18.0,
+    79.5833
+   ],
+   "source": "GeoNames 1252948 (PPLA2)"
+  },
+  "Bengal": {
+   "cc": "IN",
+   "reason": "names the country only: an area or people without a reviewed point"
+  },
+  "East Bengal": {
+   "cc": "BD",
+   "not_in": [
+    "IN"
+   ],
+   "reason": "names the country only: an area or people without a reviewed point"
+  },
+  "Lahore": {
+   "cc": "PK",
+   "label": "Lahore",
+   "level": "settlement",
+   "point": [
+    31.5657,
+    74.3142
+   ],
+   "source": "point of existing records",
+   "not_in": [
+    "IN"
+   ]
+  },
+  "Karachi": {
+   "cc": "PK",
+   "label": "Karachi",
+   "level": "settlement",
+   "point": [
+    24.8608,
+    67.0104
+   ],
+   "source": "point of existing records",
+   "not_in": [
+    "IN"
+   ]
+  },
+  "Sind": {
+   "cc": "PK",
+   "label": "Sindh",
+   "level": "region",
+   "point": [
+    25.896,
+    68.521
+   ],
+   "source": "point of existing records",
+   "not_in": [
+    "IN"
+   ]
+  },
+  "Sindh": {
+   "cc": "PK",
+   "label": "Sindh",
+   "level": "region",
+   "point": [
+    25.896,
+    68.521
+   ],
+   "source": "point of existing records",
+   "not_in": [
+    "IN"
+   ]
+  },
+  "Taxila": {
+   "cc": "PK",
+   "label": "Taxila",
+   "level": "settlement",
+   "point": [
+    33.7458,
+    72.7875
+   ],
+   "source": "point of existing records",
+   "not_in": [
+    "IN",
+    "AF"
+   ]
+  },
+  "Sirkap": {
+   "cc": "PK",
+   "label": "Taxila",
+   "level": "settlement",
+   "point": [
+    33.7458,
+    72.7875
+   ],
+   "source": "point of existing records",
+   "precise_place": "Sirkap",
+   "not_in": [
+    "IN"
+   ]
+  },
+  "Charsada": {
+   "cc": "PK",
+   "label": "Charsadda",
+   "level": "settlement",
+   "point": [
+    34.1482,
+    71.7406
+   ],
+   "source": "GeoNames 1181439 (PPLA2)"
+  },
+  "Buner area": {
+   "cc": "PK",
+   "label": "Buner",
+   "level": "region",
+   "point": [
+    34.443,
+    72.4993
+   ],
+   "source": "GeoNames 1182146 (ADM2)"
+  },
+  "Swat": {
+   "cc": "PK",
+   "label": "Swat",
+   "level": "region",
+   "point": [
+    35.2325,
+    72.5116
+   ],
+   "source": "point of existing records"
+  },
+  "Butkara in Swat": {
+   "cc": "PK",
+   "label": "Swat",
+   "level": "region",
+   "point": [
+    35.2325,
+    72.5116
+   ],
+   "source": "point of existing records",
+   "precise_place": "Butkara"
+  },
+  "Hadda": {
+   "cc": "AF",
+   "label": "Hadda",
+   "level": "settlement",
+   "point": [
+    34.4129,
+    70.4429
+   ],
+   "source": "point of existing records"
+  },
+  "Tape Shotor": {
+   "cc": "AF",
+   "label": "Hadda",
+   "level": "settlement",
+   "point": [
+    34.4129,
+    70.4429
+   ],
+   "source": "point of existing records",
+   "precise_place": "Tapa Shotor"
+  },
+  "Begram": {
+   "cc": "AF",
+   "label": "Bagram",
+   "level": "settlement",
+   "point": [
+    34.9669,
+    69.265
+   ],
+   "source": "GeoNames 1147513 (PPL)",
+   "former_name": "Begram"
+  },
+  "Herat": {
+   "cc": "AF",
+   "label": "Herat",
+   "level": "settlement",
+   "point": [
+    34.3482,
+    62.1997
+   ],
+   "source": "point of existing records",
+   "not_in": [
+    "IR"
+   ]
+  },
+  "Bactria": {
+   "cc": "AF",
+   "former_name": "Bactria",
+   "reason": "names the country only: an area or people without a reviewed point"
+  },
+  "Greco-Bactria": {
+   "cc": "AF",
+   "former_name": "Bactria",
+   "reason": "names the country only: an area or people without a reviewed point"
+  },
+  "Kathmandu Valley": {
+   "cc": "NP",
+   "label": "Kathmandu Valley",
+   "level": "region",
+   "point": [
+    27.6414,
+    85.3636
+   ],
+   "source": "point of existing records"
+  },
+  "Kathmandu": {
+   "cc": "NP",
+   "label": "Kathmandu",
+   "level": "settlement",
+   "point": [
+    27.7017,
+    85.3206
+   ],
+   "source": "point of existing records"
+  },
+  "Angkor": {
+   "cc": "KH",
+   "label": "Siem Reap",
+   "level": "settlement",
+   "point": [
+    13.3618,
+    103.8606
+   ],
+   "source": "point of existing records",
+   "former_name": "Angkor"
+  },
+  "Preah Khan": {
+   "cc": "KH",
+   "label": "Siem Reap",
+   "level": "settlement",
+   "point": [
+    13.3618,
+    103.8606
+   ],
+   "source": "point of existing records",
+   "former_name": "Angkor",
+   "precise_place": "Preah Khan"
+  },
+  "Koh Ker": {
+   "cc": "KH",
+   "label": "Koh Ker",
+   "level": "settlement",
+   "point": [
+    13.7891,
+    104.5378
+   ],
+   "source": "GeoNames 1828000 (PPL)"
+  },
+  "Java": {
+   "cc": "ID",
+   "label": "Java",
+   "level": "region",
+   "point": [
+    -7.3117,
+    109.4183
+   ],
+   "source": "point of existing records"
+  },
+  "Central Java": {
+   "cc": "ID",
+   "label": "Central Java",
+   "level": "region",
+   "point": [
+    -7.3032,
+    110.0044
+   ],
+   "source": "point of existing records"
+  },
+  "Eastern Java": {
+   "cc": "ID",
+   "label": "East Java",
+   "level": "region",
+   "point": [
+    -7.7,
+    112.5
+   ],
+   "source": "point of existing records"
+  },
+  "East Java": {
+   "cc": "ID",
+   "label": "East Java",
+   "level": "region",
+   "point": [
+    -7.7,
+    112.5
+   ],
+   "source": "point of existing records"
+  },
+  "Sumatra": {
+   "cc": "ID",
+   "label": "Sumatra",
+   "level": "region",
+   "point": [
+    -0.2989,
+    101.2708
+   ],
+   "source": "point of existing records"
+  },
+  "North Sumatra": {
+   "cc": "ID",
+   "label": "North Sumatra",
+   "level": "region",
+   "point": [
+    2.0,
+    99.0
+   ],
+   "source": "GeoNames 1213642 (ADM1)"
+  },
+  "Bali": {
+   "cc": "ID",
+   "label": "Bali",
+   "level": "region",
+   "point": [
+    -8.335,
+    115.0881
+   ],
+   "source": "point of existing records"
+  },
+  "Sumba": {
+   "cc": "ID",
+   "label": "Sumba",
+   "level": "region",
+   "point": [
+    -9.7959,
+    120.1525
+   ],
+   "source": "point of existing records"
+  },
+  "Palembang": {
+   "cc": "ID",
+   "label": "Palembang",
+   "level": "settlement",
+   "point": [
+    -2.9167,
+    104.7458
+   ],
+   "source": "point of existing records"
+  },
+  "Lampung": {
+   "cc": "ID",
+   "label": "Lampung",
+   "level": "region",
+   "point": [
+    -4.8555,
+    105.0273
+   ],
+   "source": "point of existing records"
+  },
+  "Sulawesi": {
+   "cc": "ID",
+   "label": "Sulawesi",
+   "level": "region",
+   "point": [
+    -2.0,
+    121.0
+   ],
+   "source": "point of existing records"
+  },
+  "Celebes": {
+   "cc": "ID",
+   "label": "Sulawesi",
+   "level": "region",
+   "point": [
+    -2.0,
+    121.0
+   ],
+   "source": "point of existing records"
+  },
+  "Borobudur": {
+   "cc": "ID",
+   "label": "Borobudur",
+   "level": "settlement",
+   "point": [
+    -7.6079,
+    110.2038
+   ],
+   "source": "point of existing records"
+  },
+  "Prambanam": {
+   "cc": "ID",
+   "label": "Prambanan",
+   "level": "settlement",
+   "point": [
+    -7.75,
+    110.4942
+   ],
+   "source": "point of existing records"
+  },
+  "Temple of Loro Jonggrang": {
+   "cc": "ID",
+   "label": "Prambanan",
+   "level": "settlement",
+   "point": [
+    -7.75,
+    110.4942
+   ],
+   "source": "point of existing records",
+   "precise_place": "Loro Jonggrang Temple"
+  },
+  "Boyolali": {
+   "cc": "ID",
+   "label": "Boyolali",
+   "level": "settlement",
+   "point": [
+    -7.5331,
+    110.5958
+   ],
+   "source": "GeoNames 1648084 (PPLA2)"
+  },
+  "Indramaju": {
+   "cc": "ID",
+   "label": "Indramayu",
+   "level": "settlement",
+   "point": [
+    -6.3264,
+    108.32
+   ],
+   "source": "GeoNames 1643078 (PPLA2)"
+  },
+  "Savu": {
+   "cc": "ID",
+   "label": "Savu",
+   "level": "region",
+   "point": [
+    -10.5298,
+    121.8733
+   ],
+   "source": "GeoNames 2056954 (ISL)"
+  },
+  "Roti": {
+   "cc": "ID",
+   "label": "Rote",
+   "level": "region",
+   "point": [
+    -10.75,
+    123.1667
+   ],
+   "source": "GeoNames 2056960 (ISL)"
+  },
+  "Samarang": {
+   "cc": "ID",
+   "label": "Semarang",
+   "level": "settlement",
+   "point": [
+    -6.9931,
+    110.4208
+   ],
+   "source": "GeoNames 1627896 (PPLA)"
+  },
+  "Tengann Pageringsingan": {
+   "cc": "ID",
+   "label": "Tenganan",
+   "level": "settlement",
+   "point": [
+    -8.477,
+    115.5662
+   ],
+   "source": "GeoNames 8224237 (PPL)"
+  },
+  "Pagan": {
+   "cc": "MM",
+   "label": "Bagan",
+   "level": "settlement",
+   "point": [
+    21.1667,
+    94.8667
+   ],
+   "source": "point of existing records"
+  },
+  "Pegu": {
+   "cc": "MM",
+   "label": "Bago",
+   "level": "settlement",
+   "point": [
+    17.3352,
+    96.4814
+   ],
+   "source": "point of existing records"
+  },
+  "Sawankhalok": {
+   "cc": "TH",
+   "label": "Sawankhalok",
+   "level": "settlement",
+   "point": [
+    17.316,
+    99.8319
+   ],
+   "source": "GeoNames 1150681 (PPLA2)"
+  },
+  "Si Thep": {
+   "cc": "TH",
+   "label": "Si Thep",
+   "level": "settlement",
+   "point": [
+    15.4521,
+    101.0667
+   ],
+   "source": "GeoNames 1606228 (PPLA2)"
+  },
+  "Shri Thep": {
+   "cc": "TH",
+   "label": "Si Thep",
+   "level": "settlement",
+   "point": [
+    15.4521,
+    101.0667
+   ],
+   "source": "GeoNames 1606228 (PPLA2)"
+  },
+  "Nagara Pathama": {
+   "cc": "TH",
+   "label": "Nakhon Pathom",
+   "level": "settlement",
+   "point": [
+    13.8196,
+    100.0443
+   ],
+   "source": "GeoNames 1608534 (PPLA)"
+  },
+  "Ayutthaya": {
+   "cc": "TH",
+   "label": "Ayutthaya",
+   "level": "settlement",
+   "point": [
+    14.3517,
+    100.5774
+   ],
+   "source": "point of existing records"
+  },
+  "Wat Ratchaburana": {
+   "cc": "TH",
+   "label": "Ayutthaya",
+   "level": "settlement",
+   "point": [
+    14.3517,
+    100.5774
+   ],
+   "source": "point of existing records",
+   "precise_place": "Wat Ratchaburana"
+  },
+  "Ban Chiang": {
+   "cc": "TH",
+   "label": "Ban Chiang",
+   "level": "settlement",
+   "point": [
+    17.4065,
+    103.239
+   ],
+   "source": "point of existing records"
+  },
+  "Perak": {
+   "cc": "MY",
+   "label": "Perak",
+   "level": "region",
+   "point": [
+    5.0,
+    101.0
+   ],
+   "source": "GeoNames 1733041 (ADM1)"
+  },
+  "Mindanao": {
+   "cc": "PH",
+   "label": "Mindanao",
+   "level": "region",
+   "point": [
+    7.5,
+    125.0
+   ],
+   "source": "point of existing records"
+  },
+  "Ilokos": {
+   "cc": "PH",
+   "label": "Ilocos Norte",
+   "level": "region",
+   "point": [
+    18.1667,
+    120.75
+   ],
+   "source": "GeoNames 1711034 (ADM2)"
+  },
+  "Shiraz": {
+   "cc": "IR",
+   "label": "Shiraz",
+   "level": "settlement",
+   "point": [
+    29.6103,
+    52.5311
+   ],
+   "source": "point of existing records"
+  },
+  "Isfahan": {
+   "cc": "IR",
+   "label": "Isfahan",
+   "level": "settlement",
+   "point": [
+    32.6525,
+    51.6746
+   ],
+   "source": "point of existing records"
+  },
+  "Tabriz": {
+   "cc": "IR",
+   "label": "Tabriz",
+   "level": "settlement",
+   "point": [
+    38.08,
+    46.2919
+   ],
+   "source": "point of existing records"
+  },
+  "Kashan": {
+   "cc": "IR",
+   "label": "Kashan",
+   "level": "settlement",
+   "point": [
+    33.9877,
+    51.4429
+   ],
+   "source": "point of existing records"
+  },
+  "Qazvin": {
+   "cc": "IR",
+   "label": "Qazvin",
+   "level": "settlement",
+   "point": [
+    36.2688,
+    50.0041
+   ],
+   "source": "point of existing records"
+  },
+  "Yazd": {
+   "cc": "IR",
+   "label": "Yazd",
+   "level": "settlement",
+   "point": [
+    31.8972,
+    54.3675
+   ],
+   "source": "point of existing records"
+  },
+  "Mashhad": {
+   "cc": "IR",
+   "label": "Mashhad",
+   "level": "settlement",
+   "point": [
+    36.2981,
+    59.6057
+   ],
+   "source": "point of existing records"
+  },
+  "Vicinity of Mashhad": {
+   "cc": "IR",
+   "label": "Mashhad",
+   "level": "settlement",
+   "point": [
+    36.2981,
+    59.6057
+   ],
+   "source": "point of existing records"
+  },
+  "Hamadan": {
+   "cc": "IR",
+   "label": "Hamadan",
+   "level": "settlement",
+   "point": [
+    34.7992,
+    48.5146
+   ],
+   "source": "point of existing records"
+  },
+  "Ecbatana": {
+   "cc": "IR",
+   "label": "Hamadan",
+   "level": "settlement",
+   "point": [
+    34.7992,
+    48.5146
+   ],
+   "source": "point of existing records",
+   "former_name": "Ecbatana"
+  },
+  "Rasht": {
+   "cc": "IR",
+   "label": "Rasht",
+   "level": "settlement",
+   "point": [
+    37.2761,
+    49.5886
+   ],
+   "source": "point of existing records"
+  },
+  "Amul": {
+   "cc": "IR",
+   "label": "Amol",
+   "level": "settlement",
+   "point": [
+    36.4697,
+    52.3508
+   ],
+   "source": "point of existing records"
+  },
+  "Kerman": {
+   "cc": "IR",
+   "label": "Kerman",
+   "level": "settlement",
+   "point": [
+    30.2832,
+    57.0788
+   ],
+   "source": "point of existing records"
+  },
+  "Rayy": {
+   "cc": "IR",
+   "label": "Rey",
+   "level": "settlement",
+   "point": [
+    35.599,
+    51.4358
+   ],
+   "source": "point of existing records",
+   "former_name": "Rayy"
+  },
+  "Nishapur": {
+   "cc": "IR",
+   "label": "Neyshabur",
+   "level": "settlement",
+   "point": [
+    36.213,
+    58.7966
+   ],
+   "source": "point of existing records"
+  },
+  "Luristan": {
+   "cc": "IR",
+   "label": "Lorestan",
+   "level": "region",
+   "point": [
+    33.4871,
+    48.3538
+   ],
+   "source": "point of existing records"
+  },
+  "Khurasan": {
+   "cc": "IR",
+   "label": "Khorasan",
+   "level": "region",
+   "point": [
+    35.7725,
+    58.7852
+   ],
+   "source": "point of existing records"
+  },
+  "Marageh": {
+   "cc": "IR",
+   "label": "Maragheh",
+   "level": "settlement",
+   "point": [
+    37.3921,
+    46.2391
+   ],
+   "source": "GeoNames 124877 (PPLA2)"
+  },
+  "Maragah": {
+   "cc": "IR",
+   "label": "Maragheh",
+   "level": "settlement",
+   "point": [
+    37.3921,
+    46.2391
+   ],
+   "source": "GeoNames 124877 (PPLA2)"
+  },
+  "Sultanabad": {
+   "cc": "IR",
+   "label": "Arak",
+   "level": "settlement",
+   "point": [
+    34.0949,
+    49.6981
+   ],
+   "source": "point of existing records",
+   "former_name": "Sultanabad"
+  },
+  "Garrus district": {
+   "cc": "IR",
+   "label": "Garrus",
+   "level": "region",
+   "point": [
+    35.8668,
+    47.6051
+   ],
+   "source": "point of existing records"
+  },
+  "Persepolis": {
+   "cc": "IR",
+   "label": "Takht-e Jamshid",
+   "level": "settlement",
+   "point": [
+    29.9351,
+    52.8907
+   ],
+   "source": "point of existing records",
+   "former_name": "Persepolis"
+  },
+  "Marlik": {
+   "cc": "IR",
+   "label": "Rudbar",
+   "level": "settlement",
+   "point": [
+    36.8211,
+    49.4264
+   ],
+   "source": "GeoNames 41151 (PPLA2)",
+   "precise_place": "Marlik"
+  },
+  "Amlash": {
+   "cc": "IR",
+   "label": "Amlash",
+   "level": "settlement",
+   "point": [
+    37.0966,
+    50.1871
+   ],
+   "source": "GeoNames 143539 (PPLA2)"
+  },
+  "Ziwiye": {
+   "cc": "IR",
+   "label": "Ziwiye",
+   "level": "settlement",
+   "point": [
+    36.2626,
+    46.6874
+   ],
+   "source": "GeoNames 110946 (PPL)"
+  },
+  "Burudjird": {
+   "cc": "IR",
+   "label": "Borujerd",
+   "level": "settlement",
+   "point": [
+    33.8973,
+    48.7516
+   ],
+   "source": "GeoNames 140044 (PPLA2)"
+  },
+  "Aghkand": {
+   "cc": "IR",
+   "label": "Aghkand",
+   "level": "settlement",
+   "point": [
+    37.2578,
+    48.0655
+   ],
+   "source": "GeoNames 144657 (PPL)"
+  },
+  "Bishapur": {
+   "cc": "IR",
+   "label": "Bishapur",
+   "level": "settlement",
+   "point": [
+    29.737,
+    51.5827
+   ],
+   "source": "GeoNames 140452 (PPLX)"
+  },
+  "Baghdad": {
+   "cc": "IQ",
+   "label": "Baghdad",
+   "level": "settlement",
+   "point": [
+    33.3406,
+    44.4009
+   ],
+   "source": "point of existing records"
+  },
+  "Basra": {
+   "cc": "IQ",
+   "label": "Basra",
+   "level": "settlement",
+   "point": [
+    30.4952,
+    47.8091
+   ],
+   "source": "point of existing records"
+  },
+  "Basrah": {
+   "cc": "IQ",
+   "label": "Basra",
+   "level": "settlement",
+   "point": [
+    30.4952,
+    47.8091
+   ],
+   "source": "point of existing records"
+  },
+  "Mosul": {
+   "cc": "IQ",
+   "label": "Mosul",
+   "level": "settlement",
+   "point": [
+    36.3667,
+    43.15
+   ],
+   "source": "point of existing records"
+  },
+  "Nimrud": {
+   "cc": "IQ",
+   "label": "Nimrud",
+   "level": "settlement",
+   "point": [
+    36.0981,
+    43.3289
+   ],
+   "source": "point of existing records",
+   "former_name": "Kalhu"
+  },
+  "Northwest Palace": {
+   "cc": "IQ",
+   "label": "Nimrud",
+   "level": "settlement",
+   "point": [
+    36.0981,
+    43.3289
+   ],
+   "source": "point of existing records",
+   "former_name": "Kalhu",
+   "precise_place": "Northwest Palace"
+  },
+  "Lagash": {
+   "cc": "IQ",
+   "label": "Al-Hiba",
+   "level": "settlement",
+   "point": [
+    31.4114,
+    46.4072
+   ],
+   "source": "point of existing records",
+   "former_name": "Lagash"
+  },
+  "Girsu": {
+   "cc": "IQ",
+   "label": "Tello",
+   "level": "settlement",
+   "point": [
+    31.5653,
+    46.1896
+   ],
+   "source": "point of existing records",
+   "former_name": "Girsu"
+  },
+  "Tello": {
+   "cc": "IQ",
+   "label": "Tello",
+   "level": "settlement",
+   "point": [
+    31.5653,
+    46.1896
+   ],
+   "source": "point of existing records",
+   "former_name": "Girsu"
+  },
+  "Seleucia": {
+   "cc": "IQ",
+   "label": "Seleucia",
+   "level": "settlement",
+   "point": [
+    33.1039,
+    44.5167
+   ],
+   "source": "GeoNames 91243 (ANS)"
+  },
+  "Raqqa": {
+   "cc": "SY",
+   "label": "Raqqa",
+   "level": "settlement",
+   "point": [
+    35.9497,
+    39.0089
+   ],
+   "source": "point of existing records"
+  },
+  "Damascus": {
+   "cc": "SY",
+   "label": "Damascus",
+   "level": "settlement",
+   "point": [
+    33.5131,
+    36.2919
+   ],
+   "source": "point of existing records"
+  },
+  "Palmyra": {
+   "cc": "SY",
+   "label": "Tadmur",
+   "level": "settlement",
+   "point": [
+    34.5533,
+    38.2681
+   ],
+   "source": "point of existing records",
+   "former_name": "Palmyra"
+  },
+  "Dura-Europos": {
+   "cc": "SY",
+   "label": "Dura-Europos",
+   "level": "settlement",
+   "point": [
+    34.7481,
+    40.73
+   ],
+   "source": "point of existing records"
+  },
+  "Ebla": {
+   "cc": "SY",
+   "label": "Tell Mardikh",
+   "level": "settlement",
+   "point": [
+    35.7987,
+    36.7987
+   ],
+   "source": "GeoNames 167248 (HLL)",
+   "former_name": "Ebla"
+  },
+  "Arslan Tash": {
+   "cc": "SY",
+   "label": "Arslan Tash",
+   "level": "settlement",
+   "point": [
+    36.8489,
+    38.4081
+   ],
+   "source": "point of existing records"
+  },
+  "Rusapha": {
+   "cc": "SY",
+   "label": "Resafa",
+   "level": "settlement",
+   "point": [
+    35.6288,
+    38.7581
+   ],
+   "source": "point of existing records"
+  },
+  "Antioch": {
+   "cc": "TR",
+   "label": "Antakya",
+   "level": "settlement",
+   "point": [
+    36.2037,
+    36.1638
+   ],
+   "source": "point of existing records",
+   "former_name": "Antioch",
+   "not_in": [
+    "SY"
+   ]
+  },
+  "Thebes": {
+   "cc": "EG",
+   "label": "Luxor",
+   "level": "settlement",
+   "point": [
+    25.7206,
+    32.6103
+   ],
+   "source": "point of existing records",
+   "former_name": "Thebes"
+  },
+  "Karnak": {
+   "cc": "EG",
+   "label": "Luxor",
+   "level": "settlement",
+   "point": [
+    25.7184,
+    32.6581
+   ],
+   "source": "point of existing records",
+   "former_name": "Karnak"
+  },
+  "East Karnak": {
+   "cc": "EG",
+   "label": "Luxor",
+   "level": "settlement",
+   "point": [
+    25.7184,
+    32.6581
+   ],
+   "source": "point of existing records",
+   "former_name": "Karnak"
+  },
+  "Deir el-Bahari": {
+   "cc": "EG",
+   "label": "Luxor",
+   "level": "settlement",
+   "point": [
+    25.7374,
+    32.6076
+   ],
+   "source": "point of existing records",
+   "former_name": "Thebes",
+   "precise_place": "Deir el-Bahari"
+  },
+  "Malqata": {
+   "cc": "EG",
+   "label": "Luxor",
+   "level": "settlement",
+   "point": [
+    25.7153,
+    32.5911
+   ],
+   "source": "point of existing records",
+   "former_name": "Thebes",
+   "precise_place": "Malqata"
+  },
+  "Wadi Qubbanet el-Qirud": {
+   "cc": "EG",
+   "label": "Luxor",
+   "level": "settlement",
+   "point": [
+    25.7206,
+    32.6103
+   ],
+   "source": "point of existing records",
+   "former_name": "Thebes",
+   "precise_place": "Wadi Qubbanet el-Qirud"
+  },
+  "Saqqara": {
+   "cc": "EG",
+   "label": "Saqqara",
+   "level": "settlement",
+   "point": [
+    29.85,
+    31.2167
+   ],
+   "source": "point of existing records"
+  },
+  "north of the Step Pyramid": {
+   "cc": "EG",
+   "label": "Saqqara",
+   "level": "settlement",
+   "point": [
+    29.85,
+    31.2167
+   ],
+   "source": "point of existing records"
+  },
+  "Giza": {
+   "cc": "EG",
+   "label": "Giza",
+   "level": "settlement",
+   "point": [
+    29.987,
+    31.2118
+   ],
+   "source": "point of existing records"
+  },
+  "western cemetery": {
+   "cc": "EG",
+   "label": "Giza",
+   "level": "settlement",
+   "point": [
+    29.987,
+    31.2118
+   ],
+   "source": "point of existing records"
+  },
+  "Meir": {
+   "cc": "EG",
+   "label": "Meir",
+   "level": "settlement",
+   "point": [
+    27.4097,
+    30.7117
+   ],
+   "source": "point of existing records"
+  },
+  "Amarna": {
+   "cc": "EG",
+   "label": "Amarna",
+   "level": "settlement",
+   "point": [
+    27.65,
+    30.9667
+   ],
+   "source": "point of existing records"
+  },
+  "North Suburb": {
+   "cc": "EG",
+   "label": "Amarna",
+   "level": "settlement",
+   "point": [
+    27.65,
+    30.9667
+   ],
+   "source": "point of existing records"
+  },
+  "Haraga": {
+   "cc": "EG",
+   "label": "El Haraga",
+   "level": "settlement",
+   "point": [
+    29.2071,
+    31.0008
+   ],
+   "source": "GeoNames 361206 (PPL)"
+  },
+  "Wadi I": {
+   "cc": "EG",
+   "label": "El Haraga",
+   "level": "settlement",
+   "point": [
+    29.2071,
+    31.0008
+   ],
+   "source": "GeoNames 361206 (PPL)"
+  },
+  "El-Haraga": {
+   "cc": "EG",
+   "label": "El Haraga",
+   "level": "settlement",
+   "point": [
+    29.2071,
+    31.0008
+   ],
+   "source": "GeoNames 361206 (PPL)"
+  },
+  "El-Riqqa": {
+   "cc": "EG",
+   "label": "El Riqqa",
+   "level": "settlement",
+   "point": [
+    29.4172,
+    31.1925
+   ],
+   "source": "GeoNames 360114 (PPL)"
+  },
+  "Fustat": {
+   "cc": "EG",
+   "label": "Cairo",
+   "level": "settlement",
+   "point": [
+    30.0075,
+    31.235
+   ],
+   "source": "point of existing records",
+   "former_name": "Fustat"
+  },
+  "Cairo": {
+   "cc": "EG",
+   "label": "Cairo",
+   "level": "settlement",
+   "point": [
+    30.0626,
+    31.2497
+   ],
+   "source": "point of existing records"
+  },
+  "Aswan": {
+   "cc": "EG",
+   "label": "Aswan",
+   "level": "settlement",
+   "point": [
+    24.0889,
+    32.8889
+   ],
+   "source": "point of existing records"
+  },
+  "Qubbet el-Hawa": {
+   "cc": "EG",
+   "label": "Aswan",
+   "level": "settlement",
+   "point": [
+    24.0889,
+    32.8889
+   ],
+   "source": "point of existing records",
+   "precise_place": "Qubbet el-Hawa"
+  },
+  "Asyut": {
+   "cc": "EG",
+   "label": "Asyut",
+   "level": "settlement",
+   "point": [
+    27.181,
+    31.1837
+   ],
+   "source": "point of existing records"
+  },
+  "Assiut": {
+   "cc": "EG",
+   "label": "Asyut",
+   "level": "settlement",
+   "point": [
+    27.181,
+    31.1837
+   ],
+   "source": "point of existing records"
+  },
+  "Antinoë": {
+   "cc": "EG",
+   "label": "El Sheikh Ibada",
+   "level": "settlement",
+   "point": [
+    27.8167,
+    30.8833
+   ],
+   "source": "point of existing records",
+   "former_name": "Antinoöpolis"
+  },
+  "Tinnis": {
+   "cc": "EG",
+   "label": "Tinnis",
+   "level": "settlement",
+   "point": [
+    31.2,
+    32.2333
+   ],
+   "source": "point of existing records"
+  },
+  "Alexandria": {
+   "cc": "EG",
+   "label": "Alexandria",
+   "level": "settlement",
+   "point": [
+    31.1975,
+    29.8925
+   ],
+   "source": "point of existing records"
+  },
+  "Alexandreia": {
+   "cc": "EG",
+   "label": "Alexandria",
+   "level": "settlement",
+   "point": [
+    31.1975,
+    29.8925
+   ],
+   "source": "point of existing records"
+  },
+  "al-Bahnasa": {
+   "cc": "EG",
+   "label": "El Bahnasa",
+   "level": "settlement",
+   "point": [
+    28.5361,
+    30.6556
+   ],
+   "source": "point of existing records",
+   "former_name": "Oxyrhynchus"
+  },
+  "Al-Bahnasá": {
+   "cc": "EG",
+   "label": "El Bahnasa",
+   "level": "settlement",
+   "point": [
+    28.5361,
+    30.6556
+   ],
+   "source": "point of existing records",
+   "former_name": "Oxyrhynchus"
+  },
+  "Abydos": {
+   "cc": "EG",
+   "label": "Abydos",
+   "level": "settlement",
+   "point": [
+    26.1895,
+    31.908
+   ],
+   "source": "point of existing records"
+  },
+  "Fayyum": {
+   "cc": "EG",
+   "label": "Faiyum",
+   "level": "region",
+   "point": [
+    29.3633,
+    30.7458
+   ],
+   "source": "point of existing records"
+  },
+  "Akhmim": {
+   "cc": "EG",
+   "label": "Akhmim",
+   "level": "settlement",
+   "point": [
+    26.5622,
+    31.7457
+   ],
+   "source": "point of existing records"
+  },
+  "Iznik": {
+   "cc": "TR",
+   "label": "Iznik",
+   "level": "settlement",
+   "point": [
+    40.4286,
+    29.7211
+   ],
+   "source": "point of existing records"
+  },
+  "Istanbul": {
+   "cc": "TR",
+   "label": "Istanbul",
+   "level": "settlement",
+   "point": [
+    41.0138,
+    28.9497
+   ],
+   "source": "point of existing records"
+  },
+  "Constantinople": {
+   "cc": "TR",
+   "label": "Istanbul",
+   "level": "settlement",
+   "point": [
+    41.0138,
+    28.9497
+   ],
+   "source": "point of existing records",
+   "former_name": "Constantinople"
+  },
+  "Bursa": {
+   "cc": "TR",
+   "label": "Bursa",
+   "level": "settlement",
+   "point": [
+    40.1956,
+    29.0601
+   ],
+   "source": "point of existing records"
+  },
+  "Kutahya": {
+   "cc": "TR",
+   "label": "Kütahya",
+   "level": "settlement",
+   "point": [
+    39.4242,
+    29.9833
+   ],
+   "source": "point of existing records"
+  },
+  "Ushak": {
+   "cc": "TR",
+   "label": "Uşak",
+   "level": "settlement",
+   "point": [
+    38.6833,
+    29.4
+   ],
+   "source": "point of existing records"
+  },
+  "Hereke": {
+   "cc": "TR",
+   "label": "Hereke",
+   "level": "settlement",
+   "point": [
+    40.7861,
+    29.6147
+   ],
+   "source": "GeoNames 745660 (PPLA3)"
+  },
+  "Magnesia on the Maeander": {
+   "cc": "TR",
+   "label": "Tekin",
+   "level": "settlement",
+   "point": [
+    37.8551,
+    27.5319
+   ],
+   "source": "GeoNames 10182413 (PPL)",
+   "former_name": "Magnesia on the Maeander"
+  },
+  "Anatolia": {
+   "cc": "TR",
+   "label": "Anatolia",
+   "level": "region",
+   "point": [
+    39.0,
+    36.0
+   ],
+   "source": "point of existing records"
+  },
+  "Asia Minor": {
+   "cc": "TR",
+   "label": "Anatolia",
+   "level": "region",
+   "point": [
+    39.0,
+    36.0
+   ],
+   "source": "point of existing records"
+  },
+  "Phrygia": {
+   "cc": "TR",
+   "former_name": "Phrygia",
+   "reason": "names the country only: an area or people without a reviewed point"
+  },
+  "Ionia": {
+   "cc": "TR",
+   "reason": "names the country only: an area or people without a reviewed point"
+  },
+  "Karia": {
+   "cc": "TR",
+   "reason": "names the country only: an area or people without a reviewed point"
+  },
+  "Mysia": {
+   "cc": "TR",
+   "reason": "names the country only: an area or people without a reviewed point"
+  },
+  "Lycia": {
+   "cc": "TR",
+   "reason": "names the country only: an area or people without a reviewed point"
+  },
+  "Pamphylia": {
+   "cc": "TR",
+   "reason": "names the country only: an area or people without a reviewed point"
+  },
+  "Bithynia": {
+   "cc": "TR",
+   "reason": "names the country only: an area or people without a reviewed point"
+  },
+  "Bithynian": {
+   "cc": "TR",
+   "reason": "names the country only: an area or people without a reviewed point"
+  },
+  "Lake Van region": {
+   "cc": "TR",
+   "reason": "names the country only: an area or people without a reviewed point"
+  },
+  "Kilikia": {
+   "cc": "TR",
+   "not_in": [
+    "IR"
+   ],
+   "reason": "names the country only: an area or people without a reviewed point"
+  },
+  "Tarsos": {
+   "cc": "TR",
+   "label": "Tarsus",
+   "level": "settlement",
+   "point": [
+    36.9177,
+    34.8928
+   ],
+   "source": "GeoNames 299817 (PPLA2)",
+   "not_in": [
+    "IR"
+   ]
+  },
+  "Knidos": {
+   "cc": "TR",
+   "label": "Knidos",
+   "level": "settlement",
+   "point": [
+    36.6872,
+    27.3769
+   ],
+   "source": "point of existing records"
+  },
+  "Phokaia": {
+   "cc": "TR",
+   "label": "Foça",
+   "level": "settlement",
+   "point": [
+    38.6703,
+    26.7566
+   ],
+   "source": "point of existing records",
+   "former_name": "Phocaea"
+  },
+  "Miletos": {
+   "cc": "TR",
+   "label": "Milet",
+   "level": "settlement",
+   "point": [
+    37.5307,
+    27.2794
+   ],
+   "source": "point of existing records",
+   "former_name": "Miletus"
+  },
+  "Milesian": {
+   "cc": "TR",
+   "label": "Milet",
+   "level": "settlement",
+   "point": [
+    37.5307,
+    27.2794
+   ],
+   "source": "point of existing records",
+   "former_name": "Miletus"
+  },
+  "Erythrai": {
+   "cc": "TR",
+   "label": "Ildır",
+   "level": "settlement",
+   "point": [
+    38.3826,
+    26.4779
+   ],
+   "source": "GeoNames 311558 (PPL)",
+   "former_name": "Erythrae"
+  },
+  "Parion": {
+   "cc": "TR",
+   "label": "Parion",
+   "level": "settlement",
+   "point": [
+    40.418,
+    27.0663
+   ],
+   "source": "GeoNames 743509 (PPL)"
+  },
+  "Pergamum": {
+   "cc": "TR",
+   "label": "Bergama",
+   "level": "settlement",
+   "point": [
+    39.1321,
+    27.1841
+   ],
+   "source": "point of existing records",
+   "former_name": "Pergamon"
+  },
+  "Myrina": {
+   "cc": "TR",
+   "reason": "names the country only: an area or people without a reviewed point"
+  },
+  "Samarkand": {
+   "cc": "UZ",
+   "label": "Samarkand",
+   "level": "settlement",
+   "point": [
+    39.6546,
+    66.9645
+   ],
+   "source": "point of existing records"
+  },
+  "Bukhara": {
+   "cc": "UZ",
+   "label": "Bukhara",
+   "level": "settlement",
+   "point": [
+    39.7747,
+    64.4286
+   ],
+   "source": "point of existing records"
+  },
+  "Shahr-i Sabz": {
+   "cc": "UZ",
+   "label": "Shahrisabz",
+   "level": "settlement",
+   "point": [
+    39.0578,
+    66.8342
+   ],
+   "source": "GeoNames 1216187 (PPL)"
+  },
+  "Shakhrisyabz": {
+   "cc": "UZ",
+   "label": "Shahrisabz",
+   "level": "settlement",
+   "point": [
+    39.0578,
+    66.8342
+   ],
+   "source": "GeoNames 1216187 (PPL)"
+  },
+  "Khorezm": {
+   "cc": "UZ",
+   "label": "Khorezm",
+   "level": "region",
+   "point": [
+    41.5,
+    60.5
+   ],
+   "source": "GeoNames 1484843 (ADM1)"
+  },
+  "Karakapak Republic": {
+   "cc": "UZ",
+   "label": "Karakalpakstan",
+   "level": "region",
+   "point": [
+    44.2164,
+    58.8299
+   ],
+   "source": "GeoNames 453752 (ADM1)"
+  },
+  "Ura Tube": {
+   "cc": "TJ",
+   "label": "Istaravshan",
+   "level": "settlement",
+   "point": [
+    39.9108,
+    69.0064
+   ],
+   "source": "point of existing records",
+   "former_name": "Ura-Tyube"
+  },
+  "San'a'": {
+   "cc": "YE",
+   "label": "Sanaa",
+   "level": "settlement",
+   "point": [
+    15.35,
+    44.2
+   ],
+   "source": "point of existing records"
+  },
+  "San'a": {
+   "cc": "YE",
+   "label": "Sanaa",
+   "level": "settlement",
+   "point": [
+    15.35,
+    44.2
+   ],
+   "source": "point of existing records"
+  },
+  "Azemmour": {
+   "cc": "MA",
+   "label": "Azemmour",
+   "level": "settlement",
+   "point": [
+    33.2881,
+    -8.3432
+   ],
+   "source": "point of existing records"
+  },
+  "Fes": {
+   "cc": "MA",
+   "label": "Fez",
+   "level": "settlement",
+   "point": [
+    34.0331,
+    -5.0003
+   ],
+   "source": "point of existing records"
+  },
+  "Salé": {
+   "cc": "MA",
+   "label": "Salé",
+   "level": "settlement",
+   "point": [
+    34.0531,
+    -6.7985
+   ],
+   "source": "GeoNames 2537763 (PPL)"
+  },
+  "Chefchaouen": {
+   "cc": "MA",
+   "label": "Chefchaouen",
+   "level": "settlement",
+   "point": [
+    35.1701,
+    -5.2767
+   ],
+   "source": "point of existing records"
+  },
+  "Tétouan": {
+   "cc": "MA",
+   "label": "Tétouan",
+   "level": "settlement",
+   "point": [
+    35.5785,
+    -5.3684
+   ],
+   "source": "point of existing records"
+  },
+  "Meknès": {
+   "cc": "MA",
+   "label": "Meknes",
+   "level": "settlement",
+   "point": [
+    33.8935,
+    -5.5473
+   ],
+   "source": "GeoNames 2542715 (PPLA2)"
+  },
+  "Djerba": {
+   "cc": "TN",
+   "label": "Djerba",
+   "level": "region",
+   "point": [
+    33.7833,
+    10.8833
+   ],
+   "source": "point of existing records"
+  },
+  "Salamis": {
+   "cc": "CY",
+   "label": "Salamis",
+   "level": "settlement",
+   "point": [
+    35.1729,
+    33.8941
+   ],
+   "source": "GeoNames 19042 (ANS)"
+  },
+  "Attica": {
+   "cc": "GR",
+   "label": "Attica",
+   "level": "region",
+   "point": [
+    38.0,
+    23.7
+   ],
+   "source": "point of existing records"
+  },
+  "Attic": {
+   "cc": "GR",
+   "label": "Attica",
+   "level": "region",
+   "point": [
+    38.0,
+    23.7
+   ],
+   "source": "point of existing records"
+  },
+  "Boeotia": {
+   "cc": "GR",
+   "label": "Boeotia",
+   "level": "region",
+   "point": [
+    38.3574,
+    23.1101
+   ],
+   "source": "point of existing records"
+  },
+  "Boiotia": {
+   "cc": "GR",
+   "label": "Boeotia",
+   "level": "region",
+   "point": [
+    38.3574,
+    23.1101
+   ],
+   "source": "point of existing records"
+  },
+  "Boiotian": {
+   "cc": "GR",
+   "label": "Boeotia",
+   "level": "region",
+   "point": [
+    38.3574,
+    23.1101
+   ],
+   "source": "point of existing records"
+  },
+  "Corinth": {
+   "cc": "GR",
+   "label": "Corinth",
+   "level": "settlement",
+   "point": [
+    37.9385,
+    22.9274
+   ],
+   "source": "point of existing records"
+  },
+  "Corinthian": {
+   "cc": "GR",
+   "label": "Corinth",
+   "level": "settlement",
+   "point": [
+    37.9385,
+    22.9274
+   ],
+   "source": "point of existing records"
+  },
+  "Athens": {
+   "cc": "GR",
+   "label": "Athens",
+   "level": "settlement",
+   "point": [
+    37.9838,
+    23.7278
+   ],
+   "source": "point of existing records"
+  },
+  "Tanagra": {
+   "cc": "GR",
+   "label": "Tanagra",
+   "level": "settlement",
+   "point": [
+    38.3275,
+    23.5366
+   ],
+   "source": "point of existing records"
+  },
+  "Crete": {
+   "cc": "GR",
+   "label": "Crete",
+   "level": "region",
+   "point": [
+    35.2052,
+    24.9031
+   ],
+   "source": "point of existing records"
+  },
+  "Rhodes": {
+   "cc": "GR",
+   "label": "Rhodes",
+   "level": "region",
+   "point": [
+    36.1961,
+    27.9608
+   ],
+   "source": "GeoNames 400665 (ISL)"
+  },
+  "Rhodian": {
+   "cc": "GR",
+   "label": "Rhodes",
+   "level": "region",
+   "point": [
+    36.1961,
+    27.9608
+   ],
+   "source": "GeoNames 400665 (ISL)"
+  },
+  "Amorgos": {
+   "cc": "GR",
+   "label": "Amorgos",
+   "level": "region",
+   "point": [
+    36.8525,
+    25.8985
+   ],
+   "source": "point of existing records"
+  },
+  "Cycladic": {
+   "cc": "GR",
+   "label": "Cyclades",
+   "level": "region",
+   "point": [
+    37.1626,
+    25.0175
+   ],
+   "source": "GeoNames 259820 (ISLS)"
+  },
+  "Cyclades Islands": {
+   "cc": "GR",
+   "label": "Cyclades",
+   "level": "region",
+   "point": [
+    37.1626,
+    25.0175
+   ],
+   "source": "GeoNames 259820 (ISLS)"
+  },
+  "Sikyon": {
+   "cc": "GR",
+   "label": "Sikyona",
+   "level": "settlement",
+   "point": [
+    37.9823,
+    22.7246
+   ],
+   "source": "GeoNames 253878 (PPL)",
+   "former_name": "Sikyon"
+  },
+  "Sicyon": {
+   "cc": "GR",
+   "label": "Sikyona",
+   "level": "settlement",
+   "point": [
+    37.9823,
+    22.7246
+   ],
+   "source": "GeoNames 253878 (PPL)",
+   "former_name": "Sikyon"
+  },
+  "Chalkis": {
+   "cc": "GR",
+   "label": "Chalkida",
+   "level": "settlement",
+   "point": [
+    38.4635,
+    23.6028
+   ],
+   "source": "GeoNames 260133 (PPLA2)",
+   "former_name": "Chalkis"
+  },
+  "Tegea": {
+   "cc": "GR",
+   "label": "Tegea",
+   "level": "settlement",
+   "point": [
+    37.4547,
+    22.4207
+   ],
+   "source": "GeoNames 265368 (PPL)"
+  },
+  "Leukas": {
+   "cc": "GR",
+   "label": "Lefkada",
+   "level": "settlement",
+   "point": [
+    38.8304,
+    20.7044
+   ],
+   "source": "GeoNames 258438 (PPLA2)",
+   "former_name": "Leukas"
+  },
+  "Larissa": {
+   "cc": "GR",
+   "label": "Larissa",
+   "level": "settlement",
+   "point": [
+    39.6285,
+    22.4211
+   ],
+   "source": "GeoNames 258576 (PPLA)"
+  },
+  "Amphipolis": {
+   "cc": "GR",
+   "label": "Amphipolis",
+   "level": "settlement",
+   "point": [
+    40.8244,
+    23.8462
+   ],
+   "source": "GeoNames 736893 (PPL)"
+  },
+  "Pella": {
+   "cc": "GR",
+   "label": "Pella",
+   "level": "settlement",
+   "point": [
+    40.7617,
+    22.5264
+   ],
+   "source": "GeoNames 734726 (PPL)"
+  },
+  "Corfu": {
+   "cc": "GR",
+   "label": "Corfu",
+   "level": "region",
+   "point": [
+    39.5983,
+    19.8523
+   ],
+   "source": "GeoNames 2463678 (ISL)"
+  },
+  "Laconia": {
+   "cc": "GR",
+   "label": "Laconia",
+   "level": "region",
+   "point": [
+    37.0,
+    22.5833
+   ],
+   "source": "GeoNames 258657 (ADM2)"
+  },
+  "Thessaly": {
+   "cc": "GR",
+   "label": "Thessaly",
+   "level": "region",
+   "point": [
+    39.4022,
+    21.9836
+   ],
+   "source": "GeoNames 6697809 (ADM1)"
+  },
+  "Thessalia": {
+   "cc": "GR",
+   "label": "Thessaly",
+   "level": "region",
+   "point": [
+    39.4022,
+    21.9836
+   ],
+   "source": "GeoNames 6697809 (ADM1)"
+  },
+  "Euboia": {
+   "cc": "GR",
+   "reason": "names the country only: an area or people without a reviewed point"
+  },
+  "Phokis": {
+   "cc": "GR",
+   "reason": "names the country only: an area or people without a reviewed point"
+  },
+  "Arkadia": {
+   "cc": "GR",
+   "reason": "names the country only: an area or people without a reviewed point"
+  },
+  "Arcadian": {
+   "cc": "GR",
+   "reason": "names the country only: an area or people without a reviewed point"
+  },
+  "Akarnania": {
+   "cc": "GR",
+   "reason": "names the country only: an area or people without a reviewed point"
+  },
+  "Chalkidiki": {
+   "cc": "GR",
+   "reason": "names the country only: an area or people without a reviewed point"
+  },
+  "Peloponnesos": {
+   "cc": "GR",
+   "reason": "names the country only: an area or people without a reviewed point"
+  },
+  "Argive origin": {
+   "cc": "GR",
+   "reason": "names the country only: an area or people without a reviewed point"
+  },
+  "Phokikon": {
+   "cc": "GR",
+   "reason": "names the country only: an area or people without a reviewed point"
+  },
+  "Mycenaean": {
+   "cc": "GR",
+   "reason": "names the country only: an area or people without a reviewed point"
+  },
+  "Minoan": {
+   "cc": "GR",
+   "reason": "names the country only: an area or people without a reviewed point"
+  },
+  "Sicily": {
+   "cc": "IT",
+   "label": "Sicily",
+   "level": "region",
+   "point": [
+    37.5878,
+    14.155
+   ],
+   "source": "point of existing records"
+  },
+  "Sicilian": {
+   "cc": "IT",
+   "label": "Sicily",
+   "level": "region",
+   "point": [
+    37.5878,
+    14.155
+   ],
+   "source": "point of existing records"
+  },
+  "Syracuse": {
+   "cc": "IT",
+   "label": "Syracuse",
+   "level": "settlement",
+   "point": [
+    37.0692,
+    15.2875
+   ],
+   "source": "point of existing records"
+  },
+  "Metapontion": {
+   "cc": "IT",
+   "label": "Metaponto",
+   "level": "settlement",
+   "point": [
+    40.3714,
+    16.8112
+   ],
+   "source": "GeoNames 3173519 (PPL)",
+   "former_name": "Metapontion"
+  },
+  "Taranto": {
+   "cc": "IT",
+   "label": "Taranto",
+   "level": "settlement",
+   "point": [
+    40.4644,
+    17.2471
+   ],
+   "source": "point of existing records",
+   "former_name": "Taras"
+  },
+  "Taras": {
+   "cc": "IT",
+   "label": "Taranto",
+   "level": "settlement",
+   "point": [
+    40.4644,
+    17.2471
+   ],
+   "source": "point of existing records",
+   "former_name": "Taras"
+  },
+  "Tarentum": {
+   "cc": "IT",
+   "label": "Taranto",
+   "level": "settlement",
+   "point": [
+    40.4644,
+    17.2471
+   ],
+   "source": "point of existing records",
+   "former_name": "Taras"
+  },
+  "Tarentine": {
+   "cc": "IT",
+   "label": "Taranto",
+   "level": "settlement",
+   "point": [
+    40.4644,
+    17.2471
+   ],
+   "source": "point of existing records",
+   "former_name": "Taras"
+  },
+  "Leontinoi": {
+   "cc": "IT",
+   "label": "Lentini",
+   "level": "settlement",
+   "point": [
+    37.2856,
+    14.9974
+   ],
+   "source": "GeoNames 2524410 (PPLA3)",
+   "former_name": "Leontinoi"
+  },
+  "Himera": {
+   "cc": "IT",
+   "label": "Himera",
+   "level": "settlement",
+   "point": [
+    37.9736,
+    13.824
+   ],
+   "source": "GeoNames 2524519 (ANS)"
+  },
+  "Kroton": {
+   "cc": "IT",
+   "label": "Crotone",
+   "level": "settlement",
+   "point": [
+    39.0808,
+    17.1276
+   ],
+   "source": "GeoNames 2524881 (PPLA2)",
+   "former_name": "Kroton"
+  },
+  "Lilybaion": {
+   "cc": "IT",
+   "label": "Marsala",
+   "level": "settlement",
+   "point": [
+    37.7992,
+    12.4367
+   ],
+   "source": "GeoNames 2524245 (PPLA3)",
+   "former_name": "Lilybaion"
+  },
+  "Selinus": {
+   "cc": "IT",
+   "label": "Selinunte",
+   "level": "settlement",
+   "point": [
+    37.5888,
+    12.8245
+   ],
+   "source": "point of existing records",
+   "former_name": "Selinus"
+  },
+  "Etruscan": {
+   "cc": "IT",
+   "label": "Etruria",
+   "level": "region",
+   "point": [
+    42.2279,
+    11.8389
+   ],
+   "source": "point of existing records"
+  },
+  "Etrusco-Corinthian": {
+   "cc": "IT",
+   "label": "Etruria",
+   "level": "region",
+   "point": [
+    42.2279,
+    11.8389
+   ],
+   "source": "point of existing records"
+  },
+  "Apulian": {
+   "cc": "IT",
+   "label": "Apulia",
+   "level": "region",
+   "point": [
+    41.0016,
+    16.7338
+   ],
+   "source": "point of existing records"
+  },
+  "Campania": {
+   "cc": "IT",
+   "label": "Campania",
+   "level": "region",
+   "point": [
+    40.8607,
+    14.844
+   ],
+   "source": "point of existing records"
+  },
+  "Campanian": {
+   "cc": "IT",
+   "label": "Campania",
+   "level": "region",
+   "point": [
+    40.8607,
+    14.844
+   ],
+   "source": "point of existing records"
+  },
+  "Lucania": {
+   "cc": "IT",
+   "reason": "names the country only: an area or people without a reviewed point"
+  },
+  "Lucanian": {
+   "cc": "IT",
+   "reason": "names the country only: an area or people without a reviewed point"
+  },
+  "Daunian": {
+   "cc": "IT",
+   "reason": "names the country only: an area or people without a reviewed point"
+  },
+  "Canosan": {
+   "cc": "IT",
+   "reason": "names the country only: an area or people without a reviewed point"
+  },
+  "Cumaean": {
+   "cc": "IT",
+   "reason": "names the country only: an area or people without a reviewed point"
+  },
+  "Calenian": {
+   "cc": "IT",
+   "reason": "names the country only: an area or people without a reviewed point"
+  },
+  "Faliscan": {
+   "cc": "IT",
+   "reason": "names the country only: an area or people without a reviewed point"
+  },
+  "Sardinia": {
+   "cc": "IT",
+   "reason": "names the country only: an area or people without a reviewed point"
+  },
+  "Terina": {
+   "cc": "IT",
+   "reason": "names the country only: an area or people without a reviewed point"
+  },
+  "Flanders and Italy": {
+   "cc": "IT",
+   "reason": "names the country only: an area or people without a reviewed point"
+  },
+  "Paestan": {
+   "cc": "IT",
+   "label": "Paestum",
+   "level": "settlement",
+   "point": [
+    40.421,
+    15.0053
+   ],
+   "source": "point of existing records"
+  },
+  "Vulci": {
+   "cc": "IT",
+   "label": "Vulci",
+   "level": "settlement",
+   "point": [
+    42.4189,
+    11.6317
+   ],
+   "source": "point of existing records"
+  },
+  "Locri": {
+   "cc": "IT",
+   "label": "Locri",
+   "level": "settlement",
+   "point": [
+    38.2387,
+    16.2596
+   ],
+   "source": "GeoNames 2524371 (PPLA3)"
+  },
+  "Locri Epizephirii": {
+   "cc": "IT",
+   "label": "Locri",
+   "level": "settlement",
+   "point": [
+    38.2387,
+    16.2596
+   ],
+   "source": "GeoNames 2524371 (PPLA3)"
+  },
+  "Rome": {
+   "cc": "IT",
+   "label": "Rome",
+   "level": "settlement",
+   "point": [
+    41.8919,
+    12.5113
+   ],
+   "source": "point of existing records"
+  },
+  "Pompeii": {
+   "cc": "IT",
+   "label": "Pompeii",
+   "level": "settlement",
+   "point": [
+    40.7506,
+    14.4897
+   ],
+   "source": "point of existing records"
+  },
+  "Cologne": {
+   "cc": "DE",
+   "label": "Cologne",
+   "level": "settlement",
+   "point": [
+    50.9422,
+    6.9578
+   ],
+   "source": "point of existing records"
+  },
+  "Rhenish": {
+   "cc": "DE",
+   "reason": "names the country only: an area or people without a reviewed point"
+  },
+  "Nicopolis ad Istrum": {
+   "cc": "BG",
+   "label": "Nikyup",
+   "level": "settlement",
+   "point": [
+    43.25,
+    25.5833
+   ],
+   "source": "GeoNames 728777 (PPL)",
+   "former_name": "Nicopolis ad Istrum"
+  },
+  "Gela": {
+   "cc": "IT",
+   "label": "Gela",
+   "level": "settlement",
+   "point": [
+    37.0738,
+    14.2404
+   ],
+   "source": "GeoNames 2524653 (PPLA3)"
+  },
+  "Orvieto": {
+   "cc": "IT",
+   "label": "Orvieto",
+   "level": "settlement",
+   "point": [
+    42.7192,
+    12.1125
+   ],
+   "source": "GeoNames 3171874 (PPLA3)"
+  },
+  "Viterbo": {
+   "cc": "IT",
+   "label": "Viterbo",
+   "level": "settlement",
+   "point": [
+    42.4194,
+    12.1056
+   ],
+   "source": "GeoNames 3164039 (PPLA2)"
+  },
+  "Armant": {
+   "cc": "EG",
+   "label": "Armant",
+   "level": "settlement",
+   "point": [
+    25.6199,
+    32.5431
+   ],
+   "source": "GeoNames 360170 (PPL)"
+  },
+  "Paracas Peninsula": {
+   "cc": "PE",
+   "label": "Paracas Peninsula",
+   "level": "region",
+   "point": [
+    -14.0469,
+    -76.1578
+   ],
+   "source": "GeoNames 8349869 (ADM3)"
+  },
+  "El Perú": {
+   "cc": "GT",
+   "note": "no GeoNames entry that fits"
+  },
+  "Wari Wilka": {
+   "cc": "PE",
+   "reason": "names the country only: an area or people without a reviewed point"
+  },
+  "Jequetepeque Valley": {
+   "cc": "PE",
+   "reason": "names the country only: an area or people without a reviewed point"
+  },
+  "Tepecoacuilco River Valley": {
+   "cc": "MX",
+   "label": "Tepecoacuilco",
+   "level": "settlement",
+   "point": [
+    18.2866,
+    -99.4653
+   ],
+   "source": "GeoNames 3515900 (PPLA2)"
+  },
+  "Usumacinta River region": {
+   "cc": "GT",
+   "reason": "names the country only: an area or people without a reviewed point"
+  },
+  "Elis": {
+   "cc": "GR",
+   "label": "Ilida",
+   "level": "settlement",
+   "point": [
+    37.6667,
+    21.5
+   ],
+   "source": "point of existing records",
+   "former_name": "Elis"
+  },
+  "Hyele": {
+   "cc": "IT",
+   "label": "Velia",
+   "level": "settlement",
+   "point": [
+    40.1606,
+    15.1559
+   ],
+   "source": "GeoNames 3164641 (ANS)",
+   "former_name": "Hyele"
+  },
+  "Praenestine": {
+   "cc": "IT",
+   "label": "Palestrina",
+   "level": "settlement",
+   "point": [
+    41.8339,
+    12.887
+   ],
+   "source": "point of existing records",
+   "former_name": "Praeneste"
+  },
+  "Sitio Conte": {
+   "cc": "PA",
+   "label": "Coclé",
+   "level": "region",
+   "point": [
+    8.5667,
+    -80.4167
+   ],
+   "source": "GeoNames 3712162 (ADM1)",
+   "precise_place": "Sitio Conte"
+  },
+  "Changsu": {
+   "cc": "CN",
+   "label": "Changshu",
+   "level": "settlement",
+   "point": [
+    31.6461,
+    120.7422
+   ],
+   "source": "GeoNames 7283386 (PPLA3)"
+  },
+  "Tra-Kieu": {
+   "cc": "VN",
+   "note": "no GeoNames entry that fits"
+  },
+  "Odisha": {
+   "cc": "IN",
+   "label": "Odisha",
+   "level": "region",
+   "point": [
+    20.5431,
+    84.6897
+   ],
+   "source": "point of existing records"
+  },
+  "Orissa": {
+   "cc": "IN",
+   "label": "Odisha",
+   "level": "region",
+   "point": [
+    20.5431,
+    84.6897
+   ],
+   "source": "point of existing records"
+  },
+  "Province of Orissa": {
+   "cc": "IN",
+   "label": "Odisha",
+   "level": "region",
+   "point": [
+    20.5431,
+    84.6897
+   ],
+   "source": "point of existing records"
+  },
+  "Andhra Pradhesh": {
+   "cc": "IN",
+   "label": "Andhra Pradesh",
+   "level": "region",
+   "point": [
+    15.8333,
+    79.75
+   ],
+   "source": "point of existing records"
+  },
+  "Andhra Pradesh": {
+   "cc": "IN",
+   "label": "Andhra Pradesh",
+   "level": "region",
+   "point": [
+    15.8333,
+    79.75
+   ],
+   "source": "point of existing records"
+  },
+  "Bihar State": {
+   "cc": "IN",
+   "label": "Bihar",
+   "level": "region",
+   "point": [
+    25.6441,
+    85.9065
+   ],
+   "source": "point of existing records"
+  },
+  "Bihar": {
+   "cc": "IN",
+   "label": "Bihar",
+   "level": "region",
+   "point": [
+    25.6441,
+    85.9065
+   ],
+   "source": "point of existing records"
+  },
+  "Gujarat": {
+   "cc": "IN",
+   "label": "Gujarat",
+   "level": "region",
+   "point": [
+    23.0,
+    71.75
+   ],
+   "source": "point of existing records"
+  },
+  "Rajasthan": {
+   "cc": "IN",
+   "label": "Rajasthan",
+   "level": "region",
+   "point": [
+    26.5833,
+    73.8333
+   ],
+   "source": "point of existing records"
+  },
+  "Himachal Pradesh": {
+   "cc": "IN",
+   "label": "Himachal Pradesh",
+   "level": "region",
+   "point": [
+    31.9292,
+    77.1828
+   ],
+   "source": "point of existing records"
+  },
+  "Karnataka": {
+   "cc": "IN",
+   "label": "Karnataka",
+   "level": "region",
+   "point": [
+    14.9562,
+    75.7897
+   ],
+   "source": "point of existing records"
+  },
+  "Maharashtra": {
+   "cc": "IN",
+   "label": "Maharashtra",
+   "level": "region",
+   "point": [
+    19.567,
+    76.4165
+   ],
+   "source": "point of existing records"
+  },
+  "Punjab": {
+   "cc": "IN",
+   "label": "Punjab",
+   "level": "region",
+   "point": [
+    30.9293,
+    75.5005
+   ],
+   "source": "point of existing records",
+   "not_in": [
+    "PK"
+   ]
+  },
+  "Tamil Nadu": {
+   "cc": "IN",
+   "label": "Tamil Nadu",
+   "level": "region",
+   "point": [
+    11.3324,
+    78.6099
+   ],
+   "source": "point of existing records"
+  },
+  "Uttar Pradesh": {
+   "cc": "IN",
+   "label": "Uttar Pradesh",
+   "level": "region",
+   "point": [
+    27.1303,
+    80.8597
+   ],
+   "source": "point of existing records"
+  },
+  "Madhya Pradesh": {
+   "cc": "IN",
+   "label": "Madhya Pradesh",
+   "level": "region",
+   "point": [
+    23.8143,
+    77.5341
+   ],
+   "source": "point of existing records"
+  },
+  "Goa": {
+   "cc": "IN",
+   "label": "Goa",
+   "level": "region",
+   "point": [
+    15.3005,
+    74.0855
+   ],
+   "source": "point of existing records"
+  },
+  "Garhwal": {
+   "cc": "IN",
+   "label": "Garhwal",
+   "level": "region",
+   "point": [
+    30.5,
+    78.5
+   ],
+   "source": "point of existing records"
+  },
+  "Chanderi": {
+   "cc": "IN",
+   "label": "Chanderi",
+   "level": "settlement",
+   "point": [
+    24.7119,
+    78.1373
+   ],
+   "source": "point of existing records"
+  },
+  "Rajasthan Pratapgarh": {
+   "cc": "IN",
+   "label": "Pratapgarh",
+   "level": "settlement",
+   "point": [
+    24.0322,
+    74.7816
+   ],
+   "source": "GeoNames 1259338 (PPL)"
+  },
+  "Udaipur District": {
+   "cc": "IN",
+   "label": "Udaipur District",
+   "level": "region",
+   "point": [
+    24.33,
+    73.77
+   ],
+   "source": "GeoNames 1253989 (ADM2)"
+  },
+  "Vidisha": {
+   "cc": "IN",
+   "label": "Vidisha",
+   "level": "settlement",
+   "point": [
+    23.526,
+    77.8109
+   ],
+   "source": "GeoNames 1253200 (PPL)"
+  },
+  "Tirupati": {
+   "cc": "IN",
+   "label": "Tirupati",
+   "level": "settlement",
+   "point": [
+    13.6355,
+    79.4199
+   ],
+   "source": "GeoNames 1254360 (PPL)"
+  },
+  "Jeypore": {
+   "cc": "IN",
+   "label": "Jaipur",
+   "level": "settlement",
+   "point": [
+    26.9155,
+    75.819
+   ],
+   "source": "point of existing records"
+  },
+  "Tabo Monastery": {
+   "cc": "IN",
+   "label": "Tabo",
+   "level": "settlement",
+   "point": [
+    32.0899,
+    78.3721
+   ],
+   "source": "GeoNames 1255274 (PPL)",
+   "precise_place": "Tabo Monastery"
+  },
+  "Lahul and Spiti": {
+   "cc": "IN",
+   "label": "Lahaul and Spiti",
+   "level": "region",
+   "point": [
+    32.5,
+    77.8333
+   ],
+   "source": "GeoNames 1265292 (ADM2)"
+  },
+  "Tetravan": {
+   "cc": "IN",
+   "label": "Tetrawan",
+   "level": "settlement",
+   "point": [
+    25.1308,
+    85.5862
+   ],
+   "source": "GeoNames 1254714 (PPL)"
+  },
+  "Viracholapuram": {
+   "cc": "IN",
+   "label": "Virasolapuram",
+   "level": "settlement",
+   "point": [
+    11.7471,
+    79.0297
+   ],
+   "source": "GeoNames 11676697 (PPL)"
+  },
+  "Chandraketugarh area": {
+   "cc": "IN",
+   "note": "no GeoNames entry that fits"
+  },
+  "Ahichchatra": {
+   "cc": "IN",
+   "note": "no GeoNames entry that fits"
+  },
+  "Hebei": {
+   "cc": "CN",
+   "label": "Hebei",
+   "level": "region",
+   "point": [
+    39.0,
+    116.0
+   ],
+   "source": "point of existing records"
+  },
+  "Henan": {
+   "cc": "CN",
+   "label": "Henan",
+   "level": "region",
+   "point": [
+    34.0,
+    114.0
+   ],
+   "source": "point of existing records"
+  },
+  "Hunan": {
+   "cc": "CN",
+   "label": "Hunan",
+   "level": "region",
+   "point": [
+    27.6662,
+    111.7487
+   ],
+   "source": "point of existing records"
+  },
+  "Fujian": {
+   "cc": "CN",
+   "label": "Fujian",
+   "level": "region",
+   "point": [
+    26.1932,
+    118.2209
+   ],
+   "source": "point of existing records"
+  },
+  "Gansu": {
+   "cc": "CN",
+   "label": "Gansu",
+   "level": "region",
+   "point": [
+    37.75,
+    102.75
+   ],
+   "source": "point of existing records"
+  },
+  "Jiangsu": {
+   "cc": "CN",
+   "label": "Jiangsu",
+   "level": "region",
+   "point": [
+    33.0,
+    120.0
+   ],
+   "source": "point of existing records"
+  },
+  "Jiangxi": {
+   "cc": "CN",
+   "label": "Jiangxi",
+   "level": "region",
+   "point": [
+    28.0,
+    116.0
+   ],
+   "source": "point of existing records"
+  },
+  "Shaanxi": {
+   "cc": "CN",
+   "label": "Shaanxi",
+   "level": "region",
+   "point": [
+    36.0,
+    109.0
+   ],
+   "source": "point of existing records"
+  },
+  "Shandong": {
+   "cc": "CN",
+   "label": "Shandong",
+   "level": "region",
+   "point": [
+    36.4,
+    118.4
+   ],
+   "source": "point of existing records"
+  },
+  "Shanxi": {
+   "cc": "CN",
+   "label": "Shanxi",
+   "level": "region",
+   "point": [
+    37.0,
+    112.0
+   ],
+   "source": "point of existing records"
+  },
+  "Sichuan": {
+   "cc": "CN",
+   "label": "Sichuan",
+   "level": "region",
+   "point": [
+    30.5,
+    102.5
+   ],
+   "source": "point of existing records"
+  },
+  "Zhejiang": {
+   "cc": "CN",
+   "label": "Zhejiang",
+   "level": "region",
+   "point": [
+    29.0,
+    120.0
+   ],
+   "source": "point of existing records"
+  },
+  "Inner Mongolia": {
+   "cc": "CN",
+   "label": "Inner Mongolia",
+   "level": "region",
+   "point": [
+    44.0,
+    113.0
+   ],
+   "source": "point of existing records"
+  },
+  "Manchuria": {
+   "cc": "CN",
+   "label": "Manchuria",
+   "level": "region",
+   "point": [
+    45.0,
+    125.0
+   ],
+   "source": "point of existing records"
+  },
+  "Yangzhou": {
+   "cc": "CN",
+   "label": "Yangzhou",
+   "level": "settlement",
+   "point": [
+    32.3972,
+    119.4358
+   ],
+   "source": "point of existing records"
+  },
+  "Wuxi": {
+   "cc": "CN",
+   "label": "Wuxi",
+   "level": "settlement",
+   "point": [
+    31.5689,
+    120.2886
+   ],
+   "source": "GeoNames 1790923 (PPLA2)"
+  },
+  "Huzhou": {
+   "cc": "CN",
+   "label": "Huzhou",
+   "level": "settlement",
+   "point": [
+    30.8703,
+    120.0933
+   ],
+   "source": "GeoNames 1806535 (PPLA2)"
+  },
+  "Xiaxing": {
+   "cc": "CN",
+   "label": "Jiaxing",
+   "level": "settlement",
+   "point": [
+    30.7522,
+    120.75
+   ],
+   "source": "GeoNames 1805953 (PPLA2)"
+  },
+  "a tomb in Xi'an": {
+   "cc": "CN",
+   "label": "Xi'an",
+   "level": "settlement",
+   "point": [
+    34.2583,
+    108.9286
+   ],
+   "source": "point of existing records"
+  },
+  "Suburban Altar Kiln": {
+   "cc": "CN",
+   "label": "Hangzhou",
+   "level": "settlement",
+   "point": [
+    30.25,
+    120.1675
+   ],
+   "source": "point of existing records",
+   "precise_place": "Jiaotanxia (Suburban Altar) kiln"
+  },
+  "Xicun": {
+   "cc": "CN",
+   "label": "Guangzhou",
+   "level": "settlement",
+   "point": [
+    23.1167,
+    113.25
+   ],
+   "source": "GeoNames 1809858 (PPLA)",
+   "precise_place": "Xicun kilns"
+  },
+  "Dangyangyu": {
+   "cc": "CN",
+   "label": "Xiuwu",
+   "level": "settlement",
+   "point": [
+    35.2295,
+    113.4404
+   ],
+   "source": "GeoNames 1788249 (PPLA3)",
+   "precise_place": "Dangyangyu kilns"
+  },
+  "Xinwu": {
+   "cc": "CN",
+   "label": "Xiuwu",
+   "level": "settlement",
+   "point": [
+    35.2295,
+    113.4404
+   ],
+   "source": "GeoNames 1788249 (PPLA3)",
+   "precise_place": "Dangyangyu kilns"
+  },
+  "Valley of Mexico": {
+   "cc": "MX",
+   "label": "Valley of Mexico",
+   "level": "region",
+   "point": [
+    19.6667,
+    -98.8667
+   ],
+   "source": "point of existing records"
+  },
+  "Isthmus of Tehuantepec": {
+   "cc": "MX",
+   "label": "Isthmus of Tehuantepec",
+   "level": "region",
+   "point": [
+    17.0,
+    -95.0
+   ],
+   "source": "GeoNames 3516105 (ISTH)"
+  },
+  "Guanacaste": {
+   "cc": "CR",
+   "label": "Guanacaste",
+   "level": "region",
+   "point": [
+    10.5,
+    -85.25
+   ],
+   "source": "GeoNames 3623582 (ADM1)"
+  },
+  "Nicoya region": {
+   "cc": "CR",
+   "label": "Nicoya Peninsula",
+   "level": "region",
+   "point": [
+    10.0,
+    -85.4167
+   ],
+   "source": "GeoNames 3622713 (PEN)"
+  },
+  "Nicoya": {
+   "cc": "CR",
+   "label": "Nicoya Peninsula",
+   "level": "region",
+   "point": [
+    10.0,
+    -85.4167
+   ],
+   "source": "GeoNames 3622713 (PEN)"
+  },
+  "Buriram": {
+   "cc": "TH",
+   "label": "Buri Ram",
+   "level": "region",
+   "point": [
+    14.85,
+    102.9917
+   ],
+   "source": "GeoNames 1611452 (ADM1)"
+  },
+  "Buriram Province": {
+   "cc": "TH",
+   "label": "Buri Ram",
+   "level": "region",
+   "point": [
+    14.85,
+    102.9917
+   ],
+   "source": "GeoNames 1611452 (ADM1)"
+  },
+  "Peshawar Valley": {
+   "cc": "PK",
+   "label": "Peshawar Valley",
+   "level": "region",
+   "point": [
+    33.9971,
+    71.663
+   ],
+   "source": "GeoNames 1168196 (VAL)"
+  },
+  "Sarawak": {
+   "cc": "MY",
+   "label": "Sarawak",
+   "level": "region",
+   "point": [
+    2.5,
+    113.0
+   ],
+   "source": "point of existing records",
+   "not_in": [
+    "ID"
+   ]
+  },
+  "Sarawak Region": {
+   "cc": "MY",
+   "label": "Sarawak",
+   "level": "region",
+   "point": [
+    2.5,
+    113.0
+   ],
+   "source": "point of existing records",
+   "not_in": [
+    "ID"
+   ]
+  },
+  "Luzon": {
+   "cc": "PH",
+   "label": "Luzon",
+   "level": "region",
+   "point": [
+    16.0,
+    121.0
+   ],
+   "source": "point of existing records"
+  },
+  "Gusçi": {
+   "cc": "IR",
+   "label": "Qushchi",
+   "level": "settlement",
+   "point": [
+    37.9922,
+    45.0382
+   ],
+   "source": "GeoNames 119039 (PPL)"
+  },
+  "Phnom Da": {
+   "cc": "KH",
+   "label": "Angkor Borei",
+   "level": "settlement",
+   "point": [
+    10.995,
+    104.9748
+   ],
+   "source": "GeoNames 1829924 (PPL)",
+   "precise_place": "Phnom Da"
+  },
+  "Quang Nam province": {
+   "cc": "VN",
+   "label": "Quảng Nam",
+   "level": "region",
+   "point": [
+    15.5833,
+    107.9167
+   ],
+   "source": "GeoNames 1905516 (ADM1H)"
+  },
+  "Fiji Islands": {
+   "cc": "FJ",
+   "reason": "names the country only: an area or people without a reviewed point"
+  },
+  "Fiji": {
+   "cc": "FJ",
+   "reason": "names the country only: an area or people without a reviewed point"
+  },
+  "Frazer River": {
+   "cc": "CA",
+   "label": "British Columbia",
+   "level": "region",
+   "point": [
+    53.9998,
+    -125.0032
+   ],
+   "source": "point of existing records"
+  },
+  "Shui ch'i": {
+   "cc": "CN",
+   "note": "old romanisation, several places possible"
+  },
+  "Qixian": {
+   "cc": "CN",
+   "note": "counties of this name in Shanxi and Henan"
+  },
+  "Changbai": {
+   "cc": "CN",
+   "note": "several places of this name; the record does not say which"
+  },
+  "Nigur": {
+   "cc": "CN",
+   "note": "not identified"
+  },
+  "Huangdao kilns": {
+   "cc": "CN",
+   "note": "kiln site in Henan without a GeoNames entry"
+  },
+  "Hezhong": {
+   "cc": "CN",
+   "note": "former prefecture in Shanxi without a GeoNames entry"
+  },
+  "Jiangnan Imperial Factory": {
+   "cc": "CN",
+   "note": "imperial workshops in three cities"
+  },
+  "Azuero Peninsula": {
+   "cc": "PA",
+   "note": "no GeoNames entry"
+  },
+  "Diquís": {
+   "cc": "CR",
+   "note": "archaeological region without a GeoNames entry"
+  },
+  "Diquís Region": {
+   "cc": "CR",
+   "note": "archaeological region without a GeoNames entry"
+  },
+  "Atlantic Watershed region": {
+   "cc": "CR",
+   "note": "archaeological region without a GeoNames entry"
+  },
+  "Rio Grande de Térraba": {
+   "cc": "CR",
+   "note": "a river, no town"
+  },
+  "Ulúa Valley": {
+   "cc": "HN",
+   "note": "river valley without a town named"
+  },
+  "Kixpek": {
+   "cc": "GT",
+   "note": "site without a GeoNames entry"
+  },
+  "Malagana region": {
+   "cc": "CO",
+   "note": "archaeological region without a GeoNames entry"
+  },
+  "La Mixteca": {
+   "cc": "MX",
+   "note": "region across three states"
+  },
+  "Tuxcacueso-Ortices municipality": {
+   "cc": "MX",
+   "note": "two sites in two states"
+  },
+  "Limon": {
+   "cc": "MX",
+   "note": "several places of this name in Veracruz"
+  },
+  "Ejutla": {
+   "cc": "MX",
+   "note": "several places of this name in Oaxaca"
+  },
+  "Matamoros region": {
+   "cc": "MX",
+   "note": "the state of Puebla is used"
+  },
+  "Yauca Valley": {
+   "cc": "PE",
+   "note": "no unambiguous GeoNames settlement"
+  },
+  "Pampa Ocoña": {
+   "cc": "PE",
+   "note": "no unambiguous GeoNames settlement"
+  },
+  "Carhua": {
+   "cc": "PE",
+   "note": "no unambiguous GeoNames settlement"
+  },
+  "Pacopampa": {
+   "cc": "PE",
+   "note": "no unambiguous GeoNames settlement"
+  },
+  "Salinas": {
+   "cc": "BO",
+   "note": "no unambiguous GeoNames settlement"
+  },
+  "Choclla": {
+   "cc": "BO",
+   "note": "no unambiguous GeoNames settlement"
+  },
+  "Haurina": {
+   "cc": "BO",
+   "note": "no unambiguous GeoNames settlement"
+  },
+  "Grassfields region": {
+   "cc": "CM",
+   "note": "highland area without a GeoNames entry"
+  },
+  "Bamum Kingdom": {
+   "cc": "CM",
+   "note": "a kingdom, no town named"
+  },
+  "Cameroon Bagam": {
+   "cc": "CM",
+   "note": "a kingdom, no town named"
+  },
+  "Kuba Kingdom": {
+   "cc": "CD",
+   "note": "kingdom, former province or unlisted village"
+  },
+  "Oriental Province": {
+   "cc": "CD",
+   "note": "kingdom, former province or unlisted village"
+  },
+  "Village Udolo I Dibanda": {
+   "cc": "CD",
+   "note": "kingdom, former province or unlisted village"
+  },
+  "Benue River Valley": {
+   "cc": "NG",
+   "note": "river valley without a town named"
+  },
+  "Southeast Cape Region": {
+   "cc": "ZA",
+   "note": "area without a GeoNames entry"
+  },
+  "Merina Kingdom": {
+   "cc": "MG",
+   "note": "a kingdom, no town named"
+  },
+  "Densatil Monastery": {
+   "cc": "CN",
+   "note": "monastery without a GeoNames settlement; Tibet is used"
+  },
+  "Ngor monastery": {
+   "cc": "CN",
+   "note": "monastery without a GeoNames settlement; Tibet is used"
+  },
+  "Tholing Monastery": {
+   "cc": "CN",
+   "note": "monastery without a GeoNames settlement; Tibet is used"
+  },
+  "Yochon": {
+   "cc": "KP",
+   "note": "several places of this name"
+  },
+  "Tigris-Euphrates valley": {
+   "cc": "IQ",
+   "note": "area without a town named"
+  },
+  "Djezizeh": {
+   "cc": "SY",
+   "note": "not identified"
+  },
+  "Tell Minis": {
+   "cc": "SY",
+   "note": "no GeoNames entry of this name"
+  },
+  "Tell Ahmar": {
+   "cc": "SY",
+   "note": "GeoNames lists several places of this name, none at ancient Til Barsip"
+  },
+  "Vicarello": {
+   "cc": "IT",
+   "note": "GeoNames has only a place of this name in Tuscany"
+  },
+  "Kolophon": {
+   "cc": "TR",
+   "note": "ancient town without a GeoNames entry"
+  },
+  "Lysimachia": {
+   "cc": "TR",
+   "note": "ancient town without a GeoNames entry"
+  },
+  "Pahari Hills": {
+   "cc": "IN",
+   "note": "area without one point"
+  },
+  "Gangetic plain region": {
+   "cc": "IN",
+   "note": "area without one point"
+  },
+  "Rajputana": {
+   "cc": "IN",
+   "note": "area without one point"
+  },
+  "Mithila region": {
+   "cc": "IN",
+   "note": "area without one point"
+  },
+  "Bombay Presidency": {
+   "cc": "IN",
+   "note": "colonial province"
+  },
+  "Rajput Kypi": {
+   "cc": "IN",
+   "note": "no unambiguous GeoNames settlement"
+  },
+  "Badra": {
+   "cc": "IN",
+   "note": "no unambiguous GeoNames settlement"
+  },
+  "Tanesara Mahadeva": {
+   "cc": "IN",
+   "note": "no unambiguous GeoNames settlement"
+  },
+  "Aphsad": {
+   "cc": "IN",
+   "note": "no unambiguous GeoNames settlement"
+  },
+  "Chandi Suko": {
+   "cc": "ID",
+   "note": "temple without a GeoNames settlement"
+  },
+  "Dong Duong monastery": {
+   "cc": "VN",
+   "note": "monastery without a GeoNames settlement"
+  },
+  "Baluchistan": {
+   "cc": "IR",
+   "note": "group name beside Mashhad"
+  },
+  "Lake Urmia": {
+   "cc": "IR",
+   "note": "a lake, no town"
+  },
+  "Lytton Springs": {
+   "cc": "US",
+   "note": "GeoNames has only a place of this name in Texas"
+  },
+  "Republic of Panamá": {
+   "cc": "PA",
+   "reason": "names the country only: an area or people without a reviewed point"
+  },
+  "al Faiyûm": {
+   "cc": "EG",
+   "label": "Faiyum",
+   "level": "region",
+   "point": [
+    29.3633,
+    30.7458
+   ],
+   "source": "point of existing records"
+  },
+  "Beijing palace workshops": {
+   "cc": "CN",
+   "label": "Beijing",
+   "level": "settlement",
+   "point": [
+    39.904,
+    116.4075
+   ],
+   "source": "point of existing records",
+   "precise_place": "Palace workshops"
+  },
+  "Gunayala Comarca": {
+   "cc": "PA",
+   "label": "Guna Yala",
+   "level": "region",
+   "point": [
+    9.25,
+    -78.25
+   ],
+   "source": "GeoNames 3701537 (ADM1)"
+  },
+  "Dagestan": {
+   "cc": "RU",
+   "label": "Dagestan",
+   "level": "region",
+   "point": [
+    43.0,
+    47.0
+   ],
+   "source": "point of existing records"
+  },
+  "Daghestan": {
+   "cc": "RU",
+   "label": "Dagestan",
+   "level": "region",
+   "point": [
+    43.0,
+    47.0
+   ],
+   "source": "point of existing records"
+  },
+  "Granada": {
+   "cc": "ES",
+   "label": "Granada",
+   "level": "settlement",
+   "point": [
+    37.18817,
+    -3.60667
+   ],
+   "source": "GeoNames 2517117 (PPLA2)"
+  },
+  "Almeria": {
+   "cc": "ES",
+   "label": "Almería",
+   "level": "settlement",
+   "point": [
+    36.83814,
+    -2.45974
+   ],
+   "source": "GeoNames 2521886 (PPLA2)"
+  }
+ },
+ "broad": {
+  "Africa": "Africa",
+  "West Africa": "West Africa",
+  "Central Africa": "Central Africa",
+  "East Africa": "East Africa",
+  "Southern Africa": "Southern Africa",
+  "North Africa": "North Africa",
+  "Central Asia": "Central Asia",
+  "Southeast Asia": "Southeast Asia",
+  "West Asia": "West Asia",
+  "Eastern Mediterranean": "Eastern Mediterranean",
+  "Caucasus": "Caucasus",
+  "Mesoamerica": "Mesoamerica",
+  "Central America": "Central America",
+  "Andes": "Andes",
+  "Korea": "Korea",
+  "Oceania": "Oceania",
+  "Polynesia": "Polynesia",
+  "Melanesia": "Melanesia",
+  "Micronesia": "Micronesia",
+  "Caroline Islands": "Caroline Islands",
+  "Caribbean": "Caribbean",
+  "Gandhara": "Gandhara",
+  "Roman Empire": "Roman Empire",
+  "Northwest Coast": "Northwest Coast",
+  "Himalayas": "Himalayas",
+  "Western Africa": "West Africa",
+  "Eastern Africa": "East Africa",
+  "Southern African": "Southern Africa",
+  "Equatorial Africa": "Central Africa",
+  "South East Asia": "Southeast Asia",
+  "Western Asia": "West Asia",
+  "Levant": "Eastern Mediterranean",
+  "Central Andes": "Andes",
+  "Greater Antilles": "Antilles",
+  "Himalyas": "Himalayas",
+  "Mesopotamia": null,
+  "Phoenicia": null,
+  "Byzantium": null,
+  "Byzantine Empire": null,
+  "Parthian Empire": null,
+  "Borneo": null,
+  "Macedonia": null,
+  "Thrace": null,
+  "Thrake": null,
+  "Moesia Inferior": null,
+  "British India": null,
+  "Kongo Kingdom": null,
+  "Sino-Tibetan": null,
+  "Sino-Tibet": null,
+  "Western Sudan": null,
+  "Sogdiana": null,
+  "Sogdia": null,
+  "Soghdia": null,
+  "Isthmian Region": null,
+  "Intermediate Region": null,
+  "Southwest": null,
+  "Arctic": null,
+  "Great Basin": null,
+  "Plains": null,
+  "Northern Plains": null,
+  "Central Plains": null,
+  "Woodlands": null,
+  "Northeast Woodlands": null,
+  "Northeastern Woodlands": null,
+  "Great Lakes": null,
+  "Great Lakes Region": null,
+  "Pacific Northwest": null,
+  "Plateau": null,
+  "British Columbia and Alaska": null,
+  "Eastern Roman Empire": null,
+  "Aegean": null,
+  "Black Sea area": null,
+  "Mamluk Sultanate": null,
+  "Eastern Caliphate": null,
+  "South America": null,
+  "Syro-Phoenicia": null,
+  "Syro-Palestinian": null,
+  "Lebanon and Syria": null,
+  "Chimú Empire": null,
+  "Rio Grande": null,
+  "Kalimantan": null,
+  "Panama-Costa Rica": null,
+  "Southern Siberia": "Siberia",
+  "Siberia": "Siberia"
+ },
+ "not_places": {
+  "parts_of_other_names": [
+   "A",
+   "Baphuon",
+   "Bayon",
+   "Bakheng",
+   "Angkor Wat",
+   "Angkor Wat/Bayon",
+   "Angkor Wat/Bayon period",
+   "Mission",
+   "San Gabriel",
+   "Saboba Mission",
+   "Qianlong inscription",
+   "Monte Alban V",
+   "Monte Albáb IIIB"
+  ],
+  "cultures": [
+   "Maya",
+   "Classic Maya",
+   "Olmec",
+   "Aztec",
+   "Mixtec",
+   "Mixteca",
+   "Zapotec",
+   "Mezcala",
+   "Chupícuaro",
+   "Chupíuaro",
+   "Classic Veracruz",
+   "Totonac",
+   "Tajin",
+   "Remojadas",
+   "Chocholá",
+   "Huastec",
+   "Pre-Columbian",
+   "Jaina",
+   "Macuilxochitl",
+   "Xochipala",
+   "Huichol",
+   "Mexico",
+   "Muisca",
+   "Quimbaya",
+   "Sinú",
+   "Zenú",
+   "Tairona",
+   "Calima",
+   "Nasca",
+   "Paracas",
+   "Cavernas",
+   "Moche",
+   "Mochica",
+   "Chimú",
+   "Chancay",
+   "Chancay sytle",
+   "Sicán",
+   "Sican",
+   "Lambayeque",
+   "Recuay",
+   "Inca",
+   "Inka",
+   "Wari",
+   "Pachacamac",
+   "Chimú-Inka",
+   "Chimu-Inka",
+   "Florescent",
+   "Ychsma",
+   "Taino",
+   "La Aguada",
+   "Cienga",
+   "Santamariana",
+   "Post-Contact",
+   "Late Classic",
+   "Diquís",
+   "Veraguas-Gran Chiriquí",
+   "Chamá",
+   "Mangbetu",
+   "Luba",
+   "Kongo",
+   "Kuba",
+   "Luluwa",
+   "Vili",
+   "Nyanga",
+   "Pende",
+   "Kalundwe",
+   "Suku",
+   "Bakonje",
+   "Ngombe",
+   "Doko",
+   "Tabwa",
+   "Bushoongo",
+   "Chokwe",
+   "Lobi",
+   "Tusyan",
+   "Senufo",
+   "Hausa",
+   "Bamum",
+   "Fang",
+   "Fulani",
+   "Peul",
+   "Mende",
+   "Ganda",
+   "Zulu",
+   "Northern Nguni",
+   "South Nguni",
+   "Asante Empire",
+   "Kingdom",
+   "Yombe sub-group",
+   "Yombe subgroup",
+   "Greek",
+   "Macedonian",
+   "Roman",
+   "Hellenistic",
+   "Hellenistic Greek",
+   "East Greek",
+   "West Greek",
+   "Greco-Roman",
+   "Gallo-Roman",
+   "Gallo Roman",
+   "Geometric",
+   "Late Geometric la",
+   "Minoan style",
+   "Classical",
+   "Imperial",
+   "Augustan",
+   "Antonine",
+   "Italic",
+   "Villanova",
+   "Siculo-Punic",
+   "Seleukid",
+   "Ptolemaic",
+   "Alexandrian",
+   "Ionian",
+   "Great",
+   "Middle",
+   "Middle-Late",
+   "Late Corinthian",
+   "Beseiger",
+   "Cypro-Archaic I",
+   "Cypro-Archaic II",
+   "Cypro-Geometric III",
+   "Celt",
+   "Neolithic",
+   "Southern Group",
+   "New Kingdom",
+   "Middle Kingdom",
+   "Old Kingdom",
+   "Third Intermediate",
+   "Predynastic",
+   "Early Dynastic",
+   "Predynastic –Old Kingdom",
+   "Middle Kingdom –New Kingdom",
+   "New Kingdom –Third Intermediate",
+   "Napatan",
+   "Roman empire",
+   "Roman Empire period",
+   "Abbasid",
+   "Tulunid",
+   "Late Tulunid",
+   "Ayyubid",
+   "Zangid",
+   "Zengid",
+   "Buyid",
+   "Timurid",
+   "Ilkhanid",
+   "Il-Khanid",
+   "Il-khanid",
+   "Ikhanid",
+   "Inju",
+   "Mongol",
+   "Aghlabid",
+   "Early Islamic",
+   "Islamic",
+   "Hispano-Islamic",
+   "Mudejar",
+   "Egypto-Arabic",
+   "Byzantine",
+   "Sasanian",
+   "Sasanian Empire",
+   "Achaemenid",
+   "Median",
+   "Scythian",
+   "Sarmatian",
+   "Mannaean",
+   "Urartian",
+   "Hittite",
+   "Neo-Hittite",
+   "Sumerian",
+   "Neo-Sumerian",
+   "Neo-Assyrian",
+   "Assyrian",
+   "Thracian",
+   "Hephtalite",
+   "Kushan",
+   "Indo-Greek",
+   "Persian",
+   "Caucasian",
+   "Naqada I",
+   "Naqada II",
+   "Naqada III",
+   "Naqada Ia–b",
+   "Naqada IIb",
+   "Naqada I–IIb",
+   "Naqada I–II",
+   "Naqada II–III",
+   "Naqada Ia–IIa",
+   "Naqada IIa",
+   "Naqada IIa–IIIa",
+   "Naqada IIc–d",
+   "Naqada IIc–IIId",
+   "Naqada IId",
+   "Naqada III jar",
+   "Naqada III –Egypt",
+   "Silla",
+   "Baekje kingdom",
+   "Yuan",
+   "Northern Song",
+   "Northern Zhou",
+   "State of Chu",
+   "Liao Kingdom",
+   "Dali kingdom",
+   "Tibetan",
+   "Center",
+   "Moghul",
+   "Mughal",
+   "Provincial Mughal",
+   "Subimperial",
+   "Pahari",
+   "Sikh",
+   "Pala",
+   "Khmer",
+   "Champa",
+   "Dvaravati",
+   "Singhalese",
+   "Malay",
+   "Mithila",
+   "Minangkabau",
+   "Yomud",
+   "Turkmen",
+   "Anglo-Indian",
+   "Indo-Chinese",
+   "Painting",
+   "Paintings",
+   "Paper",
+   "Embroidery",
+   "Chasuble",
+   "Orphrey",
+   "Cope",
+   "Orphrey and hood",
+   "Celadon",
+   "Unassigned",
+   "Lucchese",
+   "Celtic"
+  ],
+  "areas": [
+   "South Coast",
+   "North Coast",
+   "Central Coast",
+   "North-Central Coast",
+   "North Central Coast",
+   "Northern Central Coast",
+   "North coast of Peru",
+   "Far South Coast",
+   "North Highlands",
+   "Northern Highlands",
+   "South Highlands",
+   "Southern Highlands",
+   "Central Highlands",
+   "South Andes",
+   "Northern Andes",
+   "Gulf Coast",
+   "East Coast",
+   "Southern",
+   "Northern",
+   "Eastern",
+   "Western",
+   "Northwestern",
+   "North",
+   "South",
+   "Central",
+   "Rajput kingdoms",
+   "Pahari kingdoms",
+   "Norte Province"
+  ],
+  "rulers": [
+   "Eumenes I",
+   "Eucratides I",
+   "Demetrios I",
+   "Chandragupta II",
+   "Vasudeva II",
+   "Amenhotep III",
+   "Tuthmosis III",
+   "Napki Malka",
+   "al-Mustansir",
+   "al-Hafiz",
+   "al-Musta'li",
+   "al-Amir",
+   "al-Radi",
+   "al-Zahir",
+   "al-Muqtadir",
+   "al-Qahir",
+   "al-Hakim",
+   "Khumarawayh",
+   "al-Muttaqi",
+   "al-Muti",
+   "al-Wathiqu",
+   "al-Qadir",
+   "Ashur-nasirapal II",
+   "Chenghua emperor"
+  ]
+ },
+ "communities": [
+  "Akimel O'odham",
+  "Pima",
+  "Tlingit",
+  "Haida",
+  "Makah",
+  "Pomo",
+  "Wappo",
+  "Wintu",
+  "Yurok",
+  "Hupa",
+  "Karok",
+  "Yokuts",
+  "Gabrielino",
+  "Tongva",
+  "Maidu",
+  "Nisenan",
+  "Mono",
+  "Paiute",
+  "Lake Paiute",
+  "Washoe",
+  "Timbisha",
+  "Timbisha Shoshone",
+  "Shoshone",
+  "Panamint",
+  "Tübatulabal",
+  "Cahuilla",
+  "Pala Band Luiseño",
+  "Apache",
+  "Yavapao Apache",
+  "Navajo",
+  "Diné",
+  "Dine",
+  "Hopi",
+  "Zuni",
+  "Zuni Pueblo",
+  "A:shiwi",
+  "Acoma",
+  "Acoma Pueblo",
+  "Zia",
+  "Laguna",
+  "Santa Clara",
+  "Santa Clara Pueblo",
+  "Pueblo",
+  "Ancestral Pueblo",
+  "Hohokam",
+  "Mojave",
+  "Aleut",
+  "Salish",
+  "Skokomish",
+  "Klallam",
+  "Quinalt",
+  "Nuu-chah-nulth",
+  "Nuxalk",
+  "Bella Coola",
+  "Klickitat",
+  "Lakota",
+  "Sioux",
+  "Lakota Sioux",
+  "Dakota",
+  "Nakota",
+  "Yankton",
+  "Yanktonai Sioux",
+  "Tsitsistas",
+  "Cheyenne",
+  "Gaigwu",
+  "Kiowa",
+  "Apsaalooke",
+  "Crow",
+  "Pikuni",
+  "Blackfeet",
+  "Anishinaabe",
+  "Ojibwe",
+  "Nehiyawak",
+  "Cree",
+  "Metis",
+  "Algonquian",
+  "Haudenosaunee",
+  "Iroquois",
+  "Adena",
+  "Copena",
+  "Plateau Klickitat",
+  "Native North American",
+  "Native North America",
+  "North American Indian",
+  "Native American"
+ ],
+ "europe": [
+  "Europe",
+  "Central Europe",
+  "Northeastern Europe",
+  "southeastern Europe",
+  "Balkans",
+  "Flanders",
+  "Flemish",
+  "Yugoslavia",
+  "Czechoslovakia",
+  "Dalmatia",
+  "Bohemia",
+  "Madeira",
+  "Dagestan",
+  "Daghestan",
+  "Scandinavia"
+ ],
+ "texts": {
+  "Guatemala, Department of the Petén, El Perú (also known as Waka')": {
+   "cc": "GT",
+   "level": "settlement",
+   "label": "El Perú",
+   "point": [
+    17.2817,
+    -90.3244
+   ],
+   "source": "GeoNames 3596546 (ANS)",
+   "former_name": "Waka'"
+  },
+  "The Sacred Well of Chichinitza": {
+   "cc": "MX",
+   "level": "settlement",
+   "label": "Chichén Itzá",
+   "point": [
+    20.6831,
+    -88.5686
+   ],
+   "source": "point of existing records",
+   "precise_place": "Sacred Cenote"
+  },
+  "East Karnak": {
+   "cc": "EG",
+   "level": "settlement",
+   "label": "Luxor",
+   "point": [
+    25.7184,
+    32.6581
+   ],
+   "source": "point of existing records",
+   "former_name": "Karnak"
+  },
+  "Reportedly found at Gela in Sicily": {
+   "cc": "IT",
+   "level": "settlement",
+   "label": "Gela?",
+   "point": [
+    37.0738,
+    14.2404
+   ],
+   "source": "GeoNames 2524653 (PPLA3)"
+  },
+  "Said to have been excavated from the necropolis at Cerro Colorado on the Paracas Peninsula, Peru": {
+   "cc": "PE",
+   "level": "settlement",
+   "label": "Paracas?",
+   "point": [
+    -13.8667,
+    -76.2667
+   ],
+   "source": "GeoNames 3933058 (PPLA3)",
+   "precise_place": "Cerro Colorado necropolis"
+  },
+  "Greek, minted at Thebes (Boiotia)": {
+   "cc": "GR",
+   "level": "settlement",
+   "label": "Thebes",
+   "point": [
+    38.325,
+    23.3189
+   ],
+   "source": "point of existing records"
+  },
+  "Northwestern India, Rajasthan, Rajput Kingdom of Sirohi; or Northern Deccan, Aurangabad": {
+   "cc": "IN",
+   "level": "country",
+   "label": "India",
+   "point": null,
+   "source": "two places named"
+  },
+  "Turkey, Constantinople/Istanbul, Ottoman period (1299–1922)": {
+   "cc": "TR",
+   "level": "settlement",
+   "label": "Istanbul",
+   "point": [
+    41.0138,
+    28.9497
+   ],
+   "source": "point of existing records",
+   "former_name": "Constantinople"
+  },
+  "Africa, West Africa, Ghana, Asante Empire/Kingdom, Kumasi or probably Kumasi, member of the goldsmiths' guild": {
+   "cc": "GH",
+   "level": "settlement",
+   "label": "Kumasi?",
+   "point": [
+    6.683,
+    -1.617
+   ],
+   "source": "point of existing records"
+  },
+  "Central Mexico, Teotihuacán, Guerrero(?), Classic period": {
+   "cc": "MX",
+   "level": "region",
+   "label": "Guerrero?",
+   "point": [
+    17.6131,
+    -99.95
+   ],
+   "source": "point of existing records"
+  },
+  "Guatemala(?), Escuintla, Teotihuacán style, Classic Period": {
+   "cc": "GT",
+   "level": "region",
+   "label": "Escuintla?",
+   "point": [
+    14.1667,
+    -91.0
+   ],
+   "source": "GeoNames 3595802 (ADM1)"
+  },
+  "Egypt and Spain; Egypt": {
+   "unlocated": "several present-day countries"
+  },
+  "China, possibly Henan province, Xinwu, Dangyangyu, Northern Song dynasty (960-1127)": {
+   "cc": "CN",
+   "level": "settlement",
+   "label": "Xiuwu?",
+   "point": [
+    35.2295,
+    113.4404
+   ],
+   "source": "GeoNames 1788249 (PPLA3)",
+   "precise_place": "Dangyangyu kilns"
+  },
+  "Japan and China": {
+   "unlocated": "several present-day countries"
+  },
+  "India ? Iran ? Herat ?, 16th century (?)": {
+   "unlocated": "several present-day countries"
+  },
+  "France and South Netherlands, 1500s": {
+   "unlocated": "several present-day countries",
+   "european": true
+  },
+  "Spain and Flanders": {
+   "unlocated": "several present-day countries",
+   "european": true
+  },
+  "Armenia and Greece, 17th-18th century": {
+   "unlocated": "several present-day countries",
+   "european": true
+  },
+  "Armenia and Greece, 17th century": {
+   "unlocated": "several present-day countries",
+   "european": true
+  },
+  "Cambodia, Koh Ker/Khleang style": {
+   "cc": "KH",
+   "level": "country",
+   "label": "Cambodia",
+   "point": null,
+   "source": "a style, no find place"
+  },
+  "China and Tibet, Embroidery: China; painting: Tibet": {
+   "cc": "CN",
+   "level": "country",
+   "label": "China",
+   "point": null,
+   "source": "parts from two areas"
+  },
+  "Eastern Africa, Uganda or Rwanda-Burundi, unknown maker": {
+   "unlocated": "several present-day countries"
+  },
+  "Panama, Veraguas or Parita style, c. 1000-1550": {
+   "cc": "PA",
+   "level": "country",
+   "label": "Panama",
+   "point": null,
+   "source": "names of styles, no find place"
+  },
+  "Greek, minted at Mende (Chalkidiki)": {
+   "cc": "GR",
+   "level": "settlement",
+   "label": "Mende",
+   "point": [
+    39.9652,
+    23.4239
+   ],
+   "source": "GeoNames 12217702 (ANS)"
+  },
+  "Israel, possibly Jericho": {
+   "cc": "PS",
+   "level": "settlement",
+   "label": "Jericho?",
+   "point": [
+    31.86667,
+    35.45
+   ],
+   "source": "GeoNames 284315; Jericho lies in Palestine in UN usage"
+  }
+ },
+ "region_points": {},
+ "country_points": {
+  "_about": "The point existing records use for the country; the map's own label point where none does.",
+  "Papua New Guinea": [
+   -5.682,
+   144.249
+  ],
+  "Republic of the Congo": [
+   -0.726,
+   15.642
+  ],
+  "Reunion": [
+   -21.1,
+   55.6
+  ],
+  "Brunei": [
+   4.414,
+   114.565
+  ],
+  "Cook Islands": [
+   -21.216,
+   -159.7857
+  ],
+  "Nauru": [
+   -0.526,
+   166.935
+  ],
+  "Djibouti": [
+   11.815,
+   42.845
+  ],
+  "Niue": [
+   -19.05,
+   -169.917
+  ],
+  "Palau": [
+   7.467,
+   134.55
+  ],
+  "Pitcairn Islands": [
+   -24.3646,
+   -128.3175
+  ],
+  "Singapore": [
+   1.357,
+   103.819
+  ],
+  "South Sudan": [
+   7.87,
+   29.667
+  ],
+  "Federated States of Micronesia": [
+   8.606,
+   151.833
+  ],
+  "Malawi": [
+   -13.269,
+   33.93
+  ],
+  "Ethiopia": [
+   9,
+   40
+  ],
+  "India": [
+   22.458,
+   78.311
+  ],
+  "Tanzania": [
+   -6.307,
+   34.854
+  ],
+  "Burkina Faso": [
+   12.075,
+   -1.688
+  ],
+  "Brazil": [
+   -10.333,
+   -53.2
+  ],
+  "Laos": [
+   20.017,
+   103.378
+  ],
+  "Democratic Republic of the Congo": [
+   -2.981,
+   23.822
+  ],
+  "Cameroon": [
+   4.613,
+   13.154
+  ],
+  "Nepal": [
+   28.378,
+   84.0
+  ],
+  "Chad": [
+   15.613,
+   19.016
+  ],
+  "Indonesia": [
+   -2.483,
+   117.89
+  ],
+  "Japan": [
+   35,
+   136
+  ],
+  "Sudan": [
+   14.584,
+   29.492
+  ],
+  "Sri Lanka": [
+   7.555,
+   80.714
+  ],
+  "Kenya": [
+   1.442,
+   38.431
+  ],
+  "Botswana": [
+   -23.168,
+   24.593
+  ],
+  "Bhutan": [
+   27.55,
+   90.512
+  ],
+  "Turkmenistan": [
+   39.376,
+   59.392
+  ],
+  "China": [
+   35.0,
+   105.0
+  ],
+  "South Korea": [
+   36.638,
+   127.696
+  ],
+  "Egypt": [
+   26.821,
+   30.802
+  ],
+  "United States": [
+   39.784,
+   -100.446
+  ],
+  "Myanmar": [
+   17.175,
+   96.0
+  ],
+  "Mongolia": [
+   47,
+   104
+  ],
+  "Rwanda": [
+   -2,
+   30
+  ],
+  "Turkey": [
+   39,
+   36
+  ],
+  "Syria": [
+   34.64,
+   39.049
+  ],
+  "Iran": [
+   32.648,
+   54.564
+  ],
+  "Afghanistan": [
+   33.768,
+   66.239
+  ],
+  "Australia": [
+   -28,
+   137
+  ],
+  "Canada": [
+   61.067,
+   -107.992
+  ],
+  "Uzbekistan": [
+   41.324,
+   63.953
+  ],
+  "Tuvalu": [
+   -7.475,
+   178.006
+  ],
+  "Mauritius": [
+   -20.276,
+   57.57
+  ],
+  "Yemen": [
+   16.347,
+   47.892
+  ],
+  "Tunisia": [
+   33.844,
+   9.4
+  ],
+  "Senegal": [
+   14.475,
+   -14.453
+  ],
+  "Algeria": [
+   36.773,
+   3.059
+  ],
+  "Mali": [
+   16.37,
+   -2.29
+  ],
+  "Benin": [
+   9.529,
+   2.258
+  ],
+  "Togo": [
+   8.78,
+   1.02
+  ],
+  "Thailand": [
+   14.897,
+   100.833
+  ],
+  "Uganda": [
+   1.533,
+   32.217
+  ],
+  "Sierra Leone": [
+   8.64,
+   -11.84
+  ],
+  "Côte d'Ivoire": [
+   7.99,
+   -5.568
+  ],
+  "Bolivia": [
+   -17.057,
+   -64.991
+  ],
+  "Liberia": [
+   5.75,
+   -9.366
+  ],
+  "Kazakhstan": [
+   48.101,
+   66.778
+  ],
+  "Russia": [
+   64.686,
+   97.745
+  ],
+  "Nigeria": [
+   9,
+   8
+  ],
+  "Morocco": [
+   28.335,
+   -10.371
+  ],
+  "Samoa": [
+   -14,
+   -172
+  ],
+  "Iraq": [
+   33.096,
+   44.175
+  ],
+  "Cambodia": [
+   12.543,
+   104.814
+  ],
+  "Mexico": [
+   23,
+   -102
+  ],
+  "Eswatini": [
+   -26.562,
+   31.399
+  ],
+  "Libya": [
+   26.823,
+   18.124
+  ],
+  "Saudi Arabia": [
+   25.624,
+   42.353
+  ],
+  "Israel": [
+   30.812,
+   34.859
+  ],
+  "Peru": [
+   -9.4,
+   -76
+  ],
+  "Guinea": [
+   10.723,
+   -10.708
+  ],
+  "Argentina": [
+   -34.996,
+   -64.967
+  ],
+  "Costa Rica": [
+   10.274,
+   -84.074
+  ],
+  "Chile": [
+   -31.761,
+   -71.319
+  ],
+  "Namibia": [
+   -23.234,
+   17.323
+  ],
+  "South Africa": [
+   -28.817,
+   24.992
+  ],
+  "Philippines": [
+   12.75,
+   122.731
+  ],
+  "Kiribati": [
+   0.345,
+   173.664
+  ],
+  "Eritrea": [
+   15.95,
+   38.0
+  ],
+  "New Zealand": [
+   -41.2,
+   174
+  ],
+  "Solomon Islands": [
+   -8.705,
+   159.107
+  ],
+  "Malaysia": [
+   4.569,
+   102.266
+  ],
+  "Cuba": [
+   23.013,
+   -80.833
+  ],
+  "Paraguay": [
+   -23.317,
+   -58.169
+  ],
+  "Colombia": [
+   4.1,
+   -72.909
+  ],
+  "Tonga": [
+   -20.588,
+   -174.81
+  ],
+  "Kuwait": [
+   29.273,
+   47.498
+  ],
+  "Ecuador": [
+   -1.34,
+   -79.367
+  ],
+  "Guatemala": [
+   15.586,
+   -90.346
+  ],
+  "Armenia": [
+   40.77,
+   44.674
+  ],
+  "Madagascar": [
+   -18.925,
+   46.442
+  ],
+  "Lebanon": [
+   33.875,
+   35.843
+  ],
+  "Somalia": [
+   8.368,
+   49.083
+  ],
+  "Georgia": [
+   41.681,
+   44.029
+  ],
+  "Azerbaijan": [
+   40.3,
+   47.7
+  ],
+  "Guinea-Bissau": [
+   11.815,
+   -15.235
+  ],
+  "Angola": [
+   -11.878,
+   17.569
+  ],
+  "Tajikistan": [
+   38.583,
+   71.367
+  ],
+  "Mozambique": [
+   -19.302,
+   34.914
+  ],
+  "Jordan": [
+   31.167,
+   36.942
+  ],
+  "Gabon": [
+   -0.9,
+   11.69
+  ],
+  "Fiji": [
+   -18.124,
+   179.012
+  ],
+  "Vanuatu": [
+   -17,
+   168
+  ],
+  "New Caledonia": [
+   -20.94,
+   164.979
+  ],
+  "Burundi": [
+   -3.426,
+   29.932
+  ],
+  "El Salvador": [
+   13.8,
+   -88.914
+  ],
+  "Zambia": [
+   -14.519,
+   27.559
+  ],
+  "Guyana": [
+   4.842,
+   -58.642
+  ],
+  "Equatorial Guinea": [
+   1.613,
+   10.517
+  ],
+  "Lesotho": [
+   -29.604,
+   28.335
+  ],
+  "Niger": [
+   17.736,
+   9.324
+  ],
+  "Mauritania": [
+   20.254,
+   -9.24
+  ],
+  "Panama": [
+   8.56,
+   -81.131
+  ],
+  "Greenland": [
+   77.619,
+   -42.813
+  ],
+  "Taiwan": [
+   23.974,
+   120.982
+  ],
+  "Central African Republic": [
+   7.032,
+   19.998
+  ],
+  "Bangladesh": [
+   24.477,
+   90.293
+  ],
+  "Oman": [
+   21,
+   57
+  ],
+  "Pakistan": [
+   30,
+   71
+  ],
+  "Vietnam": [
+   16,
+   108
+  ],
+  "Haiti": [
+   19,
+   -72.8
+  ],
+  "Palestine": [
+   31.625,
+   35.145
+  ],
+  "Zimbabwe": [
+   -18.455,
+   29.747
+  ],
+  "Ghana": [
+   8.03,
+   -1.08
+  ],
+  "Comoros": [
+   -11.7277,
+   43.3181
+  ],
+  "Saint Helena": [
+   -15.9505,
+   -5.7126
+  ],
+  "Dominican Republic": [
+   19.097,
+   -70.303
+  ],
+  "Marshall Islands": [
+   7.0826,
+   171.1936
+  ],
+  "Kyrgyzstan": [
+   41,
+   75
+  ],
+  "French Polynesia": [
+   -17.6281,
+   -149.4616
+  ],
+  "Maldives": [
+   4.1744,
+   73.5076
+  ],
+  "The Gambia": [
+   13.6417,
+   -14.9983
+  ],
+  "Italy": [
+   42.638,
+   12.674
+  ],
+  "Greece": [
+   38.995,
+   21.988
+  ],
+  "Cyprus": [
+   34.982,
+   33.145
+  ],
+  "Honduras": [
+   15.2572,
+   -86.0755
+  ],
+  "North Korea": [
+   40.0,
+   127.0
+  ],
+  "Macau": [
+   22.1758,
+   113.5514
+  ],
+  "Spain": [
+   39.326,
+   -4.838
+  ],
+  "United Arab Emirates": [
+   24.0002,
+   53.9995
+  ]
+ },
+ "photographs": {
+  "1974.51": {
+   "cc": "JP",
+   "label": "Nagasaki",
+   "level": "settlement",
+   "quote": "Nagasaki",
+   "point": [
+    32.74953,
+    129.87964
+   ],
+   "source": "point of existing records"
+  },
+  "1976.156": {
+   "cc": "LK",
+   "label": "Polonnaruwa",
+   "level": "settlement",
+   "quote": "Polonnaruva, Ceylon",
+   "point": [
+    7.93333,
+    81.0
+   ],
+   "source": "point of existing records"
+  },
+  "1986.193": {
+   "cc": "EG",
+   "label": "Kom Ombo",
+   "level": "settlement",
+   "quote": "Kom Ombo",
+   "point": [
+    24.47669,
+    32.94626
+   ],
+   "source": "point of existing records"
+  },
+  "1987.218": {
+   "cc": "IN",
+   "label": "Thanjavur",
+   "level": "settlement",
+   "quote": "Tanjore, India",
+   "point": [
+    10.65904,
+    79.20143
+   ],
+   "source": "point of existing records"
+  },
+  "1989.53": {
+   "cc": "EG",
+   "label": "Abu Simbel",
+   "level": "settlement",
+   "quote": "Abu Simbel",
+   "point": [
+    22.33694,
+    31.62556
+   ],
+   "source": "point of existing records"
+  },
+  "1990.120": {
+   "cc": "PS",
+   "label": "Jerusalem",
+   "level": "settlement",
+   "quote": "Jerusalem",
+   "point": [
+    31.76904,
+    35.21633
+   ],
+   "source": "point of existing records"
+  },
+  "1992.227": {
+   "cc": "LB",
+   "label": "Baalbek",
+   "level": "settlement",
+   "quote": "Balbec",
+   "point": [
+    34.00583,
+    36.21806
+   ],
+   "source": "point of existing records"
+  },
+  "1992.234": {
+   "cc": "EG",
+   "label": "Abu Simbel",
+   "level": "settlement",
+   "quote": "Abu Simbel",
+   "point": [
+    22.33694,
+    31.62556
+   ],
+   "source": "point of existing records"
+  },
+  "1992.235": {
+   "cc": "EG",
+   "label": "Luxor",
+   "level": "settlement",
+   "quote": "Gournah",
+   "precise_place": "Qurna",
+   "point": [
+    25.71837,
+    32.65805
+   ],
+   "source": "point of existing records"
+  },
+  "1992.236": {
+   "cc": "EG",
+   "label": "Luxor",
+   "level": "settlement",
+   "quote": "Thebes",
+   "precise_place": "Ramesseum",
+   "point": [
+    25.71837,
+    32.65805
+   ],
+   "source": "point of existing records"
+  },
+  "1992.244": {
+   "cc": "EG",
+   "label": "Luxor",
+   "level": "settlement",
+   "quote": "Thebes",
+   "precise_place": "Ramesseum",
+   "point": [
+    25.71837,
+    32.65805
+   ],
+   "source": "point of existing records"
+  },
+  "1992.306": {
+   "cc": "EG",
+   "label": "Luxor",
+   "level": "settlement",
+   "quote": "Thebes",
+   "precise_place": "Colossi of Memnon",
+   "point": [
+    25.71837,
+    32.65805
+   ],
+   "source": "point of existing records"
+  },
+  "1992.307": {
+   "cc": "EG",
+   "label": "Abu Simbel",
+   "level": "settlement",
+   "quote": "Abu Simbel",
+   "point": [
+    22.33694,
+    31.62556
+   ],
+   "source": "point of existing records"
+  },
+  "1992.331": {
+   "cc": "EG",
+   "label": "Luxor",
+   "level": "settlement",
+   "quote": "Karnak (Thebes)",
+   "precise_place": "Karnak",
+   "point": [
+    25.71837,
+    32.65805
+   ],
+   "source": "point of existing records"
+  },
+  "1993.24": {
+   "cc": "IN",
+   "label": "Assam",
+   "level": "region",
+   "quote": "Assam, India",
+   "point": [
+    26.0,
+    93.0
+   ],
+   "source": "point of existing records"
+  },
+  "1993.93": {
+   "cc": "EG",
+   "label": "Luxor",
+   "level": "settlement",
+   "quote": "Deir el-Medineh",
+   "precise_place": "Deir el-Medina",
+   "point": [
+    25.71837,
+    32.65805
+   ],
+   "source": "point of existing records"
+  },
+  "1993.94": {
+   "cc": "EG",
+   "label": "Aswan",
+   "level": "settlement",
+   "quote": "Aswan",
+   "point": [
+    24.08995,
+    32.88938
+   ],
+   "source": "point of existing records"
+  },
+  "1993.95": {
+   "cc": "EG",
+   "label": "Saqqara",
+   "level": "settlement",
+   "quote": "Saqqara",
+   "point": [
+    29.85,
+    31.21667
+   ],
+   "source": "point of existing records"
+  },
+  "1993.96": {
+   "cc": "EG",
+   "label": "Dendera",
+   "level": "settlement",
+   "quote": "Dendera",
+   "point": [
+    26.1422,
+    32.6697
+   ],
+   "source": "point of existing records"
+  },
+  "1993.97": {
+   "cc": "EG",
+   "label": "Asyut",
+   "level": "settlement",
+   "quote": "Asyut",
+   "point": [
+    27.18096,
+    31.18368
+   ],
+   "source": "point of existing records"
+  },
+  "1993.98": {
+   "cc": "EG",
+   "label": "Dendera",
+   "level": "settlement",
+   "quote": "Dendera",
+   "point": [
+    26.1422,
+    32.6697
+   ],
+   "source": "point of existing records"
+  },
+  "1994.18": {
+   "cc": "IN",
+   "label": "Srirangam",
+   "level": "settlement",
+   "quote": "Seringham, India",
+   "point": [
+    10.85733,
+    78.69713
+   ],
+   "source": "GeoNames 1255624 (PPL)"
+  },
+  "1994.185": {
+   "cc": "XK",
+   "label": "Srinagar",
+   "level": "settlement",
+   "quote": "Srinagar, Kashmir",
+   "point": [
+    34.07474,
+    74.82044
+   ],
+   "source": "point of existing records"
+  },
+  "1994.186": {
+   "cc": "XK",
+   "label": "Kashmir",
+   "level": "region",
+   "quote": "Kashmir, India",
+   "point": [
+    34.5,
+    76.0
+   ],
+   "source": "point of existing records"
+  },
+  "1996.10": {
+   "cc": "PS",
+   "label": "Jerusalem",
+   "level": "settlement",
+   "quote": "Jerusalem",
+   "point": [
+    31.76904,
+    35.21633
+   ],
+   "source": "point of existing records"
+  },
+  "1996.19": {
+   "cc": "EG",
+   "label": "Saqqara",
+   "level": "settlement",
+   "quote": "Saqqara",
+   "point": [
+    29.85,
+    31.21667
+   ],
+   "source": "point of existing records"
+  },
+  "1996.241": {
+   "cc": "MX",
+   "label": "Uxmal",
+   "level": "settlement",
+   "quote": "Uxmal",
+   "point": [
+    20.35944,
+    -89.77139
+   ],
+   "source": "point of existing records"
+  },
+  "1996.248": {
+   "cc": "CN",
+   "label": "China",
+   "level": "country",
+   "quote": "China",
+   "point": [
+    35.0,
+    105.0
+   ],
+   "source": "exsitu country point"
+  },
+  "1998.157": {
+   "cc": "PS",
+   "label": "Jerusalem",
+   "level": "settlement",
+   "quote": "Jerusalem",
+   "point": [
+    31.76904,
+    35.21633
+   ],
+   "source": "point of existing records"
+  },
+  "1999.215": {
+   "cc": "IN",
+   "label": "Agra",
+   "level": "settlement",
+   "quote": "Taj Mahal",
+   "precise_place": "Taj Mahal",
+   "point": [
+    27.18,
+    78.02
+   ],
+   "source": "point of existing records"
+  },
+  "1999.215.1": {
+   "cc": "IN",
+   "label": "Agra",
+   "level": "settlement",
+   "quote": "Taj Mahal",
+   "precise_place": "Taj Mahal",
+   "point": [
+    27.18,
+    78.02
+   ],
+   "source": "point of existing records"
+  },
+  "1999.215.2": {
+   "cc": "IN",
+   "label": "Agra",
+   "level": "settlement",
+   "quote": "Taj Mahal",
+   "precise_place": "Taj Mahal",
+   "point": [
+    27.18,
+    78.02
+   ],
+   "source": "point of existing records"
+  },
+  "2001.148": {
+   "cc": "TR",
+   "label": "Istanbul",
+   "level": "settlement",
+   "quote": "Constantinople",
+   "point": [
+    41.01,
+    28.96028
+   ],
+   "source": "point of existing records"
+  },
+  "2001.152": {
+   "cc": "IN",
+   "label": "Halebidu",
+   "level": "settlement",
+   "quote": "Halebidu",
+   "point": [
+    13.21694,
+    75.99167
+   ],
+   "source": "point of existing records"
+  },
+  "2006.118": {
+   "cc": "EG",
+   "label": "Luxor",
+   "level": "settlement",
+   "quote": "Thebes",
+   "precise_place": "Ramesseum",
+   "point": [
+    25.71837,
+    32.65805
+   ],
+   "source": "point of existing records"
+  },
+  "2006.119": {
+   "cc": "EG",
+   "label": "Luxor",
+   "level": "settlement",
+   "quote": "Thebes",
+   "precise_place": "Colossi of Memnon",
+   "point": [
+    25.71837,
+    32.65805
+   ],
+   "source": "point of existing records"
+  },
+  "2007.200": {
+   "cc": "IN",
+   "label": "Chennai",
+   "level": "settlement",
+   "quote": "Madras",
+   "point": [
+    13.08369,
+    80.27019
+   ],
+   "source": "point of existing records"
+  },
+  "2009.351": {
+   "cc": "EG",
+   "label": "Abu Simbel",
+   "level": "settlement",
+   "quote": "Abu Simbel",
+   "point": [
+    22.33694,
+    31.62556
+   ],
+   "source": "point of existing records"
+  },
+  "2009.86": {
+   "cc": "MM",
+   "label": "Yangon",
+   "level": "settlement",
+   "quote": "Rangoon",
+   "point": [
+    16.80528,
+    96.15611
+   ],
+   "source": "point of existing records"
+  },
+  "2010.268": {
+   "cc": "EG",
+   "label": "Abu Simbel",
+   "level": "settlement",
+   "quote": "Abu Simbel",
+   "point": [
+    22.33694,
+    31.62556
+   ],
+   "source": "point of existing records"
+  },
+  "2011.23": {
+   "cc": "MM",
+   "label": "Amarapura",
+   "level": "settlement",
+   "quote": "Amerapoora",
+   "point": [
+    21.90709,
+    96.04894
+   ],
+   "source": "point of existing records"
+  },
+  "2014.649": {
+   "cc": "LK",
+   "label": "Kandy",
+   "level": "settlement",
+   "quote": "Kandy, Ceylon",
+   "point": [
+    7.2906,
+    80.6336
+   ],
+   "source": "point of existing records"
+  },
+  "2015.36": {
+   "cc": "IN",
+   "label": "Ajanta",
+   "level": "settlement",
+   "quote": "Ajinta",
+   "point": [
+    20.53252,
+    75.75137
+   ],
+   "source": "point of existing records"
+  },
+  "2015.37": {
+   "cc": "IN",
+   "label": "Tiruchirappalli",
+   "level": "settlement",
+   "quote": "Trichinopoly",
+   "point": [
+    10.80679,
+    78.70399
+   ],
+   "source": "point of existing records"
+  },
+  "2016.322": {
+   "cc": "SY",
+   "label": "Damascus",
+   "level": "settlement",
+   "quote": "Damas",
+   "point": [
+    33.5102,
+    36.29128
+   ],
+   "source": "point of existing records"
+  },
+  "2017.7": {
+   "cc": "IN",
+   "label": "Karnataka",
+   "level": "region",
+   "quote": "Mysore",
+   "point": [
+    14.9562,
+    75.78967
+   ],
+   "source": "point of existing records"
+  },
+  "2018.12": {
+   "cc": "IN",
+   "label": "Mahabaleshwar",
+   "level": "settlement",
+   "quote": "Mahabaleshwar",
+   "point": [
+    17.92323,
+    73.65858
+   ],
+   "source": "GeoNames 12501201 (PPL)"
+  },
+  "2018.225.a": {
+   "cc": "IN",
+   "label": "Shimla",
+   "level": "settlement",
+   "quote": "Shimla",
+   "point": [
+    31.10442,
+    77.16662
+   ],
+   "source": "point of existing records"
+  },
+  "2018.252": {
+   "cc": "EG",
+   "label": "Luxor",
+   "level": "settlement",
+   "quote": "Karnak",
+   "precise_place": "Karnak",
+   "point": [
+    25.71837,
+    32.65805
+   ],
+   "source": "point of existing records"
+  },
+  "2018.492": {
+   "cc": "LK",
+   "label": "Sri Lanka",
+   "level": "country",
+   "quote": "Ceylon",
+   "point": [
+    7.555,
+    80.714
+   ],
+   "source": "exsitu country point"
+  },
+  "2018.494": {
+   "cc": "IN",
+   "label": "India",
+   "level": "country",
+   "quote": "India",
+   "point": [
+    22.458,
+    78.311
+   ],
+   "source": "exsitu country point"
+  },
+  "2018.495": {
+   "cc": "IN",
+   "label": "India",
+   "level": "country",
+   "quote": "India",
+   "point": [
+    22.458,
+    78.311
+   ],
+   "source": "exsitu country point"
+  },
+  "2019.102": {
+   "cc": "EG",
+   "label": "Luxor",
+   "level": "settlement",
+   "quote": "Karnak",
+   "precise_place": "Karnak",
+   "point": [
+    25.71837,
+    32.65805
+   ],
+   "source": "point of existing records"
+  },
+  "2019.170": {
+   "cc": "IN",
+   "label": "Lucknow",
+   "level": "settlement",
+   "quote": "Lucknow",
+   "album": "2019.170",
+   "point": [
+    26.847,
+    80.947
+   ],
+   "source": "point of existing records"
+  },
+  "2019.170.1": {
+   "cc": "IN",
+   "label": "Lucknow",
+   "level": "settlement",
+   "quote": "Lucknow",
+   "album": "2019.170",
+   "point": [
+    26.847,
+    80.947
+   ],
+   "source": "point of existing records"
+  },
+  "2019.170.10": {
+   "cc": "IN",
+   "label": "Lucknow",
+   "level": "settlement",
+   "quote": "Lucknow",
+   "album": "2019.170",
+   "point": [
+    26.847,
+    80.947
+   ],
+   "source": "point of existing records"
+  },
+  "2019.170.11": {
+   "cc": "IN",
+   "label": "Lucknow",
+   "level": "settlement",
+   "quote": "Lucknow",
+   "album": "2019.170",
+   "point": [
+    26.847,
+    80.947
+   ],
+   "source": "point of existing records"
+  },
+  "2019.170.12": {
+   "cc": "IN",
+   "label": "Lucknow",
+   "level": "settlement",
+   "quote": "Lucknow",
+   "album": "2019.170",
+   "point": [
+    26.847,
+    80.947
+   ],
+   "source": "point of existing records"
+  },
+  "2019.170.13": {
+   "cc": "IN",
+   "label": "Lucknow",
+   "level": "settlement",
+   "quote": "Lucknow",
+   "album": "2019.170",
+   "point": [
+    26.847,
+    80.947
+   ],
+   "source": "point of existing records"
+  },
+  "2019.170.14": {
+   "cc": "IN",
+   "label": "Lucknow",
+   "level": "settlement",
+   "quote": "Lucknow",
+   "album": "2019.170",
+   "point": [
+    26.847,
+    80.947
+   ],
+   "source": "point of existing records"
+  },
+  "2019.170.15": {
+   "cc": "IN",
+   "label": "Lucknow",
+   "level": "settlement",
+   "quote": "Lucknow",
+   "album": "2019.170",
+   "point": [
+    26.847,
+    80.947
+   ],
+   "source": "point of existing records"
+  },
+  "2019.170.16": {
+   "cc": "IN",
+   "label": "Lucknow",
+   "level": "settlement",
+   "quote": "Lucknow",
+   "album": "2019.170",
+   "point": [
+    26.847,
+    80.947
+   ],
+   "source": "point of existing records"
+  },
+  "2019.170.17": {
+   "cc": "IN",
+   "label": "Lucknow",
+   "level": "settlement",
+   "quote": "Lucknow",
+   "album": "2019.170",
+   "point": [
+    26.847,
+    80.947
+   ],
+   "source": "point of existing records"
+  },
+  "2019.170.18": {
+   "cc": "IN",
+   "label": "Lucknow",
+   "level": "settlement",
+   "quote": "Lucknow",
+   "album": "2019.170",
+   "point": [
+    26.847,
+    80.947
+   ],
+   "source": "point of existing records"
+  },
+  "2019.170.19": {
+   "cc": "IN",
+   "label": "Lucknow",
+   "level": "settlement",
+   "quote": "Lucknow",
+   "album": "2019.170",
+   "point": [
+    26.847,
+    80.947
+   ],
+   "source": "point of existing records"
+  },
+  "2019.170.2": {
+   "cc": "IN",
+   "label": "Lucknow",
+   "level": "settlement",
+   "quote": "Lucknow",
+   "album": "2019.170",
+   "point": [
+    26.847,
+    80.947
+   ],
+   "source": "point of existing records"
+  },
+  "2019.170.20": {
+   "cc": "IN",
+   "label": "Lucknow",
+   "level": "settlement",
+   "quote": "Lucknow",
+   "album": "2019.170",
+   "point": [
+    26.847,
+    80.947
+   ],
+   "source": "point of existing records"
+  },
+  "2019.170.21": {
+   "cc": "IN",
+   "label": "Lucknow",
+   "level": "settlement",
+   "quote": "Lucknow",
+   "album": "2019.170",
+   "point": [
+    26.847,
+    80.947
+   ],
+   "source": "point of existing records"
+  },
+  "2019.170.22": {
+   "cc": "IN",
+   "label": "Lucknow",
+   "level": "settlement",
+   "quote": "Lucknow",
+   "album": "2019.170",
+   "point": [
+    26.847,
+    80.947
+   ],
+   "source": "point of existing records"
+  },
+  "2019.170.23": {
+   "cc": "IN",
+   "label": "Lucknow",
+   "level": "settlement",
+   "quote": "Lucknow",
+   "album": "2019.170",
+   "point": [
+    26.847,
+    80.947
+   ],
+   "source": "point of existing records"
+  },
+  "2019.170.24": {
+   "cc": "IN",
+   "label": "Lucknow",
+   "level": "settlement",
+   "quote": "Lucknow",
+   "album": "2019.170",
+   "point": [
+    26.847,
+    80.947
+   ],
+   "source": "point of existing records"
+  },
+  "2019.170.25": {
+   "cc": "IN",
+   "label": "Lucknow",
+   "level": "settlement",
+   "quote": "Lucknow",
+   "album": "2019.170",
+   "point": [
+    26.847,
+    80.947
+   ],
+   "source": "point of existing records"
+  },
+  "2019.170.26": {
+   "cc": "IN",
+   "label": "Lucknow",
+   "level": "settlement",
+   "quote": "Lucknow",
+   "album": "2019.170",
+   "point": [
+    26.847,
+    80.947
+   ],
+   "source": "point of existing records"
+  },
+  "2019.170.27": {
+   "cc": "IN",
+   "label": "Kanpur",
+   "level": "settlement",
+   "quote": "Entrenchment at Cawnpore",
+   "point": [
+    26.46091,
+    80.32176
+   ],
+   "source": "point of existing records"
+  },
+  "2019.170.28": {
+   "cc": "IN",
+   "label": "Lucknow",
+   "level": "settlement",
+   "quote": "Lucknow",
+   "album": "2019.170",
+   "point": [
+    26.847,
+    80.947
+   ],
+   "source": "point of existing records"
+  },
+  "2019.170.29": {
+   "cc": "IN",
+   "label": "Lucknow",
+   "level": "settlement",
+   "quote": "Lucknow",
+   "album": "2019.170",
+   "point": [
+    26.847,
+    80.947
+   ],
+   "source": "point of existing records"
+  },
+  "2019.170.3": {
+   "cc": "IN",
+   "label": "Lucknow",
+   "level": "settlement",
+   "quote": "Lucknow",
+   "album": "2019.170",
+   "point": [
+    26.847,
+    80.947
+   ],
+   "source": "point of existing records"
+  },
+  "2019.170.30": {
+   "cc": "IN",
+   "label": "Lucknow",
+   "level": "settlement",
+   "quote": "Lucknow",
+   "album": "2019.170",
+   "point": [
+    26.847,
+    80.947
+   ],
+   "source": "point of existing records"
+  },
+  "2019.170.31": {
+   "cc": "IN",
+   "label": "Lucknow",
+   "level": "settlement",
+   "quote": "Lucknow",
+   "album": "2019.170",
+   "point": [
+    26.847,
+    80.947
+   ],
+   "source": "point of existing records"
+  },
+  "2019.170.32": {
+   "cc": "IN",
+   "label": "Lucknow",
+   "level": "settlement",
+   "quote": "Lucknow",
+   "album": "2019.170",
+   "point": [
+    26.847,
+    80.947
+   ],
+   "source": "point of existing records"
+  },
+  "2019.170.33": {
+   "cc": "IN",
+   "label": "Lucknow",
+   "level": "settlement",
+   "quote": "Lucknow",
+   "album": "2019.170",
+   "point": [
+    26.847,
+    80.947
+   ],
+   "source": "point of existing records"
+  },
+  "2019.170.34": {
+   "cc": "IN",
+   "label": "Lucknow",
+   "level": "settlement",
+   "quote": "Lucknow",
+   "album": "2019.170",
+   "point": [
+    26.847,
+    80.947
+   ],
+   "source": "point of existing records"
+  },
+  "2019.170.35": {
+   "cc": "IN",
+   "label": "Lucknow",
+   "level": "settlement",
+   "quote": "Lucknow",
+   "album": "2019.170",
+   "point": [
+    26.847,
+    80.947
+   ],
+   "source": "point of existing records"
+  },
+  "2019.170.36": {
+   "cc": "IN",
+   "label": "Lucknow",
+   "level": "settlement",
+   "quote": "Lucknow",
+   "album": "2019.170",
+   "point": [
+    26.847,
+    80.947
+   ],
+   "source": "point of existing records"
+  },
+  "2019.170.37": {
+   "cc": "IN",
+   "label": "Lucknow",
+   "level": "settlement",
+   "quote": "Lucknow",
+   "album": "2019.170",
+   "point": [
+    26.847,
+    80.947
+   ],
+   "source": "point of existing records"
+  },
+  "2019.170.38": {
+   "cc": "IN",
+   "label": "Lucknow",
+   "level": "settlement",
+   "quote": "Lucknow",
+   "album": "2019.170",
+   "point": [
+    26.847,
+    80.947
+   ],
+   "source": "point of existing records"
+  },
+  "2019.170.4": {
+   "cc": "IN",
+   "label": "Lucknow",
+   "level": "settlement",
+   "quote": "Lucknow",
+   "album": "2019.170",
+   "point": [
+    26.847,
+    80.947
+   ],
+   "source": "point of existing records"
+  },
+  "2019.170.5": {
+   "cc": "IN",
+   "label": "Lucknow",
+   "level": "settlement",
+   "quote": "Lucknow",
+   "album": "2019.170",
+   "point": [
+    26.847,
+    80.947
+   ],
+   "source": "point of existing records"
+  },
+  "2019.170.6": {
+   "cc": "IN",
+   "label": "Lucknow",
+   "level": "settlement",
+   "quote": "Lucknow",
+   "album": "2019.170",
+   "point": [
+    26.847,
+    80.947
+   ],
+   "source": "point of existing records"
+  },
+  "2019.170.7": {
+   "cc": "IN",
+   "label": "Lucknow",
+   "level": "settlement",
+   "quote": "Lucknow",
+   "album": "2019.170",
+   "point": [
+    26.847,
+    80.947
+   ],
+   "source": "point of existing records"
+  },
+  "2019.170.8": {
+   "cc": "IN",
+   "label": "Lucknow",
+   "level": "settlement",
+   "quote": "Lucknow",
+   "album": "2019.170",
+   "point": [
+    26.847,
+    80.947
+   ],
+   "source": "point of existing records"
+  },
+  "2019.170.9": {
+   "cc": "IN",
+   "label": "Lucknow",
+   "level": "settlement",
+   "quote": "Lucknow",
+   "album": "2019.170",
+   "point": [
+    26.847,
+    80.947
+   ],
+   "source": "point of existing records"
+  },
+  "2019.54": {
+   "cc": "IN",
+   "label": "India",
+   "level": "country",
+   "quote": "India",
+   "point": [
+    22.458,
+    78.311
+   ],
+   "source": "exsitu country point"
+  },
+  "2019.56": {
+   "cc": "XK",
+   "label": "Kashmir",
+   "level": "region",
+   "quote": "Kashmir",
+   "point": [
+    34.5,
+    76.0
+   ],
+   "source": "point of existing records"
+  },
+  "2019.68": {
+   "cc": "IN",
+   "label": "Mahabalipuram",
+   "level": "settlement",
+   "quote": "Mahabalipuram",
+   "point": [
+    12.62091,
+    80.19331
+   ],
+   "source": "point of existing records"
+  },
+  "2019.71": {
+   "cc": "IN",
+   "label": "Tamil Nadu",
+   "level": "region",
+   "quote": "Tamil Nadu",
+   "point": [
+    11.3324,
+    78.6099
+   ],
+   "source": "point of existing records"
+  },
+  "2019.72": {
+   "cc": "IN",
+   "label": "Tamil Nadu",
+   "level": "region",
+   "quote": "Tamil Nadu",
+   "point": [
+    11.3324,
+    78.6099
+   ],
+   "source": "point of existing records"
+  },
+  "2019.90": {
+   "cc": "EG",
+   "label": "Cairo",
+   "level": "settlement",
+   "quote": "Caire",
+   "point": [
+    30.06263,
+    31.24967
+   ],
+   "source": "point of existing records"
+  },
+  "2020.208": {
+   "cc": "IN",
+   "label": "Madurai",
+   "level": "settlement",
+   "quote": "Madurai",
+   "point": [
+    9.92612,
+    78.1141
+   ],
+   "source": "point of existing records"
+  },
+  "2020.209": {
+   "cc": "IN",
+   "label": "Madurai",
+   "level": "settlement",
+   "quote": "Madurai",
+   "point": [
+    9.92612,
+    78.1141
+   ],
+   "source": "point of existing records"
+  },
+  "2020.210": {
+   "cc": "IN",
+   "label": "Thanjavur",
+   "level": "settlement",
+   "quote": "Tanjore (Thanjavur)",
+   "point": [
+    10.65904,
+    79.20143
+   ],
+   "source": "point of existing records"
+  },
+  "2020.211": {
+   "cc": "IN",
+   "label": "Madurai",
+   "level": "settlement",
+   "quote": "Madurai",
+   "point": [
+    9.92612,
+    78.1141
+   ],
+   "source": "point of existing records"
+  },
+  "2020.212": {
+   "cc": "IN",
+   "label": "Madurai",
+   "level": "settlement",
+   "quote": "Madurai",
+   "point": [
+    9.92612,
+    78.1141
+   ],
+   "source": "point of existing records"
+  },
+  "2020.213": {
+   "cc": "IN",
+   "label": "Thanjavur",
+   "level": "settlement",
+   "quote": "Thanjavur",
+   "point": [
+    10.65904,
+    79.20143
+   ],
+   "source": "point of existing records"
+  },
+  "2020.231": {
+   "cc": "HK",
+   "label": "Hong Kong",
+   "level": "country",
+   "quote": "Hong Kong",
+   "point": [
+    22.28183,
+    114.15828
+   ],
+   "source": "point of existing records"
+  },
+  "2020.232": {
+   "cc": "HK",
+   "label": "Hong Kong",
+   "level": "country",
+   "quote": "Hong Kong",
+   "point": [
+    22.28183,
+    114.15828
+   ],
+   "source": "point of existing records"
+  },
+  "2020.233": {
+   "cc": "HK",
+   "label": "Hong Kong",
+   "level": "country",
+   "quote": "Hong Kong",
+   "point": [
+    22.28183,
+    114.15828
+   ],
+   "source": "point of existing records"
+  },
+  "2020.234": {
+   "cc": "HK",
+   "label": "Hong Kong",
+   "level": "country",
+   "quote": "Hong Kong",
+   "point": [
+    22.28183,
+    114.15828
+   ],
+   "source": "point of existing records"
+  },
+  "2021.203": {
+   "cc": "IN",
+   "label": "Fatehpur Sikri",
+   "level": "settlement",
+   "quote": "Buland Darwaza",
+   "precise_place": "Buland Darwaza",
+   "point": [
+    27.0937,
+    77.66003
+   ],
+   "source": "point of existing records"
+  },
+  "2021.206": {
+   "cc": "IN",
+   "label": "Shimla",
+   "level": "settlement",
+   "quote": "Shimla",
+   "point": [
+    31.10442,
+    77.16662
+   ],
+   "source": "point of existing records"
+  },
+  "2021.207": {
+   "cc": "LB",
+   "label": "Beirut",
+   "level": "settlement",
+   "quote": "Beyrouth",
+   "point": [
+    33.89332,
+    35.50157
+   ],
+   "source": "point of existing records"
+  },
+  "2021.208": {
+   "cc": "LB",
+   "label": "Beirut",
+   "level": "settlement",
+   "quote": "Beyrouth",
+   "point": [
+    33.89332,
+    35.50157
+   ],
+   "source": "point of existing records"
+  },
+  "2021.208.a": {
+   "cc": "LB",
+   "label": "Beirut",
+   "level": "settlement",
+   "quote": "Beyrouth",
+   "point": [
+    33.89332,
+    35.50157
+   ],
+   "source": "point of existing records"
+  },
+  "2021.208.b": {
+   "cc": "LB",
+   "label": "Beirut",
+   "level": "settlement",
+   "quote": "Beyrouth",
+   "point": [
+    33.89332,
+    35.50157
+   ],
+   "source": "point of existing records"
+  },
+  "2021.41": {
+   "cc": "MX",
+   "label": "Uxmal",
+   "level": "settlement",
+   "quote": "Uxmal",
+   "point": [
+    20.35944,
+    -89.77139
+   ],
+   "source": "point of existing records"
+  },
+  "2021.42": {
+   "cc": "MX",
+   "label": "Chichén Itzá",
+   "level": "settlement",
+   "quote": "Chicen-Itza",
+   "point": [
+    20.6831,
+    -88.5686
+   ],
+   "source": "point of existing records"
+  },
+  "2022.10": {
+   "cc": "IN",
+   "label": "Agra",
+   "level": "settlement",
+   "quote": "Taj Mahal",
+   "precise_place": "Taj Mahal",
+   "point": [
+    27.18,
+    78.02
+   ],
+   "source": "point of existing records"
+  },
+  "2022.18": {
+   "cc": "EG",
+   "label": "Philae",
+   "level": "settlement",
+   "quote": "Philoe",
+   "point": [
+    24.01377,
+    32.87749
+   ],
+   "source": "point of existing records"
+  },
+  "2022.19": {
+   "cc": "EG",
+   "label": "Philae",
+   "level": "settlement",
+   "quote": "Philoe",
+   "point": [
+    24.01377,
+    32.87749
+   ],
+   "source": "point of existing records"
+  },
+  "2022.34": {
+   "cc": "CN",
+   "label": "Tianjin",
+   "level": "settlement",
+   "quote": "Taku Fort",
+   "precise_place": "Taku Forts",
+   "point": [
+    39.14222,
+    117.17667
+   ],
+   "source": "point of existing records"
+  },
+  "2022.340": {
+   "cc": "SG",
+   "label": "Singapore",
+   "level": "country",
+   "quote": "Singapore",
+   "point": [
+    1.357,
+    103.819
+   ],
+   "source": "exsitu country point"
+  },
+  "2022.352": {
+   "cc": "EG",
+   "label": "Luxor",
+   "level": "settlement",
+   "quote": "Thebes",
+   "precise_place": "Ramesseum",
+   "point": [
+    25.71837,
+    32.65805
+   ],
+   "source": "point of existing records"
+  },
+  "2022.369": {
+   "cc": "IN",
+   "label": "Delhi",
+   "level": "settlement",
+   "quote": "Delhi",
+   "point": [
+    28.6667,
+    77.2167
+   ],
+   "source": "point of existing records"
+  },
+  "2022.369.a": {
+   "cc": "IN",
+   "label": "Delhi",
+   "level": "settlement",
+   "quote": "Delhi",
+   "point": [
+    28.6667,
+    77.2167
+   ],
+   "source": "point of existing records"
+  },
+  "2022.369.b": {
+   "cc": "IN",
+   "label": "Delhi",
+   "level": "settlement",
+   "quote": "Delhi",
+   "point": [
+    28.6667,
+    77.2167
+   ],
+   "source": "point of existing records"
+  },
+  "2022.425": {
+   "cc": "CN",
+   "label": "Guangzhou",
+   "level": "settlement",
+   "quote": "Canton",
+   "point": [
+    23.11667,
+    113.25
+   ],
+   "source": "point of existing records"
+  },
+  "2022.58": {
+   "cc": "IN",
+   "label": "India",
+   "level": "country",
+   "quote": "India",
+   "point": [
+    22.458,
+    78.311
+   ],
+   "source": "exsitu country point"
+  },
+  "2022.58.1": {
+   "cc": "IN",
+   "label": "Alwar",
+   "level": "settlement",
+   "quote": "Ulwur",
+   "point": [
+    27.56246,
+    76.625
+   ],
+   "source": "point of existing records"
+  },
+  "2022.58.10": {
+   "cc": "IN",
+   "label": "Agra",
+   "level": "settlement",
+   "quote": "Secundra",
+   "precise_place": "Sikandra",
+   "point": [
+    27.18,
+    78.02
+   ],
+   "source": "point of existing records"
+  },
+  "2022.58.11": {
+   "cc": "IN",
+   "label": "Agra",
+   "level": "settlement",
+   "quote": "Secundra",
+   "precise_place": "Sikandra",
+   "point": [
+    27.18,
+    78.02
+   ],
+   "source": "point of existing records"
+  },
+  "2022.58.12": {
+   "cc": "IN",
+   "label": "Delhi",
+   "level": "settlement",
+   "quote": "Delhi",
+   "point": [
+    28.6667,
+    77.2167
+   ],
+   "source": "point of existing records"
+  },
+  "2022.58.13": {
+   "cc": "IN",
+   "label": "Delhi",
+   "level": "settlement",
+   "quote": "Delhi",
+   "point": [
+    28.6667,
+    77.2167
+   ],
+   "source": "point of existing records"
+  },
+  "2022.58.14": {
+   "cc": "IN",
+   "label": "Delhi",
+   "level": "settlement",
+   "quote": "Delhi",
+   "point": [
+    28.6667,
+    77.2167
+   ],
+   "source": "point of existing records"
+  },
+  "2022.58.15": {
+   "cc": "IN",
+   "label": "Delhi",
+   "level": "settlement",
+   "quote": "Delhi",
+   "point": [
+    28.6667,
+    77.2167
+   ],
+   "source": "point of existing records"
+  },
+  "2022.58.16": {
+   "cc": "IN",
+   "label": "Delhi",
+   "level": "settlement",
+   "quote": "Delhi",
+   "point": [
+    28.6667,
+    77.2167
+   ],
+   "source": "point of existing records"
+  },
+  "2022.58.17": {
+   "cc": "IN",
+   "label": "Delhi",
+   "level": "settlement",
+   "quote": "Delhi",
+   "point": [
+    28.6667,
+    77.2167
+   ],
+   "source": "point of existing records"
+  },
+  "2022.58.18": {
+   "cc": "IN",
+   "label": "Delhi",
+   "level": "settlement",
+   "quote": "Delhi",
+   "point": [
+    28.6667,
+    77.2167
+   ],
+   "source": "point of existing records"
+  },
+  "2022.58.19": {
+   "cc": "IN",
+   "label": "Delhi",
+   "level": "settlement",
+   "quote": "Delhi",
+   "point": [
+    28.6667,
+    77.2167
+   ],
+   "source": "point of existing records"
+  },
+  "2022.58.2": {
+   "cc": "IN",
+   "label": "Alwar",
+   "level": "settlement",
+   "quote": "Ulwur",
+   "point": [
+    27.56246,
+    76.625
+   ],
+   "source": "point of existing records"
+  },
+  "2022.58.20": {
+   "cc": "IN",
+   "label": "Delhi",
+   "level": "settlement",
+   "quote": "Delhi",
+   "point": [
+    28.6667,
+    77.2167
+   ],
+   "source": "point of existing records"
+  },
+  "2022.58.21": {
+   "cc": "IN",
+   "label": "Delhi",
+   "level": "settlement",
+   "quote": "Delhi",
+   "point": [
+    28.6667,
+    77.2167
+   ],
+   "source": "point of existing records"
+  },
+  "2022.58.22": {
+   "cc": "IN",
+   "label": "Delhi",
+   "level": "settlement",
+   "quote": "Delhi",
+   "point": [
+    28.6667,
+    77.2167
+   ],
+   "source": "point of existing records"
+  },
+  "2022.58.23": {
+   "cc": "IN",
+   "label": "Delhi",
+   "level": "settlement",
+   "quote": "Delhi",
+   "point": [
+    28.6667,
+    77.2167
+   ],
+   "source": "point of existing records"
+  },
+  "2022.58.24": {
+   "cc": "IN",
+   "label": "Delhi",
+   "level": "settlement",
+   "quote": "Togluckabad",
+   "precise_place": "Tughlaqabad",
+   "point": [
+    28.6667,
+    77.2167
+   ],
+   "source": "point of existing records"
+  },
+  "2022.58.25": {
+   "cc": "IN",
+   "label": "Delhi",
+   "level": "settlement",
+   "quote": "Togluckabad",
+   "precise_place": "Tughlaqabad",
+   "point": [
+    28.6667,
+    77.2167
+   ],
+   "source": "point of existing records"
+  },
+  "2022.58.26": {
+   "cc": "IN",
+   "label": "Delhi",
+   "level": "settlement",
+   "quote": "Togluckabad",
+   "precise_place": "Tughlaqabad",
+   "point": [
+    28.6667,
+    77.2167
+   ],
+   "source": "point of existing records"
+  },
+  "2022.58.27": {
+   "cc": "IN",
+   "label": "Lucknow",
+   "level": "settlement",
+   "quote": "Lucknow",
+   "point": [
+    26.847,
+    80.947
+   ],
+   "source": "point of existing records"
+  },
+  "2022.58.28": {
+   "cc": "IN",
+   "label": "Lucknow",
+   "level": "settlement",
+   "quote": "Lucknow",
+   "point": [
+    26.847,
+    80.947
+   ],
+   "source": "point of existing records"
+  },
+  "2022.58.29": {
+   "cc": "IN",
+   "label": "Lucknow",
+   "level": "settlement",
+   "quote": "Lucknow",
+   "point": [
+    26.847,
+    80.947
+   ],
+   "source": "point of existing records"
+  },
+  "2022.58.3": {
+   "cc": "IN",
+   "label": "Alwar",
+   "level": "settlement",
+   "quote": "Ulwur",
+   "point": [
+    27.56246,
+    76.625
+   ],
+   "source": "point of existing records"
+  },
+  "2022.58.30": {
+   "cc": "IN",
+   "label": "Prayagraj",
+   "level": "settlement",
+   "quote": "Allahabad",
+   "point": [
+    25.45,
+    81.85
+   ],
+   "source": "point of existing records"
+  },
+  "2022.58.31": {
+   "cc": "IN",
+   "label": "Prayagraj",
+   "level": "settlement",
+   "quote": "Allahabad",
+   "point": [
+    25.45,
+    81.85
+   ],
+   "source": "point of existing records"
+  },
+  "2022.58.32": {
+   "cc": "IN",
+   "label": "Panna",
+   "level": "settlement",
+   "quote": "Punnah",
+   "point": [
+    24.72094,
+    80.18772
+   ],
+   "source": "GeoNames 1260454 (PPL)"
+  },
+  "2022.58.33": {
+   "cc": "IN",
+   "label": "Nagod",
+   "level": "settlement",
+   "quote": "Nagode",
+   "point": [
+    24.57052,
+    80.58676
+   ],
+   "source": "point of existing records"
+  },
+  "2022.58.34": {
+   "cc": "IN",
+   "label": "Varanasi",
+   "level": "settlement",
+   "quote": "Bénarès",
+   "point": [
+    25.3356,
+    83.0076
+   ],
+   "source": "point of existing records"
+  },
+  "2022.58.35": {
+   "cc": "IN",
+   "label": "Varanasi",
+   "level": "settlement",
+   "quote": "Bénarès",
+   "point": [
+    25.3356,
+    83.0076
+   ],
+   "source": "point of existing records"
+  },
+  "2022.58.36": {
+   "cc": "IN",
+   "label": "Varanasi",
+   "level": "settlement",
+   "quote": "Bénarès",
+   "point": [
+    25.3356,
+    83.0076
+   ],
+   "source": "point of existing records"
+  },
+  "2022.58.37": {
+   "cc": "IN",
+   "label": "Varanasi",
+   "level": "settlement",
+   "quote": "Bénarès",
+   "point": [
+    25.3356,
+    83.0076
+   ],
+   "source": "point of existing records"
+  },
+  "2022.58.38": {
+   "cc": "IN",
+   "label": "Sarnath",
+   "level": "settlement",
+   "quote": "Sarnath",
+   "point": [
+    25.38111,
+    83.02139
+   ],
+   "source": "point of existing records"
+  },
+  "2022.58.39": {
+   "cc": "IN",
+   "label": "Sultanganj",
+   "level": "settlement",
+   "quote": "Sultangunge",
+   "point": [
+    25.23831,
+    86.73559
+   ],
+   "source": "GeoNames 8439888 (PPL)"
+  },
+  "2022.58.4": {
+   "cc": "IN",
+   "label": "Alwar",
+   "level": "settlement",
+   "quote": "Ulwur",
+   "point": [
+    27.56246,
+    76.625
+   ],
+   "source": "point of existing records"
+  },
+  "2022.58.5": {
+   "cc": "IN",
+   "label": "Alwar",
+   "level": "settlement",
+   "quote": "Ulwur",
+   "point": [
+    27.56246,
+    76.625
+   ],
+   "source": "point of existing records"
+  },
+  "2022.58.6": {
+   "cc": "IN",
+   "label": "Alwar",
+   "level": "settlement",
+   "quote": "Ulwur",
+   "point": [
+    27.56246,
+    76.625
+   ],
+   "source": "point of existing records"
+  },
+  "2022.58.7": {
+   "cc": "IN",
+   "label": "Deeg",
+   "level": "settlement",
+   "quote": "Dëeg",
+   "point": [
+    27.47188,
+    77.32564
+   ],
+   "source": "GeoNames 1272639 (PPL)"
+  },
+  "2022.58.8": {
+   "cc": "IN",
+   "label": "Agra",
+   "level": "settlement",
+   "quote": "Secundra",
+   "precise_place": "Sikandra",
+   "point": [
+    27.18,
+    78.02
+   ],
+   "source": "point of existing records"
+  },
+  "2022.58.9": {
+   "cc": "IN",
+   "label": "Agra",
+   "level": "settlement",
+   "quote": "Secundra",
+   "precise_place": "Sikandra",
+   "point": [
+    27.18,
+    78.02
+   ],
+   "source": "point of existing records"
+  },
+  "2024.5": {
+   "cc": "IN",
+   "label": "India",
+   "level": "country",
+   "quote": "Northern India",
+   "point": [
+    22.458,
+    78.311
+   ],
+   "source": "exsitu country point"
+  },
+  "2024.5.1": {
+   "cc": "IN",
+   "label": "Shimla",
+   "level": "settlement",
+   "quote": "Shimla",
+   "point": [
+    31.10442,
+    77.16662
+   ],
+   "source": "point of existing records"
+  },
+  "2024.5.10": {
+   "cc": "IN",
+   "label": "Shimla",
+   "level": "settlement",
+   "quote": "Shimla",
+   "point": [
+    31.10442,
+    77.16662
+   ],
+   "source": "point of existing records"
+  },
+  "2024.5.11": {
+   "cc": "IN",
+   "label": "Shimla",
+   "level": "settlement",
+   "quote": "Shimla",
+   "point": [
+    31.10442,
+    77.16662
+   ],
+   "source": "point of existing records"
+  },
+  "2024.5.12": {
+   "cc": "IN",
+   "label": "Shimla",
+   "level": "settlement",
+   "quote": "Shimla",
+   "point": [
+    31.10442,
+    77.16662
+   ],
+   "source": "point of existing records"
+  },
+  "2024.5.13": {
+   "cc": "PK",
+   "label": "Murree",
+   "level": "settlement",
+   "quote": "Murree",
+   "point": [
+    33.90836,
+    73.3903
+   ],
+   "source": "point of existing records"
+  },
+  "2024.5.14": {
+   "cc": null,
+   "label": "Himalayas",
+   "level": "region",
+   "quote": "Himmalayahs",
+   "point": [
+    28.0,
+    84.0
+   ],
+   "source": "point of existing records"
+  },
+  "2024.5.15": {
+   "cc": "IN",
+   "label": "India",
+   "level": "country",
+   "quote": "Northern India",
+   "album": "2024.5",
+   "point": [
+    22.458,
+    78.311
+   ],
+   "source": "exsitu country point"
+  },
+  "2024.5.16": {
+   "cc": null,
+   "label": "Himalayas",
+   "level": "region",
+   "quote": "Upper Himmalayahs",
+   "point": [
+    28.0,
+    84.0
+   ],
+   "source": "point of existing records"
+  },
+  "2024.5.17": {
+   "cc": null,
+   "label": "Himalayas",
+   "level": "region",
+   "quote": "Upper Himmalayahs",
+   "point": [
+    28.0,
+    84.0
+   ],
+   "source": "point of existing records"
+  },
+  "2024.5.18": {
+   "cc": null,
+   "label": "Himalayas",
+   "level": "region",
+   "quote": "Upper Himmalayahs",
+   "point": [
+    28.0,
+    84.0
+   ],
+   "source": "point of existing records"
+  },
+  "2024.5.19": {
+   "cc": null,
+   "label": "Himalayas",
+   "level": "region",
+   "quote": "Upper Himmalayahs",
+   "point": [
+    28.0,
+    84.0
+   ],
+   "source": "point of existing records"
+  },
+  "2024.5.2": {
+   "cc": "IN",
+   "label": "Shimla",
+   "level": "settlement",
+   "quote": "Shimla",
+   "point": [
+    31.10442,
+    77.16662
+   ],
+   "source": "point of existing records"
+  },
+  "2024.5.20": {
+   "cc": null,
+   "label": "Himalayas",
+   "level": "region",
+   "quote": "Upper Himmalayahs",
+   "point": [
+    28.0,
+    84.0
+   ],
+   "source": "point of existing records"
+  },
+  "2024.5.21": {
+   "cc": null,
+   "label": "Himalayas",
+   "level": "region",
+   "quote": "Upper Himmalayahs",
+   "point": [
+    28.0,
+    84.0
+   ],
+   "source": "point of existing records"
+  },
+  "2024.5.22": {
+   "cc": null,
+   "label": "Himalayas",
+   "level": "region",
+   "quote": "Upper Himmalayahs",
+   "point": [
+    28.0,
+    84.0
+   ],
+   "source": "point of existing records"
+  },
+  "2024.5.23": {
+   "cc": null,
+   "label": "Himalayas",
+   "level": "region",
+   "quote": "Upper Himmalayahs",
+   "point": [
+    28.0,
+    84.0
+   ],
+   "source": "point of existing records"
+  },
+  "2024.5.24": {
+   "cc": null,
+   "label": "Himalayas",
+   "level": "region",
+   "quote": "Upper Himmalayahs",
+   "point": [
+    28.0,
+    84.0
+   ],
+   "source": "point of existing records"
+  },
+  "2024.5.25": {
+   "cc": null,
+   "label": "Himalayas",
+   "level": "region",
+   "quote": "Upper Himmalayahs",
+   "point": [
+    28.0,
+    84.0
+   ],
+   "source": "point of existing records"
+  },
+  "2024.5.26": {
+   "cc": "PK",
+   "label": "Lahore",
+   "level": "settlement",
+   "quote": "Lahore",
+   "point": [
+    31.558,
+    74.3507
+   ],
+   "source": "point of existing records"
+  },
+  "2024.5.27": {
+   "cc": "PK",
+   "label": "Lahore",
+   "level": "settlement",
+   "quote": "Lahore",
+   "point": [
+    31.558,
+    74.3507
+   ],
+   "source": "point of existing records"
+  },
+  "2024.5.28": {
+   "cc": "IN",
+   "label": "Delhi",
+   "level": "settlement",
+   "quote": "Delhi",
+   "point": [
+    28.6667,
+    77.2167
+   ],
+   "source": "point of existing records"
+  },
+  "2024.5.29": {
+   "cc": "IN",
+   "label": "Delhi",
+   "level": "settlement",
+   "quote": "Delhi",
+   "point": [
+    28.6667,
+    77.2167
+   ],
+   "source": "point of existing records"
+  },
+  "2024.5.3": {
+   "cc": "IN",
+   "label": "Shimla",
+   "level": "settlement",
+   "quote": "Shimla",
+   "point": [
+    31.10442,
+    77.16662
+   ],
+   "source": "point of existing records"
+  },
+  "2024.5.30": {
+   "cc": "IN",
+   "label": "Delhi",
+   "level": "settlement",
+   "quote": "Delhi",
+   "point": [
+    28.6667,
+    77.2167
+   ],
+   "source": "point of existing records"
+  },
+  "2024.5.31": {
+   "cc": "IN",
+   "label": "Delhi",
+   "level": "settlement",
+   "quote": "Delhi",
+   "point": [
+    28.6667,
+    77.2167
+   ],
+   "source": "point of existing records"
+  },
+  "2024.5.32": {
+   "cc": "IN",
+   "label": "Delhi",
+   "level": "settlement",
+   "quote": "Delhi",
+   "point": [
+    28.6667,
+    77.2167
+   ],
+   "source": "point of existing records"
+  },
+  "2024.5.33": {
+   "cc": "IN",
+   "label": "Delhi",
+   "level": "settlement",
+   "quote": "Delhi",
+   "point": [
+    28.6667,
+    77.2167
+   ],
+   "source": "point of existing records"
+  },
+  "2024.5.34": {
+   "cc": "IN",
+   "label": "Delhi",
+   "level": "settlement",
+   "quote": "Delhi",
+   "point": [
+    28.6667,
+    77.2167
+   ],
+   "source": "point of existing records"
+  },
+  "2024.5.35": {
+   "cc": "IN",
+   "label": "Lucknow",
+   "level": "settlement",
+   "quote": "Lucknow",
+   "point": [
+    26.847,
+    80.947
+   ],
+   "source": "point of existing records"
+  },
+  "2024.5.36": {
+   "cc": "IN",
+   "label": "Lucknow",
+   "level": "settlement",
+   "quote": "Lucknow",
+   "point": [
+    26.847,
+    80.947
+   ],
+   "source": "point of existing records"
+  },
+  "2024.5.37": {
+   "cc": "IN",
+   "label": "Agra",
+   "level": "settlement",
+   "quote": "Agra",
+   "point": [
+    27.18,
+    78.02
+   ],
+   "source": "point of existing records"
+  },
+  "2024.5.38": {
+   "cc": "IN",
+   "label": "Agra",
+   "level": "settlement",
+   "quote": "Agra",
+   "point": [
+    27.18,
+    78.02
+   ],
+   "source": "point of existing records"
+  },
+  "2024.5.39": {
+   "cc": "IN",
+   "label": "Agra",
+   "level": "settlement",
+   "quote": "Agra",
+   "point": [
+    27.18,
+    78.02
+   ],
+   "source": "point of existing records"
+  },
+  "2024.5.4": {
+   "cc": "IN",
+   "label": "Shimla",
+   "level": "settlement",
+   "quote": "Simla",
+   "point": [
+    31.10442,
+    77.16662
+   ],
+   "source": "point of existing records"
+  },
+  "2024.5.40": {
+   "cc": "IN",
+   "label": "Agra",
+   "level": "settlement",
+   "quote": "Agra",
+   "point": [
+    27.18,
+    78.02
+   ],
+   "source": "point of existing records"
+  },
+  "2024.5.41": {
+   "cc": "IN",
+   "label": "Agra",
+   "level": "settlement",
+   "quote": "Agra",
+   "point": [
+    27.18,
+    78.02
+   ],
+   "source": "point of existing records"
+  },
+  "2024.5.42": {
+   "cc": "IN",
+   "label": "Agra",
+   "level": "settlement",
+   "quote": "Agra",
+   "point": [
+    27.18,
+    78.02
+   ],
+   "source": "point of existing records"
+  },
+  "2024.5.43": {
+   "cc": "IN",
+   "label": "Fatehpur Sikri",
+   "level": "settlement",
+   "quote": "Futheypoor Sikre",
+   "point": [
+    27.0937,
+    77.66003
+   ],
+   "source": "point of existing records"
+  },
+  "2024.5.44": {
+   "cc": "IN",
+   "label": "Fatehpur Sikri",
+   "level": "settlement",
+   "quote": "Futheypoor Sikre",
+   "point": [
+    27.0937,
+    77.66003
+   ],
+   "source": "point of existing records"
+  },
+  "2024.5.45": {
+   "cc": "IN",
+   "label": "Agra",
+   "level": "settlement",
+   "quote": "Secundra",
+   "precise_place": "Sikandra",
+   "point": [
+    27.18,
+    78.02
+   ],
+   "source": "point of existing records"
+  },
+  "2024.5.46": {
+   "cc": "IN",
+   "label": "Varanasi",
+   "level": "settlement",
+   "quote": "Benares",
+   "point": [
+    25.3356,
+    83.0076
+   ],
+   "source": "point of existing records"
+  },
+  "2024.5.47": {
+   "cc": "IN",
+   "label": "Kolkata",
+   "level": "settlement",
+   "quote": "Calcutta",
+   "point": [
+    22.56263,
+    88.36304
+   ],
+   "source": "point of existing records"
+  },
+  "2024.5.48": {
+   "cc": "IN",
+   "label": "Kolkata",
+   "level": "settlement",
+   "quote": "Calcutta",
+   "point": [
+    22.56263,
+    88.36304
+   ],
+   "source": "point of existing records"
+  },
+  "2024.5.49": {
+   "cc": "IN",
+   "label": "Kolkata",
+   "level": "settlement",
+   "quote": "Calcutta",
+   "point": [
+    22.56263,
+    88.36304
+   ],
+   "source": "point of existing records"
+  },
+  "2024.5.5": {
+   "cc": "IN",
+   "label": "Shimla",
+   "level": "settlement",
+   "quote": "Shimla",
+   "point": [
+    31.10442,
+    77.16662
+   ],
+   "source": "point of existing records"
+  },
+  "2024.5.50": {
+   "cc": "IN",
+   "label": "Kolkata",
+   "level": "settlement",
+   "quote": "Calcutta",
+   "point": [
+    22.56263,
+    88.36304
+   ],
+   "source": "point of existing records"
+  },
+  "2024.5.6": {
+   "cc": "IN",
+   "label": "Shimla",
+   "level": "settlement",
+   "quote": "Shimla",
+   "point": [
+    31.10442,
+    77.16662
+   ],
+   "source": "point of existing records"
+  },
+  "2024.5.7": {
+   "cc": "IN",
+   "label": "Shimla",
+   "level": "settlement",
+   "quote": "Shimla",
+   "point": [
+    31.10442,
+    77.16662
+   ],
+   "source": "point of existing records"
+  },
+  "2024.5.8": {
+   "cc": "IN",
+   "label": "Shimla",
+   "level": "settlement",
+   "quote": "Shimla",
+   "point": [
+    31.10442,
+    77.16662
+   ],
+   "source": "point of existing records"
+  },
+  "2024.5.9": {
+   "cc": "IN",
+   "label": "Shimla",
+   "level": "settlement",
+   "quote": "Shimla",
+   "point": [
+    31.10442,
+    77.16662
+   ],
+   "source": "point of existing records"
+  },
+  "2024.6": {
+   "cc": "AF",
+   "label": "Afghanistan",
+   "level": "country",
+   "quote": "Afghanistan",
+   "album": "2024.6",
+   "point": [
+    33.768,
+    66.239
+   ],
+   "source": "exsitu country point"
+  },
+  "2024.6.a": {
+   "cc": "AF",
+   "label": "Afghanistan",
+   "level": "country",
+   "quote": "Afghanistan",
+   "album": "2024.6",
+   "point": [
+    33.768,
+    66.239
+   ],
+   "source": "exsitu country point"
+  },
+  "2024.6.aa": {
+   "cc": "AF",
+   "label": "Afghanistan",
+   "level": "country",
+   "quote": "Afghanistan",
+   "album": "2024.6",
+   "point": [
+    33.768,
+    66.239
+   ],
+   "source": "exsitu country point"
+  },
+  "2024.6.b": {
+   "cc": "AF",
+   "label": "Afghanistan",
+   "level": "country",
+   "quote": "Afghanistan",
+   "album": "2024.6",
+   "point": [
+    33.768,
+    66.239
+   ],
+   "source": "exsitu country point"
+  },
+  "2024.6.bb": {
+   "cc": "AF",
+   "label": "Afghanistan",
+   "level": "country",
+   "quote": "Afghanistan",
+   "album": "2024.6",
+   "point": [
+    33.768,
+    66.239
+   ],
+   "source": "exsitu country point"
+  },
+  "2024.6.bbb": {
+   "cc": "PK",
+   "label": "Landi Kotal",
+   "level": "settlement",
+   "quote": "Landi Kotal",
+   "point": [
+    34.0988,
+    71.14108
+   ],
+   "source": "GeoNames 1172208 (PPL)"
+  },
+  "2024.6.c": {
+   "cc": "AF",
+   "label": "Afghanistan",
+   "level": "country",
+   "quote": "Afghanistan",
+   "album": "2024.6",
+   "point": [
+    33.768,
+    66.239
+   ],
+   "source": "exsitu country point"
+  },
+  "2024.6.cc": {
+   "cc": "AF",
+   "label": "Afghanistan",
+   "level": "country",
+   "quote": "Afghanistan",
+   "album": "2024.6",
+   "point": [
+    33.768,
+    66.239
+   ],
+   "source": "exsitu country point"
+  },
+  "2024.6.ccc": {
+   "cc": "AF",
+   "label": "Afghanistan",
+   "level": "country",
+   "quote": "Afghanistan",
+   "album": "2024.6",
+   "point": [
+    33.768,
+    66.239
+   ],
+   "source": "exsitu country point"
+  },
+  "2024.6.d": {
+   "cc": "PK",
+   "label": "Attock",
+   "level": "settlement",
+   "quote": "Attock",
+   "point": [
+    33.76953,
+    72.36109
+   ],
+   "source": "point of existing records"
+  },
+  "2024.6.dd": {
+   "cc": "AF",
+   "label": "Afghanistan",
+   "level": "country",
+   "quote": "Afghanistan",
+   "album": "2024.6",
+   "point": [
+    33.768,
+    66.239
+   ],
+   "source": "exsitu country point"
+  },
+  "2024.6.ddd": {
+   "cc": "AF",
+   "label": "Afghanistan",
+   "level": "country",
+   "quote": "Afghanistan",
+   "album": "2024.6",
+   "point": [
+    33.768,
+    66.239
+   ],
+   "source": "exsitu country point"
+  },
+  "2024.6.e": {
+   "cc": "PK",
+   "label": "Attock",
+   "level": "settlement",
+   "quote": "Khairabad",
+   "point": [
+    33.76953,
+    72.36109
+   ],
+   "source": "point of existing records"
+  },
+  "2024.6.ee": {
+   "cc": "AF",
+   "label": "Afghanistan",
+   "level": "country",
+   "quote": "Afghanistan",
+   "album": "2024.6",
+   "point": [
+    33.768,
+    66.239
+   ],
+   "source": "exsitu country point"
+  },
+  "2024.6.f": {
+   "cc": "PK",
+   "label": "Jamrud",
+   "level": "settlement",
+   "quote": "Jumrood",
+   "point": [
+    34.0,
+    71.38333
+   ],
+   "source": "point of existing records"
+  },
+  "2024.6.ff": {
+   "cc": "AF",
+   "label": "Afghanistan",
+   "level": "country",
+   "quote": "Afghanistan",
+   "album": "2024.6",
+   "point": [
+    33.768,
+    66.239
+   ],
+   "source": "exsitu country point"
+  },
+  "2024.6.g": {
+   "cc": "PK",
+   "label": "Jamrud",
+   "level": "settlement",
+   "quote": "Jumrood",
+   "point": [
+    34.0,
+    71.38333
+   ],
+   "source": "point of existing records"
+  },
+  "2024.6.gg": {
+   "cc": "AF",
+   "label": "Afghanistan",
+   "level": "country",
+   "quote": "Afghanistan",
+   "album": "2024.6",
+   "point": [
+    33.768,
+    66.239
+   ],
+   "source": "exsitu country point"
+  },
+  "2024.6.h": {
+   "cc": "PK",
+   "label": "Khyber Pass",
+   "level": "region",
+   "quote": "Khyber Pass",
+   "point": [
+    34.11,
+    71.11167
+   ],
+   "source": "point of existing records"
+  },
+  "2024.6.hh": {
+   "cc": "AF",
+   "label": "Afghanistan",
+   "level": "country",
+   "quote": "Afghanistan",
+   "album": "2024.6",
+   "point": [
+    33.768,
+    66.239
+   ],
+   "source": "exsitu country point"
+  },
+  "2024.6.i": {
+   "cc": "PK",
+   "label": "Khyber Pass",
+   "level": "region",
+   "quote": "Khyber Side",
+   "point": [
+    34.11,
+    71.11167
+   ],
+   "source": "point of existing records"
+  },
+  "2024.6.ii": {
+   "cc": "AF",
+   "label": "Jalalabad",
+   "level": "settlement",
+   "quote": "Jellalabad",
+   "point": [
+    34.43028,
+    70.45277
+   ],
+   "source": "point of existing records"
+  },
+  "2024.6.j": {
+   "cc": "PK",
+   "label": "Khyber Pass",
+   "level": "region",
+   "quote": "Khyber Chiefs",
+   "point": [
+    34.11,
+    71.11167
+   ],
+   "source": "point of existing records"
+  },
+  "2024.6.jj": {
+   "cc": "AF",
+   "label": "Jalalabad",
+   "level": "settlement",
+   "quote": "Jellalabad",
+   "point": [
+    34.43028,
+    70.45277
+   ],
+   "source": "point of existing records"
+  },
+  "2024.6.k": {
+   "cc": "PK",
+   "label": "Ali Masjid",
+   "level": "settlement",
+   "quote": "Ali Musjid",
+   "point": [
+    34.01761,
+    71.26882
+   ],
+   "source": "GeoNames 1428110 (PPL)"
+  },
+  "2024.6.kk": {
+   "cc": "AF",
+   "label": "Jalalabad",
+   "level": "settlement",
+   "quote": "Jellalabad",
+   "point": [
+    34.43028,
+    70.45277
+   ],
+   "source": "point of existing records"
+  },
+  "2024.6.l": {
+   "cc": "PK",
+   "label": "Ali Masjid",
+   "level": "settlement",
+   "quote": "Ali Musjid",
+   "point": [
+    34.01761,
+    71.26882
+   ],
+   "source": "GeoNames 1428110 (PPL)"
+  },
+  "2024.6.ll": {
+   "cc": "AF",
+   "label": "Jalalabad",
+   "level": "settlement",
+   "quote": "Jellalabad",
+   "point": [
+    34.43028,
+    70.45277
+   ],
+   "source": "point of existing records"
+  },
+  "2024.6.m": {
+   "cc": "PK",
+   "label": "Ali Masjid",
+   "level": "settlement",
+   "quote": "Ali Musjid",
+   "point": [
+    34.01761,
+    71.26882
+   ],
+   "source": "GeoNames 1428110 (PPL)"
+  },
+  "2024.6.mm": {
+   "cc": "AF",
+   "label": "Afghanistan",
+   "level": "country",
+   "quote": "Afghanistan",
+   "album": "2024.6",
+   "point": [
+    33.768,
+    66.239
+   ],
+   "source": "exsitu country point"
+  },
+  "2024.6.n": {
+   "cc": "PK",
+   "label": "Ali Masjid",
+   "level": "settlement",
+   "quote": "Ali Musjid",
+   "point": [
+    34.01761,
+    71.26882
+   ],
+   "source": "GeoNames 1428110 (PPL)"
+  },
+  "2024.6.nn": {
+   "cc": "AF",
+   "label": "Afghanistan",
+   "level": "country",
+   "quote": "Afghanistan",
+   "album": "2024.6",
+   "point": [
+    33.768,
+    66.239
+   ],
+   "source": "exsitu country point"
+  },
+  "2024.6.o": {
+   "cc": "PK",
+   "label": "Ali Masjid",
+   "level": "settlement",
+   "quote": "Ali Musjid",
+   "point": [
+    34.01761,
+    71.26882
+   ],
+   "source": "GeoNames 1428110 (PPL)"
+  },
+  "2024.6.oo": {
+   "cc": "AF",
+   "label": "Afghanistan",
+   "level": "country",
+   "quote": "Afghanistan",
+   "album": "2024.6",
+   "point": [
+    33.768,
+    66.239
+   ],
+   "source": "exsitu country point"
+  },
+  "2024.6.p": {
+   "cc": "PK",
+   "label": "Ali Masjid",
+   "level": "settlement",
+   "quote": "Ali Musjid",
+   "point": [
+    34.01761,
+    71.26882
+   ],
+   "source": "GeoNames 1428110 (PPL)"
+  },
+  "2024.6.pp": {
+   "cc": "AF",
+   "label": "Afghanistan",
+   "level": "country",
+   "quote": "Afghanistan",
+   "album": "2024.6",
+   "point": [
+    33.768,
+    66.239
+   ],
+   "source": "exsitu country point"
+  },
+  "2024.6.q": {
+   "cc": "PK",
+   "label": "Ali Masjid",
+   "level": "settlement",
+   "quote": "Ali Musjid",
+   "point": [
+    34.01761,
+    71.26882
+   ],
+   "source": "GeoNames 1428110 (PPL)"
+  },
+  "2024.6.qq": {
+   "cc": "AF",
+   "label": "Afghanistan",
+   "level": "country",
+   "quote": "Afghanistan",
+   "album": "2024.6",
+   "point": [
+    33.768,
+    66.239
+   ],
+   "source": "exsitu country point"
+  },
+  "2024.6.r": {
+   "cc": "PK",
+   "label": "Ali Masjid",
+   "level": "settlement",
+   "quote": "Ali Musjid",
+   "point": [
+    34.01761,
+    71.26882
+   ],
+   "source": "GeoNames 1428110 (PPL)"
+  },
+  "2024.6.rr": {
+   "cc": "AF",
+   "label": "Afghanistan",
+   "level": "country",
+   "quote": "Afghanistan",
+   "album": "2024.6",
+   "point": [
+    33.768,
+    66.239
+   ],
+   "source": "exsitu country point"
+  },
+  "2024.6.s": {
+   "cc": "AF",
+   "label": "Afghanistan",
+   "level": "country",
+   "quote": "Afghanistan",
+   "album": "2024.6",
+   "point": [
+    33.768,
+    66.239
+   ],
+   "source": "exsitu country point"
+  },
+  "2024.6.ss": {
+   "cc": "AF",
+   "label": "Afghanistan",
+   "level": "country",
+   "quote": "Afghanistan",
+   "album": "2024.6",
+   "point": [
+    33.768,
+    66.239
+   ],
+   "source": "exsitu country point"
+  },
+  "2024.6.t": {
+   "cc": "PK",
+   "label": "Khyber Pass",
+   "level": "region",
+   "quote": "Ispola",
+   "point": [
+    34.11,
+    71.11167
+   ],
+   "source": "point of existing records"
+  },
+  "2024.6.tt": {
+   "cc": "AF",
+   "label": "Afghanistan",
+   "level": "country",
+   "quote": "Afghanistan",
+   "album": "2024.6",
+   "point": [
+    33.768,
+    66.239
+   ],
+   "source": "exsitu country point"
+  },
+  "2024.6.u": {
+   "cc": "PK",
+   "label": "Landi Kotal",
+   "level": "settlement",
+   "quote": "Landi Kotal",
+   "point": [
+    34.0988,
+    71.14108
+   ],
+   "source": "GeoNames 1172208 (PPL)"
+  },
+  "2024.6.uu": {
+   "cc": "AF",
+   "label": "Kabul",
+   "level": "settlement",
+   "quote": "Bala Hissar",
+   "precise_place": "Bala Hissar",
+   "point": [
+    34.53278,
+    69.16583
+   ],
+   "source": "point of existing records"
+  },
+  "2024.6.v": {
+   "cc": "PK",
+   "label": "Landi Kotal",
+   "level": "settlement",
+   "quote": "Landi Kotal",
+   "point": [
+    34.0988,
+    71.14108
+   ],
+   "source": "GeoNames 1172208 (PPL)"
+  },
+  "2024.6.vv": {
+   "cc": "AF",
+   "label": "Afghanistan",
+   "level": "country",
+   "quote": "Afghanistan",
+   "album": "2024.6",
+   "point": [
+    33.768,
+    66.239
+   ],
+   "source": "exsitu country point"
+  },
+  "2024.6.w": {
+   "cc": "PK",
+   "label": "Landi Kotal",
+   "level": "settlement",
+   "quote": "Landi Kotal",
+   "point": [
+    34.0988,
+    71.14108
+   ],
+   "source": "GeoNames 1172208 (PPL)"
+  },
+  "2024.6.ww": {
+   "cc": "AF",
+   "label": "Kabul",
+   "level": "settlement",
+   "quote": "Bala Hissar",
+   "precise_place": "Bala Hissar",
+   "point": [
+    34.53278,
+    69.16583
+   ],
+   "source": "point of existing records"
+  },
+  "2024.6.x": {
+   "cc": "AF",
+   "label": "Afghanistan",
+   "level": "country",
+   "quote": "Afghanistan",
+   "album": "2024.6",
+   "point": [
+    33.768,
+    66.239
+   ],
+   "source": "exsitu country point"
+  },
+  "2024.6.xx": {
+   "cc": "AF",
+   "label": "Kabul",
+   "level": "settlement",
+   "quote": "Bala Hissar",
+   "precise_place": "Bala Hissar",
+   "point": [
+    34.53278,
+    69.16583
+   ],
+   "source": "point of existing records"
+  },
+  "2024.6.y": {
+   "cc": "PK",
+   "label": "Khyber Pass",
+   "level": "region",
+   "quote": "Khyber Pass",
+   "point": [
+    34.11,
+    71.11167
+   ],
+   "source": "point of existing records"
+  },
+  "2024.6.yy": {
+   "cc": "AF",
+   "label": "Afghanistan",
+   "level": "country",
+   "quote": "Afghanistan",
+   "album": "2024.6",
+   "point": [
+    33.768,
+    66.239
+   ],
+   "source": "exsitu country point"
+  },
+  "2024.6.z": {
+   "cc": "AF",
+   "label": "Afghanistan",
+   "level": "country",
+   "quote": "Afghanistan",
+   "album": "2024.6",
+   "point": [
+    33.768,
+    66.239
+   ],
+   "source": "exsitu country point"
+  },
+  "2024.6.zz": {
+   "cc": "AF",
+   "label": "Afghanistan",
+   "level": "country",
+   "quote": "Afghanistan",
+   "album": "2024.6",
+   "point": [
+    33.768,
+    66.239
+   ],
+   "source": "exsitu country point"
+  },
+  "2024.7": {
+   "cc": "DZ",
+   "label": "Algeria",
+   "level": "country",
+   "quote": "Algeria",
+   "point": [
+    36.773,
+    3.059
+   ],
+   "source": "exsitu country point"
+  }
+ }
+}
