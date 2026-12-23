@@ -606,7 +606,7 @@ export default function FeedClient({ country, site, precise, institution, era, m
     const countryKey = country ? siteKey(country) : ""
     const own = (r: Row) => !!countryKey && siteKey(r.name) === countryKey
     return [...m.values()].map((r) => ({ ...r, label: own(r) ? UNLOCATED : siteDisplay(r.name, country, locale) })).sort((a, b) => Number(own(a)) - Number(own(b)) || b.count - a.count)
-  }, [subArcs, country, locale, UNLOCATED])
+  }, [subArcs, institution, country, locale, UNLOCATED])
   const collections = useMemo(() => {
     if (!country) return worldColl
     const m = new Map<string, number>()
