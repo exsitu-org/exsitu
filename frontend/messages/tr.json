@@ -232,6 +232,10 @@
         "source": "Weltmuseum Wien",
         "field": "Eser sayfasındaki “Geography” (üretim yeri). Son düzey, o ülkede tam olarak bir kasaba, ada, alan ya da birinci veya ikinci düzey bölge adlandırıyorsa kullanılır. Aksi halde ülke."
       },
+      "cma": {
+        "source": "The Cleveland Museum of Art",
+        "field": "Buluntu yeri; yoksa “culture” alanındaki yer. Avrupalı fotoğrafçıların fotoğraflarında başlıkta geçen yer."
+      },
       "smvk": {
         "source": "Swedish National Museums of World Culture",
         "field": "Kayıt sayfasındaki buluntu yeri; yoksa yapım, köken ya da kullanım yeri."
