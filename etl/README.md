@@ -25,6 +25,7 @@ etl/
 │   ├── scrape_louvre.py         # Musée du Louvre resolver — record JSON from collections.louvre.fr
 │   ├── louvre_map.py            # Musée du Louvre: record cache → louvre_objects.json (places, dates)
 │   ├── import_louvre.py         # Musée du Louvre: louvre_objects.json → museum_objects (upsert)
+│   ├── scrape_cma.py            # Cleveland Museum of Art resolver — open access API
 │   ├── scrape_walters.py, import_walters.py  # The Walters Art Museum
 │   └── …                        # Per-institution image and record refreshes
 ├── normalize/                   # Place pipeline: geocoding, names, points
@@ -174,6 +175,39 @@ python sources/scrape_wmw.py map --dry-run            # counts + sample records
 python sources/scrape_wmw.py map                      # → wmw_objects.json (+ wmw_flagged.json)
 python sources/import_wmw.py                          # dry run; --apply to write, then the place pipeline
 ```
+
+### Cleveland Museum of Art
+
+Uses the museum's [open access API](https://openaccess-api.clevelandart.org/), for the departments
+listed in `DEPARTMENTS`. Only the link to the web image is kept, and only for CC0 records; copyrighted
+records and records without an image are indexed without one.
+
+```bash
+python sources/scrape_cma.py fetch                    # cache → data/cma/cma_pages.jsonl (resumable)
+python sources/scrape_cma.py map                      # counts only
+python sources/scrape_cma.py map --write              # → cma_objects.json and the review files
+python -m unittest discover -s tests -p test_scrape_cma.py
+python sources/import_cma.py                          # dry run; --apply to write, then the place pipeline
+```
+
+The fetch makes at most one request per second. HTTP 403, 429 or a bot check stop it at once.
+
+Origin is the find spot, else the place in the culture text. `place_review_cma.json` is a
+desk-reviewed table of names the exact GeoNames lookup cannot place, and of peoples, styles and
+rulers it must not look up. A town comes before its province; a building goes under its town. A place
+that is not found goes to the wider area or the country and is flagged. "Probably" becomes a trailing
+"?". Places in several countries get no country and no point; a record without any place text is
+unlocated.
+
+A photograph whose culture is only the photographer's country takes the photographed place its title
+(or its album's title) names: `photographs` in the review table.
+
+`cma_review.json` holds the records left out: European origins (Islamic Spain, Dagestan and the
+Caucasus are in), United States and Canada without a named Indigenous or diaspora community,
+textiles, photographs and contemporary artworks that do not say whether they are European, and
+forgeries. Titles are
+the museum's own; one that may name a maker or former owner is replaced by the artifact type and
+listed in `cma_titles_to_review.json`.
 
 Common flags available on all resolvers:
 

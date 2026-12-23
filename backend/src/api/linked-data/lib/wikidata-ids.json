@@ -2033,6 +2033,13 @@
    "method": "wbsearch+type+country+website",
    "qid": "Q5095323"
   },
+  "The Cleveland Museum of Art": {
+   "confidence": "accepted",
+   "label": "Cleveland Museum of Art",
+   "matched_on": "type: art museum; country agrees (US vs US); Wikidata coordinate 0.0 km from the stored institution point",
+   "method": "wbsearch+type+country",
+   "qid": "Q657415"
+  },
   "The Metropolitan Museum of Art": {
    "confidence": "accepted",
    "label": "Metropolitan Museum of Art",
