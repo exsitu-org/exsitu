@@ -153,7 +153,13 @@ etl/**/backfill_*.sql
 docs/IMPLEMENTATION_PLAN.md
 docs/screenshot.png
 
-!frontend/CLAUDE.md
 
 # Social media exports
 /social assets/
+
+# Agent instructions and working notes (local only)
+AGENTS.md
+frontend/CLAUDE.md
+docs/CODEX-HANDOFF.md
+docs/i18n-review.md
+CODEX-REPORT*.md
