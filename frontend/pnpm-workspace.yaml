@@ -8,3 +8,5 @@ overrides:
   postcss-selector-parser@>=6.1.0 <6.1.3: ^6.1.3
   postcss@<8.5.28: ^8.5.28
   protocol-buffers-schema@<3.6.1: ^3.6.1
+  # vitest 3 pins tinypool 1.x; 2.1.2 fixes the prototype pollution alerts (test runner only)
+  tinypool@<2.1.2: ^2.1.2
