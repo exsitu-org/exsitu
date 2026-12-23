@@ -232,6 +232,10 @@
         "source": "Weltmuseum Wien",
         "field": "“Geography” on the artifact page, the place of production. The last level is used where it names exactly one town, island, site or first- or second-level region in that country. Otherwise the country."
       },
+      "cma": {
+        "source": "The Cleveland Museum of Art",
+        "field": "The findspot, else the place in the culture field. For photographs by European photographers, the place named in the title."
+      },
       "smvk": {
         "source": "Swedish National Museums of World Culture",
         "field": "The findspot on the record page, else the place of making, origin or use."

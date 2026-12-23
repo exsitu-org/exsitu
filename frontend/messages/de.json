@@ -232,6 +232,10 @@
         "source": "Weltmuseum Wien",
         "field": "„Geography“ auf der Objektseite, der Herstellungsort. Die letzte Ebene wird verwendet, wenn sie genau eine Stadt, Insel, Stätte oder Region erster oder zweiter Ebene in dem Land nennt. Sonst das Land."
       },
+      "cma": {
+        "source": "The Cleveland Museum of Art",
+        "field": "Der Fundort, sonst der Ort im Feld „culture“. Bei Fotografien europäischer Fotografen der im Titel genannte Ort."
+      },
       "smvk": {
         "source": "Swedish National Museums of World Culture",
         "field": "Der Fundort im Datensatz, sonst der Herstellungsort, Herkunftsort oder Nutzungsort."
