@@ -12,7 +12,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return pageMeta({ title: t("title"), description: t("description"), path: "/methodology", locale })
 }
 
-const ORIGINS = ["smb", "met", "aic", "vam", "rijks", "wmw", "cma", "smvk", "europeana"] as const
+const ORIGINS = ["smb", "met", "aic", "vam", "rijks", "wmw", "cma", "penn", "smvk", "europeana"] as const
 const PRECISION = ["country", "named_place", "precise_place", "cultural_area", "archaeological_micro_location", "none"] as const
 const MAPPING = [["artifact", "E22 Human-Made Object"], ["origin", "E53 Place"], ["holder", "E74 Group"], ["movement", "E9 Move"]] as const
 

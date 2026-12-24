@@ -223,6 +223,7 @@ python sources/scrape_penn.py fetch                            # 200 random page
 nohup caffeinate -is python3 -u sources/scrape_penn.py fetch --all >> data/penn/fetch.log 2>&1 &
 python sources/scrape_penn.py map --all --write-reports        # counts, penn_objects.json, review files
 python -m unittest discover -s tests -p test_scrape_penn.py
+python sources/import_penn.py                         # dry run; --apply to write, then the place pipeline
 ```
 
 The fetch makes at most one request per second and is resumable: run it again to continue or to
@@ -235,6 +236,8 @@ present-day country and the region point existing records use. Other parts need 
 match inside the country, from the most precise part up. A record whose place is not found goes to
 the next wider area or its country and is flagged. "(uncertain)" becomes a trailing "?". Areas of
 several countries (New Guinea, Borneo, Africa) stay without a country and a point.
+
+After the import skip `normalize_place_names.py`: it would label "New Guinea" as Papua New Guinea.
 
 Donor, collector and maker names are never mapped. A record with the museum's own
 sensitivity notice is held back. One that mentions human remains is mapped as Penn shows it. Both

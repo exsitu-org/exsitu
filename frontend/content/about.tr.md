@@ -1,6 +1,6 @@
 # Yerleri ve koleksiyonları haritalayan açık bir dizin.
 
-Ex Situ, müze koleksiyonlarındaki eserlerin nereden geldiğini ve bugün hangi kurumda bulunduğunu araştırmanızı sağlar. Dizinde **64 kurumdan** **651.005 eser** var (14 Aralık 2026).
+Ex Situ, müze koleksiyonlarındaki eserlerin nereden geldiğini ve bugün hangi kurumda bulunduğunu araştırmanızı sağlar. Dizinde **66 kurumdan** **707.542 eser** var (24 Aralık 2026).
 
 {{buttons}}
 

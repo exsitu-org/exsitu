@@ -1,8 +1,8 @@
 # exsitu — Collection Roadmap
 
-Current (14 December 2026, from the public API): **651,005 artifacts indexed · 532,045 on the map · 64 collections**
+Current (24 December 2026, from the public API): **707,542 artifacts indexed · 599,441 on the map · 66 collections**
 
-The others have no located origin in their institution's record yet. 13 collections are indexed directly; the others via Europeana.
+The others have no located origin in their institution's record yet. 15 collections are indexed directly; the others via Europeana.
 
 This document tracks indexed collections, planned integrations, and contribution priorities.
 
@@ -123,7 +123,6 @@ Easy to integrate. API key required where noted.
 | 9 | Smithsonian NMNH | Washington | ~500k filtered | REST API, key needed | Single key covers 19 Smithsonian museums |
 | 10 | Smithsonian NMAI | Washington | ~800k | Same API | Native American collections |
 | 11 | Smithsonian Freer/Sackler | Washington | ~40k | Same API | Asian + Islamic art |
-| 14 | Cleveland Museum of Art | Cleveland | ~30k filtered | REST API (CC0) | — |
 | 15 | Harvard Art Museums | Cambridge | ~250k filtered | REST API, key needed | — |
 | 16 | Cooper Hewitt | New York | ~50k | REST API (CC0) | — |
 
@@ -150,7 +149,7 @@ No public API. Requires Playwright or requests-based scraper.
 | 24 | Tropenmuseum Amsterdam | Amsterdam | ~100k | 🔴 High | Colonial collection |
 | 25 | Museum am Rothenbaum Hamburg | Hamburg | ~320k | 🟡 Medium | MARKK, non-European |
 | 26 | Pitt Rivers Oxford | Oxford | ~30k | 🟡 Medium | Anthropological, dense provenance data |
-| 27 | Penn Museum Philadelphia | Philadelphia | ~1M | 🟡 Medium | Africa, Near East, Asia |
+| 27 | Penn Museum, other sections | Philadelphia | ~165k (Americas) | 🟡 Medium | African and Oceanian sections are live; Americas, Near East and Asia are not |
 | 28 | Peabody Museum Harvard | Cambridge | ~500k | 🟡 Medium | Archaeology + anthropology |
 | 29 | Brooklyn Museum | New York | ~100k filtered | 🟡 Medium | African + Asian collections strong |
 | 30 | LACMA | Los Angeles | ~150k filtered | 🟡 Medium | Asia + ancient Americas |

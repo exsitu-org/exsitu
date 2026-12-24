@@ -2,8 +2,8 @@
 
 exports[`localised editorial content > tracks the reviewed English source 1`] = `
 {
-  "../content/about.md": "fe8c345e1acf1685d4645511108aeb9a74b595c522c7c538307ab047314e8725",
+  "../content/about.md": "a720d2f7f323fd623b4178bfbec15154c1ddf7f16c377f24e2a6d513622d5fc8",
   "../content/methodology.md": "5e4f7a4a211b164b881501d69c802e60d63edd8e02381ba77d10f347bcec3df4",
-  "../messages/en.json": "6f4a6c5120f271e8dca1b09c9ffbab8ad42962228ab20403ccfaa36f9f45667f",
+  "../messages/en.json": "46a78c93134f3870e2c893f65ce7524420e0424687e05073167199648877bf8c",
 }
 `;
