@@ -104,6 +104,13 @@ REGIONS = {
     "Rhodope Mountains": (41.5, 24.5, "GeoNames 734402 (Rhodope Mountains)", None),
     "Gallia Belgica": (49.26, 4.03, "GeoNames 8378500 (Gallia Belgica)", None),
     "Ubangi": (4.42, 21.0, "GeoNames 240448 (Oubangui)", None),
+    "Nile": (15.60778, 32.49222, "GeoNames 380319 (the White Nile where it meets the Blue Nile)", None),
+    "Euphrates": (35.16667, 40.28333, "GeoNames 170792 (Deir ez-Zor, on the middle Euphrates)", None),
+    "Sudan (region)": (10.0, 20.0, "GeoNames 241855 (Sudan, the region south of the Sahara)", None),
+    "Timor": (-8.83333, 126.0, "GeoNames 1623843 (Timor)", None),
+    "Malay Peninsula": (4.03962, 102.12891, "GeoNames 8354616 (Malay Peninsula)", None),
+    "Gran Chaco": (-23.0, -60.0, "GeoNames 3444449 (Gran Chaco)", None),
+    "Arctic": (75.58494, -43.94531, "GeoNames 10941926 (Arctic)", None),
     "Congo Basin": (0.0, 20.0, "GeoNames 201357 (Congo Basin)", None),
     "Murghab River": (37.56, 61.88, "GeoNames 1149692 (Murgap)", None),
     "Ottoman Empire": (41.01, 28.96, "capital Istanbul 1453–1922", None),
@@ -120,6 +127,7 @@ REGIONS = {
     # Empires and kingdoms: Wikidata point, else the longest-held capital.
     "Mughal Empire": (28.66, 77.23, "Wikidata Q33296: capital Shahjahanabad 1648–1857 (Q3242297)", None),
     "Roman Empire": (41.9, 12.5, "Wikidata Q2277", None),
+    "Byzantine Empire": (41.01, 28.96, "capital Constantinople", None),
     "Guge": (31.481944, 79.800278, "Wikidata Q1193554", "China"),
 }
 
