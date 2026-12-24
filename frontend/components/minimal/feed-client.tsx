@@ -313,7 +313,11 @@ type LevelChoice = "places" | PlaceLevel
 const LEVELS = [{ id: "places", label: "places" }, { id: "sites", label: "sites" }, { id: "spots", label: "spots" }] as const
 
 export default function FeedClient({ country, site, precise, institution, era, migration, view, level: levelChoice, search, searchQuery }: { country: string | null; site?: string; precise?: string; institution?: string; era?: string; migration?: string; view: View; level?: LevelChoice; search?: boolean; searchQuery?: string }) {
-  const shownLevel: LevelChoice = site ? "places" : levelChoice ?? (country ? "places" : "spots")
+  // Some museums record no spots (Penn): filters found to have none show Sites instead.
+  const [noSpots, setNoSpots] = useState<string | null>(null)
+  const filterKey = JSON.stringify([country, institution, era, migration])
+  const wantedLevel: LevelChoice = site ? "places" : levelChoice ?? (country ? "places" : "spots")
+  const shownLevel: LevelChoice = wantedLevel === "spots" && noSpots === filterKey ? "sites" : wantedLevel
   const level = shownLevel === "places" ? undefined : shownLevel
   const router = useRouter()
   const t = useTranslations("feed")
@@ -721,7 +725,9 @@ export default function FeedClient({ country, site, precise, institution, era, m
     if (!level || listLevel !== level) return []
     return country ? listedGroups.filter((g) => g.country === country) : listedGroups
   }, [level, listLevel, country, listedGroups])
-  const levelLoading = !!level && !listed
+  const spotsEmpty = level === "spots" && listLevel === "spots" && !!listed?.rows && levelGroups.length === 0
+  useEffect(() => { if (spotsEmpty) setNoSpots(filterKey) }, [spotsEmpty, filterKey])
+  const levelLoading = !!level && (!listed || spotsEmpty)
   const levelRow = (g: LevelGroup): Row => ({ name: [g.country, g.site ?? g.name, ...(g.site ? [g.name] : [])].join("\u0001"), count: g.count, label: g.label })
   const pickLevel = (g: LevelGroup) => {
     closeOnPhone()
