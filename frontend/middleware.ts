@@ -13,8 +13,17 @@ import { canonicalSlugPath } from "@/lib/slug"
 const intl = createIntlMiddleware(routing)
 const LOCALE_PREFIX = new RegExp(`^/(${routing.locales.filter((l) => l !== routing.defaultLocale).join("|")})(?=/|$)`)
 
+// Invisible direction marks, zero-width spaces and byte-order marks, as they stand in an address. Copying
+// a link from a chat can add one, and "Iznik" plus such a mark is no site: the feed stayed empty.
+const INVISIBLE = /%E2%80%(?:8[BEF]|A[A-E])|%E2%81%A[6-9]|%EF%BB%BF/gi
+
 export function middleware(request: NextRequest) {
   const url = request.nextUrl.clone()
+  const search = url.search.replace(INVISIBLE, "")
+  if (search !== url.search) {
+    url.search = search
+    return NextResponse.redirect(url, 308)
+  }
   // /place/Ethiopia or /collection/Weltmuseum%20Wien (old /research/… links land here): the page is at its slug.
   const slugPath = canonicalSlugPath(url.pathname)
   if (slugPath) {
