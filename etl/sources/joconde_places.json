@@ -1,0 +1,1726 @@
+{
+ "_about": "French place names in the Joconde fields Lieu_de_creation_utilisation and Decouverte_collecte. Desk review 2026-12-23, not verified. countries: present-day country label used by exsitu and its French names. former: older names with one present-day country; historical_name is set only for names shown after the present-day one, never for names given by a colonial administration. inside: names that lie in one country only; they give the country and are still looked up in GeoNames. broad: continents, regions of several countries and names that fit more than one country; they never give a country or a point. territorial_review: names held for the existing Palestine/Israel rules. places: name -> GeoNames id, where the exact lookup finds homonyms or nothing, with the English label and an older name to show. recognised: other place names that stand without a qualifier in Decouverte_collecte; unlisted text there is withheld, because it may be a person's name. not_matches: names whose only GeoNames match is another place.",
+ "countries": {
+  "Afghanistan": [
+   "Afghanistan"
+  ],
+  "Albania": [
+   "Albanie"
+  ],
+  "Algeria": [
+   "Algérie"
+  ],
+  "Angola": [
+   "Angola"
+  ],
+  "Argentina": [
+   "Argentine"
+  ],
+  "Armenia": [
+   "Arménie",
+   "République d'Arménie"
+  ],
+  "Australia": [
+   "Australie"
+  ],
+  "Austria": [
+   "Autriche"
+  ],
+  "Azerbaijan": [
+   "Azerbaïdjan",
+   "République d'Azerbaïdjan"
+  ],
+  "Bahrain": [
+   "Bahreïn"
+  ],
+  "Bangladesh": [
+   "Bangladesh"
+  ],
+  "Belarus": [
+   "Biélorussie"
+  ],
+  "Belgium": [
+   "Belgique"
+  ],
+  "Belize": [
+   "Belize"
+  ],
+  "Benin": [
+   "Bénin"
+  ],
+  "Bhutan": [
+   "Bhoutan"
+  ],
+  "Bolivia": [
+   "Bolivie"
+  ],
+  "Bosnia and Herzegovina": [
+   "Bosnie-Herzégovine",
+   "Bosnie"
+  ],
+  "Botswana": [
+   "Botswana"
+  ],
+  "Brazil": [
+   "Brésil"
+  ],
+  "Brunei": [
+   "Brunei"
+  ],
+  "Bulgaria": [
+   "Bulgarie"
+  ],
+  "Burkina Faso": [
+   "Burkina Faso",
+   "Burkina-Faso"
+  ],
+  "Burundi": [
+   "Burundi"
+  ],
+  "Cabo Verde": [
+   "Cap-Vert",
+   "Iles du Cap-Vert"
+  ],
+  "Cambodia": [
+   "Cambodge"
+  ],
+  "Cameroon": [
+   "Cameroun"
+  ],
+  "Canada": [
+   "Canada"
+  ],
+  "Central African Republic": [
+   "République centrafricaine",
+   "Centrafrique"
+  ],
+  "Chad": [
+   "Tchad"
+  ],
+  "Chile": [
+   "Chili"
+  ],
+  "China": [
+   "Chine",
+   "République populaire de Chine"
+  ],
+  "Colombia": [
+   "Colombie"
+  ],
+  "Comoros": [
+   "Comores",
+   "Iles Comores"
+  ],
+  "Cook Islands": [
+   "Iles Cook",
+   "Cook"
+  ],
+  "Costa Rica": [
+   "Costa Rica"
+  ],
+  "Croatia": [
+   "Croatie"
+  ],
+  "Cuba": [
+   "Cuba"
+  ],
+  "Cyprus": [
+   "Chypre"
+  ],
+  "Czechia": [
+   "République Tchèque",
+   "Tchéquie"
+  ],
+  "Côte d'Ivoire": [
+   "Côte d'Ivoire",
+   "Côte d?Ivoire"
+  ],
+  "Democratic Republic of the Congo": [
+   "République démocratique du Congo",
+   "RDC",
+   "Congo-Kinshasa"
+  ],
+  "Denmark": [
+   "Danemark"
+  ],
+  "Djibouti": [
+   "Djibouti",
+   "République de Djibouti"
+  ],
+  "Dominican Republic": [
+   "République dominicaine"
+  ],
+  "Ecuador": [
+   "Equateur"
+  ],
+  "Egypt": [
+   "Egypte",
+   "EG"
+  ],
+  "El Salvador": [
+   "Salvador"
+  ],
+  "Equatorial Guinea": [
+   "Guinée équatoriale"
+  ],
+  "Eritrea": [
+   "Erythrée"
+  ],
+  "Ethiopia": [
+   "Ethiopie"
+  ],
+  "Federated States of Micronesia": [
+   "Etats fédérés de Micronésie"
+  ],
+  "Fiji": [
+   "Fidji",
+   "Iles Fidji"
+  ],
+  "Finland": [
+   "Finlande"
+  ],
+  "France": [
+   "France"
+  ],
+  "French Guiana": [
+   "Guyane française"
+  ],
+  "French Polynesia": [
+   "Polynésie française"
+  ],
+  "Gabon": [
+   "Gabon"
+  ],
+  "Georgia": [
+   "Géorgie"
+  ],
+  "Germany": [
+   "Allemagne"
+  ],
+  "Ghana": [
+   "Ghana"
+  ],
+  "Greece": [
+   "Grèce"
+  ],
+  "Greenland": [
+   "Groenland"
+  ],
+  "Guadeloupe": [
+   "Guadeloupe"
+  ],
+  "Guatemala": [
+   "Guatemala"
+  ],
+  "Guinea": [
+   "Guinée",
+   "République de Guinée",
+   "Guinée-Conakry"
+  ],
+  "Guinea-Bissau": [
+   "Guinée-Bissau"
+  ],
+  "Guyana": [
+   "Guyana"
+  ],
+  "Haiti": [
+   "Haïti"
+  ],
+  "Honduras": [
+   "Honduras"
+  ],
+  "Hong Kong": [
+   "Hong Kong",
+   "Hong-Kong"
+  ],
+  "Hungary": [
+   "Hongrie"
+  ],
+  "Iceland": [
+   "Islande"
+  ],
+  "India": [
+   "Inde",
+   "Hindoustan",
+   "Hindustan"
+  ],
+  "Indonesia": [
+   "Indonésie"
+  ],
+  "Iran": [
+   "Iran",
+   "République islamique d'Iran"
+  ],
+  "Iraq": [
+   "Irak",
+   "Iraq"
+  ],
+  "Ireland": [
+   "Irlande"
+  ],
+  "Israel": [
+   "Israël"
+  ],
+  "Italy": [
+   "Italie"
+  ],
+  "Jamaica": [
+   "Jamaïque"
+  ],
+  "Japan": [
+   "Japon"
+  ],
+  "Jordan": [
+   "Jordanie"
+  ],
+  "Kazakhstan": [
+   "Kazakhstan"
+  ],
+  "Kenya": [
+   "Kenya"
+  ],
+  "Kiribati": [
+   "Kiribati",
+   "Iles Kiribati"
+  ],
+  "Kuwait": [
+   "Koweït"
+  ],
+  "Kyrgyzstan": [
+   "Kirghizistan",
+   "Kirghizstan"
+  ],
+  "Laos": [
+   "Laos"
+  ],
+  "Lebanon": [
+   "Liban"
+  ],
+  "Lesotho": [
+   "Lesotho"
+  ],
+  "Liberia": [
+   "Libéria"
+  ],
+  "Libya": [
+   "Libye"
+  ],
+  "Lithuania": [
+   "Lituanie"
+  ],
+  "Luxembourg": [
+   "Luxembourg"
+  ],
+  "Macau": [
+   "Macao"
+  ],
+  "Madagascar": [
+   "Madagascar"
+  ],
+  "Malawi": [
+   "Malawi"
+  ],
+  "Malaysia": [
+   "Malaisie",
+   "Fédération de Malaisie"
+  ],
+  "Maldives": [
+   "Maldives",
+   "Iles Maldives"
+  ],
+  "Mali": [
+   "Mali",
+   "République du Mali"
+  ],
+  "Malta": [
+   "Malte"
+  ],
+  "Marshall Islands": [
+   "Iles Marshall"
+  ],
+  "Martinique": [
+   "Martinique"
+  ],
+  "Mauritania": [
+   "Mauritanie"
+  ],
+  "Mauritius": [
+   "Ile Maurice",
+   "Maurice"
+  ],
+  "Mayotte": [
+   "Mayotte"
+  ],
+  "Mexico": [
+   "Mexique"
+  ],
+  "Mongolia": [
+   "Mongolie"
+  ],
+  "Montenegro": [
+   "Monténégro"
+  ],
+  "Morocco": [
+   "Maroc"
+  ],
+  "Mozambique": [
+   "Mozambique"
+  ],
+  "Myanmar": [
+   "Birmanie",
+   "Myanmar"
+  ],
+  "Namibia": [
+   "Namibie"
+  ],
+  "Nepal": [
+   "Népal"
+  ],
+  "Netherlands": [
+   "Pays-Bas",
+   "Hollande"
+  ],
+  "New Caledonia": [
+   "Nouvelle-Calédonie",
+   "Nouvelle-Calédonie-et-Dépendances",
+   "Kanaky-Nouvelle-Calédonie",
+   "Nouvelle-Calédon manuelie"
+  ],
+  "New Zealand": [
+   "Nouvelle-Zélande"
+  ],
+  "Nicaragua": [
+   "Nicaragua"
+  ],
+  "Niger": [
+   "Niger"
+  ],
+  "Nigeria": [
+   "Nigéria",
+   "Nigeria"
+  ],
+  "North Korea": [
+   "Corée du Nord"
+  ],
+  "Norway": [
+   "Norvège"
+  ],
+  "Oman": [
+   "Oman"
+  ],
+  "Pakistan": [
+   "Pakistan"
+  ],
+  "Palau": [
+   "Palaos"
+  ],
+  "Palestine": [
+   "Palestine"
+  ],
+  "Panama": [
+   "Panama"
+  ],
+  "Papua New Guinea": [
+   "Papouasie-Nouvelle-Guinée"
+  ],
+  "Paraguay": [
+   "Paraguay"
+  ],
+  "Peru": [
+   "Pérou"
+  ],
+  "Philippines": [
+   "Philippines"
+  ],
+  "Poland": [
+   "Pologne"
+  ],
+  "Portugal": [
+   "Portugal"
+  ],
+  "Puerto Rico": [
+   "Porto Rico"
+  ],
+  "Qatar": [
+   "Qatar"
+  ],
+  "Republic of the Congo": [
+   "République du Congo",
+   "Congo-Brazzaville"
+  ],
+  "Reunion": [
+   "La Réunion",
+   "Réunion",
+   "Ile de la Réunion"
+  ],
+  "Romania": [
+   "Roumanie"
+  ],
+  "Russia": [
+   "Russie"
+  ],
+  "Rwanda": [
+   "Rwanda"
+  ],
+  "Samoa": [
+   "Samoa occidentales"
+  ],
+  "Saudi Arabia": [
+   "Arabie saoudite"
+  ],
+  "Senegal": [
+   "Sénégal"
+  ],
+  "Serbia": [
+   "Serbie"
+  ],
+  "Seychelles": [
+   "Seychelles"
+  ],
+  "Sierra Leone": [
+   "Sierra Leone"
+  ],
+  "Singapore": [
+   "Singapour"
+  ],
+  "Solomon Islands": [
+   "Iles Salomon",
+   "Salomon"
+  ],
+  "Somalia": [
+   "Somalie"
+  ],
+  "South Africa": [
+   "Afrique du Sud"
+  ],
+  "South Korea": [
+   "Corée du Sud",
+   "République de Corée"
+  ],
+  "South Sudan": [
+   "Soudan du Sud"
+  ],
+  "Spain": [
+   "Espagne"
+  ],
+  "Sri Lanka": [
+   "Sri Lanka"
+  ],
+  "Suriname": [
+   "Surinam",
+   "Suriname"
+  ],
+  "Sweden": [
+   "Suède"
+  ],
+  "Switzerland": [
+   "Suisse"
+  ],
+  "Syria": [
+   "Syrie"
+  ],
+  "Taiwan": [
+   "Taïwan"
+  ],
+  "Tajikistan": [
+   "Tadjikistan"
+  ],
+  "Tanzania": [
+   "Tanzanie"
+  ],
+  "Thailand": [
+   "Thaïlande"
+  ],
+  "The Gambia": [
+   "Gambie"
+  ],
+  "Timor-Leste": [
+   "Timor oriental"
+  ],
+  "Togo": [
+   "Togo"
+  ],
+  "Tonga": [
+   "Tonga",
+   "Iles Tonga"
+  ],
+  "Trinidad and Tobago": [
+   "Trinidad et Tobago",
+   "Trinité-et-Tobago"
+  ],
+  "Tunisia": [
+   "Tunisie"
+  ],
+  "Turkey": [
+   "Turquie"
+  ],
+  "Turkmenistan": [
+   "Turkménistan"
+  ],
+  "Uganda": [
+   "Ouganda"
+  ],
+  "Ukraine": [
+   "Ukraine"
+  ],
+  "United Arab Emirates": [
+   "Emirats arabes unis"
+  ],
+  "United Kingdom": [
+   "Royaume-Uni",
+   "Grande-Bretagne",
+   "Angleterre",
+   "Ecosse",
+   "Pays de Galles"
+  ],
+  "United States": [
+   "Etats-Unis",
+   "USA",
+   "Etats-Unis d'Amérique"
+  ],
+  "United States Virgin Islands": [
+   "Iles Vierges des Etats-Unis"
+  ],
+  "Uruguay": [
+   "Uruguay"
+  ],
+  "Uzbekistan": [
+   "Ouzbékistan"
+  ],
+  "Vanuatu": [
+   "Vanuatu",
+   "Archipel de Vanuatu",
+   "Archipel du Vanuatu"
+  ],
+  "Venezuela": [
+   "Venezuela",
+   "Vénézuela"
+  ],
+  "Vietnam": [
+   "Vietnam",
+   "Viet-Nam",
+   "Viêt Nam"
+  ],
+  "Wallis and Futuna": [
+   "Wallis-et-Futuna",
+   "Iles de Wallis-et-Futuna"
+  ],
+  "Western Sahara": [
+   "Sahara occidental"
+  ],
+  "Yemen": [
+   "Yémen"
+  ],
+  "Zambia": [
+   "Zambie"
+  ],
+  "Zimbabwe": [
+   "Zimbabwe"
+  ],
+  "Korea": [
+   "Corée"
+  ]
+ },
+ "former": {
+  "Zaïre": {
+   "country": "Democratic Republic of the Congo",
+   "historical_name": "Zaire"
+  },
+  "Congo belge": {
+   "country": "Democratic Republic of the Congo"
+  },
+  "Dahomey": {
+   "country": "Benin",
+   "historical_name": "Dahomey"
+  },
+  "Haute-Volta": {
+   "country": "Burkina Faso"
+  },
+  "Ceylan": {
+   "country": "Sri Lanka"
+  },
+  "Siam": {
+   "country": "Thailand",
+   "historical_name": "Siam"
+  },
+  "Perse": {
+   "country": "Iran",
+   "historical_name": "Persia"
+  },
+  "Nouvelles-Hébrides": {
+   "country": "Vanuatu"
+  },
+  "Indes néerlandaises": {
+   "country": "Indonesia"
+  },
+  "Soudan français": {
+   "country": "Mali"
+  },
+  "Abyssinie": {
+   "country": "Ethiopia",
+   "historical_name": "Abyssinia"
+  },
+  "Oubangui-Chari": {
+   "country": "Central African Republic"
+  },
+  "Iles Gilbert": {
+   "country": "Kiribati"
+  },
+  "Formose": {
+   "country": "Taiwan"
+  },
+  "Guyane anglaise": {
+   "country": "Guyana"
+  },
+  "Guyane hollandaise": {
+   "country": "Suriname"
+  }
+ },
+ "inside": {
+  "France": [
+   "Paris",
+   "Ile-de-France",
+   "Jura",
+   "Limoges",
+   "Bordeaux",
+   "Marseille",
+   "Lyon",
+   "Fontainebleau",
+   "Alsace",
+   "Epinal",
+   "Bouches-du-Rhône",
+   "Provence-Alpes-Côte d'Azur",
+   "Seine-et-Marne"
+  ],
+  "Germany": [
+   "Meissen",
+   "Hanovre",
+   "Berlin"
+  ],
+  "United States": [
+   "Alaska",
+   "Californie",
+   "Hawaï",
+   "Iles Hawaii",
+   "Archipel d'Hawaï",
+   "Archipel de Kodiak",
+   "Ile de Kodiak",
+   "Ile d'Afognak",
+   "Ile de Nunivak",
+   "Iles d'Unga",
+   "Oregon",
+   "Texas",
+   "Pennsylvanie",
+   "Caroline du Nord",
+   "New York",
+   "Baie de Bristol"
+  ],
+  "China": [
+   "Mongolie intérieure",
+   "Henan",
+   "Sichuan",
+   "Shaanxi",
+   "Shanxi",
+   "Shandong",
+   "Zhejiang",
+   "Jiangsu",
+   "Guizhou",
+   "Yunnan",
+   "Hebei",
+   "Liaoning",
+   "Jilin",
+   "Mandchourie",
+   "Pékin",
+   "Canton",
+   "Jingdezhen",
+   "Tibet"
+  ],
+  "Indonesia": [
+   "Java",
+   "Sumatra",
+   "Bali",
+   "Nias",
+   "Irian Jaya",
+   "Célèbes",
+   "Sulawesi",
+   "Baie de Geelvink"
+  ],
+  "Turkey": [
+   "Iznik",
+   "Istanbul",
+   "Constantinople",
+   "Anatolie",
+   "Smyrne",
+   "Kütahya"
+  ],
+  "Japan": [
+   "Tokyo",
+   "Kyoto",
+   "Arita"
+  ],
+  "French Polynesia": [
+   "Tahiti",
+   "Ile de Tahiti",
+   "Iles Marquises",
+   "Archipel des Marquises",
+   "Iles de la Société",
+   "Iles Australes",
+   "Archipel des Tuamotu",
+   "Iles Gambier"
+  ],
+  "India": [
+   "Rajasthan",
+   "Gujarat",
+   "Murshidabad",
+   "Pondichéry",
+   "Tamil Nadu"
+  ],
+  "Iran": [
+   "Suse"
+  ],
+  "Vietnam": [
+   "Tonkin",
+   "Annam",
+   "Cochinchine",
+   "Hanoï"
+  ],
+  "Canada": [
+   "Labrador",
+   "Québec",
+   "Ontario",
+   "Terre-Neuve",
+   "Terre-Neuve-et-Labrador",
+   "Colombie-Britannique"
+  ],
+  "Egypt": [
+   "Alexandrie d'Egypte",
+   "Thèbes d'Egypte",
+   "Haute Egypte",
+   "Haute-Egypte",
+   "Basse-Egypte",
+   "Moyenne-Egypte",
+   "Antinoé",
+   "Saqqarah",
+   "Saqqara",
+   "Louxor",
+   "Le Caire",
+   "Assiout",
+   "Sérapeum",
+   "Vallée des Rois",
+   "Deir el-Bahari",
+   "Deir el Medineh"
+  ],
+  "Tunisia": [
+   "Carthage",
+   "Tunis",
+   "Utique"
+  ],
+  "Algeria": [
+   "Kabylie",
+   "Tlemcen",
+   "Alger",
+   "Sahara algérien",
+   "Hoggar"
+  ],
+  "Iraq": [
+   "Khorsabad",
+   "Bagdad"
+  ],
+  "Syria": [
+   "Damas"
+  ],
+  "Libya": [
+   "Cyrénaïque",
+   "Tripolitaine"
+  ],
+  "New Caledonia": [
+   "Iles Loyauté"
+  ],
+  "Tanzania": [
+   "Zanzibar"
+  ],
+  "Solomon Islands": [
+   "Ile Vanikoro",
+   "Iles Santa Cruz",
+   "Tikopia",
+   "Malaita"
+  ],
+  "Chile": [
+   "Ile de Pâques"
+  ],
+  "Senegal": [
+   "Dakar",
+   "Saint-Louis du Sénégal",
+   "Casamance"
+  ],
+  "Madagascar": [
+   "Mahajanga",
+   "Province d'Antsiranana"
+  ],
+  "Sudan": [
+   "Mirgissa"
+  ],
+  "Myanmar": [
+   "Etat Shan"
+  ],
+  "Mexico": [
+   "Teotihuacan",
+   "Ile des Sacrifices"
+  ],
+  "Papua New Guinea": [
+   "Nouvelle-Bretagne",
+   "Nouvelle-Irlande",
+   "Archipel Bismarck",
+   "Moyen Sepik",
+   "Sepik"
+  ],
+  "Tonga": [
+   "Tongatapu"
+  ],
+  "Greenland": [
+   "Frederikshaab"
+  ],
+  "Cook Islands": [
+   "Ile Mitiaro"
+  ],
+  "Angola": [
+   "Cabinda"
+  ]
+ },
+ "broad": {
+  "Africa": [
+   "Afrique"
+  ],
+  "Asia": [
+   "Asie",
+   "Eurasie"
+  ],
+  "Americas": [
+   "Amérique",
+   "Amérique latine",
+   "Nord de l'Amérique"
+  ],
+  "Oceania": [
+   "Océanie"
+  ],
+  "Europe": [
+   "Europe"
+  ],
+  "Sub-Saharan Africa": [
+   "Afrique subsaharienne",
+   "Afrique noire",
+   "Afrique sahélienne"
+  ],
+  "West Africa": [
+   "Afrique de l'Ouest",
+   "Afrique occidentale"
+  ],
+  "East Africa": [
+   "Afrique de l'Est",
+   "Afrique orientale"
+  ],
+  "Central Africa": [
+   "Afrique centrale",
+   "Afrique équatoriale"
+  ],
+  "Southern Africa": [
+   "Afrique australe"
+  ],
+  "North Africa": [
+   "Afrique du Nord"
+  ],
+  "Northeast Africa": [
+   "Afrique du Nord-Est"
+  ],
+  "Maghreb": [
+   "Maghreb"
+  ],
+  "Sahara": [
+   "Sahara"
+  ],
+  "Southwest Asia and North Africa (SWANA)": [
+   "Proche-Orient",
+   "Moyen-Orient",
+   "Orient",
+   "Monde Arabe"
+  ],
+  "Eastern Mediterranean": [
+   "Levant"
+  ],
+  "West Asia": [
+   "Asie occidentale",
+   "Asie de l'Ouest",
+   "Asie Mineure"
+  ],
+  "Arabian Peninsula": [
+   "Arabie",
+   "Péninsule arabique"
+  ],
+  "Central Asia": [
+   "Asie centrale"
+  ],
+  "South Asia": [
+   "Asie du Sud",
+   "Asie méridionale",
+   "Sous-continent indien",
+   "Asie ddu Sud"
+  ],
+  "Southeast Asia": [
+   "Asie du Sud-Est",
+   "Péninsule indochinoise"
+  ],
+  "East Asia": [
+   "Asie orientale",
+   "Asie de l'Est",
+   "Extrême-Orient",
+   "Asie du Nord-Est"
+  ],
+  "Caucasus": [
+   "Caucase"
+  ],
+  "Turkestan": [
+   "Turkestan"
+  ],
+  "Himalayas": [
+   "Himalaya"
+  ],
+  "North America": [
+   "Amérique du Nord"
+  ],
+  "Central America": [
+   "Amérique centrale"
+  ],
+  "Mesoamerica": [
+   "Mésoamérique"
+  ],
+  "South America": [
+   "Amérique du Sud"
+  ],
+  "Amazonia": [
+   "Amazonie"
+  ],
+  "Caribbean": [
+   "Caraïbes",
+   "Les Caraïbes"
+  ],
+  "Antilles": [
+   "Antilles"
+  ],
+  "Andes": [
+   "Andes"
+  ],
+  "Polynesia": [
+   "Polynésie"
+  ],
+  "Melanesia": [
+   "Mélanésie"
+  ],
+  "Micronesia": [
+   "Micronésie"
+  ],
+  "Balkans": [
+   "Balkans"
+  ],
+  "Indian Ocean": [
+   "Océan Indien"
+  ],
+  "Pacific Ocean": [
+   "Océan Pacifique",
+   "Pacifique"
+  ],
+  "Maritime Southeast Asia": [
+   "Iles de la Sonde",
+   "Insulinde"
+  ],
+  "Mediterranean": [
+   "Méditerranée",
+   "Bassin méditerranéen"
+  ],
+  "New Guinea": [
+   "Nouvelle-Guinée"
+  ],
+  "Borneo": [
+   "Bornéo"
+  ],
+  "Kashmir": [
+   "Cachemire"
+  ],
+  "Kurdistan": [
+   "Kurdistan"
+  ],
+  "Indochina": [
+   "Indochine"
+  ],
+  "Congo": [
+   "Congo",
+   "Congo français",
+   "Moyen Congo",
+   "Haut-Congo",
+   "Gabon - Congo",
+   "Bas-Congo"
+  ],
+  "Ubangi": [
+   "Oubanghi",
+   "Oubangui",
+   "Haut-Oubangui",
+   "Haut Oubanghi"
+  ],
+  "Samoa Islands": [
+   "Iles Samoa",
+   "Samoa"
+  ],
+  "Sudan (region)": [
+   "Soudan"
+  ],
+  "Senegambia": [
+   "Sénégambie"
+  ],
+  "Mascarene Islands": [
+   "Mascareignes",
+   "Archipel des Mascareignes"
+  ],
+  "Guianas": [
+   "Guyane",
+   "Guyanes",
+   "Plateau des Guyanes"
+  ],
+  "East Indies": [
+   "Indes"
+  ],
+  "Caroline Islands": [
+   "Iles Carolines"
+  ],
+  "Virgin Islands": [
+   "Iles Vierges"
+  ]
+ },
+ "territorial_review": [
+  "Jérusalem",
+  "Nazareth",
+  "Bethléem",
+  "Gaza",
+  "Hébron",
+  "Naplouse",
+  "Jéricho",
+  "Jaffa",
+  "Judée",
+  "Galilée",
+  "Samarie",
+  "Cisjordanie",
+  "Terre Sainte",
+  "Saint-Jean-d'Acre",
+  "Césarée",
+  "Qumran"
+ ],
+ "places": {
+  "China: Sichuan": {
+   "id": "1794299"
+  },
+  "China: Henan": {
+   "id": "1808520"
+  },
+  "China: Canton": {
+   "id": "1809858",
+   "label": "Guangzhou"
+  },
+  "China: Shanxi": {
+   "id": "1795912"
+  },
+  "China: Shaanxi": {
+   "id": "1796480"
+  },
+  "China: Shandong": {
+   "id": "1796328"
+  },
+  "China: Zhejiang": {
+   "id": "1784764"
+  },
+  "China: Chongqing": {
+   "id": "1814906",
+   "label": "Chongqing"
+  },
+  "China: Yunnan": {
+   "id": "1785694"
+  },
+  "China: Hebei": {
+   "id": "1808773",
+   "label": "Hebei"
+  },
+  "China: Hubei": {
+   "id": "1806949"
+  },
+  "China: Hunan": {
+   "id": "1806691"
+  },
+  "China: Guizhou": {
+   "id": "1809445"
+  },
+  "China: Guangdong": {
+   "id": "1809935"
+  },
+  "China: Guangxi": {
+   "id": "1809867",
+   "label": "Guangxi"
+  },
+  "China: Pékin": {
+   "id": "1816670",
+   "label": "Beijing"
+  },
+  "China: Beijing": {
+   "id": "1816670",
+   "label": "Beijing"
+  },
+  "China: Wuxi": {
+   "id": "1790923",
+   "label": "Wuxi"
+  },
+  "China: Shanghai": {
+   "id": "1796236",
+   "label": "Shanghai"
+  },
+  "Senegal: Dakar": {
+   "id": "2253354",
+   "label": "Dakar"
+  },
+  "Senegal: Tambacounda": {
+   "id": "2244991"
+  },
+  "Senegal: Ziguinchor": {
+   "id": "2243940"
+  },
+  "Senegal: Diourbel": {
+   "id": "2252309"
+  },
+  "Senegal: Kolda": {
+   "id": "2249782"
+  },
+  "Senegal: Louga": {
+   "id": "2249222"
+  },
+  "Senegal: Podor": {
+   "id": "6650652"
+  },
+  "Senegal: Dagana": {
+   "id": "2253375"
+  },
+  "Senegal: Foundiougne": {
+   "id": "2251791"
+  },
+  "Senegal: Boundou": {
+   "id": "2253538",
+   "label": "Boundou"
+  },
+  "Senegal: Ferlo": {
+   "id": "2251892"
+  },
+  "Mauritania: Adrar": {
+   "id": "2381972",
+   "label": "Adrar"
+  },
+  "Mauritania: Atar": {
+   "id": "2381334"
+  },
+  "Mauritania: Nouakchott": {
+   "id": "2377450"
+  },
+  "Mauritania: Inchiri": {
+   "id": "2378903"
+  },
+  "Mauritania: Trarza": {
+   "id": "2375742",
+   "label": "Trarza"
+  },
+  "Mauritania: Tichitt": {
+   "id": "2376218",
+   "label": "Tichitt"
+  },
+  "Mauritania: Kankossa": {
+   "id": "2378716"
+  },
+  "Mauritania: Kaédi": {
+   "id": "2378736"
+  },
+  "Mauritania: Tintane": {
+   "id": "6911696",
+   "label": "Tintane"
+  },
+  "Mauritania: Chinguetti": {
+   "id": "2380519",
+   "label": "Chinguetti"
+  },
+  "Egypt: Le Caire": {
+   "id": "360630",
+   "label": "Cairo"
+  },
+  "Egypt: Alexandrie": {
+   "id": "361058",
+   "label": "Alexandria"
+  },
+  "Egypt: Assiout": {
+   "id": "359783",
+   "label": "Asyut"
+  },
+  "Egypt: Louxor": {
+   "id": "360502",
+   "label": "Luxor"
+  },
+  "Egypt: Thèbes": {
+   "id": "360502",
+   "label": "Luxor",
+   "historical_name": "Thebes"
+  },
+  "Egypt: Antinoé": {
+   "id": "359989",
+   "label": "Sheikh Ibada",
+   "historical_name": "Antinoopolis"
+  },
+  "Egypt: Abydos": {
+   "id": "361885",
+   "label": "Abydos"
+  },
+  "Egypt: Deir el-Bahari": {
+   "id": "361834",
+   "label": "Deir el-Bahari"
+  },
+  "Egypt: Saqqarah": {
+   "id": "349608",
+   "label": "Saqqara"
+  },
+  "Egypt: Saqqara": {
+   "id": "349608",
+   "label": "Saqqara"
+  },
+  "Egypt: Fayoum": {
+   "id": "361320",
+   "label": "Faiyum"
+  },
+  "Egypt: Karnak": {
+   "id": "360964",
+   "label": "Karnak"
+  },
+  "Iran: Suse": {
+   "id": "114593",
+   "label": "Shush",
+   "historical_name": "Susa"
+  },
+  "Iran: Téhéran": {
+   "id": "112931",
+   "label": "Tehran"
+  },
+  "Iran: Nishapur": {
+   "id": "122285",
+   "label": "Nishapur"
+  },
+  "Tunisia: Carthage": {
+   "id": "2468245",
+   "label": "Carthage"
+  },
+  "Tunisia: Sfax": {
+   "id": "2467454"
+  },
+  "Tunisia: Gabès": {
+   "id": "2468369"
+  },
+  "Algeria: Tlemcen": {
+   "id": "2475687"
+  },
+  "Algeria: Casbah": {
+   "id": "2507480",
+   "label": "Algiers"
+  },
+  "French Polynesia: Iles Marquises": {
+   "id": "4019977",
+   "label": "Marquesas Islands"
+  },
+  "French Polynesia: Iles Australes": {
+   "id": "4033250",
+   "label": "Austral Islands"
+  },
+  "French Polynesia: Tahiti": {
+   "id": "4033649"
+  },
+  "French Polynesia: Ile de Tahiti": {
+   "id": "4033649"
+  },
+  "French Polynesia: Ile de Mangareva": {
+   "id": "4030608",
+   "label": "Mangareva"
+  },
+  "New Caledonia: Iles Loyauté": {
+   "id": "2140374",
+   "label": "Loyalty Islands"
+  },
+  "United States: Alaska": {
+   "id": "5879092"
+  },
+  "United States: New York": {
+   "id": "5128581",
+   "label": "New York City"
+  },
+  "United States: Chicago": {
+   "id": "4887398"
+  },
+  "United States: Boston": {
+   "id": "4930956"
+  },
+  "United States: Kalamazoo": {
+   "id": "4997787"
+  },
+  "United States: Texas": {
+   "id": "4736286"
+  },
+  "Vietnam: Hanoï": {
+   "id": "1581130",
+   "label": "Hanoi"
+  },
+  "Vietnam: Hanoi": {
+   "id": "1581130",
+   "label": "Hanoi"
+  },
+  "Mexico: Mexico": {
+   "id": "3530597",
+   "label": "Mexico City"
+  },
+  "Mexico: Teotihuacan": {
+   "id": "3515936",
+   "label": "Teotihuacan"
+  },
+  "Mexico: Teocalis de San Juan Teotihuacan": {
+   "id": "3515936",
+   "label": "Teotihuacan"
+  },
+  "Japan: Kyoto": {
+   "id": "1857910"
+  },
+  "Japan: Arita": {
+   "id": "1865103"
+  },
+  "Japan: Osaka": {
+   "id": "1853909"
+  },
+  "Japan: Kyushu": {
+   "id": "1857892"
+  },
+  "India: Bengale": {
+   "id": "1276468",
+   "label": "Bengal"
+  },
+  "India: Murshidabad": {
+   "id": "1262412",
+   "label": "Murshidabad"
+  },
+  "India: Maharashtra": {
+   "id": "1264418",
+   "label": "Maharashtra"
+  },
+  "India: Gujarat": {
+   "id": "1270770",
+   "label": "Gujarat"
+  },
+  "India: Bihar": {
+   "id": "1275715",
+   "label": "Bihar"
+  },
+  "India: Odisha": {
+   "id": "1261029",
+   "label": "Odisha"
+  },
+  "India: Rajasthan": {
+   "id": "1258899",
+   "label": "Rajasthan"
+  },
+  "India: Pondichéry": {
+   "id": "1259425",
+   "label": "Puducherry"
+  },
+  "Pakistan: Lahore": {
+   "id": "1172451"
+  },
+  "Pakistan: Sind": {
+   "id": "1164807",
+   "label": "Sindh"
+  },
+  "Turkey: Kütahya": {
+   "id": "305268"
+  },
+  "Turkey: Smyrne": {
+   "id": "311046",
+   "label": "Izmir",
+   "historical_name": "Smyrna"
+  },
+  "Turkey: Iznik": {
+   "id": "745026",
+   "label": "Iznik"
+  },
+  "Canada: Ontario": {
+   "id": "6093943"
+  },
+  "Australia: Sydney": {
+   "id": "2147714"
+  },
+  "Costa Rica: Guanacaste": {
+   "id": "3623582",
+   "label": "Guanacaste"
+  },
+  "Mali: Tombouctou": {
+   "id": "2449067",
+   "label": "Timbuktu"
+  },
+  "Peru: Trujillo": {
+   "id": "3691175"
+  },
+  "Peru: Chancay": {
+   "id": "3944399"
+  },
+  "Peru: Ancon": {
+   "id": "3947775",
+   "label": "Ancón"
+  },
+  "Peru: Province de Lima": {
+   "id": "3936451",
+   "label": "Lima Province"
+  },
+  "Papua New Guinea: Nouvelle-Irlande": {
+   "id": "2089693",
+   "label": "New Ireland"
+  },
+  "Greenland: Frederikshaab": {
+   "id": "3421193",
+   "label": "Paamiut"
+  },
+  "Algeria: Alger": {
+   "id": "2507480",
+   "label": "Algiers"
+  },
+  "Syria: Damas": {
+   "id": "170654",
+   "label": "Damascus"
+  },
+  "Senegal: Saint-Louis du Sénégal": {
+   "id": "2246452",
+   "label": "Saint-Louis"
+  },
+  "Senegal: Saint-Louis": {
+   "id": "2246452",
+   "label": "Saint-Louis"
+  },
+  "Senegal: M'Pal": {
+   "id": "2246861",
+   "label": "Mpal"
+  },
+  "Senegal: Kahone": {
+   "id": "2250982"
+  },
+  "Senegal: Vélingara": {
+   "id": "2244177"
+  },
+  "Mauritania: Akjoujt": {
+   "id": "2381690"
+  },
+  "China: Hangzhou": {
+   "id": "1808926",
+   "label": "Hangzhou"
+  },
+  "China: Chengdu": {
+   "id": "1815286",
+   "label": "Chengdu"
+  },
+  "China: Xianfu": {
+   "id": "1790630",
+   "label": "Xi'an"
+  },
+  "China: Jilin": {
+   "id": "2036500"
+  },
+  "China: Mianzhou": {
+   "id": "1800627",
+   "label": "Mianyang",
+   "historical_name": "Mianzhou"
+  },
+  "China: Jiading": {
+   "id": "1804153",
+   "label": "Leshan",
+   "historical_name": "Jiading"
+  },
+  "China: Jiadingfu": {
+   "id": "1804153",
+   "label": "Leshan",
+   "historical_name": "Jiading"
+  },
+  "China: Xianyang": {
+   "id": "1790353"
+  },
+  "China: Lijiangfu": {
+   "id": "1813253",
+   "label": "Lijiang"
+  },
+  "China: Jinanfu": {
+   "id": "1805753",
+   "label": "Jinan"
+  },
+  "China: Dalifu": {
+   "id": "1814093",
+   "label": "Dali"
+  },
+  "China: Kaifeng": {
+   "id": "1804879"
+  },
+  "China: Quxian": {
+   "id": "1797326",
+   "label": "Quxian"
+  },
+  "Tunisia: Utique": {
+   "id": "2464204",
+   "label": "Utica"
+  },
+  "Mexico: Ile des Sacrifices": {
+   "id": "3520106",
+   "label": "Isla de Sacrificios"
+  },
+  "Solomon Islands: Iles Santa Cruz": {
+   "id": "2178509"
+  },
+  "Solomon Islands: Tikopia": {
+   "id": "2178465"
+  },
+  "Solomon Islands: Ile Vanikoro": {
+   "id": "2178446",
+   "label": "Vanikoro"
+  },
+  "Solomon Islands: Vanikoro": {
+   "id": "2178446",
+   "label": "Vanikoro"
+  },
+  "Egypt: Haute-Egypte": {
+   "id": "359888"
+  },
+  "Egypt: Haute Egypte": {
+   "id": "359888"
+  },
+  "Egypt: Saqqara nord": {
+   "id": "349608",
+   "label": "Saqqara"
+  },
+  "Egypt: région de Saqqarah": {
+   "id": "349608",
+   "label": "Saqqara"
+  },
+  "Egypt: Thèbes ouest": {
+   "id": "360502",
+   "label": "Luxor",
+   "historical_name": "Thebes"
+  },
+  "Egypt: Thèbes d'Egypte": {
+   "id": "360502",
+   "label": "Luxor",
+   "historical_name": "Thebes"
+  },
+  "United States: Ile d'Afognak": {
+   "id": "5878811"
+  },
+  "United States: Ile de Nunivak": {
+   "id": "5870523"
+  },
+  "United States: Iles d'Unga": {
+   "id": "5877224"
+  },
+  "United States: Oregon": {
+   "id": "5744337"
+  },
+  "United States: Iles Hawaii": {
+   "id": "5855797"
+  },
+  "United States: Archipel d'Hawaï": {
+   "id": "5855797"
+  },
+  "Papua New Guinea: Nouvelle-Bretagne": {
+   "id": "2089703",
+   "label": "New Britain"
+  },
+  "French Guiana: Awala": {
+   "id": "3382530"
+  },
+  "Madagascar: Nosy Be": {
+   "id": "1058090"
+  },
+  "Tonga: Tongatapu": {
+   "id": "4032277"
+  },
+  "Canada: Colombie-Britannique": {
+   "id": "5909050"
+  },
+  "Egypt: Alexandrie d'Egypte": {
+   "id": "361058",
+   "label": "Alexandria"
+  },
+  "China: Tibet": {
+   "id": "1279685",
+   "label": "Tibet"
+  }
+ },
+ "recognised": [
+  "El Amra",
+  "Kôm el-Akhmar",
+  "Chiriqui",
+  "Loango",
+  "Copacabana",
+  "Campeche",
+  "Grandes Antilles",
+  "Iles de l'Amirauté",
+  "Kumasi",
+  "La Paz",
+  "Ancienne Guinée",
+  "Péninsule malaise",
+  "Huitzuco",
+  "Ica",
+  "Medinet Habou",
+  "Bassin du Congo",
+  "Manica",
+  "Chari",
+  "Touggourt",
+  "Tahuata",
+  "Iles Moluques",
+  "Côte des Somalis",
+  "Ashanti",
+  "Raiatea",
+  "Iles Sous-le-Vent",
+  "Tiahuanaco",
+  "Golfe d'Alaska",
+  "Rio Panagua",
+  "Oruro",
+  "Iles Bissagos",
+  "Ile Choiseul",
+  "Ile Vancouver",
+  "Archipel de Soulou",
+  "Circassie",
+  "Luang-Probang",
+  "Bas-Oubanghi",
+  "Samarcande",
+  "Luang Prabang",
+  "Vallée de Kathmandou",
+  "Province de Bahia",
+  "Lencoes",
+  "Archipel des Tuamotou"
+ ],
+ "not_matches": [
+  "Japan: Satsuma",
+  "Mexico: Vera Cruz",
+  "Peru: La Paz",
+  "Peru: Oruro",
+  "Peru: Tiahuanaco",
+  "Peru: Tihuanaco",
+  "China: Shengxian",
+  "China: Nanjiang",
+  "Egypt: Serapeum",
+  "Egypt: Sérapeum",
+  "Panama: Chiriqui",
+  "China: Yahe",
+  "China: Laoluzhou",
+  "China: Heiyantang",
+  "China: Hongmenkou",
+  "China: Delipu",
+  "China: Huangcaoba",
+  "China: Panlongshan",
+  "China: Tianlongshan"
+ ]
+}

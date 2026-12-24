@@ -21,6 +21,7 @@ etl/
 │   ├── scrape_si.py             # Smithsonian Open Access resolver — Asian Art, American Indian, NMNH Anthropology
 │   ├── si_points.py             # Smithsonian: county, state and place points from GeoNames allCountries
 │   ├── scrape_penn.py           # Penn Museum resolver — phase 1 CSV and record pages
+│   ├── scrape_joconde.py        # French museums — artifacts of non-European domains in the Joconde open data
 │   ├── scrape_wmw.py            # Weltmuseum Wien resolver — object pages from the sitemap
 │   ├── import_wmw.py            # Weltmuseum Wien: wmw_objects.json → museum_objects (upsert)
 │   ├── scrape_louvre.py         # Musée du Louvre resolver — record JSON from collections.louvre.fr
@@ -245,6 +246,38 @@ are listed in `penn_review.json`, and source titles in `penn_titles_to_review.js
 Records without an image are mapped with an empty image. Images may be shown for non-commercial
 use with the credit "Object [number]. Courtesy of the Penn Museum."
 ([terms](https://www.penn.museum/about/statements-and-policies/terms-and-conditions)).
+
+### French museums (Joconde)
+
+The [Joconde CSV](https://www.data.gouv.fr/datasets/collections-des-musees-de-france-base-joconde)
+of the Ministry of Culture (Licence Ouverte 2.0, about 1.08 million rows) is the access
+route; each record is attributed to its own museum and town. In scope are artifacts whose
+`Domaine` names Africa, Asia, Oceania, the Americas, Egypt or the Islamic world. The musée
+du Louvre is left out (indexed from its own site) and its deposits elsewhere are marked.
+
+```bash
+python sources/scrape_joconde.py rows                # stream the CSV once, keep the rows in scope
+python sources/scrape_joconde.py map                 # dry run: counts per museum, place levels, unresolved names
+python sources/scrape_joconde.py map --louvre louvre_objects.json --write  # local review files, no database
+python sources/scrape_joconde.py fetch               # 200 record pages: image links and photo credits
+python sources/scrape_joconde.py images              # rights report of those pages
+python -m unittest discover -s tests -p test_scrape_joconde.py
+```
+
+The origin is the place of making or finding, else the place of use; the qualifiers in the
+source ("lieu de création", "lieu d'utilisation", …) decide. A place of collecting alone is
+not an origin (no point), and a place the source marks with "?" keeps the mark. French names go through `sources/joconde_places.json` (desk review), then exact
+GeoNames names inside the country. Everything is written to the ignored `data/joconde/`:
+`joconde_flagged.json` (places without a point, homonyms), `joconde_review_*.json` (European
+origin or school, texts that may name a person) and `joconde_louvre_overlap.json`. The source title is mapped for search and export; one that may name a person gives way to the
+artifact type. Makers, collectors and former owners are not mapped. Records without a place are unlocated.
+
+`img_url` is null in every record. [POP's terms](https://pop.culture.gouv.fr/conditions-generales-utilisation)
+(5.3) make images under third-party rights subject to prior authorisation. `fetch` keeps
+only links and credits in `joconde_images_held.jsonl`, for local reference: no image file is
+downloaded, and the import and the site must not read that file. It reads at most one page
+a second, resumes from its cache and stops at once on HTTP 403, 429 or a bot check. Wait for
+approval of the pilot before `fetch --all`.
 
 Common flags available on all resolvers:
 
