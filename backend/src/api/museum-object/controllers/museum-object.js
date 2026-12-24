@@ -291,7 +291,7 @@ module.exports = createCoreController('api::museum-object.museum-object', ({ str
    */
   async byCountry(ctx) {
     try {
-      const { country, site, precise, institution, page, pageSize, onlyWithImages, located, countOnly } = ctx.query;
+      const { country, site, precise, institution, page, pageSize, onlyWithImages, located, countOnly, unplaced } = ctx.query;
 
       if (!country && !institution) {
         return ctx.badRequest('country or institution parameter is required');
@@ -314,6 +314,7 @@ module.exports = createCoreController('api::museum-object.museum-object', ({ str
           onlyWithImages: onlyWithImages === 'true',
           located: located === 'true',
           countOnly: countOnly === 'true',
+          unplaced: ['sites', 'spots'].includes(unplaced) ? unplaced : null,
           ...dateFilters,
         });
 

@@ -24,7 +24,8 @@ Filter values are exact strings as stored, e.g. `country=Egypt`, `institution=An
 ### `GET /museum-objects/geospatial`
 Map arcs/clusters: where objects came from → which museum holds them.
 Params: `zoom` (1–18; lower = coarser, country-level), `minLon,minLat,maxLon,maxLat` (bbox),
-`country`, `institution`, `city`, date filters.
+`country`, `institution`, `city`, date filters. With `country` and no bbox the list is complete: sites
+without a point are in it with `latitude` and `longitude` null.
 Returns `{zoom, bbox, filters, type, data: [...]}`; each item:
 `place_name, country, latitude, longitude, institution_name, institution_latitude, institution_longitude, object_count, sample_img_url, type ("arc"), cluster_id`.
 
@@ -34,7 +35,8 @@ Returns `{zoom, bbox, filters, type, data: [...]}`; each item:
 
 ### `GET /museum-objects/by-country`
 Paged object list. Params: `country` or `institution` (one is required), `site`, `page`, `pageSize`,
-`onlyWithImages=true`, date filters.
+`onlyWithImages=true`, `unplaced=sites|spots` (only records that name no site, or no precise place),
+date filters.
 Returns `{data: [{id, attributes}], meta: {pagination: {page, pageSize, pageCount, total}}}` —
 `meta.pagination.total` is the object count for the filter.
 

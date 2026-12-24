@@ -684,6 +684,7 @@ export async function fetchObjectsByCountry(
   onlyWithImages = false,
   dateFilters?: ByCountryDateFilters,
   precise?: string,
+  unplaced?: PlaceLevel,
 ): Promise<{ objects: MuseumObject[]; pagination: { page: number; pageSize: number; pageCount: number; total: number } }> {
   if (!country && !institution) throw new Error("fetchObjectsByCountry: country or institution is required")
   const params = new URLSearchParams({
@@ -694,6 +695,7 @@ export async function fetchObjectsByCountry(
   if (site) params.append('site', site)
   if (precise) params.append('precise', precise)
   if (institution) params.append('institution', institution)
+  if (unplaced) params.append('unplaced', unplaced)
   if (onlyWithImages) params.append('onlyWithImages', 'true')
   if (dateFilters?.undated) {
     params.append('undated', 'true')
@@ -710,7 +712,7 @@ export async function fetchObjectsByCountry(
 
   const dateKey = dateFilters?.undated ? 'undated' : `${dateFilters?.dateStart ?? ''}-${dateFilters?.dateEnd ?? ''}`
   const acqDateKey = dateFilters?.acqUndated ? 'undated' : `${dateFilters?.acqDateStart ?? ''}-${dateFilters?.acqDateEnd ?? ''}`
-  const cacheKey = `by-country:${country || ''}:${site || ''}:${precise || ''}:${institution || ''}:page:${page}:size:${pageSize}:images:${onlyWithImages}:${dateKey}:${acqDateKey}`
+  const cacheKey = `by-country:${country || ''}:${site || ''}:${precise || ''}:${institution || ''}:page:${page}:size:${pageSize}:images:${onlyWithImages}:unplaced:${unplaced || ''}:${dateKey}:${acqDateKey}`
 
   try {
     const isServer = typeof window === "undefined"

@@ -810,6 +810,40 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
     };
   },
 
+  /**
+   * Named sites of a country whose records have no point, one row per site and collection in
+   * the shape of mv_city_institution_stats. The coordinates stay null (never invented): the
+   * lists show these sites and the map leaves them out.
+   */
+  async getSitesWithoutPoint(db, filters = {}) {
+    const hasManual = await hasManualCoords(db);
+    const at = (c) => (hasManual ? `COALESCE(manual_${c}, ${c})` : c);
+    const institutionFilter = this.buildMultiValueFilter('institution_name', filters.institution, 'np_inst');
+    const cityFilter = this.buildSiteFilter(filters.city, 'np_city');
+    const countryFilter = this.buildMultiValueFilter('country_en', filters.country, 'np_country');
+    const dateFilter = this.buildDateRangeFilter(filters, 'np_date');
+    const acqDateFilter = this.buildAcquisitionDateRangeFilter(filters, 'np_acq');
+    const result = await db.raw(`
+      SELECT mode() WITHIN GROUP (ORDER BY ${PLACE_DISPLAY_EXPR}) AS origin_city,
+             ${PLACE_VARIANTS_AGG} AS place_variants, ${HISTORICAL_NAMES_AGG} AS historical_names,
+             country_en, NULL AS origin_lat, NULL AS origin_lon, institution_name,
+             AVG(institution_latitude) AS inst_lat, AVG(institution_longitude) AS inst_lon,
+             COUNT(*)::integer AS object_count, COUNT(*) FILTER (WHERE is_primary)::integer AS primary_count,
+             MIN(img_url) AS sample_img_url
+      FROM museum_object_points
+      WHERE published_at IS NOT NULL AND NULLIF(country_en::text, '') IS NOT NULL
+        AND NULLIF(BTRIM(COALESCE(place_name_normalized, city_en)), '') IS NOT NULL
+        AND (${at('latitude')} IS NULL OR ${at('longitude')} IS NULL)
+        ${institutionFilter.clause} ${cityFilter.clause} ${countryFilter.clause} ${dateFilter.clause} ${acqDateFilter.clause}
+      GROUP BY ${PLACE_GROUP_KEY}, country_en, institution_name
+      ORDER BY object_count DESC
+      LIMIT 5000`, {
+      ...institutionFilter.bindings, ...cityFilter.bindings, ...countryFilter.bindings,
+      ...dateFilter.bindings, ...acqDateFilter.bindings,
+    });
+    return this.getRows(result);
+  },
+
   async getClusteredData(db, zoom, bbox, filters = {}) {
     try {
       // Default bbox if not provided (global view). 0 is a valid edge (equator,
@@ -822,6 +856,10 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
       const maxLat = coord(bbox?.maxLat, 90);
       const minLon = coord(bbox?.minLon, -180);
       const maxLon = coord(bbox?.maxLon, 180);
+
+      // A country's own list (no bbox) is complete: its sites without a point are in it too.
+      const wholeCountry = !!filters.country && ['minLat', 'maxLat', 'minLon', 'maxLon'].every((k) => coord(bbox?.[k], null) === null);
+      const limit = wholeCountry ? 10000 : 1000;
 
       // Build filter clauses
       const institutionFilter = this.buildMultiValueFilter('institution_name', filters.institution, 'cl_inst');
@@ -852,7 +890,7 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
             ${cityFilter.clause}
             ${countryFilter.clause}
           ORDER BY object_count DESC
-          LIMIT 1000;
+          LIMIT ${limit};
         `;
         const result = await db.raw(query, {
           minLat, maxLat, minLon, maxLon,
@@ -926,7 +964,7 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
           )
           SELECT * FROM city_aggregations
           ORDER BY object_count DESC
-          LIMIT 1000;
+          LIMIT ${limit};
         `;
         const result = await db.raw(query, {
           minLat, maxLat, minLon, maxLon,
@@ -938,6 +976,7 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
         });
         rows = this.getRows(result);
       }
+      if (wholeCountry) rows = rows.concat(await this.getSitesWithoutPoint(db, filters));
 
       return {
         type: 'clusters',
@@ -947,8 +986,8 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
           place_variants: Array.isArray(row.place_variants) ? row.place_variants : [],
           historical_names: Array.isArray(row.historical_names) ? row.historical_names : [],
           country: row.country_en || null,
-          latitude: parseFloat(row.origin_lat) || 0,
-          longitude: parseFloat(row.origin_lon) || 0,
+          latitude: row.origin_lat === null ? null : parseFloat(row.origin_lat) || 0,
+          longitude: row.origin_lon === null ? null : parseFloat(row.origin_lon) || 0,
           institution_name: row.institution_name,
           institution_place: row.institution_name,
           institution_latitude: parseFloat(row.inst_lat) || 0,
@@ -1239,9 +1278,8 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
       return res.rows || [];
     }
     let where = `published_at IS NOT NULL AND NULLIF(country_en::text, '') IS NOT NULL`;
-    // Sites count what the map and a country's own Sites list count: artifacts with a point.
+    // Sites without a point are listed too, as in a country's own Sites list.
     if (spots) where += ` AND NULLIF(BTRIM(precise_place), '') IS NOT NULL`;
-    else where += ` AND ${located} AND institution_latitude IS NOT NULL AND institution_longitude IS NOT NULL`;
     if (institution) { where += ` AND institution_name = :institution`; bindings.institution = institution; }
     const dateFilter = this.buildDateRangeFilter(dateFilters, 'pl_date');
     const acqDateFilter = this.buildAcquisitionDateRangeFilter(dateFilters, 'pl_acq');
@@ -1254,12 +1292,20 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
         WITH keyed AS (
           SELECT country_en AS country, ${SITE_KEY('origin_city')} AS site_key, ${SITE_KEY('country_en')} AS country_key,
                  origin_city AS site, object_count AS n
-          FROM mv_city_institution_stats
+          FROM (
+            SELECT country_en, origin_city, institution_name, object_count FROM mv_city_institution_stats
+            UNION ALL
+            SELECT country_en, ${PLACE_DISPLAY_EXPR}, institution_name, COUNT(*)::integer
+            FROM museum_object_points
+            WHERE published_at IS NOT NULL AND NOT (${located})
+              AND NULLIF(BTRIM(COALESCE(place_name_normalized, city_en)), '') IS NOT NULL
+            GROUP BY 1, 2, 3
+          ) all_sites
           WHERE NULLIF(country_en::text, '') IS NOT NULL ${institution ? 'AND institution_name = :institution' : ''}
         )
         SELECT country, (array_agg(site ORDER BY n DESC, site))[1] AS name, SUM(n)::integer AS count
         FROM keyed WHERE site_key <> country_key
-        GROUP BY country, site_key ORDER BY count DESC, name LIMIT 1000`, institution ? { institution } : {});
+        GROUP BY country, site_key ORDER BY count DESC, name LIMIT 20000`, institution ? { institution } : {});
       return (summed.rows || []).map((r) => ({ name: r.name, country: r.country, count: r.count }));
     }
     // The site key is costly to compute: rows are summed by their raw columns first, so it
@@ -1276,7 +1322,7 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
       SELECT country, (array_agg(site ORDER BY n DESC, site))[1] AS site, ${spots ? '(array_agg(spot ORDER BY n DESC, spot))[1] AS spot,' : ''}
              SUM(n)::integer AS count
       FROM keyed GROUP BY country, site_key${spots ? ', LOWER(spot)' : ''}
-      ORDER BY count DESC, site LIMIT ${spots ? 2000 : 1000}`, bindings);
+      ORDER BY count DESC, site LIMIT ${spots ? 2000 : 20000}`, bindings);
     const rows = result.rows || [];
     if (!spots) return rows.map((r) => ({ name: r.site, country: r.country, count: r.count }));
     // Spellings of one reviewed place are one entry, as in the list inside its site.
@@ -1299,7 +1345,7 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
 
   async _objectsByCountry(country, options = {}) {
     const db = strapi.db.connection;
-    const { site, precise, institution, page = 1, pageSize = 60, onlyWithImages = false, located = false, countOnly = false } = options;
+    const { site, precise, institution, page = 1, pageSize = 60, onlyWithImages = false, located = false, countOnly = false, unplaced = null } = options;
     const offset = (page - 1) * pageSize;
 
     try {
@@ -1354,6 +1400,10 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
       if (located) {
         whereClause += ` AND ${latExpr} IS NOT NULL AND ${lonExpr} IS NOT NULL`;
       }
+
+      // The artifacts that are in none of the Sites or Spots (getPlaceList): Group shows them under its cards.
+      if (unplaced === 'spots') whereClause += ` AND NULLIF(BTRIM(precise_place), '') IS NULL`;
+      if (unplaced === 'sites') whereClause += ` AND (NULLIF(BTRIM(country_en), '') IS NULL OR ${PLACE_GROUP_KEY} = ${SITE_KEY('country_en')})`;
 
       // Time / Migration filters — same overlap logic as the geospatial
       // endpoint, so the object grid, its total count, and the map arcs all

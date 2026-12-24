@@ -1208,7 +1208,7 @@ export default function FeedClient({ country, site, precise, institution, era, m
                     {levelLoading && <div className="fd-panel-loading"><SpinnerMark size="1" /></div>}
                     {listed && !listed.rows && <div className="fd-panel-loading"><button type="button" onClick={() => setIndexAttempt((attempt) => attempt + 1)}>{t("loadFailed")}</button></div>}
                     {listed?.rows && levelGroups.length === 0 && <p className="fd-muted">{t("noArtifacts")}</p>}
-                    <Section rows={levelGroups.map(levelRow)} onPick={(name) => { const g = levelGroups.find((x) => levelRow(x).name === name); if (g) pickLevel(g) }} />
+                    <Section rows={(country || institution ? levelGroups : levelGroups.slice(0, 1000)).map(levelRow)} onPick={(name) => { const g = levelGroups.find((x) => levelRow(x).name === name); if (g) pickLevel(g) }} />
                   </>
                 ) : <Section rows={displayPlaces} active={country} onPick={pickPlace} childLevel={siteLevel} />}
               </Acc>
@@ -1235,7 +1235,7 @@ export default function FeedClient({ country, site, precise, institution, era, m
       {groupsLoading && !grouped ? (
         <div className="fd-loading" role="status" aria-label={t("loadingGroups")}><SpinnerMark size="2" /></div>
       ) : grouped ? (
-        <GroupCards groups={groupList} unlocatedSite={unlocatedSite} dates={dates} institution={institution} country={country} site={site} onPick={level ? (_, g) => pickLevel(g as LevelGroup) : site ? pickPrecise : country ? pickSite : pickPlace} mapOpen={mapOpen} onInfo={openInfo} renderRest={(rest) => (
+        <GroupCards groups={groupList} unlocatedSite={unlocatedSite} unplaced={level && (country || institution) ? level : undefined} dates={dates} institution={institution} country={country} site={site} onPick={level ? (_, g) => pickLevel(g as LevelGroup) : site ? pickPrecise : country ? pickSite : pickPlace} mapOpen={mapOpen} onInfo={openInfo} renderRest={(rest) => (
           <main className="fd-grid" data-view="rows">
             {rest.map((it) => <Tile key={it.object.id} item={it} broken={broken.has(it.object.id)} onBroken={markBroken} selected={picked?.id === it.object.id} onSelect={showOnMap} mapOpen={mapOpen} onInfo={openInfo} />)}
           </main>
