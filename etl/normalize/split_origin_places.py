@@ -17,6 +17,10 @@ A part resolves to
            name within 25 km. An alternate GeoNames name counts only for such a site,
            and a name that is also a state or province only for a town inside it
            ("Wyoming or Montana" names no town).
+  site     a name every record of the index files in one country ("Mesopotamia",
+           "Etruria", "Khirokitia"; three records or more): its commonest point there.
+           Names of several places (HOMONYMS) are left out
+  table    a name decided by desk review in fixes/place_levels.tsv ("Phthiode" → Locris)
 A record is split only when every part resolves; the others are listed for review
 with the parts that did not. Nothing is guessed: no fuzzy names, no first-place pick.
 
@@ -45,11 +49,18 @@ import sys
 ETL = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # etl/
 sys.path.insert(0, ETL)  # modules in etl/ itself and in its folders
 from audit.audit_places import COUNTRY_ALIASES, GAZ, REPORTS, get_conn, key, km, strip_tag, tsv
+from normalize.museum_path import contradicts
 from normalize.region_points import REGIONS, region_of
 
 NOTE_TAG = "[split-origins]"
 TOWN_MIN_POP = 15000
 SITE_NEAR_KM = 25
+SITE_MIN = 3
+TABLE = os.path.join(ETL, "fixes", "place_levels.tsv")
+# Names of more than one place that the index happens to use for one of them only.
+HOMONYMS = {"thebes", "alexandria", "tripoli", "tripolis", "heraclea", "heraklion", "antioch", "apamea", "park",
+            "castle", "abbey", "church", "cathedral", "citadel", "chapel", "region", "orient", "occident", "unknown",
+            "laconia", "myrina", "valence", "halle"}
 
 # "or" between two places; a list's last item is ", or X".
 OR = re.compile(r"\s+or\s+", re.IGNORECASE)
@@ -59,6 +70,12 @@ TRAILING_HEDGE = re.compile(r"\s*(?:\(\?\)|\?)\s*$")
 PAREN_OR = re.compile(r"^(?P<a>[^()]+?)\s*\(\s*or\s+(?P<b>[^()]+)\)$", re.IGNORECASE)
 PAREN_LIST = re.compile(r"^(?P<a>[^()]+?)\s*\((?P<b>[^()]+\sor\s[^()]+)\)$", re.IGNORECASE)
 DIRECTION = re.compile(r"^(?:north|south|east|west|central|upper|lower)(?:ern)?(?:\s*-?\s*(?:north|south|east|west|central)(?:ern)?)?\s+", re.IGNORECASE)
+# "Southwest Asia and North Africa (SWANA)" is one name; other brackets without "or" are
+# remarks ("(most likely)", "(1127–1251)", "(Afrique du Nord->Afrique)").
+SWANA = re.compile(r"Southwest Asia and North Africa \(SWANA\)", re.IGNORECASE)
+REMARK = re.compile(r"\s*\((?!\?\))(?:(?!\bor\b)[^()])*\)")
+# A building the Louvre lists before the tomb in it: "Sainte-Sophie  , Murrad III".
+COMPLEX = re.compile(r"Sainte-Sophie\s*,\s*")
 LEADING = re.compile(r"^(?:the|present[- ]day|modern)\s+", re.IGNORECASE)
 
 
@@ -76,7 +93,7 @@ def parse(label):
     """The places a label names as alternatives: (parts, context, reason). parts is a
     list of (text, hedged, context) — context, a country the label names for that part.
     reason is set when the label is not one this script can split."""
-    text = label.strip()
+    text = COMPLEX.sub("", SWANA.sub("SWANA", label.strip()))
     hedged = bool(WHOLE_HEDGE.match(text))
     text = WHOLE_HEDGE.sub("", text)
     if TRAILING_HEDGE.search(text):
@@ -88,6 +105,7 @@ def parse(label):
     m = PAREN_LIST.match(text)
     if m:
         text = f"{m['a']}, {m['b']}"
+    text = REMARK.sub("", text)
     if "(" in text or ")" in text:
         return [], [], "brackets"
     segments = [s.strip() for s in text.split(",") if s.strip()]
@@ -158,6 +176,14 @@ class Places:
         self.centre_points = {p for pts in points.values() for p, n in pts.items() if n >= 5}
         self.centre_points |= set(self.centre.values()) | {(r[0], r[1]) for r in REGIONS.values()}
 
+        # Desk-reviewed names without conditions: key(label) -> (site, country, lat, lon).
+        self.table = {}
+        with open(TABLE, newline="", encoding="utf-8") as f:
+            for r in csv.DictReader(f, delimiter="\t"):
+                if r["kind"] == "place" and not (r["country_from"] or r["institution"] or r["raw"] or r["spot"]) \
+                        and r["latitude"] and "*" not in r["label"]:
+                    self.table[key(r["label"])] = (r["site"], r["country"], float(r["latitude"]), float(r["longitude"]))
+
         # key(name) -> [(geonameid, name, lat, lon, cc, pop, by an alternate name, admin-1 code)]
         self.towns = defaultdict(list)
         for f in tsv("cities500.txt"):
@@ -185,9 +211,43 @@ class Places:
         """A country a label names as context: "Iran", "present-day Uzbekistan", and,
         for finding a town in it, "Northern India"."""
         text = clean_part(text)[0]
+        if region_of(text):
+            return None  # "Central Asia" around "Uzbekistan or Turkmenistan" adds nothing
         return self.country(text) or self.country(DIRECTION.sub("", text))
 
+    def index_site(self, text, context, prefer=None):
+        """A name the index files in one country only, at its commonest point."""
+        k = key(text)
+        if k in HOMONYMS:
+            return None
+        rows = self.sites.get(k, {})
+        total, by_country = sum(rows.values()), Counter()
+        for s, n in rows.items():
+            by_country[s[1]] += n
+        # One country, or nearly all records in one ("Paris", "Rome").
+        if total >= SITE_MIN and (len(by_country) == 1 or total >= 20 and max(by_country.values()) >= 0.95 * total):
+            main_country = by_country.most_common(1)[0][0]
+            (label, country, lat, lon), _ = max((r for r in rows.items() if r[0][1] == main_country), key=lambda r: (r[1], r[0]))
+            source = "the index"
+        elif k in self.table:
+            (label, country, lat, lon), source = self.table[k], "place_levels.tsv"
+        else:
+            return None
+        if (context or prefer) and country != (context or prefer):
+            return None
+        return label, country, lat, lon, f"{source}: {label} ({country})"
+
     def resolve(self, text, context, prefer=None):
+        found, why = self.gazetteer(text, context, prefer)
+        if self.country(text) or region_of(text):
+            return found, why
+        # The index decides the country: it files Jerusalem under Palestine (UN usage), GeoNames does not.
+        known = self.index_site(text, context, prefer)
+        if known and (not found or found[1] != known[1]):
+            return known, None
+        return found, why
+
+    def gazetteer(self, text, context, prefer=None):
         """(label, country, lat, lon, source) or (None, reason). prefer: the record's
         own country, which settles a choice between towns of the same name."""
         country = self.country(text)
@@ -244,6 +304,25 @@ class Places:
         return (name, country, lat, lon, f"GeoNames {gid}"), None
 
 
+def named_countries(label, places):
+    """Two or more countries in a label no single list describes: "Africa, Central Africa,
+    Angola or Democratic Republic of Congo, Chokwe-style" → Angola, DR Congo."""
+    found, rest = [], label
+    names = sorted(set(places.country_by_key.values()) | {"Democratic Republic of Congo", "Republic of Congo", "Cabinda"},
+                   key=len, reverse=True)
+    for name in names:
+        hit = re.search(rf"(?<![\w-]){re.escape(name)}(?![\w-])", rest)
+        if hit and not region_of(name):
+            found.append((hit.start(), name))
+            rest = re.sub(rf"(?<![\w-]){re.escape(name)}(?![\w-])", lambda m: " " * len(m[0]), rest)
+    parts = []
+    for _, name in sorted(found):
+        known = places.country(name) or (places.table.get(key(name)) or (None, None))[1]
+        if known and known not in parts:
+            parts.append(known)
+    return parts if len(parts) > 1 else []
+
+
 def plan(cur):
     places = Places(cur)
     cur.execute(
@@ -265,6 +344,17 @@ def plan(cur):
             kept.append({**row, "reason": "one region (region_points.py)"})
             continue
         parts, context, reason = parse(label)
+        named = named_countries(label, places) if reason or any(
+            not places.context_country(c) and not region_of(clean_part(c)[0]) for c in context) else []
+        # What follows alternatives that are countries or regions is a period, a people or a
+        # maker ("Iran or Iraq, Abbasid period"): it names no further place.
+        if not reason and context and all(
+                places.country(clean_part(p[0])[0]) or region_of(clean_part(p[0])[0]) for p in parts):
+            first = re.split(r"\s+or\s+", label, maxsplit=1)[0]
+            if "," not in first:
+                context = [c for c in context if places.context_country(c) or region_of(clean_part(c)[0])]
+        elif named:
+            parts, context, reason = [(c, False, None) for c in named], [], None
         if reason:
             review.append({**row, "reason": reason, "parts": ""})
             continue
@@ -300,6 +390,9 @@ def plan(cur):
                 missing.append(f"{text} ({why})")
                 continue
             plabel, pcountry, plat, plon, source = found
+            if contradicts(raw, pcountry):
+                missing.append(f"{text} ({plabel} is in {pcountry}, the museum's own path names another country)")
+                continue
             if ctx and pcountry and pcountry != ctx:
                 missing.append(f"{text} ({plabel} is in {pcountry}, not {ctx})")
                 continue
@@ -307,6 +400,14 @@ def plan(cur):
             if hedged and not plabel.endswith("?"):
                 plabel += "?"
             resolved.append((plabel, pcountry, plat, plon, source))
+        # "Egypt or Syria, Umayyad period or Abbasid period": the pairs are not places.
+        if missing and any(p[2] for p in parts):
+            named = named_countries(label, places)
+            if named:
+                missing, resolved = [], []
+                for name in named:
+                    (plabel, pcountry, plat, plon, source), _ = places.resolve(name, None)
+                    resolved.append((plabel + ("?" if TRAILING_HEDGE.search(label) else ""), pcountry, plat, plon, source))
         described = " | ".join(f"{p[0]} [{p[1] or 'no country'}] {p[2]:.4f},{p[3]:.4f} ({p[4]})" for p in resolved)
         if missing:
             review.append({**row, "reason": "unresolved: " + "; ".join(missing), "parts": described})

@@ -151,6 +151,11 @@ async function hasManualCoords(db) {
   return manualCoordsCache;
 }
 
+// A museum's own name selects that museum alone ("Château-musée", not also "Château-musée de
+// Saumur"); only a name no museum has is read as part of one ("Louvre").
+const institutionFilter = ` AND (institution_name = :institution OR (institution_name ILIKE :institutionPart
+  AND NOT EXISTS (SELECT 1 FROM museum_objects named WHERE named.institution_name = :institution)))`;
+
 module.exports = createCoreService('api::museum-object.museum-object', ({ strapi }) => ({
   /**
    * Build parameterized SQL filter clause for a field that supports comma-separated values.
@@ -1200,7 +1205,7 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
     let where = `published_at IS NOT NULL AND NULLIF(BTRIM(precise_place), '') IS NOT NULL
       AND ${PLACE_GROUP_KEY} = ${SITE_KEY(':site')}`;
     if (country) { where += ` AND country_en = :country`; bindings.country = country; }
-    if (institution) { where += ` AND institution_name ILIKE :institution`; bindings.institution = `%${institution}%`; }
+    if (institution) { where += institutionFilter; bindings.institution = institution; bindings.institutionPart = `%${institution}%`; }
     // The Time and Migration picks count too, as they do for the sites above it.
     const dateFilter = this.buildDateRangeFilter(dateFilters, 'pp_date');
     const acqDateFilter = this.buildAcquisitionDateRangeFilter(dateFilters, 'pp_acq');
@@ -1388,8 +1393,9 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
       Object.assign(bindings, findspot.bindings);
 
       if (institution) {
-        whereClause += ` AND institution_name ILIKE :institution`;
-        bindings.institution = `%${institution}%`;
+        whereClause += institutionFilter;
+        bindings.institution = institution;
+        bindings.institutionPart = `%${institution}%`;
       }
 
       if (onlyWithImages) {
@@ -1402,8 +1408,10 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
       }
 
       // The artifacts that are in none of the Sites or Spots (getPlaceList): Group shows them under its cards.
-      if (unplaced === 'spots') whereClause += ` AND NULLIF(BTRIM(precise_place), '') IS NULL`;
-      if (unplaced === 'sites') whereClause += ` AND (NULLIF(BTRIM(country_en), '') IS NULL OR ${PLACE_GROUP_KEY} = ${SITE_KEY('country_en')})`;
+      // A spot without a site ("North Coast" with only Peru) has no card there, so it is among them.
+      const noSite = `NULLIF(BTRIM(country_en), '') IS NULL OR COALESCE(${PLACE_GROUP_KEY} = ${SITE_KEY('country_en')}, TRUE)`;
+      if (unplaced === 'spots') whereClause += ` AND (NULLIF(BTRIM(precise_place), '') IS NULL OR ${noSite})`;
+      if (unplaced === 'sites') whereClause += ` AND (${noSite})`;
 
       // Time / Migration filters — same overlap logic as the geospatial
       // endpoint, so the object grid, its total count, and the map arcs all

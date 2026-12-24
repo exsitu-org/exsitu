@@ -1,0 +1,39 @@
+'use strict';
+
+/**
+ * Group shows a museum's artifacts on its cards and the rest below them. These hold the two
+ * rules that keep every artifact in one of the two, for every museum.
+ */
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const path = require('node:path');
+
+const strapiPath = require.resolve('@strapi/strapi');
+require.cache[strapiPath] = {
+  id: strapiPath, filename: strapiPath, loaded: true,
+  exports: { factories: { createCoreService: (_uid, factory) => factory } },
+};
+const serviceFactory = require(path.join(__dirname, '../src/api/museum-object/services/museum-object.js'));
+
+async function countQuery(options) {
+  const calls = [];
+  const noop = () => {};
+  const connection = {
+    schema: { hasColumn: async () => true },
+    async raw(query, bindings) { calls.push({ query, bindings }); return { rows: [] }; },
+  };
+  const service = serviceFactory({ strapi: { log: { info: noop, debug: noop, error: noop, warn: noop }, db: { connection } } });
+  await service._objectsByCountry(null, { ...options, countOnly: true });
+  return calls.find((c) => c.query.includes('COUNT(*)::integer as total'));
+}
+
+test('a spot without a site is below the cards, not lost', async () => {
+  const { query } = await countQuery({ institution: 'The Met', unplaced: 'spots' });
+  assert.match(query, /NULLIF\(BTRIM\(precise_place\), ''\) IS NULL OR NULLIF\(BTRIM\(country_en\), ''\) IS NULL OR COALESCE\(/);
+});
+
+test("a museum's own name does not also select museums whose name contains it", async () => {
+  const { query, bindings } = await countQuery({ institution: 'Château-musée' });
+  assert.equal(bindings.institution, 'Château-musée');
+  assert.match(query, /institution_name = :institution OR \(institution_name ILIKE :institutionPart\s+AND NOT EXISTS/);
+});
