@@ -128,6 +128,20 @@ node scripts/populate-institution-locality.js
 
 ---
 
+## Scheduled refresh of the V&A records
+
+The V&A's API terms ask that content is not kept for more than four weeks. On the server a timer starts
+this every week; it does nothing until the last run is 20 days old, so all records are read again about
+every three weeks and a failed run has time to be repeated:
+
+```bash
+python3 sources/refresh_vam.py --apply --min-days 20
+```
+
+It updates title, inventory number and image link, and unpublishes records the V&A has removed. Changed
+places are listed in `reports/vam_refresh/places_*.csv` for review by hand; old values are in `undo_*.csv`.
+It writes nothing when the API fails or when far more records than expected are gone.
+
 ## Materialized Views
 
 The map reads pre-aggregated materialized views instead of the `museum_objects` table; they are
