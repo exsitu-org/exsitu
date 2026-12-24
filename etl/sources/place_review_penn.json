@@ -922,14 +922,13 @@
   },
   "Yengema Cave": {
    "cc": "SL",
+   "level": "settlement",
    "label": "Yengema",
    "point": [
-    8.71441,
-    -11.17057
+    8.6115,
+    -11.0388
    ],
-   "radius_km": 20,
-   "level": "settlement",
-   "source": "GeoNames 2402816 (PPL); town in Kono District, chosen among 14 places of this name: CHECK"
+   "source": "GeoNames 2402817, the town beside Yengema Airport, west of Koidu (the cave's own point is not published)"
   },
   "Kordofan": {
    "cc": "SD",
@@ -1019,8 +1018,8 @@
    114.565
   ],
   "Cook Islands": [
-   -21.216,
-   -159.7857
+   -19.997,
+   -157.786
   ],
   "Nauru": [
    -0.526,
@@ -1051,8 +1050,8 @@
    29.667
   ],
   "Federated States of Micronesia": [
-   8.606,
-   151.833
+   12.0,
+   152.0
   ],
   "Malawi": [
    -13.269,
@@ -1545,6 +1544,67 @@
   "The Gambia": [
    13.6417,
    -14.9983
+  ]
+ },
+ "labels": {
+  "_about": "GeoNames names -> the label existing records use, or the plain English name.",
+  "State of Queensland": "Queensland",
+  "Nanggroe Aceh Darussalam Province": "Aceh",
+  "Provinsi Sumatera Barat": "West Sumatra",
+  "Jawa Barat": "West Java",
+  "Sumatera Selatan": "South Sumatra",
+  "Erromango Island": "Erromango",
+  "Buka Island": "Buka",
+  "Sissano Villages": "Sissano",
+  "Fes": "Fez",
+  "Aswān": "Aswan",
+  "Kauai": "Kaua‘i",
+  "Aoba": "Ambae",
+  "Éfaté Island": "Éfaté",
+  "Province du Kongo Central": "Kongo Central",
+  "Raivavae Island": "Raivavae",
+  "Rotuma Island": "Rotuma",
+  "Mussau Island": "Mussau",
+  "Province of Pampanga": "Pampanga",
+  "City of Isabela": "Isabela City"
+ },
+ "existing_points": {
+  "_about": "One place, one point: the point existing records draw for this label and country.",
+  "Admiralty Islands|Papua New Guinea": [
+   -2.083,
+   146.95
+  ],
+  "Lagos|Nigeria": [
+   6.538,
+   3.352
+  ],
+  "Zanzibar|Tanzania": [
+   -6.164,
+   39.198
+  ],
+  "Gazelle Peninsula|Papua New Guinea": [
+   -4.238,
+   152.211
+  ],
+  "Accra|Ghana": [
+   5.604,
+   -0.187
+  ],
+  "Jaluit|Marshall Islands": [
+   5.84,
+   169.621
+  ],
+  "Sumba|Indonesia": [
+   -9.796,
+   120.152
+  ],
+  "Flores|Indonesia": [
+   -8.675,
+   121.384
+  ],
+  "Algiers|Algeria": [
+   36.776,
+   3.059
   ]
  }
 }

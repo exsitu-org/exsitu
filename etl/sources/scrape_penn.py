@@ -14,7 +14,7 @@ import sys
 import time
 import unicodedata
 from collections import Counter, defaultdict
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from html.parser import HTMLParser
 from http.client import HTTPException
 from pathlib import Path
@@ -308,6 +308,8 @@ AREA_WORD = re.compile(r"\b(?:province|district|region|division|state|coast|rive
 INSTITUTION = {
     "institution_name": "Penn Museum",
     "institution_place": "Philadelphia, United States",
+    "institution_latitude": 39.9492,
+    "institution_longitude": -75.1914,
     "institution_city_en": "Philadelphia",
     "institution_country_en": "United States",
 }
@@ -467,6 +469,8 @@ class Review:
         self.broad = {name_key(k) for k in data["broad"]}
         self.texts = data["texts"]
         self.country_points = data["country_points"]
+        self.labels = data["labels"]
+        self.existing_points = data["existing_points"]
 
     def read(self, raw, countries):
         """-> (country code, Country or None, [(part, uncertain)] from the most precise up, issue)."""
@@ -517,6 +521,19 @@ class Review:
         return []
 
     def place(self, raw, countries, by_code, places):
+        """The place, under the label and point existing records use for it."""
+        placed = self.source_place(raw, countries, by_code, places)
+        if not placed.label:
+            return placed
+        name = placed.label.removesuffix("?")
+        label = self.labels.get(name, name)
+        placed = replace(placed, label=label + placed.label[len(name):])
+        point = self.existing_points.get(f"{label}|{placed.country}")
+        if point:
+            placed = replace(placed, point=tuple(point), source=f"{placed.source}; point of existing records")
+        return placed
+
+    def source_place(self, raw, countries, by_code, places):
         if raw in self.texts:
             text = self.texts[raw]
             if "unlocated" in text:
@@ -581,6 +598,12 @@ def year(text):
     return int(text) if re.fullmatch(r"-?\d{1,5}", (text or "").strip()) else None
 
 
+def accession_year(credit):
+    """The year a credit line ends with. "pre-1998" is no accession year."""
+    match = re.search(r"(?<![\d-])(1[789]\d\d|20[012]\d)\W*$", credit or "")
+    return int(match[1]) if match else None
+
+
 def map_record(row, page, placed):
     notes, _ = source_notes(row)
     notes = [note for note in (placed.source, placed.issue, *notes) if note]
@@ -602,6 +625,7 @@ def map_record(row, page, placed):
         "historical_name": placed.former_name,
         "latitude": lat,
         "longitude": lon,
+        "acquisition_year": accession_year(row.get("creditLine")),
         "object_date": date,
         "time": [{"time_name": date, "time_start": start, "time_end": end}]
                 if date and (start is not None or end is not None) else [],

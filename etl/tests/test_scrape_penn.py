@@ -193,6 +193,20 @@ class PlaceTests(unittest.TestCase):
         titled = source_row(placeName=raw, objectName="Book", title="Leaf\\, page")
         self.assertEqual(penn.map_record(titled, {}, self.place(raw))["title"], "Leaf, page")
 
+    def test_accession_year_is_the_year_the_credit_line_ends_with(self):
+        self.assertEqual(penn.accession_year("Purchased from Example Dealer, 1924"), 1924)
+        self.assertIsNone(penn.accession_year("Received from Example Donor, pre-1998"))
+        self.assertIsNone(penn.accession_year("Gift of Example Donor"))
+
+    def test_labels_and_points_follow_existing_records(self):
+        review = penn.Review()
+        placed = penn.Placed("region or island", "Australia", "State of Queensland?", (-20.0, 145.0), "GeoNames")
+        with patch.object(review, "source_place", return_value=placed):
+            self.assertEqual(review.place("", {}, {}, {}).label, "Queensland?")
+        placed = penn.Placed("settlement", "Nigeria", "Lagos", (6.45407, 3.39467), "GeoNames")
+        with patch.object(review, "source_place", return_value=placed):
+            self.assertEqual(review.place("", {}, {}, {}).point, (6.538, 3.352))
+
     def test_free_text_source_note_is_held_without_its_value(self):
         row = source_row(locus="Collected by Example Collector", siteName="Ifugao")
         self.assertEqual(penn.source_notes(row), (["siteName=Ifugao"], ["locus"]))
