@@ -17,6 +17,10 @@ export async function collectionBySlug(slug: string) {
   return bySlug(await collectionGroups(), slug)
 }
 
+// A collection holding artifacts from a site; `site` is the spelling its own site page goes by.
+type SiteHolder = { name: string; count: number; site: string }
+type Site = { name: string; count: number; heldBy: SiteHolder[] }
+
 // The sites of one country; with an institution, only those it holds objects from.
 export const placeSites = cache(async (place: string, institution?: string) => {
   const params = new URLSearchParams({ zoom: "4", country: place })
@@ -25,21 +29,32 @@ export const placeSites = cache(async (place: string, institution?: string) => {
     const res = await fetch(`${API_BASE}/museum-objects/geospatial?${params}`, { next: { revalidate: 3600 }, signal: AbortSignal.timeout(6000) })
     if (!res.ok) return []
     const { data } = await res.json()
-    const sites = new Map<string, { name: string; count: number }>()
+    const sites = new Map<string, Site>()
     const countryKey = siteKey(place)
     for (const arc of data ?? []) {
       const name = (arc.place_name_normalized || arc.place_name || "").trim()
       const key = siteKey(name)
       if (!key || key === countryKey) continue
-      const site = sites.get(key) ?? { name, count: 0 }
-      site.count += Number(arc.object_count) || 0
+      const site: Site = sites.get(key) ?? { name, count: 0, heldBy: [] }
+      const count = Number(arc.object_count) || 0
+      site.count += count
+      const holder = site.heldBy.find((h) => h.name === arc.institution_name)
+      if (holder) holder.count += count
+      else if (arc.institution_name) site.heldBy.push({ name: arc.institution_name, count, site: name })
       sites.set(key, site)
     }
+    for (const site of sites.values()) site.heldBy.sort((a, b) => b.count - a.count)
     return [...sites.values()].sort((a, b) => b.count - a.count)
   } catch {
     return []
   }
 })
+
+// "Rijksmuseum, Weltmuseum Wien, Victoria and Albert Museum +1", for page descriptions.
+export function firstNames(related: { name: string }[]) {
+  const shown = related.slice(0, 3).map((r) => r.name).join(", ")
+  return related.length > 3 ? `${shown} +${related.length - 3}` : shown
+}
 
 export async function fetchEntityArtifacts(view: { place?: string; site?: string; institution?: string }, page: number) {
   const params = new URLSearchParams({ page: String(page), pageSize: "24" })
