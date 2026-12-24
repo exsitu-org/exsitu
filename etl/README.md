@@ -236,9 +236,9 @@ match inside the country, from the most precise part up. A record whose place is
 the next wider area or its country and is flagged. "(uncertain)" becomes a trailing "?". Areas of
 several countries (New Guinea, Borneo, Africa) stay without a country and a point.
 
-Donor, collector and maker names are never mapped. Records with possible human remains or a
-sensitivity notice go to `penn_review.json`, and source titles are mapped and also
-listed in `penn_titles_to_review.json`.
+Donor, collector and maker names are never mapped. A record with the museum's own
+sensitivity notice is held back. One that mentions human remains is mapped as Penn shows it. Both
+are listed in `penn_review.json`, and source titles in `penn_titles_to_review.json`.
 Records without an image are mapped with an empty image. Images may be shown for non-commercial
 use with the credit "Object [number]. Courtesy of the Penn Museum."
 ([terms](https://www.penn.museum/about/statements-and-policies/terms-and-conditions)).

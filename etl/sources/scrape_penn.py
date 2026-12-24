@@ -198,7 +198,7 @@ def parse_page(page):
         reasons.append("possible human remains")
         words += [match[0].casefold() for match in REMAINS.finditer(text)]
     return {
-        "image_url": parser.image,  # map holds back records with review_reasons
+        "image_url": parser.image,  # map holds back records with a museum notice
         "image_found": parser.image is not None,
         "page_fields": sorted(parser.labels - {""}),
         "photo_credit_shown": "courtesy of the penn museum" in text.casefold(),
@@ -663,7 +663,7 @@ def map_sample(rows, urls, cache, gazetteer):
     placed_by_value = {raw: review_table.place(raw, countries, by_code, places) for raw in values}
     counts, levels, mapped_levels, csv_fields, page_fields = (Counter() for _ in range(5))
     flagged, review, no_image, unavailable, examples, titled, records = [], [], [], [], [], [], []
-    first_by_level = {}
+    first_by_level, held = {}, 0
     for url in urls:
         row, page, placed = rows[url], cache.get(url, {}), placed_by_value[rows[url]["placeName"]]
         ref = reference(row)
@@ -683,7 +683,8 @@ def map_sample(rows, urls, cache, gazetteer):
             review.append({**ref, "reasons": reasons})
         if page.get("status") == 200 and not page.get("image_found"):
             no_image.append(ref)
-        if reasons:
+        if set(reasons) - {"possible human remains"}:
+            held += 1  # the museum's own notice; what Penn shows without one is mapped
             continue
         _, withheld = source_notes(row)
         if issue or withheld:
@@ -718,7 +719,8 @@ def map_sample(rows, urls, cache, gazetteer):
         "mapped_place_levels": dict(mapped_levels),
         "mapped_with_image": sum(bool(record["img_url"]) for record in records),
         "records_without_image": len(no_image),
-        "records_held_for_review": len(review),
+        "records_held_for_review": held,
+        "records_mentioning_remains": len(review) - held,
         "unavailable_pages": len(unavailable),
         "flagged_records": len(flagged),
         "flag_reasons": dict(Counter(entry["reason"].split(":")[0] for entry in flagged if entry["reason"])),
