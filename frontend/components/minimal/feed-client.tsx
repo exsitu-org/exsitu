@@ -253,6 +253,20 @@ async function loadPool(dates: Dates): Promise<{ slots: [string, number][]; tota
   return { slots, total: pool.reduce((n, c) => n + c.count, 0) }
 }
 
+// "Türkei" names one country: its artifacts are shown, not the records that contain the word.
+function countryNamed(words: string) {
+  const named = findPlaces(words).filter(({ place, rank }) => !place.site && rank <= 1)
+  return named.length === 1 ? named[0].place.country : null
+}
+
+// What the words ask the index for: the country they name, otherwise the records that
+// contain them, inside the filters. The API knows places in every language ("Kudüs").
+function searchScope(words: string, country: string | null, site?: string, precise?: string): { country: string | null; site?: string; precise?: string; words?: string } {
+  const named = countryNamed(words)
+  if (named) return { country: named }
+  return { country, site, precise, words }
+}
+
 async function fetchSubArcs(country: string, dates: Dates): Promise<SubArc[]> {
   const params = dateParams(dates, new URLSearchParams({ zoom: "4", country }))
   const res = await fetch(`/api/proxy/geospatial?${params.toString()}`)
@@ -331,6 +345,8 @@ export default function FeedClient({ country, site, precise, institution, era, m
   const [items, setItems] = useState<Item[]>([])
   const [total, setTotal] = useState<number | null>(null)
   const [done, setDone] = useState(false)
+  // The typed search the feed shows as pictures (?q=): the words, or the country they name.
+  const [words, setWords] = useState(searchQuery ?? "")
   const [loading, setLoading] = useState(true)
   const page = useRef(1)
   const busy = useRef(false)
@@ -366,7 +382,10 @@ export default function FeedClient({ country, site, precise, institution, era, m
     const gen = generation.current
     try {
       let r: { objects: MuseumObject[]; pagination: { pageCount: number; total: number } }
-      if (viewport && !country && !institution) {
+      if (words) {
+        const scope = searchScope(words, country, site, precise)
+        r = await fetchObjectsByCountry(scope.country, page.current, PAGE_SIZE, scope.site, institution, false, dates, scope.precise, undefined, scope.words)
+      } else if (viewport && !country && !institution) {
         r = await fetchMuseumObjects(viewport, page.current, PAGE_SIZE, 7, dates)
       } else if (!country && !institution) {
         const key = JSON.stringify(dates)
@@ -475,7 +494,7 @@ export default function FeedClient({ country, site, precise, institution, era, m
       busy.current = false
       if (gen === generation.current) setLoading(false)
     }
-  }, [country, site, precise, institution, dates, viewport])
+  }, [country, site, precise, institution, dates, viewport, words])
 
 
   const [mapOpen, setMapOpen] = useState(false)
@@ -499,8 +518,21 @@ export default function FeedClient({ country, site, precise, institution, era, m
     const params = new URLSearchParams(window.location.search)
     if (params.get("search") === "1") {
       setSearchOpen(true)
-      setQ(params.get("q") ?? "")
     }
+    const typed = params.get("q")?.trim() ?? ""
+    setQ(typed)
+    setWords(typed)
+  }, [])
+  // Back and forward bring a search back with its pictures.
+  useEffect(() => {
+    const restore = () => {
+      if (window.location.pathname.includes("/object/")) return
+      const typed = new URLSearchParams(window.location.search).get("q")?.trim() ?? ""
+      setQ(typed)
+      setWords(typed)
+    }
+    window.addEventListener("popstate", restore)
+    return () => window.removeEventListener("popstate", restore)
   }, [])
   const searchInput = useRef<HTMLInputElement>(null)
   // Detailed search: the words typed, plus the place, site and collection already chosen
@@ -509,6 +541,18 @@ export default function FeedClient({ country, site, precise, institution, era, m
   const [searching, setSearching] = useState(false)
   const [placeHits, setPlaceHits] = useState<Row[]>([])
   const [placeSearching, setPlaceSearching] = useState(false)
+  // An emptied box brings the feed back, and the address always names the search on screen.
+  useEffect(() => { if (q.trim().length < 2) setWords("") }, [q])
+  const wordsSeen = useRef(false)
+  // A pick from the results opens a new address: the search keeps its own, so Back returns to it.
+  const leaving = useRef(false)
+  useEffect(() => {
+    if (!wordsSeen.current) { wordsSeen.current = true; return }
+    if (leaving.current) { leaving.current = false; return }
+    const u = new URL(window.location.href)
+    if (words) u.searchParams.set("q", words); else { u.searchParams.delete("q"); u.searchParams.delete("search") }
+    window.history.replaceState(window.history.state, "", u)
+  }, [words])
   // Desktop focuses the box at once; a phone doesn't, so the keyboard stays down until the box is tapped.
   const setPanelOpen = desktop ? setDesktopSearchOpen : setSearchOpen
   const toggleSearch = () => {
@@ -625,8 +669,7 @@ export default function FeedClient({ country, site, precise, institution, era, m
 
   const needle = loosePlaceKey(q, locale)
   const placeMatches = useMemo(() => findPlaces(q), [q])
-  const exactCountries = placeMatches.filter(({ place, rank }) => !place.site && rank <= 1)
-  const countryQuery = exactCountries.length === 1 ? exactCountries[0].place.country : null
+  const countryQuery = useMemo(() => countryNamed(q), [q])
   useEffect(() => {
     if (!panelOn || needle.length < 2) { setHits(null); setSearching(false); return }
     let off = false
@@ -642,7 +685,8 @@ export default function FeedClient({ country, site, precise, institution, era, m
         : fetch(`/api/proxy/museum-objects/search?${new URLSearchParams({ q: words, limit: "20" })}`)
           .then((r) => r.ok ? r.json() : { data: [] })
           .then((d: { data?: Hit[] }) => d.data ?? [])
-      results.then((data) => { if (!off) { setHits(data); setSearching(false) } })
+      // The feed follows once the words find something.
+      results.then((data) => { if (!off) { setHits(data); setSearching(false); setWords(data.length ? words : "") } })
         .catch(() => { if (!off) { setHits([]); setSearching(false) } })
     }, 250)
     return () => { off = true; clearTimeout(t) }
@@ -789,8 +833,10 @@ export default function FeedClient({ country, site, precise, institution, era, m
       setViewport(null)
     }
     // A pick from typed search clears the box, so every section shows again.
-    if (palette) setQ("")
-    const query = feedParams(v).toString()
+    // Changing only the display keeps the search and its pictures.
+    const display = words && Object.keys(next).every((key) => key === "view")
+    if (!display) { leaving.current = !!words; setQ(""); setWords("") }
+    const query = feedParams({ ...v, q: display ? words : null }).toString()
     router.push(query ? `/?${query}` : "/")
   }
   const resultsHref = `/?${feedParams({ ...filters, search: "1", q: q.trim() })}`
@@ -862,8 +908,8 @@ export default function FeedClient({ country, site, precise, institution, era, m
     const rest = c.slice(8).reduce((a, b) => a + b, 0)
     return rest > 0 ? [...top, rest] : top
   }, [groupList])
-  const grouped = view === "group" && (groupList.length > 0 || !!unlocatedSite)
-  const groupsLoading = view === "group" && (level ? levelLoading : site ? !!preciseKey && !precise && !precisePlaces : (country ? localStatus : worldStatus) === "loading")
+  const grouped = view === "group" && !words && (groupList.length > 0 || !!unlocatedSite)
+  const groupsLoading = view === "group" && !words && (level ? levelLoading : site ? !!preciseKey && !precise && !precisePlaces : (country ? localStatus : worldStatus) === "loading")
   const feedOff = grouped || groupsLoading
   useEffect(() => {
     generation.current += 1
@@ -887,7 +933,9 @@ export default function FeedClient({ country, site, precise, institution, era, m
     return () => io.disconnect()
   }, [load, done, items.length, view, feedOff])
   // The current page as badges in the side panel, each one closable.
+  const clearWords = () => { setQ(""); setWords("") }
   const badges: { key: string; label: string; remove: () => void }[] = [
+    ...(words ? [{ key: "q", label: `“${words}”`, remove: clearWords }] : []),
     ...(country ? [{ key: "c", label: countryLabel!, remove: () => go({ place: null, site: null }) }] : []),
     ...(site ? [{ key: "s", label: siteKey(site) === siteKey(country ?? "") ? UNLOCATED : siteLabel!, remove: () => go({ site: null }) }] : []),
     ...(precise ? [{ key: "p", label: precise, remove: () => go({ precise: null }) }] : []),
@@ -903,6 +951,7 @@ export default function FeedClient({ country, site, precise, institution, era, m
     ...(institution ? [{ key: "i", node: <button type="button" onClick={() => go({ institution: null })} title="Remove">{institution}</button> }] : []),
     ...(migrationBucket ? [{ key: "m", node: <button type="button" onClick={() => go({ migration: null })} title="Remove">Acquisition year {migrationBucket.label}</button> }] : []),
     ...(eraBucket ? [{ key: "e", node: <button type="button" onClick={() => go({ era: null })} title="Remove">{eraBucket.label}</button> }] : []),
+    ...(words ? [{ key: "q", node: <button type="button" className="on" onClick={clearWords} title={t("removeNamed", { label: words })}>“{words}”</button> }] : []),
   ]
 
   // Other pages link here with ?map=1 to land on the map.
@@ -1041,7 +1090,7 @@ export default function FeedClient({ country, site, precise, institution, era, m
       setShareStatus(t("shareFailed"))
     }
   }
-  const canExport = !!(country || institution)
+  const canExport = !!(country || institution || words)
   // The place (or museum) on screen as one citation, in English like the record's citation.
   const citePlace = () => {
     // "Other places" is a list, not a place: its sites are cited by their own name.
@@ -1053,7 +1102,7 @@ export default function FeedClient({ country, site, precise, institution, era, m
   const capped = total !== null && total > EXPORT_ROW_CAP
   const runExport = async (format: "csv" | "json" | "geojson" | "md") => {
     if (exporting.current) return
-    if (!country && !institution) { setExportState(t("pickToExport")); return }
+    if (!canExport) { setExportState(t("pickToExport")); return }
     const scopeInfo = { territory: country, site, institution, period: eraBucket?.label }
     exporting.current = true
     setExportState(t("exporting"))
@@ -1063,7 +1112,8 @@ export default function FeedClient({ country, site, precise, institution, era, m
       let pg = 1
       let pageCount = 1
       do {
-        const r = await fetchObjectsByCountry(country, pg, 200, site, institution, false, dates, precise)
+        const scope = words ? searchScope(words, country, site, precise) : { country, site, precise, words: undefined }
+        const r = await fetchObjectsByCountry(scope.country, pg, 200, scope.site, institution, false, dates, scope.precise, undefined, scope.words)
         all.push(...r.objects)
         pageCount = r.pagination.pageCount
         setExportState(t("exportingCount", { count: num(Math.min(all.length, EXPORT_ROW_CAP)) }))
@@ -1125,7 +1175,7 @@ export default function FeedClient({ country, site, precise, institution, era, m
             <button type="button" aria-label={t("download", { format: "JSON" })} disabled={!canExport} onClick={() => runExport("json")}>JSON</button>
             <button type="button" aria-label={t("download", { format: "GeoJSON" })} disabled={!canExport} onClick={() => runExport("geojson")}>GeoJSON</button>
             <button type="button" aria-label={t("download", { format: "Markdown" })} disabled={!canExport} onClick={() => runExport("md")}>Markdown</button>
-            {canExport && <PlaceCiteButton place={citePlace()} />}
+            {(country || institution) && !words && <PlaceCiteButton place={citePlace()} />}
           </div>
           {shareStatus && <span className="fd-note" role="status">{shareStatus}</span>}
           {!canExport && <span className="fd-note">{t("pickToExport")}</span>}
@@ -1144,7 +1194,7 @@ export default function FeedClient({ country, site, precise, institution, era, m
         <div className={`fd-panel${palette ? " fd-palette" : ""}${desktop ? " fd-panel-static" : ""}`}>
           <a href={home} className="fd-panel-logo" aria-label="exsitu"><LogoLower /></a>
           <div className="fd-searchrow">
-            <input ref={searchInput} value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={(e) => { if (e.key === "Escape") { if (q) setQ(""); else setPanelOpen(false) } }} placeholder={t("searchPlaceholder")} aria-label={t("searchLabel")} autoComplete="off" enterKeyHint="search" />
+            <input ref={searchInput} value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && q.trim().length >= 2) { setWords(q.trim()); closeOnPhone(); e.currentTarget.blur() } if (e.key === "Escape") { if (q) setQ(""); else setPanelOpen(false) } }} placeholder={t("searchPlaceholder")} aria-label={t("searchLabel")} autoComplete="off" enterKeyHint="search" />
             <button type="button" onClick={() => setPanelOpen(false)}>{t("close")}</button>
           </div>
           <div className="fd-here">
@@ -1157,7 +1207,7 @@ export default function FeedClient({ country, site, precise, institution, era, m
                 </li>
               ))}
             </ul>
-            <span className="fd-here-count">{total !== null ? t("artifacts", { count: total }) : ""}{collections.length > 0 ? ` · ${t("collectionCount", { count: collections.length })}` : ""}</span>
+            <span className="fd-here-count">{total !== null ? t("artifacts", { count: total }) : ""}{!words && collections.length > 0 ? ` · ${t("collectionCount", { count: collections.length })}` : ""}</span>
           </div>
           {(worldStatus === "error" || (country && localStatus === "error")) && (
             <div className="fd-panel-loading">

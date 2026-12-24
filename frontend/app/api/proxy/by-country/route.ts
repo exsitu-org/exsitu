@@ -10,12 +10,13 @@ export async function GET(request: NextRequest) {
 
   const country = searchParams.get("country")
   const institution = searchParams.get("institution")
-  if (!country && !institution) {
-    return NextResponse.json({ error: "country or institution parameter is required" }, { status: 400 })
+  const words = searchParams.get("q")?.trim() ?? ""
+  if (!country && !institution && words.length < 2) {
+    return NextResponse.json({ error: "country, institution or q parameter is required" }, { status: 400 })
   }
 
 try {
-    const ALLOWED_PARAMS = new Set(['country', 'site', 'precise', 'institution', 'page', 'pageSize', 'onlyWithImages', 'dateStart', 'dateEnd', 'undated', 'acqDateStart', 'acqDateEnd', 'acqUndated', 'unplaced'])
+    const ALLOWED_PARAMS = new Set(['country', 'site', 'precise', 'institution', 'page', 'pageSize', 'onlyWithImages', 'dateStart', 'dateEnd', 'undated', 'acqDateStart', 'acqDateEnd', 'acqUndated', 'unplaced', 'q'])
     const safeParams = new URLSearchParams()
     for (const [key, value] of searchParams.entries()) {
       if (ALLOWED_PARAMS.has(key)) {

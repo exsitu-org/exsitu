@@ -37,3 +37,18 @@ test("a museum's own name does not also select museums whose name contains it", 
   assert.equal(bindings.institution, 'Château-musée');
   assert.match(query, /institution_name = :institution OR \(institution_name ILIKE :institutionPart\s+AND NOT EXISTS/);
 });
+
+test('typed words filter the list on their own or inside a museum, and are bound, not inlined', async () => {
+  const { query, bindings } = await countQuery({ q: "Laila 50%" });
+  assert.match(query, /id IN \(SELECT id FROM museum_objects WHERE published_at IS NOT NULL AND \(/);
+  assert.equal(bindings.w0, '%laila%');
+  assert.equal(bindings.w1, '%50\\%%');
+  const inside = await countQuery({ q: 'laila', institution: 'The Met' });
+  assert.match(inside.query, /institution_name = :institution/);
+  assert.match(inside.query, /id IN \(/);
+});
+
+test('a single character is no search', async () => {
+  const { query } = await countQuery({ q: 'a', institution: 'The Met' });
+  assert.doesNotMatch(query, /id IN \(/);
+});

@@ -8,6 +8,7 @@ const { PLACE_GROUP_EXPR, PLACE_GROUP_KEY, PLACE_DISPLAY_EXPR, PLACE_VARIANTS_AG
 const { OTHER_PLACES, NO_COUNTRY, OTHER_PLACES_WHERE } = require('./other-places');
 const { createCoreService } = require('@strapi/strapi').factories;
 const { buildPublicDateFields } = require('./date-display');
+const { placeKey, placesNamed, placesNamedByWord } = require('./place-aliases');
 const { buildEraBuckets } = require('./era-buckets');
 const { groupLabels, groupName, precisePlaceFilter, isReviewedGroup } = require('./precise-place-groups');
 
@@ -35,6 +36,50 @@ function normalizeInventoryNumber(value) {
 const OBJECT_SEARCH_TEXT = `lower(coalesce(inventory_number, '') || ' ' || coalesce(place_name, '') || ' ' || coalesce(place_name_normalized, '') || ' ' || coalesce(city_en, '') || ' ' || coalesce(country_en, '') || ' ' || coalesce(historical_name, '') || ' ' || coalesce(precise_place, '') || ' ' || coalesce(institution_name, ''))`;
 // Titles, matched by searchObjects only; src/index.js indexes this expression.
 const OBJECT_TITLE_TEXT = `lower(coalesce(title, ''))`;
+
+/**
+ * The search both searchObjects and by-country's `q` run on museum_objects: the
+ * inventory number (exact or as a prefix), or every word in the place fields or title.
+ * A place may be typed in any language (place-aliases.js).
+ * @returns {{ clause: string, placeClause: string, bindings: object } | null} null under 2 characters
+ */
+function objectSearch(query) {
+  const q = String(query || '').trim().slice(0, 100);
+  if (q.length < 2) return null;
+  const escapeLike = (s) => s.replace(/[\\%_]/g, (c) => `\\${c}`);
+  const words = q.toLowerCase().split(/\s+/).filter(Boolean).slice(0, 6);
+  const bindings = { invExact: normalizeInventoryNumber(q), invPrefix: `${escapeLike(q.toLowerCase())}%` };
+  // The places named, by their label and country ("Kudüs" → Jerusalem in Palestine).
+  const named = (places, id) => places.slice(0, 12).map(([country, site], n) => {
+    bindings[`${id}c${n}`] = country;
+    const here = `country_en = :${id}c${n}`;
+    // "Syria or Iraq" is found under both of its places.
+    const either = (own, listed) => `((${own}) OR id IN (SELECT object_id FROM museum_object_origins WHERE ${listed}))`;
+    if (!site) return either(here, here);
+    bindings[`${id}s${n}`] = `${escapeLike(site)}%`;
+    return either(`${here} AND COALESCE(place_name_normalized, place_name) ILIKE :${id}s${n}`, `${here} AND label ILIKE :${id}s${n}`);
+  });
+  // Titles only when a word is long enough for the trigram index on them.
+  const inTitle = words.some((w) => w.length >= 3);
+  const placeClauses = [];
+  const wordClauses = words.map((w, i) => {
+    bindings[`w${i}`] = `%${escapeLike(w)}%`;
+    const inOther = words.length > 1 ? named(placesNamedByWord(w), `a${i}`) : [];
+    const place = `(${[`${OBJECT_SEARCH_TEXT} LIKE :w${i}`, ...inOther].join(' OR ')})`;
+    placeClauses.push(place);
+    return inTitle ? `(${place} OR ${OBJECT_TITLE_TEXT} LIKE :w${i})` : place;
+  });
+  const whole = named(placesNamed(q), 'q').map((clause) => ` OR ${clause}`).join('');
+  return {
+    clause: `(
+          inventory_number_normalized = :invExact
+          OR lower(inventory_number) LIKE :invPrefix
+          OR (${wordClauses.join(' AND ')})${whole}
+        )`,
+    placeClause: `(${placeClauses.join(' AND ')})${whole}`,
+    bindings,
+  };
+}
 
 // One object per inventory number and institution, so duplicate rows show once;
 // rows without an inventory number stay apart. COLLATE "C" sorts the DISTINCT ON
@@ -1350,7 +1395,7 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
 
   async _objectsByCountry(country, options = {}) {
     const db = strapi.db.connection;
-    const { site, precise, institution, page = 1, pageSize = 60, onlyWithImages = false, located = false, countOnly = false, unplaced = null } = options;
+    const { site, precise, institution, page = 1, pageSize = 60, onlyWithImages = false, located = false, countOnly = false, unplaced = null, q = null } = options;
     const offset = (page - 1) * pageSize;
 
     try {
@@ -1402,6 +1447,13 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
         whereClause += ` AND NULLIF(BTRIM(COALESCE(img_url, '')), '') IS NOT NULL`;
       }
 
+      // The words typed in Search. Titles are matched, never returned.
+      const search = objectSearch(q);
+      if (search) {
+        whereClause += ` AND id IN (SELECT id FROM museum_objects WHERE published_at IS NOT NULL AND ${search.clause})`;
+        Object.assign(bindings, search.bindings);
+      }
+
       // Only objects with map coordinates (used by the MCP server's located/unlocated coverage).
       if (located) {
         whereClause += ` AND ${latExpr} IS NOT NULL AND ${lonExpr} IS NOT NULL`;
@@ -1446,17 +1498,20 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
           -- before LIMIT), so the matching rows are deduplicated once, not twice.
           -- point_*: the point the filters matched, the record's own or, for a record
           -- that names several places, the named place's (its first one that matched).
-          SELECT id, has_image, point_lat, point_lon, COUNT(*) OVER () AS total FROM (
-            SELECT DISTINCT ON (${DEDUP_KEY}) id,
+          SELECT id, has_image, turn, point_lat, point_lon, COUNT(*) OVER () AS total FROM (
+           SELECT *, ${search ? 'ROW_NUMBER() OVER (PARTITION BY institution_name, has_image ORDER BY id DESC)' : '0'} AS turn FROM (
+            SELECT DISTINCT ON (${DEDUP_KEY}) id, institution_name,
               NULLIF(BTRIM(COALESCE(img_url, '')), '') IS NOT NULL AS has_image,
               ${latExpr} AS point_lat, ${lonExpr} AS point_lon
             FROM ${source}
             ${whereClause}
             ORDER BY ${DEDUP_KEY}, id, origin_ordinal
-          ) deduped
+           ) deduped
+          ) turns
           -- Objects with an image first, so the grid shows images before the
-          -- inventory-number tiles of objects without one.
-          ORDER BY has_image DESC, id DESC
+          -- inventory-number tiles of objects without one. Search results take turns
+          -- between the museums, so the newest import does not fill the first page.
+          ORDER BY has_image DESC, turn, id DESC
           LIMIT :limit OFFSET :offset
         )
         SELECT
@@ -1516,7 +1571,7 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
             COALESCE(geocoding_notes LIKE '%[source-withdrawn]%', false) AS source_withdrawn
         FROM museum_objects m
         JOIN page ON page.id = m.id
-        ORDER BY page.has_image DESC, m.id DESC
+        ORDER BY page.has_image DESC, page.turn, m.id DESC
       `;
 
       const dataResult = await db.raw(dataQuery, { ...bindings, limit: pageSize, offset: offset });
@@ -2291,24 +2346,10 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
   async searchObjects(query, limit = 8) {
     const db = strapi.db.connection;
     const safeLimit = Math.min(Math.max(1, parseInt(limit) || 8), 20);
-    const q = String(query || '').trim().slice(0, 100);
-    if (q.length < 2) return [];
+    const search = objectSearch(query);
+    if (!search) return [];
 
-    const escapeLike = (s) => s.replace(/[\\%_]/g, (c) => `\\${c}`);
-    const invExact = normalizeInventoryNumber(q);
-    const invPrefix = `${escapeLike(q.toLowerCase())}%`;
-    const words = q.toLowerCase().split(/\s+/).filter(Boolean).slice(0, 6);
-
-    const bindings = { invExact, invPrefix, limit: safeLimit };
-    // Titles only when a word is long enough for the trigram index on them.
-    const inTitle = words.some((w) => w.length >= 3);
-    const placeClauses = [];
-    const wordClauses = words.map((w, i) => {
-      bindings[`w${i}`] = `%${escapeLike(w)}%`;
-      const place = `${OBJECT_SEARCH_TEXT} LIKE :w${i}`;
-      placeClauses.push(place);
-      return inTitle ? `(${place} OR ${OBJECT_TITLE_TEXT} LIKE :w${i})` : place;
-    });
+    const bindings = { ...search.bindings, limit: safeLimit };
 
     const result = await db.raw(`
       SELECT id, inventory_number, institution_name, institution_place, institution_city_en,
@@ -2321,16 +2362,12 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
              CASE
                WHEN inventory_number_normalized = :invExact THEN 0
                WHEN lower(inventory_number) LIKE :invPrefix THEN 1
-               WHEN NOT (${placeClauses.join(' AND ')}) THEN 2
+               WHEN NOT (${search.placeClause}) THEN 2
                ELSE 3
              END AS match_rank
       FROM museum_objects
       WHERE published_at IS NOT NULL
-        AND (
-          inventory_number_normalized = :invExact
-          OR lower(inventory_number) LIKE :invPrefix
-          OR (${wordClauses.join(' AND ')})
-        )
+        AND ${search.clause}
       ORDER BY match_rank, (img_url IS NULL OR img_url = ''), id
       LIMIT :limit
     `, bindings);
@@ -2368,6 +2405,16 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
    * @returns {Promise<Array<{place_name: string, country_en: string, city_en: string, latitude: number, longitude: number, object_count: number}>>}
    */
   async getSuggestions(query, limit = 8) {
+    // A name in another language: its place first, then what the letters themselves match.
+    const named = placesNamed(query).filter(([, site]) => site).slice(0, 4);
+    const found = (await Promise.all(named.map(async ([country, site]) =>
+      (await this._suggestions(site, 20)).filter((r) => r.country_en === country && placeKey(r.place_name || '') === placeKey(site))))).flat();
+    const rest = await this._suggestions(query, limit);
+    const same = (a, b) => a.country_en === b.country_en && a.place_name === b.place_name;
+    return [...found, ...rest].filter((r, i, all) => all.findIndex((x) => same(x, r)) === i).slice(0, Math.min(Math.max(1, parseInt(limit) || 8), 20));
+  },
+
+  async _suggestions(query, limit = 8) {
     const db = strapi.db.connection;
     const safeLimit = Math.min(Math.max(1, parseInt(limit) || 8), 20);
 

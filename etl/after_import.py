@@ -8,6 +8,8 @@ after_import.py — the place steps every import needs, in order, for every muse
   4  refresh_geospatial_views()
   5  audit/audit_countries.py         lists every name still without a country or a point
 
+Then normalize/build_place_aliases.py --apply renews the names search knows; commit its file.
+
 Run it after the steps in docs/ETL.md ("After an import"). From etl/:
   python3 after_import.py                      # dry run of 1–3, then the audit
   python3 after_import.py --apply --backup-dir /path/outside/the/repo
