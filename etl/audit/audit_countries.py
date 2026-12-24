@@ -26,6 +26,11 @@ sys.path.insert(0, ETL)
 from normalize.museum_path import contradicts
 from normalize.split_origin_places import get_conn
 
+# Texts in the place field that name no place: nothing to locate.
+NO_PLACE = {"n/a", "unbekannt", "unknown", "unknown country", "unknown outliers", "unassigned", "origine inconnue",
+            "inconnue", "provenance inconnue", "(lieu de provenance)", "(musée de besançon)", "(don darcel 1867)",
+            "mvk geografie", "affixe,?", "hebräisch", "überregional", "palast royal", "ergitto", "javai village",
+            "nord-ritoco", "affixe,? (lieu d'exécution)", "unassigned, 20th century", "modern cast of 39.40.39a"}
 REPORT = os.path.join(ETL, "reports", "audit_countries.csv")
 
 
@@ -42,10 +47,11 @@ def main():
                       COALESCE(manual_latitude, latitude) IS NOT NULL, min(source_link), count(*)
                FROM museum_objects m
                WHERE published_at IS NOT NULL AND NULLIF(BTRIM(COALESCE(place_name_normalized, place_name)), '') IS NOT NULL
-                 AND BTRIM(COALESCE(place_name_normalized, place_name)) <> 'N/A'
+                 AND lower(BTRIM(COALESCE(place_name_normalized, place_name))) <> ALL(%(no_place)s)
+                 AND COALESCE(place_name, '') NOT LIKE '%%date de découverte)'
                  AND (%(inst)s IS NULL OR institution_name = %(inst)s)
                  AND NOT EXISTS (SELECT 1 FROM museum_object_origins o WHERE o.object_id = m.id)
-               GROUP BY 1, 2, 3, 4, 5""", {"inst": args.institution})
+               GROUP BY 1, 2, 3, 4, 5""", {"inst": args.institution, "no_place": list(NO_PLACE)})
         for inst, label, raw, country, point, link, n in cur.fetchall():
             kind = ("no_country" if not country.strip() else "no_point" if not point
                     else "contradicts" if contradicts(raw, country) else None)
