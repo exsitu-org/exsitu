@@ -236,6 +236,10 @@
         "source": "The Cleveland Museum of Art",
         "field": "Der Fundort, sonst der Ort im Feld „culture“. Bei Fotografien europäischer Fotografen der im Titel genannte Ort."
       },
+      "penn": {
+        "source": "Penn Museum",
+        "field": "Das Feld „place name“, gelesen vom genauesten Ort an. Wird dieser Ort nicht gefunden, die größere Region oder das Land."
+      },
       "smvk": {
         "source": "Swedish National Museums of World Culture",
         "field": "Der Fundort im Datensatz, sonst der Herstellungsort, Herkunftsort oder Nutzungsort."

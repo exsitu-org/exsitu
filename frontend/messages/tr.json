@@ -236,6 +236,10 @@
         "source": "The Cleveland Museum of Art",
         "field": "Buluntu yeri; yoksa “culture” alanındaki yer. Avrupalı fotoğrafçıların fotoğraflarında başlıkta geçen yer."
       },
+      "penn": {
+        "source": "Penn Museum",
+        "field": "“Place name” alanı, en ayrıntılı yerden başlanarak okunur. O yer bulunamazsa daha geniş bölge ya da ülke."
+      },
       "smvk": {
         "source": "Swedish National Museums of World Culture",
         "field": "Kayıt sayfasındaki buluntu yeri; yoksa yapım, köken ya da kullanım yeri."

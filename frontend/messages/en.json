@@ -236,6 +236,10 @@
         "source": "The Cleveland Museum of Art",
         "field": "The findspot, else the place in the culture field. For photographs by European photographers, the place named in the title."
       },
+      "penn": {
+        "source": "Penn Museum",
+        "field": "The place name field, read from the most precise place up. Where that place is not found, the wider region or the country."
+      },
       "smvk": {
         "source": "Swedish National Museums of World Culture",
         "field": "The findspot on the record page, else the place of making, origin or use."

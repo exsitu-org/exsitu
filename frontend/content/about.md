@@ -1,6 +1,6 @@
 # An open index mapping places and collections.
 
-exsitu helps you search where artifacts in museum collections come from and who holds them today. The index has **651,005 artifacts** from **64 institutions** (14 December 2026).
+exsitu helps you search where artifacts in museum collections come from and who holds them today. The index has **707,542 artifacts** from **66 institutions** (24 December 2026).
 
 {{buttons}}
 
