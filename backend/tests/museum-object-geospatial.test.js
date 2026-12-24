@@ -376,3 +376,16 @@ test('atPoints: no place filter, no subquery', () => {
   assert.equal(f.clause, 'AND id IN (SELECT id FROM museum_object_points WHERE published_at IS NOT NULL AND country_en = :x_0 ) ');
   assert.deepEqual(f.bindings, { x_0: 'Peru' });
 });
+
+test('getClusteredData: a whole country also lists its sites without a point, with null coordinates', async () => {
+  const s = makeService();
+  const db = makeDb({ mviews: ['mv_city_institution_stats'], rows: [{ origin_city: 'Yortan', country_en: 'Turkey', institution_name: 'Musée du Louvre', origin_lat: null, origin_lon: null, object_count: 3 }] });
+  const { data } = await s.getClusteredData(db, 4, undefined, { country: 'Turkey' });
+  assert.equal(db.calls.length, 2);
+  assert.match(db.calls[1].query, /IS NULL OR/);
+  assert.equal(data[1].latitude, null);
+  assert.equal(data[1].longitude, null);
+  const inView = makeDb({ mviews: ['mv_city_institution_stats'] });
+  await makeService().getClusteredData(inView, 4, { minLat: 30, maxLat: 40, minLon: 20, maxLon: 40 }, { country: 'Turkey' });
+  assert.equal(inView.calls.length, 1);
+});

@@ -1086,3 +1086,19 @@ respell	Egypt	Luxor		Deir el-Bahri			Deir el-Bahari
 respell	Egypt	Luxor		Karnak Temple Complex			Karnak				
 respell	Egypt	Luxor		Western Thebes			Theban Necropolis				
 place	Syria	Aleppo			Syria	Aleppo		36.20124	37.16117	the index	
+place	Italy	Boscoreale			Italy	Boscoreale		40.775	14.475	the index	
+place	Lebanon	Byblos			Lebanon	Byblos		34.1211	35.6481	the index	
+place	Tunisia	Carthage			Tunisia	Carthage		36.8667	10.3333	the index	
+place	Italy	Rome			Italy	Rome		41.8919	12.5113	the index	
+place	Greece	Thessalonique			Greece	Thessaloniki		40.6407	22.9349	the index	
+place	Turkey	Caesarea			Turkey	Kayseri		38.7322	35.4853	the index	Caesarea
+place	Turkey	Gördes			Turkey	Gördes		38.9331	28.2886	the index	
+place	Syria	Antakya			Turkey	Antakya		36.2066	36.1572	the index	Antioch
+place	Syria	Damascus			Syria	Damascus		33.5102	36.29128	GeoNames 170654	
+place	Iraq	Takrit			Iraq	Tikrit		34.61581	43.67861	GeoNames 90150	
+place	India	Madras			India	Chennai		13.0837	80.2702	the index	Madras
+place	India	Surat			India	Surat		21.205	72.84	the index	
+place	Senegal	Saint-Louis			Senegal	Saint-Louis		16.01793	-16.48962	GeoNames 2246452	
+place	Palestine	Bethlehem			Palestine	Bethlehem		31.7044	35.2061	the index	
+place	Palestine	Hebron			Palestine	Hebron		31.5294	35.0938	the index	
+place	Papua New Guinea	New Ireland			Papua New Guinea	New Ireland		-3.7021	152.436	the index	

@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react"
 import { useTranslations } from "next-intl"
 import type { MuseumObject } from "@/types"
-import { fetchObjectsByCountry } from "@/lib/api"
+import { fetchObjectsByCountry, type PlaceLevel } from "@/lib/api"
 import type { EraDateFilters } from "@/lib/era-buckets"
 import { LARGE_WIDTH, resolveImageSrc, THUMB_WIDTH } from "@/lib/image-src"
 import { cardPhoto, loadCardImages, MOSAIC_IMAGES, type Group } from "./group-card-images"
@@ -194,13 +194,13 @@ async function prepareRest(object: MuseumObject): Promise<RestItem> {
 
 // Read whole pages in order so the unnamed objects can continue below the place cards.
 const LEFTOVER_PAGE = 20
-function SiteArtifacts({ dates, institution, country, site, includeAll, renderRest }: { dates: EraDateFilters; institution?: string; country: string; site: string; includeAll?: boolean; renderRest: RenderRest }) {
+function SiteArtifacts({ dates, institution, country, site, includeAll, unplaced, renderRest }: { dates: EraDateFilters; institution?: string; country: string | null; site?: string; includeAll?: boolean; unplaced?: PlaceLevel; renderRest: RenderRest }) {
   const [rows, setRows] = useState<RestItem[]>([])
   const [page, setPage] = useState<number | null>(1)
   const load = useCallback(async () => {
     if (page === null) return
     try {
-      const { objects, pagination } = await fetchObjectsByCountry(country, page, LEFTOVER_PAGE, site, institution, false, dates)
+      const { objects, pagination } = await fetchObjectsByCountry(country, page, LEFTOVER_PAGE, site, institution, false, dates, undefined, unplaced)
       const own = includeAll ? objects : objects.filter((object) => !object.attributes.precise_place?.trim())
       const next = await Promise.all(own.map(prepareRest))
       setRows((current) => [...current, ...next])
@@ -208,7 +208,7 @@ function SiteArtifacts({ dates, institution, country, site, includeAll, renderRe
     } catch {
       setPage(null)
     }
-  }, [country, site, institution, dates, page, includeAll])
+  }, [country, site, institution, dates, page, includeAll, unplaced])
 
   return (
     <>
@@ -218,11 +218,11 @@ function SiteArtifacts({ dates, institution, country, site, includeAll, renderRe
   )
 }
 
-type GroupProps = GroupScope & { groups: Group[]; unlocatedSite?: string; onPick: (name: string, group: Group) => void; mapOpen?: boolean; onInfo: OpenRecord; renderRest: RenderRest }
+type GroupProps = GroupScope & { groups: Group[]; unlocatedSite?: string; unplaced?: PlaceLevel; onPick: (name: string, group: Group) => void; mapOpen?: boolean; onInfo: OpenRecord; renderRest: RenderRest }
 const GROUP_BATCH = 12
 const groupKey = (g: Group) => JSON.stringify([g.country, g.site, g.name])
 
-function GroupGrid({ groups, dates, institution, country, site, unlocatedSite, onPick, mapOpen, onInfo, renderRest }: GroupProps) {
+function GroupGrid({ groups, dates, institution, country, site, unlocatedSite, unplaced, onPick, mapOpen, onInfo, renderRest }: GroupProps) {
   const [ready, setReady] = useState<{ group: Group; object: MuseumObject | null; image: SingleImage }[]>([])
   const offset = ready.length
   const firstSingle = site ? ready.findIndex(({ group }) => group.count === 1) : -1
@@ -256,11 +256,12 @@ function GroupGrid({ groups, dates, institution, country, site, unlocatedSite, o
       {offset < groups.length && <BatchSentinel load={load} />}
     </div>
     {offset >= groups.length && country && artifactSite && <SiteArtifacts dates={dates} institution={institution} country={country} site={artifactSite} includeAll={!site} renderRest={renderRest} />}
+    {offset >= groups.length && unplaced && <SiteArtifacts dates={dates} institution={institution} country={country} includeAll unplaced={unplaced} renderRest={renderRest} />}
     </>
   )
 }
 
 export function GroupCards(props: GroupProps) {
-  const { country, site, institution, dates, groups, unlocatedSite } = props
-  return <GroupGrid key={JSON.stringify([country, site, institution, dates, groups, unlocatedSite])} {...props} />
+  const { country, site, institution, dates, groups, unlocatedSite, unplaced } = props
+  return <GroupGrid key={JSON.stringify([country, site, institution, dates, groups, unlocatedSite, unplaced])} {...props} />
 }

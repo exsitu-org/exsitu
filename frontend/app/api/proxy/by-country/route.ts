@@ -15,7 +15,7 @@ export async function GET(request: NextRequest) {
   }
 
 try {
-    const ALLOWED_PARAMS = new Set(['country', 'site', 'precise', 'institution', 'page', 'pageSize', 'onlyWithImages', 'dateStart', 'dateEnd', 'undated', 'acqDateStart', 'acqDateEnd', 'acqUndated'])
+    const ALLOWED_PARAMS = new Set(['country', 'site', 'precise', 'institution', 'page', 'pageSize', 'onlyWithImages', 'dateStart', 'dateEnd', 'undated', 'acqDateStart', 'acqDateEnd', 'acqUndated', 'unplaced'])
     const safeParams = new URLSearchParams()
     for (const [key, value] of searchParams.entries()) {
       if (ALLOWED_PARAMS.has(key)) {
