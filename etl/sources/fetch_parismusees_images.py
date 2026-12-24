@@ -8,6 +8,7 @@ resumes from it and stops on HTTP 401, 403 or 429.
 
 Usage: python sources/fetch_parismusees_images.py
 """
+import http.client
 import json
 import sys
 import time
@@ -43,7 +44,7 @@ def main():
                 if error.code in (401, 403, 429):
                     sys.exit(f"Stopped: HTTP {error.code} at {url}")
                 print(f"HTTP {error.code} {url}", flush=True)
-            except (KeyError, IndexError, ValueError, OSError) as error:
+            except (KeyError, IndexError, ValueError, OSError, http.client.HTTPException) as error:
                 print(f"{type(error).__name__} {url}", flush=True)
             if image:
                 out.write(json.dumps({"reference": reference, "image": image}) + "\n")
