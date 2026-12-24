@@ -141,6 +141,10 @@ SKIP_PREFIXES = (
     "Republic of the Congo or Cabinda",        # Chiloango river, on the border
     "Northwest Territories and Nunavut, Canada",  # Melville Island; beyond GeoNames' town extent
 )
+# Imports whose country and point were both read from one GeoNames entry or the desk-reviewed table.
+# The source often names the state of the time (Asmara under Ethiopia, Bougainville under the
+# Solomon Islands), so its country is no reason to remove the point. UN usage still applies.
+REVIEWED_SOURCES = {"penn"}
 COUNTRY = {
     "Bahrain (Swat)": "Pakistan",  # Bahrain, a town in the Swat valley; the point is right
     "Faras (Sudan)": "Sudan",      # Faras, on the Sudanese side of the border; the point is right
@@ -162,7 +166,7 @@ def plan(cur, classifier):
     """{(action, value): [ids]} and example place names per action."""
     cur.execute(
         """SELECT id, place_name, place_name_normalized, country_en, latitude, longitude,
-                  """ + SOURCE_PLACE_SQL + """
+                  """ + SOURCE_PLACE_SQL + """, geocoder_source
            FROM museum_objects
            WHERE published_at IS NOT NULL AND COALESCE(review_status, '') <> 'verified'
              AND manual_latitude IS NULL AND manual_longitude IS NULL
@@ -184,7 +188,7 @@ def plan(cur, classifier):
             examples["region"][f"{raw} → {r[0]}"] += 1
         return r
 
-    for oid, raw, label, country, lat, lon, source in cur.fetchall():
+    for oid, raw, label, country, lat, lon, source, geocoder in cur.fetchall():
         raw = raw or ""
         if region(oid, raw, label, country, lat, lon):
             continue
@@ -194,7 +198,7 @@ def plan(cur, classifier):
                 actions[un].append(oid)
                 examples[un[0]][f"{raw} → {un[1]} (UN usage)"] += 1
             continue
-        if raw in SKIP or raw.startswith(SKIP_PREFIXES):
+        if geocoder in REVIEWED_SOURCES or raw in SKIP or raw.startswith(SKIP_PREFIXES):
             continue
         if raw in AREA:
             if region(oid, raw, label, country, lat, lon, area=True):

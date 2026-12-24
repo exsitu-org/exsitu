@@ -78,6 +78,7 @@ export function imageCreditLine(institution: string, rights: string | null | und
   if (institution === "Weltmuseum Wien") return "©KHM-Museumsverband, Weltmuseum Wien · CC BY-NC-SA 4.0"
   if (institution === "Victoria and Albert Museum") return "© Victoria and Albert Museum, London"
   if (institution === "Art Institute of Chicago") return institution
+  if (institution === "Penn Museum") return "Courtesy of the Penn Museum"
   const open = openImageCredit(institution, rights)
   if (open) return `${open.licence} · ${open.name}`
   const label = rightsLabel(rights)

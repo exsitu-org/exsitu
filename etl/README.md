@@ -20,6 +20,7 @@ etl/
 │   ├── scrape_rijks.py          # Rijksmuseum resolver (OAI-PMH)
 │   ├── scrape_si.py             # Smithsonian Open Access resolver — Asian Art, American Indian, NMNH Anthropology
 │   ├── si_points.py             # Smithsonian: county, state and place points from GeoNames allCountries
+│   ├── scrape_penn.py           # Penn Museum resolver — phase 1 CSV and record pages
 │   ├── scrape_wmw.py            # Weltmuseum Wien resolver — object pages from the sitemap
 │   ├── import_wmw.py            # Weltmuseum Wien: wmw_objects.json → museum_objects (upsert)
 │   ├── scrape_louvre.py         # Musée du Louvre resolver — record JSON from collections.louvre.fr
@@ -80,7 +81,7 @@ pip install -r requirements.txt
 
 ## Running a resolver
 
-Each scraper is self-contained and reads DB credentials from the environment.
+Resolvers that use a database read credentials from the environment.
 
 **Staatliche Museen zu Berlin — Antikensammlung**
 
@@ -208,6 +209,39 @@ textiles, photographs and contemporary artworks that do not say whether they are
 forgeries. Titles are
 the museum's own; one that may name a maker or former owner is replaced by the artifact type and
 listed in `cma_titles_to_review.json`.
+
+### Penn Museum
+
+Phase 1 uses the African and Oceanian curatorial sections of the [Penn Museum collections
+CSV](https://collections.penn.museum/collections/objects/data.php) (CC BY 4.0). The CSV has no
+images, so `fetch` reads each record page once and keeps the link of its main `_800.jpg` image.
+Records named "Debitage" (3,060 stone waste flakes) are left out.
+
+```bash
+python sources/scrape_penn.py enumerate --download
+python sources/scrape_penn.py fetch                            # 200 random pages
+nohup caffeinate -is python3 -u sources/scrape_penn.py fetch --all >> data/penn/fetch.log 2>&1 &
+python sources/scrape_penn.py map --all --write-reports        # counts, penn_objects.json, review files
+python -m unittest discover -s tests -p test_scrape_penn.py
+```
+
+The fetch makes at most one request per second and is resumable: run it again to continue or to
+retry skipped pages. Network errors and 5xx are retried, an unreadable page is skipped (five in a
+row stop the run), and HTTP 403, 429 or a bot check stop it at once.
+
+Origin is the CSV's `placeName` path. `place_review_penn.json` is a desk-reviewed table of path
+parts the exact lookup cannot place (Java, Sarawak, Kasai District, Truk Islands), with the
+present-day country and the region point existing records use. Other parts need an exact GeoNames
+match inside the country, from the most precise part up. A record whose place is not found goes to
+the next wider area or its country and is flagged. "(uncertain)" becomes a trailing "?". Areas of
+several countries (New Guinea, Borneo, Africa) stay without a country and a point.
+
+Donor, collector and maker names are never mapped. A record with the museum's own
+sensitivity notice is held back. One that mentions human remains is mapped as Penn shows it. Both
+are listed in `penn_review.json`, and source titles in `penn_titles_to_review.json`.
+Records without an image are mapped with an empty image. Images may be shown for non-commercial
+use with the credit "Object [number]. Courtesy of the Penn Museum."
+([terms](https://www.penn.museum/about/statements-and-policies/terms-and-conditions)).
 
 Common flags available on all resolvers:
 

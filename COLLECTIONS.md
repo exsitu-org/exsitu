@@ -26,6 +26,7 @@ This document tracks indexed collections, planned integrations, and contribution
 | 12 | Weltmuseum Wien | Vienna | 50,288 | Online collection pages (sitemap) | ✅ Live |
 | 13 | Musée du Louvre | Paris | 250,863 | Public collection pages (collections.louvre.fr) | ✅ Live |
 | 14 | The Cleveland Museum of Art | Cleveland | 16,830 | Open access API (CC0) | ✅ Live |
+| 15 | Penn Museum (African and Oceanian sections) | Philadelphia | 39,707 | Open data CSV (CC BY 4.0) and record pages | ✅ Live |
 
 Weltmuseum Wien (October 2026): the origin is the object page's "Geography", the place of production;
 objects it places in Europe are left out (458, with the Canary Islands and Ceuta). 45,705 records are
