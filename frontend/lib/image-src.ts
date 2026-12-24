@@ -18,6 +18,7 @@ import smbDisplayImages from "./smb-display-images.json"
 // - id.smb.museum: hotlink-blocks headerless requests; proxied for the same reason.
 // - www.weltmuseumwien.at: /pics/ files are the full-size scans (often 300 KB+) and
 //   the page's own thumbnails have hashed names; proxied so tiles are resized.
+// - apicollections.parismusees.paris.fr: CC0 images stored at their 4K size; proxied so tiles are resized.
 // - search.smb.museum: stored URLs are the 1200px "extra_large"; "large" is 600px and
 //   about a third of the bytes (checked on a sample of 60 records).
 // - framemark.vam.ac.uk: stored URLs ask for an 800px box; tiles take 600.
@@ -28,7 +29,7 @@ import smbDisplayImages from "./smb-display-images.json"
 //   etl/fixes/refetch_smb_image_urls.py point there; the same asset lives on
 //   search.smb.museum (see smbSearchUrl).
 
-const PROXIED_HOSTS = new Set(["id.smb.museum", "www.artic.edu", "www.weltmuseumwien.at"])
+const PROXIED_HOSTS = new Set(["id.smb.museum", "www.artic.edu", "www.weltmuseumwien.at", "apicollections.parismusees.paris.fr"])
 
 export const THUMB_WIDTH = 300
 export const LARGE_WIDTH = 800

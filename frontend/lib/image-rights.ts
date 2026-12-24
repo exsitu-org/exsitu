@@ -82,6 +82,8 @@ export function imageCreditLine(institution: string, rights: string | null | und
   const open = openImageCredit(institution, rights)
   if (open) return `${open.licence} · ${open.name}`
   const label = rightsLabel(rights)
+  // The French museums of the Joconde database: POP's credit names the photographer or the museum.
+  if (!label && rights && !/^https?:/.test(rights) && institution !== "Musée du Louvre") return rights
   if (SMB_COLLECTIONS.has(institution)) return `${smbImageLicence(rights)} · Staatliche Museen zu Berlin`
   return label ? `${label} · ${institution}` : `© ${institution}`
 }
