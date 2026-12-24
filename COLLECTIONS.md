@@ -36,6 +36,15 @@ Korea, "Afrika südlich der Sahara"), no geography, or no point for the country 
 
 ---
 
+## Via Joconde — live since December 2026
+
+Joconde is the French Ministry of Culture's catalogue of the museums of France (Licence Ouverte 2.0). Each
+record is attributed to its holding museum and links to its page on POP. Indexed are 33,039 artifacts of 168
+museums whose origin lies outside Europe. Louvre deposits already indexed from the Louvre are left out.
+Resolver: `etl/sources/scrape_joconde.py`, import: `etl/sources/import_joconde.py`.
+
+---
+
 ## Via Europeana — live since October 2026
 
 Europeana is the access route, not a collection: each record is attributed to its holding institution

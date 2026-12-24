@@ -206,6 +206,7 @@ See [COLLECTIONS.md](COLLECTIONS.md) for the full collection roadmap.
 - [Nominatim](https://nominatim.org) — geocoding
 - [Natural Earth](https://naturalearthdata.com) — public domain geodata
 - [GeoNames](https://www.geonames.org) — gazetteer for place and country matching (CC BY 4.0)
+- [Joconde](https://pop.culture.gouv.fr) (Ministère de la Culture, Licence Ouverte 2.0) — catalogue data of 168 French museums; each record links to its page there and each image carries the credit given there
 - [Europeana](https://www.europeana.eu) — aggregator API used to find records of further European institutions; each record is credited to, and links to, its holding institution
 
 **Institutional data sources:** Staatliche Museen zu Berlin (SMB-Digital), The Metropolitan Museum of Art (CC0), Victoria and Albert Museum, Art Institute of Chicago (CC0), Rijksmuseum (open data), The Walters Art Museum (CC0), The Cleveland Museum of Art (CC0), Penn Museum, Weltmuseum Wien, and others — see the map for the full, current list of indexed collections. Institutions reached via Europeana are listed in [COLLECTIONS.md](COLLECTIONS.md); their image credits show each image's own licence.
