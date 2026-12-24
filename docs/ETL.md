@@ -192,6 +192,8 @@ python3 after_import.py --apply --backup-dir /path/outside/the/repo
 - A record that names two places ("Kenya,Tanganyika", "Iran or Mesopotamia") is shown at both.
 - The museum's own full text decides: an import must keep the place with its hierarchy
   ("Citadelle (Syrie->Alep)"), never only the last word.
+- `normalize/build_place_aliases.py --apply` renews the names search knows in other languages (GeoNames);
+  commit `backend/src/place-aliases.json`.
 - `fixes/complete_places.py` holds the review of 2026-12-24 (`complete_places.tsv`, `region_labels.tsv`):
   every named place without a country or a point, in all museums.
 - `audit/audit_countries.py` lists what is still open, and where our country is none of those the

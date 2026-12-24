@@ -292,9 +292,10 @@ module.exports = createCoreController('api::museum-object.museum-object', ({ str
   async byCountry(ctx) {
     try {
       const { country, site, precise, institution, page, pageSize, onlyWithImages, located, countOnly, unplaced } = ctx.query;
+      const q = typeof ctx.query.q === 'string' ? ctx.query.q.trim() : '';
 
-      if (!country && !institution) {
-        return ctx.badRequest('country or institution parameter is required');
+      if (!country && !institution && q.length < 2) {
+        return ctx.badRequest('country, institution or q (at least 2 characters) is required');
       }
 
       const pageNum = parseInt(page) || 1;
@@ -315,6 +316,7 @@ module.exports = createCoreController('api::museum-object.museum-object', ({ str
           located: located === 'true',
           countOnly: countOnly === 'true',
           unplaced: ['sites', 'spots'].includes(unplaced) ? unplaced : null,
+          q: q || null,
           ...dateFilters,
         });
 

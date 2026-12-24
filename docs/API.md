@@ -34,9 +34,10 @@ Returns `{zoom, bbox, filters, type, data: [...]}`; each item:
 ```
 
 ### `GET /museum-objects/by-country`
-Paged object list. Params: `country` or `institution` (one is required), `site`, `page`, `pageSize`,
+Paged object list. Params: `country`, `institution` or `q` (one is required), `site`, `page`, `pageSize`,
 `onlyWithImages=true`, `unplaced=sites|spots` (only records that name no site, or no precise place),
-date filters.
+date filters. `q` searches like `/museum-objects/search` (inventory number, place, museum, title; at least 2 characters),
+without its limit of 20.
 Returns `{data: [{id, attributes}], meta: {pagination: {page, pageSize, pageCount, total}}}` —
 `meta.pagination.total` is the object count for the filter.
 
