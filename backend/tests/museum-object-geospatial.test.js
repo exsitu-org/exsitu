@@ -334,6 +334,17 @@ test('getObjectsByCountry: filters the object points, one row per object, the re
   assert.match(dataQuery, /page.point_lat as latitude/);
 });
 
+test('getObjectsByCountry: a site under "Other places" is looked up in the records, combined names too', async () => {
+  const db = makeDb({ rows: [] });
+  const s = withDb(makeService(), db);
+  await s._objectsByCountry('Other places', { site: 'Syria or Lebanon', page: 1, pageSize: 60 });
+  assert.ok(db.calls.length && db.calls.every((c) => !/museum_object_points/.test(c.query)));
+
+  const list = makeDb({ rows: [] });
+  await withDb(makeService(), list)._objectsByCountry('Other places', { page: 1, pageSize: 60 });
+  assert.ok(list.calls.some((c) => /FROM museum_object_points/.test(c.query)));
+});
+
 test('getDateBucketCounts: grouped sums count an object once per country, and once in all', async () => {
   const mviews = ['mv_time_bucket_by_group', 'mv_acquisition_year_by_group', 'mv_date_span_by_group'];
 
