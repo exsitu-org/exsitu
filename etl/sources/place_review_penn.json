@@ -1,0 +1,1550 @@
+{
+ "_about": "Desk review (2026-12-23) of Penn Museum placeName values the exact GeoNames lookup cannot place. terms: one part of the comma path and the present-day country and region it stands for; radius_km limits where deeper places may lie. broad: parts that name an area of several countries, or a colonial or directional area, and are ignored; alone they leave a record without a country. texts: whole placeName values. Not verified.",
+ "terms": {
+  "Java": {
+   "cc": "ID",
+   "label": "Java",
+   "point": [
+    -7.312,
+    109.418
+   ],
+   "radius_km": 650,
+   "source": "Ex Situ's existing region point"
+  },
+  "Sumatra": {
+   "cc": "ID",
+   "label": "Sumatra",
+   "point": [
+    -0.299,
+    101.271
+   ],
+   "radius_km": 1050,
+   "source": "Ex Situ's existing region point"
+  },
+  "Sulawesi": {
+   "cc": "ID",
+   "label": "Sulawesi",
+   "point": [
+    -2.0,
+    121.0
+   ],
+   "radius_km": 700,
+   "source": "Ex Situ's existing region point"
+  },
+  "Celebes": {
+   "cc": "ID",
+   "label": "Sulawesi",
+   "point": [
+    -2.0,
+    121.0
+   ],
+   "radius_km": 700,
+   "former_name": "Celebes",
+   "source": "Ex Situ's existing region point"
+  },
+  "Bali (Indonesia)": {
+   "cc": "ID",
+   "label": "Bali",
+   "point": [
+    -8.335,
+    115.088
+   ],
+   "radius_km": 120,
+   "source": "Ex Situ's existing region point"
+  },
+  "Bali": {
+   "cc": "ID",
+   "label": "Bali",
+   "point": [
+    -8.335,
+    115.088
+   ],
+   "radius_km": 120,
+   "source": "Ex Situ's existing region point"
+  },
+  "Nias": {
+   "cc": "ID",
+   "label": "Nias",
+   "point": [
+    1.1215,
+    97.6181
+   ],
+   "radius_km": 90,
+   "source": "GeoNames 1214404 (ISL)"
+  },
+  "Dutch West Borneo": {
+   "cc": "ID",
+   "label": "Borneo",
+   "point": [
+    -1.0,
+    114.0
+   ],
+   "radius_km": 900,
+   "source": "Ex Situ's existing region point; colonial residency, today Indonesian Borneo"
+  },
+  "Dutch East Borneo": {
+   "cc": "ID",
+   "label": "Borneo",
+   "point": [
+    -1.0,
+    114.0
+   ],
+   "radius_km": 900,
+   "source": "Ex Situ's existing region point; colonial residency, today Indonesian Borneo"
+  },
+  "Dutch Borneo": {
+   "cc": "ID",
+   "label": "Borneo",
+   "point": [
+    -1.0,
+    114.0
+   ],
+   "radius_km": 900,
+   "source": "Ex Situ's existing region point; colonial residency, today Indonesian Borneo"
+  },
+  "Dutch New Guinea": {
+   "cc": "ID",
+   "label": "Papua",
+   "point": [
+    -5.0,
+    136.0
+   ],
+   "radius_km": 900,
+   "source": "Ex Situ's existing region point; Dutch New Guinea is today's Indonesian Papua"
+  },
+  "Sarawak": {
+   "cc": "MY",
+   "label": "Sarawak",
+   "point": [
+    2.5,
+    113.0
+   ],
+   "radius_km": 450,
+   "source": "Ex Situ's existing region point"
+  },
+  "Johore": {
+   "cc": "MY",
+   "label": "Johor",
+   "point": [
+    2.0,
+    103.5
+   ],
+   "radius_km": 150,
+   "source": "GeoNames 1733049 (ADM1)"
+  },
+  "British New Guinea": {
+   "cc": "PG",
+   "label": "Papua New Guinea",
+   "radius_km": 1100,
+   "level": "country",
+   "source": "Colonial territory on the main island, today Papua New Guinea; country level"
+  },
+  "German New Guinea": {
+   "cc": "PG",
+   "label": "Papua New Guinea",
+   "radius_km": 1100,
+   "level": "country",
+   "source": "Colonial territory on the main island, today Papua New Guinea; country level"
+  },
+  "Northeastern New Guinea": {
+   "cc": "PG",
+   "label": "Papua New Guinea",
+   "radius_km": 1100,
+   "level": "country",
+   "source": "Colonial territory on the main island, today Papua New Guinea; country level"
+  },
+  "Sepik River": {
+   "cc": "PG",
+   "label": "Sepik",
+   "point": [
+    -3.842,
+    144.539
+   ],
+   "radius_km": 350,
+   "source": "Ex Situ's existing region point; Sepik River places"
+  },
+  "Middle Sepik River": {
+   "cc": "PG",
+   "label": "Sepik",
+   "point": [
+    -3.842,
+    144.539
+   ],
+   "radius_km": 350,
+   "source": "Ex Situ's existing region point; Sepik River places"
+  },
+  "Vogumash": {
+   "cc": "PG",
+   "label": "Sepik",
+   "point": [
+    -3.842,
+    144.539
+   ],
+   "radius_km": 350,
+   "source": "Ex Situ's existing region point; Sepik River places"
+  },
+  "Yentshemangua": {
+   "cc": "PG",
+   "label": "Sepik",
+   "point": [
+    -3.842,
+    144.539
+   ],
+   "radius_km": 350,
+   "source": "Ex Situ's existing region point; Sepik River places"
+  },
+  "Eastern Highlands": {
+   "cc": "PG",
+   "label": "Papua New Guinea",
+   "radius_km": 500,
+   "level": "country",
+   "source": "Lies in Papua New Guinea; country level"
+  },
+  "Massim Area": {
+   "cc": "PG",
+   "label": "Papua New Guinea",
+   "radius_km": 500,
+   "level": "country",
+   "source": "Lies in Papua New Guinea; country level"
+  },
+  "Papuan Gulf": {
+   "cc": "PG",
+   "label": "Papua New Guinea",
+   "radius_km": 500,
+   "level": "country",
+   "source": "Lies in Papua New Guinea; country level"
+  },
+  "Berlin Harbor": {
+   "cc": "PG",
+   "label": "Papua New Guinea",
+   "radius_km": 500,
+   "level": "country",
+   "source": "Lies in Papua New Guinea; country level"
+  },
+  "Berlin Harbor Region": {
+   "cc": "PG",
+   "label": "Papua New Guinea",
+   "radius_km": 500,
+   "level": "country",
+   "source": "Lies in Papua New Guinea; country level"
+  },
+  "Enga Province": {
+   "cc": "PG",
+   "label": "Papua New Guinea",
+   "radius_km": 500,
+   "level": "country",
+   "source": "Lies in Papua New Guinea; country level"
+  },
+  "Timbunke": {
+   "cc": "PG",
+   "label": "Timbunke",
+   "point": [
+    -4.205,
+    143.52
+   ],
+   "radius_km": 40,
+   "level": "settlement",
+   "source": "GeoNames 2085452 (PPL)"
+  },
+  "Kararau": {
+   "cc": "PG",
+   "label": "Kararau",
+   "point": [
+    -4.24997,
+    143.3597
+   ],
+   "radius_km": 40,
+   "level": "settlement",
+   "source": "GeoNames 2094607 (PPL)"
+  },
+  "Tambunum": {
+   "cc": "PG",
+   "label": "Tambanum",
+   "point": [
+    -4.19863,
+    143.59875
+   ],
+   "radius_km": 40,
+   "level": "settlement",
+   "source": "GeoNames 2085891 (PPL); Sepik village, spelling variant"
+  },
+  "Palimbei": {
+   "cc": "PG",
+   "label": "Palimbei",
+   "point": [
+    -4.18333,
+    143.23333
+   ],
+   "radius_km": 40,
+   "level": "settlement",
+   "source": "GeoNames 2088747 (PPL)"
+  },
+  "Trobriand Islands": {
+   "cc": "PG",
+   "label": "Trobriand Islands",
+   "point": [
+    -8.63753,
+    150.85245
+   ],
+   "radius_km": 120,
+   "source": "GeoNames 2085123 (ISLS)"
+  },
+  "Kiriwina": {
+   "cc": "PG",
+   "label": "Kiriwina Island",
+   "point": [
+    -8.57642,
+    151.13463
+   ],
+   "radius_km": 60,
+   "source": "GeoNames 2093876 (ISL)"
+  },
+  "New Britain": {
+   "cc": "PG",
+   "label": "New Britain",
+   "point": [
+    -5.743,
+    150.772
+   ],
+   "radius_km": 350,
+   "source": "Ex Situ's existing region point"
+  },
+  "New Ireland": {
+   "cc": "PG",
+   "label": "New Ireland",
+   "point": [
+    -3.702,
+    152.436
+   ],
+   "radius_km": 300,
+   "source": "Ex Situ's existing region point"
+  },
+  "New Hanover": {
+   "cc": "PG",
+   "label": "New Hanover",
+   "point": [
+    -2.52277,
+    150.21111
+   ],
+   "radius_km": 60,
+   "source": "GeoNames 2089695 (ISL)"
+  },
+  "Admiralty Islands": {
+   "cc": "PG",
+   "label": "Admiralty Islands",
+   "point": [
+    -2.24338,
+    147.40859
+   ],
+   "radius_km": 250,
+   "source": "GeoNames 2101359 (ISLS)"
+  },
+  "Bismarck Archipelago": {
+   "cc": "PG",
+   "label": "Papua New Guinea",
+   "radius_km": 900,
+   "level": "country",
+   "source": "Archipelago of Papua New Guinea; country level"
+  },
+  "Wuvulu": {
+   "cc": "PG",
+   "label": "Wuvulu",
+   "point": [
+    -1.733,
+    142.851
+   ],
+   "radius_km": 40,
+   "source": "Ex Situ's existing region point"
+  },
+  "Aua": {
+   "cc": "PG",
+   "label": "Aua",
+   "point": [
+    -1.464,
+    143.059
+   ],
+   "radius_km": 40,
+   "source": "Ex Situ's existing region point"
+  },
+  "St Matthias Group": {
+   "cc": "PG",
+   "label": "Mussau Island",
+   "point": [
+    -1.43262,
+    149.61214
+   ],
+   "radius_km": 90,
+   "source": "GeoNames 2090176 (ISL); largest island of the St Matthias group"
+  },
+  "Bougainville": {
+   "cc": "PG",
+   "label": "Bougainville",
+   "point": [
+    -6.252,
+    155.362
+   ],
+   "radius_km": 170,
+   "not_in": [
+    "SB"
+   ],
+   "source": "Ex Situ's existing region point; Penn files it under Solomon Islands, today Papua New Guinea"
+  },
+  "Southeastern Bougainville": {
+   "cc": "PG",
+   "label": "Bougainville",
+   "point": [
+    -6.252,
+    155.362
+   ],
+   "radius_km": 170,
+   "not_in": [
+    "SB"
+   ],
+   "source": "Ex Situ's existing region point; Penn files it under Solomon Islands, today Papua New Guinea"
+  },
+  "Buka Island": {
+   "cc": "PG",
+   "label": "Buka Island",
+   "point": [
+    -5.23105,
+    154.63069
+   ],
+   "radius_km": 60,
+   "not_in": [
+    "SB"
+   ],
+   "source": "GeoNames 2098913 (ISL); Penn files it under Solomon Islands, today Papua New Guinea"
+  },
+  "Yap": {
+   "cc": "FM",
+   "label": "Yap",
+   "point": [
+    9.537,
+    138.097
+   ],
+   "radius_km": 60,
+   "source": "Ex Situ's existing region point"
+  },
+  "Truk Islands": {
+   "cc": "FM",
+   "label": "Chuuk",
+   "point": [
+    7.444,
+    151.781
+   ],
+   "radius_km": 70,
+   "former_name": "Truk Islands",
+   "source": "Ex Situ's existing region point"
+  },
+  "Kusaie": {
+   "cc": "FM",
+   "label": "Kosrae",
+   "point": [
+    5.325,
+    162.982
+   ],
+   "radius_km": 40,
+   "former_name": "Kusaie",
+   "source": "Ex Situ's existing region point"
+  },
+  "Nukuoro": {
+   "cc": "FM",
+   "label": "Nukuoro",
+   "point": [
+    3.848,
+    154.941
+   ],
+   "radius_km": 40,
+   "source": "Ex Situ's existing region point"
+  },
+  "Ponape": {
+   "cc": "FM",
+   "label": "Pohnpei",
+   "point": [
+    6.891,
+    158.23
+   ],
+   "radius_km": 60,
+   "former_name": "Ponape",
+   "source": "Ex Situ's existing region point"
+  },
+  "Gilbert Islands": {
+   "cc": "KI",
+   "label": "Gilbert Islands",
+   "point": [
+    0.345,
+    173.664
+   ],
+   "radius_km": 500,
+   "source": "Ex Situ's existing region point"
+  },
+  "Tahiti": {
+   "cc": "PF",
+   "label": "Tahiti",
+   "point": [
+    -17.667,
+    -149.467
+   ],
+   "radius_km": 60,
+   "source": "Ex Situ's existing region point"
+  },
+  "Society Islands": {
+   "cc": "PF",
+   "label": "Society Islands",
+   "point": [
+    -17.17568,
+    -150.38631
+   ],
+   "radius_km": 450,
+   "source": "GeoNames 4033681 (ISLS)"
+  },
+  "Marquesas Islands": {
+   "cc": "PF",
+   "label": "Marquesas Islands",
+   "point": [
+    -9.31899,
+    -139.61426
+   ],
+   "radius_km": 300,
+   "source": "GeoNames 4019977 (ISLS)"
+  },
+  "Austral Islands": {
+   "cc": "PF",
+   "label": "Austral Islands",
+   "point": [
+    -23.88,
+    -147.67
+   ],
+   "radius_km": 900,
+   "source": "Ex Situ's existing region point"
+  },
+  "Upolu": {
+   "cc": "WS",
+   "label": "Upolu",
+   "point": [
+    -13.919,
+    -171.758
+   ],
+   "radius_km": 60,
+   "source": "Ex Situ's existing region point"
+  },
+  "Easter Island": {
+   "cc": "CL",
+   "label": "Rapa Nui",
+   "point": [
+    -27.119,
+    -109.355
+   ],
+   "radius_km": 40,
+   "source": "Ex Situ's existing region point"
+  },
+  "Malekula": {
+   "cc": "VU",
+   "label": "Malakula",
+   "point": [
+    -16.27,
+    167.507
+   ],
+   "radius_km": 70,
+   "source": "Ex Situ's existing region point"
+  },
+  "Asmara": {
+   "cc": "ER",
+   "label": "Asmara",
+   "point": [
+    15.33805,
+    38.93184
+   ],
+   "radius_km": 30,
+   "not_in": [
+    "ET"
+   ],
+   "level": "settlement",
+   "source": "GeoNames 343300 (PPLC); Penn files it under Ethiopia, today Eritrea"
+  },
+  "Abyssinia": {
+   "cc": "ET",
+   "label": "Ethiopia",
+   "radius_km": 900,
+   "former_name": "Abyssinia",
+   "level": "country",
+   "source": "Former name of Ethiopia; country level"
+  },
+  "Kasai District": {
+   "cc": "CD",
+   "label": "Kasai",
+   "point": [
+    -5.35,
+    21.417
+   ],
+   "radius_km": 600,
+   "source": "Ex Situ's existing region point"
+  },
+  "Benin Kingdom": {
+   "cc": "NG",
+   "label": "Benin City",
+   "point": [
+    6.338,
+    5.626
+   ],
+   "radius_km": 40,
+   "level": "settlement",
+   "source": "Ex Situ files the Benin Kingdom under Benin City"
+  },
+  "Port Etienne": {
+   "cc": "MR",
+   "label": "Nouadhibou",
+   "point": [
+    20.94188,
+    -17.03842
+   ],
+   "radius_km": 30,
+   "former_name": "Port Etienne",
+   "level": "settlement",
+   "source": "Port Étienne is the former name of Nouadhibou"
+  },
+  "Antanarivo": {
+   "cc": "MG",
+   "label": "Antananarivo",
+   "point": [
+    -18.91368,
+    47.53613
+   ],
+   "radius_km": 30,
+   "level": "settlement",
+   "source": "GeoNames 1070940 (PPLC); source misspelling"
+  },
+  "Reunion": {
+   "cc": "RE",
+   "label": "Reunion",
+   "level": "country",
+   "source": "Country level"
+  },
+  "Burkina Faso Faso": {
+   "cc": "BF",
+   "label": "Burkina Faso",
+   "level": "country",
+   "source": "Source typing error; country level"
+  },
+  "Northern Luzon": {
+   "cc": "PH",
+   "label": "North Luzon",
+   "point": [
+    17.276,
+    121.318
+   ],
+   "radius_km": 250,
+   "source": "Ex Situ's existing region point"
+  },
+  "Luzon": {
+   "cc": "PH",
+   "label": "Luzon",
+   "point": [
+    16.0,
+    121.0
+   ],
+   "radius_km": 450,
+   "source": "Ex Situ's existing region point"
+  },
+  "Southern Luzon": {
+   "cc": "PH",
+   "label": "Luzon",
+   "point": [
+    16.0,
+    121.0
+   ],
+   "radius_km": 450,
+   "source": "Ex Situ's existing region point"
+  },
+  "Mindanao": {
+   "cc": "PH",
+   "label": "Mindanao",
+   "point": [
+    7.5,
+    125.0
+   ],
+   "radius_km": 350,
+   "source": "Ex Situ's existing region point"
+  },
+  "Benguet": {
+   "cc": "PH",
+   "label": "Benguet",
+   "radius_km": 80,
+   "source": "GeoNames 1725582 (ADM2)",
+   "point": [
+    16.5,
+    120.66667
+   ]
+  },
+  "Near Hobart": {
+   "cc": "AU",
+   "label": "Tasmania",
+   "point": [
+    -42.0,
+    147.0
+   ],
+   "radius_km": 250,
+   "source": "Ex Situ's existing region point"
+  },
+  "Katanga Province": {
+   "cc": "CD",
+   "label": "Katanga",
+   "point": [
+    -11.667,
+    27.5
+   ],
+   "radius_km": 700,
+   "source": "Ex Situ's existing region point"
+  },
+  "Katanga": {
+   "cc": "CD",
+   "label": "Katanga",
+   "point": [
+    -11.667,
+    27.5
+   ],
+   "radius_km": 700,
+   "source": "Ex Situ's existing region point"
+  },
+  "Kasai": {
+   "cc": "CD",
+   "label": "Kasai",
+   "point": [
+    -5.35,
+    21.417
+   ],
+   "radius_km": 600,
+   "source": "Ex Situ's existing region point"
+  },
+  "Western Australia": {
+   "cc": "AU",
+   "label": "Western Australia",
+   "point": [
+    -25.0,
+    122.0
+   ],
+   "radius_km": 1700,
+   "source": "GeoNames 2058645 (ADM1)"
+  },
+  "Victoria (Australia)": {
+   "cc": "AU",
+   "label": "Victoria",
+   "point": [
+    -37.0,
+    144.0
+   ],
+   "radius_km": 450,
+   "source": "Ex Situ's existing region point"
+  },
+  "East Coast, Tasmania": {
+   "cc": "AU",
+   "label": "Tasmania",
+   "point": [
+    -42.0,
+    147.0
+   ],
+   "radius_km": 250,
+   "source": "Ex Situ's existing region point"
+  },
+  "Boyoma Falls": {
+   "cc": "CD",
+   "label": "Boyoma Falls",
+   "point": [
+    0.5,
+    25.2
+   ],
+   "radius_km": 60,
+   "source": "GeoNames 205424 (RPDS)"
+  },
+  "Batu Sangkar": {
+   "cc": "ID",
+   "label": "Batusangkar",
+   "point": [
+    -0.4606,
+    100.6107
+   ],
+   "radius_km": 20,
+   "level": "settlement",
+   "source": "GeoNames 1649575 (PPLA2)"
+  },
+  "Putus Sibau": {
+   "cc": "ID",
+   "label": "Putussibau",
+   "point": [
+    0.83333,
+    112.93333
+   ],
+   "radius_km": 20,
+   "level": "settlement",
+   "source": "GeoNames 1630281 (PPLA2)"
+  },
+  "Batavia": {
+   "cc": "ID",
+   "label": "Jakarta",
+   "point": [
+    -6.175,
+    106.827
+   ],
+   "radius_km": 20,
+   "former_name": "Batavia",
+   "level": "settlement",
+   "source": "Ex Situ's existing region point; former name of Jakarta"
+  },
+  "Jogjakarta": {
+   "cc": "ID",
+   "label": "Yogyakarta",
+   "point": [
+    -7.801,
+    110.365
+   ],
+   "radius_km": 20,
+   "level": "settlement",
+   "source": "Ex Situ's existing region point; older spelling"
+  },
+  "Leopoldville": {
+   "cc": "CD",
+   "label": "Kinshasa",
+   "point": [
+    -4.328,
+    15.314
+   ],
+   "radius_km": 30,
+   "former_name": "Leopoldville",
+   "level": "settlement",
+   "source": "Ex Situ's existing region point; former name of Kinshasa"
+  },
+  "Léopoldville": {
+   "cc": "CD",
+   "label": "Kinshasa",
+   "point": [
+    -4.328,
+    15.314
+   ],
+   "radius_km": 30,
+   "former_name": "Léopoldville",
+   "level": "settlement",
+   "source": "Ex Situ's existing region point; former name of Kinshasa"
+  },
+  "Capetown": {
+   "cc": "ZA",
+   "label": "Cape Town",
+   "point": [
+    -33.92584,
+    18.42322
+   ],
+   "radius_km": 30,
+   "level": "settlement",
+   "source": "GeoNames 3369157 (PPLA); older spelling"
+  },
+  "Malakal": {
+   "cc": "SS",
+   "label": "Malakal",
+   "point": [
+    9.53342,
+    31.66049
+   ],
+   "radius_km": 20,
+   "not_in": [
+    "SD"
+   ],
+   "level": "settlement",
+   "source": "GeoNames 370737 (PPLA); today South Sudan"
+  },
+  "Zanzibar": {
+   "cc": "TZ",
+   "label": "Zanzibar",
+   "point": [
+    -6.15557,
+    39.3417
+   ],
+   "radius_km": 80,
+   "source": "GeoNames 148726 (ISL)"
+  },
+  "Sumbawa": {
+   "cc": "ID",
+   "label": "Sumbawa",
+   "point": [
+    -8.75,
+    118.0
+   ],
+   "radius_km": 180,
+   "source": "GeoNames 1626187 (ISL)"
+  },
+  "Humboldt Bay": {
+   "cc": "ID",
+   "label": "Jayapura",
+   "point": [
+    -2.5875,
+    140.7445
+   ],
+   "radius_km": 30,
+   "not_in": [
+    "PG"
+   ],
+   "source": "GeoNames 2082359 (BAY), Yos Sudarso Bay at Jayapura; Indonesia, not Papua New Guinea"
+  },
+  "Yamanum": {
+   "cc": "PG",
+   "label": "Sepik",
+   "point": [
+    -3.842,
+    144.539
+   ],
+   "radius_km": 350,
+   "source": "Ex Situ's existing region point; Sepik village, spelling variant of Yamanumbu"
+  },
+  "Kaulagu": {
+   "cc": "PG",
+   "label": "Korogo",
+   "point": [
+    -4.1,
+    143.15
+   ],
+   "radius_km": 20,
+   "level": "settlement",
+   "source": "GeoNames 2093393 (PPL), alternate name Kaulagu"
+  },
+  "Zambezi": {
+   "cc": "ZM",
+   "label": "Zambia",
+   "level": "country",
+   "source": "River or town: country level"
+  },
+  "Kauai": {
+   "cc": "US",
+   "label": "Kauai",
+   "point": [
+    22.04942,
+    -159.53099
+   ],
+   "radius_km": 60,
+   "source": "GeoNames 5848511 (ISL)"
+  },
+  "Yengema Cave": {
+   "cc": "SL",
+   "label": "Yengema",
+   "point": [
+    8.71441,
+    -11.17057
+   ],
+   "radius_km": 20,
+   "level": "settlement",
+   "source": "GeoNames 2402816 (PPL); town in Kono District, chosen among 14 places of this name: CHECK"
+  },
+  "Kordofan": {
+   "cc": "SD",
+   "label": "Sudan",
+   "level": "country",
+   "source": "Region; GeoNames has only places of this name: country level"
+  }
+ },
+ "broad": [
+  "Africa",
+  "Borneo",
+  "British East Africa",
+  "Caroline Islands",
+  "Central Africa",
+  "Central Australia",
+  "Congo",
+  "East Africa",
+  "French Equatorial Africa",
+  "French West Africa",
+  "German East Africa",
+  "Gold Coast",
+  "Hawaiian Islands",
+  "Insular Southeast Asia",
+  "Malay Archipelago",
+  "Malay Peninsula",
+  "Melanesia",
+  "Micronesia",
+  "New Guinea",
+  "New Guinea Area",
+  "North Africa",
+  "Northeast Africa",
+  "Northern Australia",
+  "Northern New Guinea",
+  "Northern Rhodesia",
+  "Northwestern Australia",
+  "Nuclear Polynesia",
+  "Oceania",
+  "Pacific Islands",
+  "Polynesia",
+  "Rio del Oro",
+  "Samoa Islands",
+  "South Africa Region",
+  "Southeast Africa",
+  "Southeastern Australia",
+  "Southern Africa",
+  "Tanganyika",
+  "Uganda Protectorate",
+  "West Africa",
+  "West Central Africa"
+ ],
+ "texts": {
+  "New Guinea,British New Guinea,Torres Strait": {
+   "unlocated": "Torres Strait lies between Australia and Papua New Guinea"
+  },
+  "Kenya,Tanganyika": {
+   "unlocated": "names two countries, Kenya and Tanzania"
+  },
+  "Southern Sudan,Sudan": {
+   "unlocated": "Southern Sudan is today South Sudan; the source also says Sudan"
+  },
+  "Sudan,Upper Nile": {
+   "unlocated": "Upper Nile is today in South Sudan; the source says Sudan"
+  },
+  "Lake Nyassa": {
+   "unlocated": "lake shared by Malawi, Mozambique and Tanzania"
+  },
+  "Sangha River": {
+   "unlocated": "river of several countries"
+  }
+ },
+ "country_points": {
+  "_about": "The point existing records use for the country; the map's own label point where none does.",
+  "Papua New Guinea": [
+   -5.682,
+   144.249
+  ],
+  "Republic of the Congo": [
+   -0.726,
+   15.642
+  ],
+  "Reunion": [
+   -21.1,
+   55.6
+  ],
+  "Brunei": [
+   4.414,
+   114.565
+  ],
+  "Cook Islands": [
+   -21.216,
+   -159.7857
+  ],
+  "Nauru": [
+   -0.526,
+   166.935
+  ],
+  "Djibouti": [
+   11.815,
+   42.845
+  ],
+  "Niue": [
+   -19.05,
+   -169.917
+  ],
+  "Palau": [
+   7.467,
+   134.55
+  ],
+  "Pitcairn Islands": [
+   -24.3646,
+   -128.3175
+  ],
+  "Singapore": [
+   1.357,
+   103.819
+  ],
+  "South Sudan": [
+   7.87,
+   29.667
+  ],
+  "Federated States of Micronesia": [
+   8.606,
+   151.833
+  ],
+  "Malawi": [
+   -13.269,
+   33.93
+  ],
+  "Ethiopia": [
+   9,
+   40
+  ],
+  "India": [
+   22.458,
+   78.311
+  ],
+  "Tanzania": [
+   -6.307,
+   34.854
+  ],
+  "Burkina Faso": [
+   12.075,
+   -1.688
+  ],
+  "Brazil": [
+   -10.333,
+   -53.2
+  ],
+  "Laos": [
+   20.017,
+   103.378
+  ],
+  "Democratic Republic of the Congo": [
+   -2.981,
+   23.822
+  ],
+  "Cameroon": [
+   4.613,
+   13.154
+  ],
+  "Nepal": [
+   28.378,
+   84.0
+  ],
+  "Chad": [
+   15.613,
+   19.016
+  ],
+  "Indonesia": [
+   -2.483,
+   117.89
+  ],
+  "Japan": [
+   35,
+   136
+  ],
+  "Sudan": [
+   14.584,
+   29.492
+  ],
+  "Sri Lanka": [
+   7.555,
+   80.714
+  ],
+  "Kenya": [
+   1.442,
+   38.431
+  ],
+  "Botswana": [
+   -23.168,
+   24.593
+  ],
+  "Bhutan": [
+   27.55,
+   90.512
+  ],
+  "Turkmenistan": [
+   39.376,
+   59.392
+  ],
+  "China": [
+   35.0,
+   105.0
+  ],
+  "South Korea": [
+   36.638,
+   127.696
+  ],
+  "Egypt": [
+   26.821,
+   30.802
+  ],
+  "United States": [
+   39.784,
+   -100.446
+  ],
+  "Myanmar": [
+   17.175,
+   96.0
+  ],
+  "Mongolia": [
+   47,
+   104
+  ],
+  "Rwanda": [
+   -2,
+   30
+  ],
+  "Turkey": [
+   39,
+   36
+  ],
+  "Syria": [
+   34.64,
+   39.049
+  ],
+  "Iran": [
+   32.648,
+   54.564
+  ],
+  "Afghanistan": [
+   33.768,
+   66.239
+  ],
+  "Australia": [
+   -28,
+   137
+  ],
+  "Canada": [
+   61.067,
+   -107.992
+  ],
+  "Uzbekistan": [
+   41.324,
+   63.953
+  ],
+  "Tuvalu": [
+   -7.475,
+   178.006
+  ],
+  "Mauritius": [
+   -20.276,
+   57.57
+  ],
+  "Yemen": [
+   16.347,
+   47.892
+  ],
+  "Tunisia": [
+   33.844,
+   9.4
+  ],
+  "Senegal": [
+   14.475,
+   -14.453
+  ],
+  "Algeria": [
+   36.773,
+   3.059
+  ],
+  "Mali": [
+   16.37,
+   -2.29
+  ],
+  "Benin": [
+   9.529,
+   2.258
+  ],
+  "Togo": [
+   8.78,
+   1.02
+  ],
+  "Thailand": [
+   14.897,
+   100.833
+  ],
+  "Uganda": [
+   1.533,
+   32.217
+  ],
+  "Sierra Leone": [
+   8.64,
+   -11.84
+  ],
+  "Côte d'Ivoire": [
+   7.99,
+   -5.568
+  ],
+  "Bolivia": [
+   -17.057,
+   -64.991
+  ],
+  "Liberia": [
+   5.75,
+   -9.366
+  ],
+  "Kazakhstan": [
+   48.101,
+   66.778
+  ],
+  "Russia": [
+   64.686,
+   97.745
+  ],
+  "Nigeria": [
+   9,
+   8
+  ],
+  "Morocco": [
+   28.335,
+   -10.371
+  ],
+  "Samoa": [
+   -14,
+   -172
+  ],
+  "Iraq": [
+   33.096,
+   44.175
+  ],
+  "Cambodia": [
+   12.543,
+   104.814
+  ],
+  "Mexico": [
+   23,
+   -102
+  ],
+  "Eswatini": [
+   -26.562,
+   31.399
+  ],
+  "Libya": [
+   26.823,
+   18.124
+  ],
+  "Saudi Arabia": [
+   25.624,
+   42.353
+  ],
+  "Israel": [
+   30.812,
+   34.859
+  ],
+  "Peru": [
+   -9.4,
+   -76
+  ],
+  "Guinea": [
+   10.723,
+   -10.708
+  ],
+  "Argentina": [
+   -34.996,
+   -64.967
+  ],
+  "Costa Rica": [
+   10.274,
+   -84.074
+  ],
+  "Chile": [
+   -31.761,
+   -71.319
+  ],
+  "Namibia": [
+   -23.234,
+   17.323
+  ],
+  "South Africa": [
+   -28.817,
+   24.992
+  ],
+  "Philippines": [
+   12.75,
+   122.731
+  ],
+  "Kiribati": [
+   0.345,
+   173.664
+  ],
+  "Eritrea": [
+   15.95,
+   38.0
+  ],
+  "New Zealand": [
+   -41.2,
+   174
+  ],
+  "Solomon Islands": [
+   -8.705,
+   159.107
+  ],
+  "Malaysia": [
+   4.569,
+   102.266
+  ],
+  "Cuba": [
+   23.013,
+   -80.833
+  ],
+  "Paraguay": [
+   -23.317,
+   -58.169
+  ],
+  "Colombia": [
+   4.1,
+   -72.909
+  ],
+  "Tonga": [
+   -20.588,
+   -174.81
+  ],
+  "Kuwait": [
+   29.273,
+   47.498
+  ],
+  "Ecuador": [
+   -1.34,
+   -79.367
+  ],
+  "Guatemala": [
+   15.586,
+   -90.346
+  ],
+  "Armenia": [
+   40.77,
+   44.674
+  ],
+  "Madagascar": [
+   -18.925,
+   46.442
+  ],
+  "Lebanon": [
+   33.875,
+   35.843
+  ],
+  "Somalia": [
+   8.368,
+   49.083
+  ],
+  "Georgia": [
+   41.681,
+   44.029
+  ],
+  "Azerbaijan": [
+   40.3,
+   47.7
+  ],
+  "Guinea-Bissau": [
+   11.815,
+   -15.235
+  ],
+  "Angola": [
+   -11.878,
+   17.569
+  ],
+  "Tajikistan": [
+   38.583,
+   71.367
+  ],
+  "Mozambique": [
+   -19.302,
+   34.914
+  ],
+  "Jordan": [
+   31.167,
+   36.942
+  ],
+  "Gabon": [
+   -0.9,
+   11.69
+  ],
+  "Fiji": [
+   -18.124,
+   179.012
+  ],
+  "Vanuatu": [
+   -17,
+   168
+  ],
+  "New Caledonia": [
+   -20.94,
+   164.979
+  ],
+  "Burundi": [
+   -3.426,
+   29.932
+  ],
+  "El Salvador": [
+   13.8,
+   -88.914
+  ],
+  "Zambia": [
+   -14.519,
+   27.559
+  ],
+  "Guyana": [
+   4.842,
+   -58.642
+  ],
+  "Equatorial Guinea": [
+   1.613,
+   10.517
+  ],
+  "Lesotho": [
+   -29.604,
+   28.335
+  ],
+  "Niger": [
+   17.736,
+   9.324
+  ],
+  "Mauritania": [
+   20.254,
+   -9.24
+  ],
+  "Panama": [
+   8.56,
+   -81.131
+  ],
+  "Greenland": [
+   77.619,
+   -42.813
+  ],
+  "Taiwan": [
+   23.974,
+   120.982
+  ],
+  "Central African Republic": [
+   7.032,
+   19.998
+  ],
+  "Bangladesh": [
+   24.477,
+   90.293
+  ],
+  "Oman": [
+   21,
+   57
+  ],
+  "Pakistan": [
+   30,
+   71
+  ],
+  "Vietnam": [
+   16,
+   108
+  ],
+  "Haiti": [
+   19,
+   -72.8
+  ],
+  "Palestine": [
+   31.625,
+   35.145
+  ],
+  "Zimbabwe": [
+   -18.455,
+   29.747
+  ],
+  "Ghana": [
+   8.03,
+   -1.08
+  ],
+  "Comoros": [
+   -11.7277,
+   43.3181
+  ],
+  "Saint Helena": [
+   -15.9505,
+   -5.7126
+  ],
+  "Dominican Republic": [
+   19.097,
+   -70.303
+  ],
+  "Marshall Islands": [
+   7.0826,
+   171.1936
+  ],
+  "Kyrgyzstan": [
+   41,
+   75
+  ],
+  "French Polynesia": [
+   -17.6281,
+   -149.4616
+  ],
+  "Maldives": [
+   4.1744,
+   73.5076
+  ],
+  "The Gambia": [
+   13.6417,
+   -14.9983
+  ]
+ }
+}
