@@ -1,6 +1,12 @@
 /* The minimal EXSITU look. Everything is fd- prefixed; nothing depends on the map's CSS. */
 .fd, .fd * { font-family: Arial, Helvetica, sans-serif !important; border-radius: 0 !important; box-shadow: none !important; }
 .fd { --fd-h: 240px; background: var(--fd-bg); color: var(--fd-fg); min-height: 100dvh; font-size: 13px; line-height: 165%; position: relative; }
+/* The page behind .fd takes the theme's colour too: iOS can show it below .fd while a page
+   loads or reloads (100dvh lags behind the toolbar), and it was a white strip in dark mode. */
+html:has(.fd) { background: #fff; }
+html:has(.fd) .app-root { background: transparent; }
+@media (prefers-color-scheme: dark) { html:not([data-fd-theme="light"]):has(.fd) { background: #0b0b0b; } }
+html[data-fd-theme="dark"]:has(.fd) { background: #0b0b0b; }
 .fd a, .fd button { text-decoration: none; background: none; border: 0; padding: 0; cursor: pointer; text-align: left; color: inherit; font-size: inherit; }
 
 /* Logo, centred. Top left and top right hold the small grey links. */
