@@ -1111,3 +1111,9 @@ html[data-fd-theme="dark"]:has(.fd), html[data-fd-theme="dark"]:has(.fd) body { 
   .fd[data-a-big] .fd-bar .fd-view > a, .fd[data-a-big] .fd-bar .fd-view > button,
   .fd[data-a-big] .fd-bar .fd-access > button, .fd[data-a-big] .fd-bar .fd-about > button { min-width: 0; padding: 0 2px; white-space: nowrap; font-size: calc(14px * min(1, 1.15 / var(--fd-a-size, 1))); }
 }
+
+/* iPhone: a double tap or a stray second finger zoomed the page a little and left the
+   bottom bar off screen. No double-tap zoom anywhere, no pinch on the search panel and
+   the bar; artifacts can still be pinched to look closer. */
+.fd { touch-action: manipulation; }
+.fd .fd-panel, .fd .fd-bar { touch-action: pan-x pan-y; }
