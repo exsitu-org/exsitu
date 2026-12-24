@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """
 Countries for Ethnologisches Museum records whose place name has none ("Rinconada",
-"Yuumani"), from the records beside them in the inventory: neighbouring numbers mostly
+"Yuumani"), or a homonym's (country_from: "Ancón" in Panama, among Peru's numbers), from
+the records beside them in the inventory: neighbouring numbers mostly
 come from one collection. The desk review (2026-12-24) is in inventory_places.tsv, one
 line per record, with its evidence:
 
@@ -14,7 +15,7 @@ line per record, with its evidence:
 
 Names of peoples and languages, and names that fit two countries, are not in the table.
 A name without one documented point is drawn on the country's middle. place_name is never
-changed; a record that has a country by now, or another name, or is verified, is skipped.
+changed; a record that has another country or name by now, or is verified, is skipped.
 
 Run from etl/:
   python3 fixes/place_by_inventory.py                          # dry run
@@ -36,7 +37,7 @@ from audit.audit_places import get_conn  # noqa: E402
 TABLE = os.path.join(HERE, "inventory_places.tsv")
 INSTITUTION = "Ethnologisches Museum"
 TAG = "[place-by-inventory] 2026-12-24"
-FIELDS = ["place_name_normalized", "country_en", "manual_latitude", "manual_longitude", "geocoding_notes"]
+FIELDS = ["place_name_normalized", "city_en", "country_en", "manual_latitude", "manual_longitude", "geocoding_notes"]
 
 
 def main():
@@ -63,13 +64,13 @@ def main():
         table = {r["source_link"]: r for r in csv.DictReader(f, delimiter="\t")}
     cur.execute(f"""SELECT id, source_link, BTRIM(COALESCE(NULLIF(BTRIM(place_name_normalized), ''), place_name, '')), {', '.join(FIELDS)}
                     FROM museum_objects m
-                    WHERE institution_name = %s AND source_link = ANY(%s) AND NULLIF(BTRIM(country_en), '') IS NULL
+                    WHERE institution_name = %s AND source_link = ANY(%s)
                       AND COALESCE(review_status, '') <> 'verified'
                       AND NOT EXISTS (SELECT 1 FROM museum_object_origins o WHERE o.object_id = m.id)""",
                 (INSTITUTION, list(table)))
-    todo = [r for r in cur.fetchall() if r[2] == table[r[1]]["label"]]
+    todo = [r for r in cur.fetchall() if r[2] == table[r[1]]["label"] and (r[5] or "").strip() == table[r[1]]["country_from"]]
     print(f"{len(table)} records in the table, {len(todo)} to change")
-    for (country, evidence), n in sorted(Counter((table[r[1]]["country"], table[r[1]]["evidence"]) for r in todo).items()):
+    for (country, evidence), n in sorted(Counter((f"{r[5] or '-'} → {table[r[1]]['country']}", table[r[1]]["evidence"]) for r in todo).items()):
         print(f"  {n:5d}  {country}  ({evidence})")
     if not args.apply:
         print("Dry run: nothing written.")
@@ -78,10 +79,11 @@ def main():
         json.dump([{"id": r[0], "source_link": r[1], **dict(zip(FIELDS, r[3:]))} for r in todo], f, ensure_ascii=False, default=float)
     for r in todo:
         t = table[r[1]]
-        note = f"{TAG} country by {t['evidence']} (numbers beside it: {t['neighbours'] or 'none'}); point: {t['point']}; desk review, not verified"
+        was = f"; country_en was '{r[5]}'" if r[5] else ""
+        note = f"{TAG} country by {t['evidence']} (numbers beside it: {t['neighbours'] or 'none'}); point: {t['point']}{was}; desk review, not verified"
         cur.execute(f"UPDATE museum_objects SET {', '.join(f'{f} = %s' for f in FIELDS)} WHERE id = %s",
-                    (t["site"], t["country"], t["latitude"] or None, t["longitude"] or None,
-                     f"{r[7]} | {note}" if r[7] else note, r[0]))
+                    (t["site"], t["site"] if r[4] else r[4], t["country"], t["latitude"] or None, t["longitude"] or None,
+                     f"{r[8]} | {note}" if r[8] else note, r[0]))
     conn.commit()
     print(f"Wrote {len(todo)} records; old values in {args.backup}. Next: SELECT refresh_geospatial_views();")
 
