@@ -272,12 +272,17 @@ GeoNames names inside the country. Everything is written to the ignored `data/jo
 origin or school, texts that may name a person) and `joconde_louvre_overlap.json`. The source title is mapped for search and export; one that may name a person gives way to the
 artifact type. Makers, collectors and former owners are not mapped. Records without a place are unlocated.
 
-`img_url` is null in every record. [POP's terms](https://pop.culture.gouv.fr/conditions-generales-utilisation)
+The map step leaves `img_url` null; `import_joconde.py` adds the images. They are shown from the
+museum's or POP's own server with POP's credit, never copied. Images whose credit asks for
+permission or reserves rights, and works of artists still under copyright, are left out. [POP's terms](https://pop.culture.gouv.fr/conditions-generales-utilisation)
 (5.3) make images under third-party rights subject to prior authorisation. `fetch` keeps
 only links and credits in `joconde_images_held.jsonl`, for local reference: no image file is
-downloaded, and the import and the site must not read that file. It reads at most one page
-a second, resumes from its cache and stops at once on HTTP 403, 429 or a bot check. Wait for
-approval of the pilot before `fetch --all`.
+downloaded. It reads at most one page
+a second, resumes from its cache and stops at once on HTTP 403, 429 or a bot check. 
+```bash
+python sources/fetch_parismusees_images.py           # full-size addresses of the CC0 images of Paris Musées
+python sources/import_joconde.py                     # dry run; --apply to write, then the place pipeline
+```
 
 Common flags available on all resolvers:
 

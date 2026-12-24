@@ -9,7 +9,12 @@ review_status = 'verified' are never touched.
 
 Left out: Louvre deposits whose inventory number is in the Louvre index (already indexed from the
 Louvre). A country or town the index already shows takes the point used there, so no second site of
-the same name appears. Records have no image and show as inventory-number cards.
+the same name appears.
+
+Images: shown from the museum's or POP's own server, never copied, with the credit POP gives. Left
+out, so the record shows as an inventory-number card: images whose credit asks for permission or
+reserves rights, and works of artists still under copyright (Artiste_sous_droits). Paris Musées
+images use the address in parismusees_images.jsonl (fetch_parismusees_images.py).
 
 Reads DB credentials from backend/.env; DATABASE_NAME in the environment wins over the file, for a
 trial on a copy. Dry run by default.
@@ -30,7 +35,7 @@ from pathlib import Path
 ETL = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ETL))
 from audit.audit_places import get_conn
-from sources.scrape_joconde import NOTE_TAG, km
+from sources.scrape_joconde import NOTE_TAG, km, rights_class
 
 SAME_TOWN_KM = 25
 COLUMNS = [
@@ -112,6 +117,50 @@ def use_known_point(record, points):
     return point != here
 
 
+def fitting_credit(credit, limit=255):
+    """A credit too long for its column keeps its distinct parts, those with a licence first."""
+    if not credit or len(credit) <= limit:
+        return credit
+    kept = []
+    for part in sorted(dict.fromkeys(p.strip() for p in credit.split(";")), key=lambda p: not p.startswith("CC")):
+        if len("; ".join(kept + [part])) <= limit:
+            kept.append(part)
+    return "; ".join(kept) or None
+
+
+def shown_image(page, protected, paris_musees):
+    """(address, credit) of the first image exsitu may show, else (None, None)."""
+    credit = (page.get("credit") or "").strip() or None
+    basis = rights_class(credit, protected)[1]
+    if basis == "restriction in the credit" or protected:
+        return None, None
+    for url in page.get("images") or []:
+        if url.endswith("/manifest"):
+            url = paris_musees.get(page["reference"])
+        if url and url.startswith("https://"):
+            return url, fitting_credit(credit)
+    return None, None
+
+
+def add_images(records, data_dir):
+    protected = set()
+    for line in (data_dir / "joconde_rows.jsonl").open(encoding="utf-8"):
+        row = json.loads(line)
+        if "oui" in row.get("Artiste_sous_droits", ""):
+            protected.add(row["Reference"])
+    file = data_dir / "parismusees_images.jsonl"
+    paris_musees = {}
+    if file.exists():
+        paris_musees = {r["reference"]: r["image"] for r in map(json.loads, file.open(encoding="utf-8"))}
+    images = {}
+    for line in (data_dir / "joconde_pages.jsonl").open(encoding="utf-8"):
+        page = json.loads(line)
+        images[page["reference"]] = shown_image(page, page["reference"] in protected, paris_musees)
+    for record in records:
+        reference = record["source_link"].rsplit("/", 1)[1]
+        record["img_url"], record["image_rights"] = images.get(reference, (None, None))
+
+
 def row_values(record):
     values = {column: record.get(column) for column in COLUMNS}
     start, end, precision = date_range(record["object_date"])
@@ -123,6 +172,7 @@ def row_values(record):
 def main():
     parser = argparse.ArgumentParser(description="Import joconde_objects.json into museum_objects")
     parser.add_argument("--apply", action="store_true", help="Write to the database (default: dry run)")
+    parser.add_argument("--images-only", action="store_true", help="Only update the image and its credit on rows already imported")
     parser.add_argument("--data-dir", type=Path, default=ETL / "data" / "joconde")
     args = parser.parse_args()
 
@@ -135,8 +185,22 @@ def main():
     assert len(links) == len(set(links)), "duplicate source_link in input"
     assert all(r["geocoding_notes"].startswith(NOTE_TAG) for r in records)
 
+    add_images(records, args.data_dir)
+    print(f"{sum(r['img_url'] is not None for r in records)} with an image")
+
     conn = get_conn()
     cur = conn.cursor()
+    if args.images_only:
+        cur.execute("""UPDATE museum_objects m SET img_url = v.img_url, image_rights = v.credit, updated_at = now()
+                       FROM unnest(%s::text[], %s::text[], %s::text[]) AS v (source_link, img_url, credit)
+                       WHERE m.source_link = v.source_link AND m.geocoding_notes LIKE %s
+                       AND m.review_status IS DISTINCT FROM 'verified'
+                       AND (m.img_url, m.image_rights) IS DISTINCT FROM (v.img_url, v.credit)""",
+                    ([r["source_link"] for r in records], [r["img_url"] for r in records],
+                     [r["image_rights"] for r in records], NOTE_TAG + "%"))
+        print(f"{cur.rowcount} rows changed" + ("" if args.apply else " (dry run: nothing written)"))
+        conn.commit() if args.apply else conn.rollback()
+        return
     points = known_points(cur)
     moved = sum(use_known_point(r, points) for r in records)
     cur.execute("SELECT source_link, id, review_status FROM museum_objects WHERE geocoding_notes LIKE %s", (NOTE_TAG + "%",))

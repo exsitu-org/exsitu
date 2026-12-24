@@ -9,7 +9,7 @@ from urllib.error import HTTPError
 from zipfile import ZipFile
 
 from sources import scrape_joconde as joconde
-from sources.import_joconde import date_range, use_known_point
+from sources.import_joconde import date_range, fitting_credit, shown_image, use_known_point
 
 
 COUNTRY_INFO = "\n".join("\t".join([code, iso3, "", "", name, "", "", "", continent, *[""] * 7, gid]) for code, iso3, name, continent, gid in [
@@ -359,6 +359,19 @@ class ImportTest(unittest.TestCase):
             "2e millénaire av JC": (-2000, -1001, "range"), "Nouvel Empire": (None, None, "unknown"), None: (None, None, "unknown"),
         }.items():
             self.assertEqual(date_range(text), expected, text)
+
+    def test_long_credit_keeps_whole_parts(self):
+        self.assertEqual(fitting_credit("Museum;CC0 Museum;Museum", 20), "CC0 Museum; Museum")
+        self.assertEqual(fitting_credit("© Museum"), "© Museum")
+
+    def test_images(self):
+        page = {"reference": "1", "credit": "© Musée Exemple", "images": ["https://example.org/a.jpg"]}
+        self.assertEqual(shown_image(page, False, {}), ("https://example.org/a.jpg", "© Musée Exemple"))
+        self.assertEqual(shown_image(page, True, {}), (None, None))
+        self.assertEqual(shown_image({**page, "credit": "© X - utilisation soumise à autorisation"}, False, {}), (None, None))
+        paris = {**page, "credit": "CC0 Paris Musées", "images": ["https://example.org/iiif/1/manifest", "https://example.org/t.jpg"]}
+        self.assertEqual(shown_image(paris, False, {"1": "https://example.org/full.jpg"})[0], "https://example.org/full.jpg")
+        self.assertEqual(shown_image(paris, False, {})[0], "https://example.org/t.jpg")
 
     def test_known_points(self):
         points = {("Japan", "Japan"): (36.5, 139.2), ("Arita", "Japan"): (33.2, 129.9)}
