@@ -9,7 +9,8 @@ louvre_unresolved_periods.csv). Local files only; the database is never touched
 
 What it does (all desk review, nothing verified):
   Places   The record's own place fields, in this order (as for the Berlin museums: found, else made): placeOfDiscovery, placeOfCreation,
-           index.place. French names → English present-day label + country via
+           provenance, index.place. The index gives only the bare name ("abbaye"); provenance
+           gives the same place with its hierarchy ("abbaye (France->Saint-Denis)"). French names → English present-day label + country via
            data/louvre_places.json (reviewed by hand) and the hierarchy the Louvre prints in
            brackets ("Antinoé (Moyenne Égypte->Égypte->Afrique du Nord)"). Coordinates only
            from GeoNames (single exact match in the country) or Ex Situ's country point;
@@ -198,6 +199,11 @@ def parse_candidate(s: str) -> dict:
     return {"names": names, "path": path, "uncertain": uncertain, "raw": s}
 
 
+# A kind of building or an area word says nothing without the town in its hierarchy.
+GENERIC = re.compile(r"(?:abbaye|cathédrale|château|chapelle|citadelle|collégiale|couvent|église|hôtel|jardin|mosquée|"
+                     r"musée|nécropole|palais|parc|place|porte|prieuré|sanctuaire|temple|tombe|tombeau|village)s?$", re.IGNORECASE)
+
+
 class Resolver:
     def __init__(self, gazetteer: str):
         self.table = {k: v for k, v in json.load(open(os.path.join(DATA, "louvre_places.json"), encoding="utf-8")).items()
@@ -216,7 +222,7 @@ class Resolver:
         self.gazetteer = gazetteer
 
     def wanted_names(self):
-        out = set()
+        out = {"luxor"}  # resolve_one, "Thèbes"
         for e in self.table.values():
             for lk in e.get("lookup") or []:
                 out |= {v.lower() for v in name_variants(lk)}
@@ -276,6 +282,11 @@ class Resolver:
         return self.places.country_point(country_en)
 
     def resolve_one(self, c: dict) -> dict:
+        if c["names"] and all(GENERIC.match(n) for n in c["names"]):
+            towns = [p for p in c["path"] if p not in self.places.country_of and p not in self.regions
+                     and not GENERIC.match(p)]
+            if towns:
+                c = {**c, "names": [towns[-1]]}
         entry = next((self.table[n.lower()] for n in c["names"] if n.lower() in self.table), None)
         if not entry:   # "Suse apadana", "Jéricho tombe 5": a sub-area of a reviewed site (prefix: true)
             for n in c["names"]:
@@ -288,6 +299,10 @@ class Resolver:
                 if entry:
                     break
         raw = c["names"][0] if c["names"] else c["raw"]
+        if raw == "Thèbes" and self.country_in({"names": [], "path": c["path"]})[0] == "Egypt":
+            # Two places of one name; the reviewed entry is the Greek one. Other such pairs:
+            # audit/audit_countries.py, "contradicts".
+            entry = {"label": "Luxor", "hist": "Thebes", "country": "Egypt", "level": "city", "lookup": ["Luxor"]}
         if entry and entry.get("level") == "skip":
             return {"kind": "skip", "name": raw}
         if entry:
@@ -336,6 +351,7 @@ class Resolver:
 
     def origin(self, rec: dict) -> dict:
         fields = [("discovery", rec.get("placeOfDiscovery")), ("creation", rec.get("placeOfCreation"))]
+        fields += [("index", rec.get("provenance"))]
         fields += [("index", "; ".join(x["value"] for x in (rec.get("index") or {}).get("place", [])))]
         for kind, raw in fields:
             raw = re.sub(r"\s+", " ", raw or "").strip()

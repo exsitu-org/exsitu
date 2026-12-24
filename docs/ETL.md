@@ -177,6 +177,30 @@ swaps them in before the restart (`scripts/deploy/deploy.sh` runs it).
 
 ---
 
+## After an import: every named place has a country and a point
+
+The same steps for every museum, in one command (from `etl/`; dry run without `--apply`):
+
+```bash
+python3 after_import.py
+python3 after_import.py --apply --backup-dir /path/outside/the/repo
+```
+
+- An ancient or former name is placed at its present-day town, with the old name in
+  `historical_name` ("Al-Shirqat (Assur), Iraq"). A region across today's borders is a place of
+  its own (`normalize/region_points.py`).
+- A record that names two places ("Kenya,Tanganyika", "Iran or Mesopotamia") is shown at both.
+- The museum's own full text decides: an import must keep the place with its hierarchy
+  ("Citadelle (Syrie->Alep)"), never only the last word.
+- `audit/audit_countries.py` lists what is still open, and where our country is none of those the
+  museum names. Decide those by hand in `fixes/place_levels.tsv`; what is not certain stays open.
+
+`frontend/tests/group-totals.integration.test.ts` checks on the live site that, for every museum,
+the cards in Group and the artifacts below them hold every artifact
+(`SITE_URL=https://exsitu.org pnpm test`; weekly in `.github/workflows/live-checks.yml`).
+
+---
+
 ## Smoke Test
 
 After each pipeline step, verify the geospatial endpoint is returning data:

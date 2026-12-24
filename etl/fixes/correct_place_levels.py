@@ -16,12 +16,20 @@ place_levels.tsv, one line per label, each written by hand and with the source o
   spot     the museum's place name starts with a building or part of the site
   respell  one spot written two ways
 
-Names without a documented point are not in the table: nothing is guessed. A trailing "?"
+A name whose country is certain but whose site has no documented point is drawn on the
+country's middle (source "the country's middle"); names whose country is not certain are not
+in the table: nothing is guessed. A trailing "?"
 (the museum's own doubt) stays on the site. place_name is never changed, rows with
 review_status = 'verified' are never touched, records whose places are in
 museum_object_origins are left alone except the Dome of the Rock ones (17 records the museum
 files under "Palestine / Israël; Dôme du Rocher": Jerusalem, one place).
 Labels "N/A" (the museum's own "no place") are emptied.
+
+--louvre-text: the Louvre import kept only the last word of a record's place ("abbaye",
+"Citadelle", "Thèbes"), while the museum writes "abbaye (France->Saint-Denis)", "Citadelle
+(Syrie->Alep)", "Thèbes (Haute Égypte->région thébaine)". The JSON file {"cl01…": text} holds that fuller text from
+the record cache (sources/scrape_louvre.py); rules with a pattern are matched against it, and
+a record a rule corrects gets it as place_name (the old value goes to geocoding_notes).
 
 Run from etl/:
   python3 fixes/correct_place_levels.py                          # dry run
@@ -43,7 +51,8 @@ from audit.audit_places import get_conn  # noqa: E402
 
 TAG = '[place-levels] 2026-12-24 desk review'
 TABLE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'place_levels.tsv')
-FIELDS = ['place_name_normalized', 'city_en', 'country_en', 'precise_place', 'historical_name',
+TEXT_TAG = '[place-levels] place_name from the museum\'s current record; was: '
+FIELDS = ['place_name', 'place_name_normalized', 'city_en', 'country_en', 'precise_place', 'historical_name',
           'manual_latitude', 'manual_longitude', 'geocoding_notes']
 LOUVRE = 'Musée du Louvre'
 DOME = 'Palestine / Israël; Dôme du Rocher'
@@ -165,8 +174,9 @@ def undo(cur, path):
     with open(path, encoding='utf-8') as f:
         old = json.load(f)
     for row in old['rows']:
-        cur.execute(f"UPDATE museum_objects SET {', '.join(f'{k} = %s' for k in FIELDS)} WHERE id = %s AND source_link IS NOT DISTINCT FROM %s",
-                    [row[k] for k in FIELDS] + [row['id'], row['source_link']])
+        fields = [k for k in FIELDS if k in row]  # older backups have no place_name
+        cur.execute(f"UPDATE museum_objects SET {', '.join(f'{k} = %s' for k in fields)} WHERE id = %s AND source_link IS NOT DISTINCT FROM %s",
+                    [row[k] for k in fields] + [row['id'], row['source_link']])
     for origin in old['origins']:
         cur.execute(f"INSERT INTO museum_object_origins ({', '.join(origin)}) VALUES ({', '.join(['%s'] * len(origin))})",
                     list(origin.values()))
@@ -178,6 +188,7 @@ def main():
     ap.add_argument('--apply', action='store_true')
     ap.add_argument('--backup', help='JSON file for the old values (required with --apply)')
     ap.add_argument('--undo', metavar='BACKUP', help='write the old values back')
+    ap.add_argument('--louvre-text', metavar='JSON', help="the Louvre's full place text per record")
     ap.add_argument('--list', help='write every change to this CSV')
     args = ap.parse_args()
     if args.apply and not args.backup:
@@ -191,7 +202,7 @@ def main():
         return
 
     cur.execute("""
-        SELECT id, source_link, institution_name, place_name, latitude, longitude, review_status,
+        SELECT id, source_link, institution_name, latitude, longitude, review_status,
                published_at IS NOT NULL AS published, """ + ', '.join(FIELDS) + """
         FROM museum_objects ORDER BY id""")
     columns = [c[0] for c in cur.description]
@@ -206,6 +217,10 @@ def main():
         if rule['kind'] in ('place', 'country'):
             todo.countries[rule['label']].add(rule['country_from'])
 
+    texts = {}
+    if args.louvre_text:
+        with open(args.louvre_text, encoding='utf-8') as f:
+            texts = json.load(f)
     changes, summary, left = [], Counter(), Counter()
     for row in rows:
         if row['review_status'] == 'verified':
@@ -221,7 +236,10 @@ def main():
         elif label_of(row) == 'N/A' and not row['country_en'] and (row['place_name'] or '') == 'N/A':
             new, kind = {k: None for k in ('place_name_normalized', 'city_en') if row[k]}, 'n/a'
         else:
-            new, used = todo.correct(row)
+            text = row['institution_name'] == LOUVRE and texts.get((row['source_link'] or '').split('/')[-1])
+            new, used = todo.correct({**row, 'place_name': text or row['place_name']})
+            if used and text and text != row['place_name'] and any(r['re'] for r in used):
+                new['place_name'] = text
             if not new:
                 continue
             kind = '+'.join(r['kind'] for r in used)
@@ -266,7 +284,8 @@ def main():
     cur.execute('DELETE FROM museum_object_origins WHERE object_id = ANY(%s)', (dome,))
     for row, new, kind in changes:
         if kind != 'n/a':
-            note = f"{TAG}; was: {row['place_name_normalized']}|{row['country_en']}|{row['precise_place']}|{row['manual_latitude']}|{row['manual_longitude']}"
+            text = f"{TEXT_TAG}{row['place_name']} | " if 'place_name' in new else ''
+            note = f"{text}{TAG}; was: {row['place_name_normalized']}|{row['country_en']}|{row['precise_place']}|{row['manual_latitude']}|{row['manual_longitude']}"
             new['geocoding_notes'] = f"{row['geocoding_notes']} | {note}" if row['geocoding_notes'] else note
         cur.execute(f"UPDATE museum_objects SET {', '.join(f'{k} = %s' for k in new)} WHERE id = %s",
                     (*new.values(), row['id']))

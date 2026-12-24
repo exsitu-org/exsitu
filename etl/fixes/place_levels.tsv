@@ -1102,3 +1102,965 @@ place	Senegal	Saint-Louis			Senegal	Saint-Louis		16.01793	-16.48962	GeoNames 224
 place	Palestine	Bethlehem			Palestine	Bethlehem		31.7044	35.2061	the index	
 place	Palestine	Hebron			Palestine	Hebron		31.5294	35.0938	the index	
 place	Papua New Guinea	New Ireland			Papua New Guinea	New Ireland		-3.7021	152.436	the index	
+fix	Greece	Thebes	Musée du Louvre	^Thèbes \(.*(Haute Égypte|région thébaine)	Egypt	Luxor		25.721	32.61	GeoNames	Thebes
+place		Church	Musée du Louvre	^église \(France->Ouville-la-Bien-Tournée\)	France	Ouville-la-Bien-Tournée	Church	49.0532	-0.0222	the index	
+place		Park	Musée du Louvre	^parc \(France->Marly\)	France	Marly-le-Roi	Domaine de Marly	48.867	2.083	GeoNames	
+place		Cloître	Musée du Louvre	^Cloître \(France->Conques	France	Conques	Conques Abbey	44.5995	2.3974	the index	
+place		Cathedral	Musée du Louvre	^cathédrale \(France->Amiens\)	France	Amiens	Amiens Cathedral	49.9	2.3	the index	
+place		hôpital	Musée du Louvre	^hôpital \(France->Tonnerre\)	France	Tonnerre	Hospital	47.8563	3.9737	the index	
+place		Barga	Musée du Louvre	^Barga \(Italie\)	Italy	Barga		44.074	10.481	the index	
+place		Cathedral	Musée du Louvre	^cathédrale \(France->Cambrai\)	France	Cambrai	Cambrai Cathedral	50.1343	3.3592	the index	
+place		Notre-Dame	Musée du Louvre	^Notre-Dame \(France->Paris	France	Paris	Notre-Dame de Paris	48.8534	2.3488	the index	
+place		Park	Musée du Louvre	^parc \(France->Versailles\)	France	Versailles	Gardens of Versailles	48.8036	2.1342	the index	
+place		Marly	Musée du Louvre	^Marly \(France\)	France	Marly-le-Roi	Domaine de Marly	48.867	2.083	GeoNames	
+place		Church	Musée du Louvre	^église \(France->Paris\) \(.*Saint-Paul	France	Paris	Église Saint-Paul-des-Champs	48.8534	2.3488	the index	
+place		hôpital Sainte-Catherine	Musée du Louvre	^hôpital Sainte-Catherine \(	France	Paris	Hôpital Sainte-Catherine	48.8534	2.3488	the index	
+place		Decoration	Musée du Louvre	^décor \(France->Paris->palais->palais du Louvre\)	France	Paris	Palais du Louvre	48.8534	2.3488	the index	
+place		première cathédrale	Musée du Louvre	^(première )?cathédrale \(France->Sées	France	Sées	Sées Cathedral	48.604	0.1724	the index	
+place		Cathedral	Musée du Louvre	^cathédrale \(Italie->Come\)	Italy	Como	Como Cathedral	45.8082	9.0832	the index	
+fix	Greece	Attica	Musée du Louvre	^attique \(France->Paris	France	Paris	Palais des Tuileries	48.8534	2.3488	the index	
+fix	Azerbaijan	Azerbaijan	Musée du Louvre	^Azerbaïdjan \(région\) \(.*Iran\)	Iran	Iranian Azerbaijan		32.648	54.564	the country's middle	
+place		Abbey	Musée du Louvre	^abbaye \(France->Saint-Denis\)	France	Saint-Denis	Saint-Denis Abbey	48.9356	2.3539	the index	
+place		Abbey	Musée du Louvre	^abbaye \(France->Longchamp\)	France	Paris	Longchamp Abbey	48.8534	2.3488	the index	
+place		Abbey	Musée du Louvre	^abbaye \(France->Cîteaux\)	France	Saint-Nicolas-lès-Cîteaux	Cîteaux Abbey	47.1148	5.055	the index	
+place		Abbey	Musée du Louvre	^abbaye \(Allemagne->Eberbach\)	Germany	Eltville am Rhein	Eberbach Abbey	50.0333	8.1167	the index	
+place		Abbey	Musée du Louvre	^abbaye \(France->L'Epau\)	France	Yvré-l'Évêque	Épau Abbey	48.0144	0.2664	the index	
+place		Abbey	Musée du Louvre	^abbaye \(France->Theuley\)	France	Vars	Theuley Abbey	47.533	5.533	GeoNames	
+place		Abbey	Musée du Louvre	^abbaye \(France->Cormery\)	France	Cormery	Cormery Abbey	47.2672	0.8367	the index	
+place		Abbey	Musée du Louvre	^abbaye \(France->Trie-sur-Baïse\)	France	Trie-sur-Baïse	Abbey	43.3211	0.3706	the index	
+place		Abbey	Musée du Louvre	^abbaye \(France->Sainte-Enimie\)	France	Sainte-Enimie	Sainte-Enimie Abbey	44.3658	3.4114	the index	
+place		Abbey	Musée du Louvre	^abbaye \(Italie->Pomposa\)	Italy	Codigoro	Pomposa Abbey	44.8316	12.1095	the index	
+place		Abbey	Musée du Louvre	^abbaye \(France->Cherlieu\)	France	Montigny-lès-Cherlieu	Cherlieu Abbey	47.7983	5.8111	the index	
+place		Abbey	Musée du Louvre	^Abbaye \(France->Saint-Genis-des-Fontaines\)	France	Saint-Génis-des-Fontaines	Saint-Génis-des-Fontaines Abbey	42.5412	2.9222	the index	
+place		Abd al-Samad	Musée du Louvre	^Abd al-Samad \(complexe\) \(Iran->Natanz\)	Iran	Natanz	Complex of Abd al-Samad	33.5112	51.9181	the index	
+place		Ain Fuwwar	Musée du Louvre	^Ain Fuwwar \(.*Syrie\)	Syria	Ain Fuwwar		34.64	39.049	the country's middle	
+place		Allahverdi Khan	Musée du Louvre	^Allahverdi Khan \(pont\)	Iran	Isfahan	Allahverdi Khan Bridge	32.6525	51.6746	the index	
+place		al-Mansura	Musée du Louvre	^al-Mansura \(mosquée\) \(Algérie->Tlemcen\)	Algeria	Tlemcen	Mansourah Mosque	34.88	-1.31	GeoNames	
+place		archivolte	Musée du Louvre	^(autel|archivolte|portail|tympan|église|jubé|cloître) \(France->Saint-Denis->abbaye	France	Saint-Denis	Saint-Denis Abbey	48.9356	2.3539	the index	
+place		atelier des moulages	Musée du Louvre	^atelier des moulages \(	France	Paris	Atelier des moulages	48.8534	2.3488	the index	
+place		Athribis	Musée du Louvre	^Athribis \(	Egypt	Athribis		30.46	31.18	GeoNames	
+place		autel	Musée du Louvre	^(autel|archivolte|portail|tympan|église|jubé|cloître) \(France->Saint-Denis->abbaye	France	Saint-Denis	Saint-Denis Abbey	48.9356	2.3539	the index	
+place		basilique Saint-Jean-Baptiste	Musée du Louvre	^basilique Saint-Jean-Baptiste \(France->Chaumont	France	Chaumont	Basilique Saint-Jean-Baptiste	48.1296	5.1917	the index	
+place		basilique Saint-Pierre	Musée du Louvre	^basilique Saint-Pierre \(Italie->Rome	Italy	Rome	St. Peter's Basilica	41.8919	12.5113	the index	
+place		Ben Azra	Musée du Louvre	^Ben Azra .*\(Égypte->Le Caire\)	Egypt	Cairo	Ben Ezra Synagogue	30.0626	31.2497	the index	
+place		Cana	Musée du Louvre	^Cana \(.*Liban\)	Lebanon	Qana		33.21	35.3	GeoNames	
+place		Carmel	Musée du Louvre	^Carmel \(Italie->Ferrare\)	Italy	Ferrara	Carmelite Church	44.838	11.6206	the index	
+place		Cathedral	Musée du Louvre	^cathédrale \(France->Reims\)	France	Reims	Reims Cathedral	49.2653	4.0285	the index	
+place		Cathedral	Musée du Louvre	^cathédrale \(France->Chartres\)	France	Chartres	Chartres Cathedral	48.4148	1.5695	the index	
+place		Cathedral	Musée du Louvre	^cathédrale \(France->Autun\)	France	Autun	Autun Cathedral	46.951	4.2987	the index	
+place		Cathedral	Musée du Louvre	^cathédrale \(Espagne->Catalogne->Solsona\)	Spain	Solsona	Solsona Cathedral	41.9924	1.5068	the index	
+place		Cathedral	Musée du Louvre	^cathédrale \(France->Troyes\)	France	Troyes	Troyes Cathedral	48.3007	4.0852	the index	
+place		Cathedral	Musée du Louvre	^(première )?cathédrale \(France->Sées	France	Sées	Sées Cathedral	48.604	0.1724	the index	
+place		Cathedral	Musée du Louvre	^cathédrale \(France->Soissons\)	France	Soissons	Soissons Cathedral	49.3817	3.3236	the index	
+place		Cathedral	Musée du Louvre	^cathédrale \(Italie->Bologne\)	Italy	Bologna	Bologna Cathedral	44.4938	11.3388	the index	
+place		Cathedral	Musée du Louvre	^cathédrale \(France->Rouen\)	France	Rouen	Rouen Cathedral	49.4431	1.0993	the index	
+place		Cathedral	Musée du Louvre	^cathédrale \(Moselle->Metz\)	France	Metz	Metz Cathedral	49.1191	6.1727	the index	
+place		Castle	Musée du Louvre	^château \(France->Gaillon\)	France	Gaillon	Château de Gaillon	49.161	1.3402	the index	
+place		Chamoun Nebi	Musée du Louvre	^Chamoun Nebi \(Ouzb	Uzbekistan	Mizdakhan	Mausoleum of Shamun Nabi	41.324	63.953	the country's middle	
+place		chantiers	Musée du Louvre	^(chantiers|chapitre|clôture|jubé) \(France->Paris->cathédrale->Notre-Dame\)	France	Paris	Notre-Dame de Paris	48.8534	2.3488	the index	
+place		Chapel	Musée du Louvre	^chapelle \(France->Mehun-sur-Yèvre	France	Mehun-sur-Yèvre	Château de Mehun-sur-Yèvre	47.1378	2.2111	the index	
+place		Chapel	Musée du Louvre	^chapelle \(Ukraine->Uzgorod\)	Ukraine	Uzhhorod	Chapel	48.62	22.29	GeoNames	
+place		Chapel	Musée du Louvre	^(château \(France->Ecouen|château \(Val-d'Oise|chapelle \(Ecouen)	France	Écouen	Château d'Écouen	49.0206	2.3831	the index	
+place		Chapel	Musée du Louvre	^(château|chapelle) \(France->Anet	France	Anet	Château d'Anet	48.8564	1.4398	the index	
+place		Upper chapel	Musée du Louvre	^chapelle haute \(France->Gaillon	France	Gaillon	Château de Gaillon	49.161	1.3402	the index	
+place		chapitre	Musée du Louvre	^(chantiers|chapitre|clôture|jubé) \(France->Paris->cathédrale->Notre-Dame\)	France	Paris	Notre-Dame de Paris	48.8534	2.3488	the index	
+place		Charenton	Musée du Louvre	^Charenton \(France\)	France	Charenton-le-Pont		48.8221	2.4122	the index	
+place		chartreuse	Musée du Louvre	^chartreuse \(France->Dijon	France	Dijon	Chartreuse de Champmol	47.3134	5.0139	the index	
+place		Castle	Musée du Louvre	^château \(France->Villeroy\)	France	Mennecy	Château de Villeroy	48.569	2.4438	the index	
+place		Castle	Musée du Louvre	^(château|chapelle) \(France->Anet	France	Anet	Château d'Anet	48.8564	1.4398	the index	
+place		Castle	Musée du Louvre	^château \(France->Bellevue\)	France	Meudon	Château de Bellevue	48.8075	2.2403	the index	
+place		Castle	Musée du Louvre	^château \(France->Louveciennes\)	France	Louveciennes	Château de Louveciennes	48.8612	2.1146	the index	
+place		Castle	Musée du Louvre	^château \(France->Rueil\)	France	Rueil-Malmaison	Château de Rueil	48.8778	2.1883	the index	
+place		Castle	Musée du Louvre	^château \(France->Fontainebleau\)	France	Fontainebleau	Château de Fontainebleau	48.4091	2.7018	the index	
+place		Castle	Musée du Louvre	^(château \(France->Ecouen|château \(Val-d'Oise|chapelle \(Ecouen)	France	Écouen	Château d'Écouen	49.0206	2.3831	the index	
+place		Castle	Musée du Louvre	^château \(France->Chantelle\)	France	Chantelle	Château de Chantelle	46.2381	3.1531	the index	
+place		Castle	Musée du Louvre	^château \(France->Pagny\)	France	Pagny-le-Château	Château de Pagny	47.0475	5.1948	the index	
+place		Castle	Musée du Louvre	^château \(France->Le Bourget-du-Lac\)	France	Le Bourget-du-Lac	Château	45.6483	5.8597	the index	
+place		Castle	Musée du Louvre	^château \(France->Mogneville\)	France	Mognéville	Château	47.0	2.0	the country's middle	
+place		Castle	Musée du Louvre	^château \(France->Scey-sur-Saône\)	France	Scey-sur-Saône-et-Saint-Albin	Château	47.664	5.9745	the index	
+place		Castle	Musée du Louvre	^château \(France->Montal\)	France	Saint-Jean-Lespinasse	Château de Montal	44.8628	1.8608	the index	
+place		Castle	Musée du Louvre	^château = Palais \(Hauts-de-Seine	France	Saint-Cloud	Château de Saint-Cloud	48.846	2.2029	the index	
+place		Chellah	Musée du Louvre	^Chellah \(nécropole\)	Morocco	Rabat	Chellah	34.0133	-6.8326	the index	
+place		cheminée	Musée du Louvre	^cheminée \(France->Fontainebleau	France	Fontainebleau	Château de Fontainebleau	48.4091	2.7018	the index	
+place		Chini Ka Rauza	Musée du Louvre	^Chini Ka Rauza .*\(Inde->Agra\)	India	Agra	Chini Ka Rauza	27.18	78.02	the index	
+place		Citadel	Musée du Louvre	^Citadelle \(Syrie->Alep\)	Syria	Aleppo	Citadel of Aleppo	36.2012	37.1612	the index	
+place		Citadel	Musée du Louvre	^Citadelle \(=ark\) \(Ouzbékistan->Boukhara\)	Uzbekistan	Bukhara	Ark of Bukhara	39.775	64.429	the index	
+place		Cîteaux	Musée du Louvre	^Cîteaux \(France\)	France	Saint-Nicolas-lès-Cîteaux	Cîteaux Abbey	47.1148	5.055	the index	
+place		cloche Mollien	Musée du Louvre	^(cloche Mollien|guichet de l'empereur|pavillon Daru|pavillon des Etats) \(France->Paris	France	Paris	Palais du Louvre	48.8534	2.3488	the index	
+place		cloître	Musée du Louvre	^(autel|archivolte|portail|tympan|église|jubé|cloître) \(France->Saint-Denis->abbaye	France	Saint-Denis	Saint-Denis Abbey	48.9356	2.3539	the index	
+place		cloître	Musée du Louvre	^cloître \(France->Avignon	France	Avignon	Avignon Cathedral	43.9483	4.8089	the index	
+place		cloître	Musée du Louvre	^cloître \(France->Bordeaux	France	Bordeaux	Bordeaux Cathedral	44.8412	-0.5805	the index	
+place		clôture	Musée du Louvre	^(chantiers|chapitre|clôture|jubé) \(France->Paris->cathédrale->Notre-Dame\)	France	Paris	Notre-Dame de Paris	48.8534	2.3488	the index	
+place		collège de Beauvais	Musée du Louvre	^collège de Beauvais \(	France	Paris	Collège de Beauvais	48.8534	2.3488	the index	
+place		collège des Bernardins	Musée du Louvre	^collège des Bernardins \(	France	Paris	Collège des Bernardins	48.8534	2.3488	the index	
+place		collègiale	Musée du Louvre	^collègiale \(France->Vaudémont\)	France	Vaudémont	Collegiate Church	48.4169	6.0562	the index	
+place		collégiale Saint-Laurent	Musée du Louvre	^collégiale Saint-Laurent \(France->Joinville	France	Joinville	Collégiale Saint-Laurent	48.444	5.141	GeoNames	
+place		collégiale Saint-Martin	Musée du Louvre	^collégiale Saint-Martin \(France->Montmorency	France	Montmorency	Collégiale Saint-Martin	48.9897	2.3228	the index	
+place		collégiale Saint-Urbain	Musée du Louvre	^collégiale Saint-Urbain \(France->Troyes	France	Troyes	Collégiale Saint-Urbain	48.3007	4.0852	the index	
+place		Cuenca	Musée du Louvre	^Cuenca \(.*Espagne\)	Spain	Cuenca		40.071	-2.137	the index	
+place		Dar al-Bahar	Musée du Louvre	^Dar al-Bahar \(Algérie	Algeria	Beni Hammad Fort	Dar al-Bahr	35.8216	4.7899	GeoNames	
+place		Church	Musée du Louvre	^église \(France->Troyes\)	France	Troyes	Church	48.3007	4.0852	the index	
+place		Church	Musée du Louvre	^(autel|archivolte|portail|tympan|église|jubé|cloître) \(France->Saint-Denis->abbaye	France	Saint-Denis	Saint-Denis Abbey	48.9356	2.3539	the index	
+place		Church	Musée du Louvre	^église \(France->Ermenonville\)	France	Ermenonville	Church	49.126	2.698	GeoNames	
+place		Church	Musée du Louvre	^église \(France->Nevers->maladrerie	France	Nevers	Maladrerie Saint-Lazare	46.9896	3.159	the index	
+place		Church	Musée du Louvre	^église \(Allemagne->Augsbourg\)	Germany	Augsburg	Church	48.3715	10.8985	the index	
+place		Church	Musée du Louvre	^église \(France->Thianges\)	France	Thianges	Church	46.9077	3.4963	the index	
+place		Church	Musée du Louvre	^église \(France->Javernant\)	France	Javernant	Church	48.1617	4.0022	the index	
+place		Church	Musée du Louvre	^église \(France->Charroux\)	France	Charroux	Church	47.0	2.0	the country's middle	
+place		Church	Musée du Louvre	^église \(France->Mantes\)	France	Mantes-la-Jolie	Church	48.9609	1.6745	the index	
+place		Church	Musée du Louvre	^église \(France->Puymiclan\)	France	Puymiclan	Church	44.5122	0.3158	the index	
+place		Church	Musée du Louvre	^église \(France->Nolay\)	France	Nolay	Church	47.0	2.0	the country's middle	
+place		Church	Musée du Louvre	^église \(France->Meaux\)	France	Meaux	Church	48.9491	2.9403	the index	
+place		Church	Musée du Louvre	^église \(France->Ramousies\)	France	Ramousies	Church	50.1169	4.0397	the index	
+place		Church	Musée du Louvre	^église \(France->Paris\) \(.*Oratoire	France	Paris	Église de l'Oratoire	48.8534	2.3488	the index	
+place		Eglise de Saint Grégoire	Musée du Louvre	^Eglise de Saint Grégoire \(Iran->Isfahan\)	Iran	Isfahan	Church of Saint Gregory, New Julfa	32.6525	51.6746	the index	
+place		Santa Maria del Carmine	Musée du Louvre	^église Santa Maria del Carmine \(Italie->Milan	Italy	Milan	Santa Maria del Carmine	45.4643	9.1895	the index	
+place		Épendes	Musée du Louvre	^Épendes \(Suisse\)	Switzerland	Épendes		46.799	8.232	the country's middle	
+place		façade	Musée du Louvre	^façade \(Italie->Florence->cathédrale\)	Italy	Florence	Florence Cathedral	43.7793	11.2463	the index	
+place		façade occidentale	Musée du Louvre	^(Jubé|façade occidentale) \(France->Bourges->cathédrale\)	France	Bourges	Bourges Cathedral	47.0833	2.4	the index	
+place		fonderie	Musée du Louvre	^fonderie \(France->Nevers\)	France	Nevers	Foundry	46.9896	3.159	the index	
+place		fontaine des Innocents	Musée du Louvre	^fontaine des Innocents \(	France	Paris	Fontaine des Innocents	48.8534	2.3488	the index	
+place		Gök	Musée du Louvre	^Gök \(madrasa\) \(Turquie->Amasya\)	Turkey	Amasya	Gök Madrasa	40.6533	35.8331	the index	
+place		Gaour Kala	Musée du Louvre	^Gaour Kala .*\(Turkménistan->Merv\)	Turkmenistan	Merv	Gyaur Kala	37.6677	62.173	the index	
+place		Ganj Ali Khan	Musée du Louvre	^Ganj Ali Khan .*\(Iran->Kerman\)	Iran	Kerman	Ganj Ali Khan Caravanserai	30.2832	57.0788	the index	
+place		guichet de l'empereur	Musée du Louvre	^(cloche Mollien|guichet de l'empereur|pavillon Daru|pavillon des Etats) \(France->Paris	France	Paris	Palais du Louvre	48.8534	2.3488	the index	
+place		Habdi Biroun	Musée du Louvre	^Habdi Biroun \(mausolée\) \(Ouzb	Uzbekistan	Samarkand	Mausoleum of Abdi Birun	39.655	66.9757	the index	
+place		hôpital	Musée du Louvre	^hôpital \(France->Saint-Florentin\)	France	Saint-Florentin	Hospital	48.0006	3.7249	the index	
+place		hôpital	Musée du Louvre	^hôpital \(France->Argentan\)	France	Argentan	Hospital	48.744	-0.02	GeoNames	
+place		hôtel	Musée du Louvre	^hôtel \(France->Paris\) \(Hôtel Gondi	France	Paris	Hôtel de Gondi	48.8534	2.3488	the index	
+place		hôtel	Musée du Louvre	^hôtel \(France->Paris\) \(Hôtel (de )?Gram+ont	France	Paris	Hôtel de Gramont	48.8534	2.3488	the index	
+place		hôtel	Musée du Louvre	^hôtel \(France->Paris\) \(Hôtel Le Pelletier	France	Paris	Hôtel Le Peletier	48.8534	2.3488	the index	
+place		hôtel Bourbon Condé	Musée du Louvre	^hôtel Bourbon Condé \(	France	Paris	Hôtel de Bourbon-Condé	48.8534	2.3488	the index	
+place		Hyderabad	Musée du Louvre	^Hyderabad \(.*Pakistan\)	Pakistan	Hyderabad		25.4	68.38	GeoNames	
+place		infirmerie	Musée du Louvre	^infirmerie \(France->Paris->abbaye->abbaye Saint-Victor	France	Paris	Abbaye Saint-Victor	48.8534	2.3488	the index	
+place		Karatay	Musée du Louvre	^Karatay \(madrasa\) \(Turquie->Konya\)	Turkey	Konya	Karatay Madrasa	37.8714	32.4847	the index	
+place		jardins	Musée du Louvre	^jardins \(France->Saint-Cloud\)	France	Saint-Cloud	Château de Saint-Cloud	48.846	2.2029	the index	
+place		jardins	Musée du Louvre	^jardins \(France->Meudon\)	France	Meudon	Château de Meudon	48.8075	2.2403	the index	
+place		Jubé	Musée du Louvre	^(Jubé|façade occidentale) \(France->Bourges->cathédrale\)	France	Bourges	Bourges Cathedral	47.0833	2.4	the index	
+place		jubé	Musée du Louvre	^(autel|archivolte|portail|tympan|église|jubé|cloître) \(France->Saint-Denis->abbaye	France	Saint-Denis	Saint-Denis Abbey	48.9356	2.3539	the index	
+place		jubé	Musée du Louvre	^(chantiers|chapitre|clôture|jubé) \(France->Paris->cathédrale->Notre-Dame\)	France	Paris	Notre-Dame de Paris	48.8534	2.3488	the index	
+place		jubé	Musée du Louvre	^jubé \(France->Paris->église->église Sainte-Geneviève	France	Paris	Abbaye Sainte-Geneviève	48.8534	2.3488	the index	
+place		Jubé	Musée du Louvre	^Jubé \(France->Chartres	France	Chartres	Église Saint-Père-en-Vallée	48.4148	1.5695	the index	
+place		Kalta Minar	Musée du Louvre	^Kalta Minar \(minaret\) \(Ouzb	Uzbekistan	Khiva	Kalta Minor	41.378	60.364	the index	
+place		Karabagh	Musée du Louvre	^Karabagh \(	Azerbaijan	Karabakh		39.8079	46.6977	the index	
+place		Khazara	Musée du Louvre	^Khazara \(.*Ouzb	Uzbekistan	Khazara		41.324	63.953	the country's middle	
+place		Kubacha	Musée du Louvre	^Kubacha \(	Russia	Kubachi		42.0861	47.6033	GeoNames	
+place		Kurdistan	Musée du Louvre	^Kurdistan \(région\) \(.*Iran\)	Iran	Kurdistan		32.648	54.564	the country's middle	
+place		La Daurade	Musée du Louvre	^La Daurade \(France->Toulouse	France	Toulouse	La Daurade	43.6043	1.4437	the index	
+place		Ladik	Musée du Louvre	^Ladik \(.*Turquie\)	Turkey	Lâdik		40.9106	35.8919	the index	
+place		Le Ménar	Musée du Louvre	^Le Ménar \(Algérie	Algeria	Beni Hammad Fort	Minaret	35.8216	4.7899	GeoNames	
+place		Leon	Musée du Louvre	^Leon \(Espagne\)	Spain	León		42.6	-5.5703	the index	
+place		Masud III	Musée du Louvre	^Masud III .*\(Afghanistan->Ghazna\)	Afghanistan	Ghazni	Palace of Masud III	33.5539	68.421	the index	
+place		Maydan	Musée du Louvre	^Maydan \(mosquée\) \(Iran->Kashan\)	Iran	Kashan	Maydan Mosque	33.9877	51.4429	the index	
+place		Mizda khan	Musée du Louvre	^Mizda khan \(.*Ouzb	Uzbekistan	Mizdakhan		41.324	63.953	the country's middle	
+place		monument à Henri IV	Musée du Louvre	^monument à Henri IV \(	France	Paris	Pont Neuf	48.8534	2.3488	the index	
+place		musée des monuments Français	Musée du Louvre	^musée des monuments Français \(	France	Paris	Musée des Monuments français	48.8534	2.3488	the index	
+place		Notre-Dame	Musée du Louvre	^Notre-Dame \(France->Nevers	France	Nevers	Église Notre-Dame	46.9896	3.159	the index	
+place		Notre-Dame-de-la-Couldre	Musée du Louvre	^Notre-Dame-de-la-Couldre \(France->Parthenay	France	Parthenay	Église Notre-Dame-de-la-Couldre	46.6158	-0.2815	the index	
+place		observatoire	Musée du Louvre	^observatoire \(France->Paris\)	France	Paris	Paris Observatory	48.8534	2.3488	the index	
+place		Palace of the Emirs	Musée du Louvre	^Palais des Emirs \(Algérie	Algeria	Beni Hammad Fort	Palace of the Emirs	35.8216	4.7899	GeoNames	
+place		Panjab	Musée du Louvre	^Panjab \(.*Inde\)	India	Punjab		30.929	75.5	GeoNames	
+place		parterre	Musée du Louvre	^parterre \(France->Sceaux	France	Sceaux	Domaine de Sceaux	48.7764	2.2903	the index	
+place		pavillon Daru	Musée du Louvre	^(cloche Mollien|guichet de l'empereur|pavillon Daru|pavillon des Etats) \(France->Paris	France	Paris	Palais du Louvre	48.8534	2.3488	the index	
+place		pavillon des Etats	Musée du Louvre	^(cloche Mollien|guichet de l'empereur|pavillon Daru|pavillon des Etats) \(France->Paris	France	Paris	Palais du Louvre	48.8534	2.3488	the index	
+place		place	Musée du Louvre	^place \(France->Paris\)	France	Paris		48.8534	2.3488	the index	
+place		portail	Musée du Louvre	^(autel|archivolte|portail|tympan|église|jubé|cloître) \(France->Saint-Denis->abbaye	France	Saint-Denis	Saint-Denis Abbey	48.9356	2.3539	the index	
+place		prieuré	Musée du Louvre	^prieuré \(France->Bonvaux\)	France	Plombières-lès-Dijon	Bonvaux Priory	47.3333	4.9667	the index	
+place		prieuré du Temple	Musée du Louvre	^prieuré du Temple \(France->Paris	France	Paris	Prieuré du Temple	48.8534	2.3488	the index	
+place		prieuré Saint-André-de-Comps	Musée du Louvre	^prieuré Saint-André-de-Comps \(France->Lavaudieu\)	France	Lavaudieu	Lavaudieu Priory	45.2628	3.4539	the index	
+place		prieuré Sainte-Cécile d'Estagel	Musée du Louvre	^prieuré Sainte-Cécile d'Estagel \(	France	Saint-Gilles	Priory of Sainte-Cécile d'Estagel	47.0	2.0	the country's middle	
+place		prieuré Saint-Michel	Musée du Louvre	^prieuré Saint-Michel \(France->Grandmont	France	Saint-Sylvestre	Grandmont Abbey	47.0	2.0	the country's middle	
+place		Region	Musée du Louvre	^région \(France->Sens\)	France	Sens		48.1974	3.2833	the index	
+place		Region	Musée du Louvre	^région \(France->Nancy\)	France	Nancy		48.6844	6.185	the index	
+place		Region	Musée du Louvre	^région \(France->Narbonne\)	France	Narbonne		43.184	3.0014	the index	
+place		Region	Musée du Louvre	^région \(France->Joigny\)	France	Joigny		47.9829	3.401	the index	
+place		Region	Musée du Louvre	^région \(France->Agen\)	France	Agen		44.202	0.6206	the index	
+place		Resget	Musée du Louvre	^Resget \(	Iran	Resget		32.648	54.564	the country's middle	
+place		Sainte Chapelle	Musée du Louvre	^Sainte Chapelle \(France->Bourges\)	France	Bourges	Sainte-Chapelle	47.0833	2.4	the index	
+place		Sainte-Chapelle	Musée du Louvre	^Sainte-Chapelle \(France->Paris\)	France	Paris	Sainte-Chapelle	48.8534	2.3488	the index	
+place		Sainte-Sophie  , Selim II	Musée du Louvre	^Sainte-Sophie \(complexe\) ,  Selim II	Turkey	Istanbul	Tomb of Selim II	41.01	28.9603	the index	
+place		Saint-Pierre	Musée du Louvre	^Saint-Pierre \(France->Flavigny-sur-Ozerain	France	Flavigny-sur-Ozerain	Église Saint-Pierre	47.512	4.531	the index	
+place		Sedrata	Musée du Louvre	^Sedrata \(Maghreb->Algérie\)	Algeria	Sedrata (Ouargla)		31.95	5.33	GeoNames	
+place		Shaliha Katium	Musée du Louvre	^Shaliha Katium .*\(Iran->Tabriz\)	Iran	Tabriz	Mosque of Saliha Khatun	38.0739	46.2979	the index	
+place		Shirvan , Chemakha	Musée du Louvre	^Shirvan \(région\), Chemakha	Azerbaijan	Shamakhi		40.6314	48.6414	the index	
+place		Sultan Mir Haydar	Musée du Louvre	^Sultan Mir Haydar \(complexe\) \(Ouzb	Uzbekistan	Qarshi	Complex of Sultan Mir Haydar	38.86	65.79	GeoNames	
+place		Theuley	Musée du Louvre	^Theuley \(France\)	France	Vars	Theuley Abbey	47.533	5.533	GeoNames	
+place		Triphion	Musée du Louvre	^Triphion \(	Egypt	Athribis (Sohag)	Triphion	26.254	29.2675	the country's middle	
+place		tympan	Musée du Louvre	^(autel|archivolte|portail|tympan|église|jubé|cloître) \(France->Saint-Denis->abbaye	France	Saint-Denis	Saint-Denis Abbey	48.9356	2.3539	the index	
+place		tympan	Musée du Louvre	^tympan \(France->Cluny	France	Cluny	Cluny Abbey	46.4344	4.6592	the index	
+place		villa Hadriana	Musée du Louvre	^villa Hadriana \(	Italy	Tivoli	Hadrian's Villa	41.9595	12.8016	the index	
+place		villa Mattei	Musée du Louvre	^villa Mattei \(	Italy	Rome	Villa Mattei	41.8919	12.5113	the index	
+place		villa Borghese	Musée du Louvre	^villa Borghese \(	Italy	Rome	Villa Borghese	41.8919	12.5113	the index	
+place		Wasserbourg	Musée du Louvre	^Wasserbourg \(Allemagne\)	Germany	Wasserburg		51.0	10.0	the country's middle	
+place		Yldiz	Musée du Louvre	^Yldiz .*\(Turquie->Istanbul	Turkey	Istanbul	Yıldız Palace	41.01	28.9603	the index	
+place		Zallaj	Musée du Louvre	^Zallaj \(cimetière\) \(Tunisie->Tunis\)	Tunisia	Tunis	Zallaj Cemetery	36.8548	10.331	the index	
+fix	Afghanistan	Fayzabad	Musée du Louvre	^Faizabad \(.*Inde\)	India	Faizabad		26.7808	82.1487	the index	
+place		Atfih			Egypt	Atfih		29.4083	31.2528	the index	
+place		Asfoun el-Matana			Egypt	Asfun el-Matana		26.254	29.2675	the country's middle	
+place		Abou Hor Est			Egypt	Abu Hor		23.4833	32.8833	the index	
+place		Beni Hassan			Egypt	Beni Hasan		27.9314	30.8753	the index	
+place		Cusae			Egypt	El-Qusiya		26.1707	32.1561	the index	Cusae
+place		Deir al-Medineh			Egypt	Luxor	Deir el-Medina	25.721	32.61	GeoNames	
+place		Erment			Egypt	Armant		25.6167	32.55	the index	Hermonthis
+place		Hierakonpolis			Egypt	Hierakonpolis		25.0972	32.7794	the index	
+place		Mallawi			Egypt	Mallawi		27.7306	30.8425	the index	
+place		Memphis Serapeum			Egypt	Saqqara	Serapeum	29.85	31.2167	the index	
+place		Mendès			Egypt	Mendes		30.9572	31.5165	the index	
+place		Mo'alla			Egypt	El-Mo'alla		26.254	29.2675	the country's middle	
+place		Méhallet Abu Ali			Egypt	Mahallat Abu Ali		30.9727	31.1958	the index	
+place		Qous			Egypt	Qus		25.9167	32.75	the index	
+place		Rizeiqat			Egypt	El-Rizeiqat		25.59	32.46	GeoNames	
+place		Tebtynis			Egypt	Tebtunis		29.1167	30.75	the index	
+place		Tell el-Mechayikh			Egypt	Naga el-Mashayikh		26.254	29.2675	the country's middle	
+place		Tell el Yahoudieh			Egypt	Tell el-Yahudiya		30.2939	31.3332	the index	
+place		Tounah el Gebel			Egypt	Tuna el-Gebel		27.7746	30.7386	the index	
+place		Tuna			Egypt	Tuna el-Gebel		27.7746	30.7386	the index	
+place		Upper Egypt			Egypt	Upper Egypt		24.1	32.7	the index	
+place		Wadi Natrun			Egypt	Wadi el-Natrun		30.44	30.19	GeoNames	
+place		Xois			Egypt	Sakha		31.0881	30.9456	the index	Xois
+place		Alexandrie			Egypt	Alexandria		31.2018	29.9158	the index	
+place		Egypte			Egypt	Egypt		26.254	29.2675	the country's middle	
+place		Sembelaouin			Egypt	El-Senbellawein		30.88	31.46	GeoNames	
+place		Abyad			Syria	Tell Abyad		36.696	38.954	GeoNames	
+place		Afis			Syria	Tell Afis		35.9069	36.8042	the index	
+place		Apamée			Syria	Apamea		35.4146	36.3972	the index	
+place		Aréthuse			Syria	Ar-Rastan		34.93	36.73	GeoNames	Arethusa
+place		Baghouz secteur Z mamelon II			Syria	Baghouz		34.461	40.949	the index	
+place		Baghouz secteur Z mamelon IIbis			Syria	Baghouz		34.461	40.949	the index	
+place		Brak			Syria	Tell Brak		36.6487	41.0828	the index	
+place		Bosra			Syria	Bosra		32.5167	36.4833	the index	
+place		Dana			Syria	Al-Dana		36.2125	36.77	the index	
+place		Deir el Zor			Syria	Deir ez-Zor		35.3333	40.15	the index	
+place		Djaboul			Syria	Jabbul		36.0823	37.5128	the index	
+place		Dmeir			Syria	Dumayr		33.6439	36.6938	the index	
+place		En Nemara			Syria	Namara		32.8595	37.2729	the index	
+place		Kanata			Syria	Qanawat		32.754	36.614	GeoNames	Kanatha
+place		Hierapolis			Syria	Manbij		36.5282	37.955	the index	Hierapolis
+place		Ma'aret el Noman			Syria	Maarrat al-Numan		35.6483	36.6769	the index	
+place		Mari maisons			Syria	Tell Hariri	Houses	34.5498	40.8891	the index	Mari
+place		Masine			Syria	Tell Masin		34.64	39.049	the country's middle	
+place		Qalaat Marqab			Syria	Baniyas	Margat Castle	35.1819	35.9487	the index	
+place		Qatna butte de l'église			Syria	Mishrifeh	Butte de l'Église	34.833	36.8534	the index	Qatna
+place		Ras Shamra palais royal			Syria	Ras Shamra	Royal Palace	35.602	35.7854	the index	
+place		Suq Wadi Barada			Syria	Souq Wadi Barada		33.625	36.1082	the index	Abila
+place		Tell Halaf palais de Kapara )			Syria	Tell Halaf	Palace of Kapara	36.8268	40.0397	the index	
+place		Hebran			Syria	Hibran		32.6058	36.6406	the index	
+place		Syrie du nord-ouest			Syria	Northwestern Syria		34.64	39.049	the country's middle	
+place		Haute-Syrie			Syria	Northern Syria		36.2797	37.1777	the index	
+place		Balikh			Syria	Balikh River		34.64	39.049	the country's middle	
+place		Adloun			Lebanon	Adloun		33.406	35.2746	the index	
+place		Aïn Baal			Lebanon	Ain Baal		33.233	35.27	GeoNames	
+place		Amschit			Lebanon	Amsheet		33.875	35.843	the country's middle	
+place		Bekaa			Lebanon	Beqaa Valley		34.0089	36.1453	the index	
+place		Beyrouth Choueifat			Lebanon	Choueifat		33.8086	35.5178	the index	
+place		Beyrouth nouvel hôpital des Lazaristes			Lebanon	Beirut		33.8933	35.5016	the index	
+place		Deir el Qamar			Lebanon	Deir al-Qamar		33.6978	35.5636	the index	
+place		Djezzine			Lebanon	Jezzine		33.5417	35.5844	the index	
+place		Doueir			Lebanon	Douair		33.875	35.843	the country's middle	
+place		Edde			Lebanon	Edde		34.2339	35.6933	the index	
+place		Faqra			Lebanon	Faqra		34.0	35.8	the index	
+place		Hanawe			Lebanon	Hanaouay		33.2207	35.2774	the index	
+place		Helalieh			Lebanon	Helaliyeh		33.5654	35.3947	the index	
+place		Helaliyeh flanc de la colline			Lebanon	Helaliyeh		33.5654	35.3947	the index	
+place		Helaliyeh grotte aux cercueils en bois			Lebanon	Helaliyeh		33.5654	35.3947	the index	
+place		Helaliyeh plateau			Lebanon	Helaliyeh		33.5654	35.3947	the index	
+place		Jounieh			Lebanon	Jounieh		33.9808	35.6178	the index	
+place		Kefraya			Lebanon	Kefraya		33.671	35.7367	the index	
+place		Liban sud			Lebanon	Southern Lebanon		33.875	35.843	the country's middle	
+place		Maad			Lebanon	Maad		34.195	35.6811	the index	
+place		Museiliha			Lebanon	Batroun	Mseilha Fort	34.255	35.658	GeoNames	
+place		Ras el Aïn			Lebanon	Ras al-Ain		33.228	35.217	GeoNames	
+place		Meshmesh			Lebanon	Mechmech		34.1453	35.7803	the index	
+place		Nebi Seidoun			Lebanon	Sidon		33.5575	35.3715	the index	
+place		Gharfin mur église			Lebanon	Gharfine		34.1522	35.665	the index	
+place		Arsouf			Israel	Arsuf		32.2137	34.8161	the index	Apollonia
+place		Azor			Israel	Azor		32.0243	34.8063	the index	
+place		Beisan			Israel	Beit She'an		32.4966	35.4965	the index	
+place		Beit Djibrin			Israel	Beit Guvrin		31.6129	34.8957	the index	
+place		Césarée de Palestine			Israel	Caesarea		32.5189	34.9046	the index	
+place		Ez Zib			Israel	Achziv		33.0484	35.1019	the index	
+place		Kefr Birim synagogue			Israel	Kafr Bir'im		33.05	35.42	GeoNames	
+place		Kefr Yasif			Israel	Kafr Yasif		32.9545	35.1623	the index	
+place		Lod			Israel	Lod		31.9467	34.8903	the index	
+place		Mont carmel			Israel	Haifa	Mount Carmel	32.8192	34.9992	the index	
+place		Tibériade			Israel	Tiberias		32.7897	35.5247	the index	
+place		Jaffa			Israel	Jaffa		32.0504	34.7522	the index	
+place		Qalauniyé			Israel	Qalunya		31.8	35.1667	the index	
+place		Hamâmé			Israel	Hamama		31.7	34.5833	the index	
+place		Ayalon			Palestine	Yalo		31.625	35.145	the country's middle	
+place		Bethphage			Palestine	Jerusalem	Bethphage	31.769	35.2163	the index	
+place		Dal van Hinnom			Palestine	Jerusalem	Valley of Hinnom	31.769	35.2163	the index	
+place		Zion			Palestine	Jerusalem	Mount Zion	31.769	35.2163	the index	
+place		Jérusalem tombeaux des Juges four à cercueils			Palestine	Jerusalem	Tombs of the Judges	31.769	35.2163	the index	
+place		Jéricho			Palestine	Jericho		31.8667	35.45	the index	
+place		Nebi Samouil			Palestine	Nabi Samwil		31.8331	35.183	the index	
+place		Ramalla			Palestine	Ramallah		31.8978	35.1924	the index	
+place		Samarie			Palestine	Sebastia		32.275	35.19	the index	Samaria
+place		Tell Ay sanctuaire A			Palestine	Et-Tell		31.9167	35.2883	the index	
+place		Tell Ay sanctuaire B			Palestine	Et-Tell		31.9167	35.2883	the index	
+place		Judée Palestine			Palestine	Judea		31.625	35.145	the country's middle	
+place		Aréopolis			Jordan	Ar-Rabba		31.2692	35.7383	the index	Areopolis
+place		El-Karak			Jordan	Al-Karak		31.1637	35.762	the index	
+place		Gadara			Jordan	Umm Qais		32.6535	35.6846	the index	Gadara
+place		Jerash			Jordan	Jerash		32.2808	35.8993	the index	Gerasa
+place		Madaba			Jordan	Madaba		31.716	35.794	GeoNames	
+place		Babylone Porte d'Ishtar			Iraq	Babylon	Ishtar Gate	32.5425	44.4211	the index	
+place		Hassuna			Iraq	Tell Hassuna		36.05	43.08	GeoNames	
+place		Kar Tukulti Ninurta			Iraq	Kar-Tukulti-Ninurta		33.2232	43.6793	the country's middle	
+place		Mossoul			Iraq	Mosul		36.3667	43.15	the index	
+place		Tell Agrab			Iraq	Tell Agrab		33.2232	43.6793	the country's middle	
+place		Tell es Sawwan			Iraq	Tell es-Sawwan		33.2232	43.6793	the country's middle	
+place		Tello tell de la maison des fruits			Iraq	Tello	Tell K	31.5653	46.1896	the index	
+place		Tello tell des tablettes			Iraq	Tello	Tell of the Tablets	31.5653	46.1896	the index	
+place		Umm el Aghareb			Iraq	Umm al-Aqarib		33.2232	43.6793	the country's middle	
+place		Uruk archives de l'Eanna			Iraq	Uruk	Eanna	31.3167	45.65	the index	
+place		Wasit			Iraq	Wasit		32.6945	45.6848	the index	
+place		Diyala			Iraq	Diyala		34.0	45.0	the index	
+place		Amlash			Iran	Amlash		37.0966	50.1871	the index	
+place		Bandar Abbas			Iran	Bandar Abbas		27.1865	56.2808	the index	
+place		Central Iran			Iran	Central Iran		32.648	54.564	the country's middle	
+place		Northeastern Iran			Iran	Northeastern Iran		32.648	54.564	the country's middle	
+place		Iran du centre			Iran	Central Iran		32.648	54.564	the country's middle	
+place		Iran du Sud Ouest			Iran	Southwestern Iran		32.648	54.564	the country's middle	
+place		Iran Ouest			Iran	Western Iran		32.648	54.564	the country's middle	
+place		Gorgan			Iran	Gorgan		36.8427	54.4439	the index	
+place		Istakhr			Iran	Istakhr		32.648	54.564	the country's middle	
+place		Kermanshah			Iran	Kermanshah		34.3142	47.065	the index	
+place		Khorasan			Iran	Khorasan		35.7725	58.7852	the index	
+place		Maragha			Iran	Maragheh		37.3921	46.2391	the index	
+place		Nayin			Iran	Nain		32.648	54.564	the country's middle	
+place		Qum			Iran	Qom		34.6401	50.8764	the index	
+place		Siraf			Iran	Siraf		27.6657	52.3462	the index	
+place		Suse apadana palais de Darius			Iran	Shush	Palace of Darius	32.1942	48.2436	the index	Susa
+place		Suse ville des artisans			Iran	Shush	Ville des Artisans	32.1942	48.2436	the index	Susa
+place		Varamin			Iran	Varamin		35.3283	51.646	the index	
+place		Tall i Bakun			Iran	Tall-e Bakun		32.648	54.564	the country's middle	
+place		Tepe Orouz-Baghi			Iran	Hamadan		34.7992	48.5146	the index	
+place		Alaca Höyük			Turkey	Alacahöyük		40.2339	34.6956	the index	
+place		Altintaş			Turkey	Altıntaş		39.0	36.0	the country's middle	
+place		Amasra			Turkey	Amasra		41.7463	32.3863	the index	Amastris
+place		Ankara			Turkey	Ankara		39.8667	32.8667	the index	Ancyra
+place		Anatolie orientale			Turkey	Eastern Anatolia		40.0	42.0	the index	
+place		Anatolie méridionale			Turkey	Southern Anatolia		37.2855	32.7251	the index	
+place		Anatolia			Turkey	Anatolia		39.0	32.0	the index	
+place		Asia Minor, West Coast			Turkey	Western Anatolia		39.8696	27.2025	the index	
+place		Assos			Turkey	Assos		39.4934	26.3332	the index	
+place		Bogazköy Büyükalle			Turkey	Boğazkale	Büyükkale	40.0199	34.6155	the index	Hattusa
+place		Caryandes			Turkey	Caryanda		39.0	36.0	the country's middle	
+place		Cios			Turkey	Gemlik		40.4309	29.1597	the index	Kios
+place		Gemlik			Turkey	Gemlik		40.4309	29.1597	the index	Kios
+place		Dazkiri			Turkey	Dazkırı		37.9186	29.8606	the index	
+place		Edesse			Turkey	Şanlıurfa		37.1671	38.7939	the index	Edessa
+place		Eskihissar			Turkey	Stratonikeia		37.3131	28.0642	the index	
+place		Everek			Turkey	Develi		38.391	35.492	GeoNames	Everek
+place		Gümüslük			Turkey	Gümüşlük		37.054	27.24	GeoNames	Myndos
+place		Guney			Turkey	Güney		39.0	36.0	the country's middle	
+place		Hadjin			Turkey	Saimbeyli		37.9863	36.0906	the index	Hadjin
+place		Hiérapolis			Turkey	Pamukkale		37.916	29.117	GeoNames	Hierapolis
+place		Iscehisar			Turkey	İscehisar		38.8619	30.7503	the index	Dokimeion
+place		Karahissar			Turkey	Şuhut		38.531	30.546	GeoNames	Synnada
+place		Karkemish			Turkey	Karkemish		36.9167	38.0	the index	
+place		Kymé			Turkey	Kyme		38.7594	26.9358	the index	
+place		Magnésie du Méandre temple d'Artémis			Turkey	Magnesia on the Maeander	Temple of Artemis Leucophryene	37.8527	27.5271	the index	
+place		Méonie			Turkey	Lydia		39.0448	29.1797	the index	
+place		Monts Taurus			Turkey	Taurus Mountains		36.9862	32.9665	the index	
+place		Phrygie			Turkey	Phrygia		39.3683	30.7178	the index	
+place		Pontus			Turkey	Pontus		40.922	39.618	GeoNames	
+place		Presqu'île de Datça			Turkey	Datça		36.7378	27.6842	the index	
+place		Sardes			Turkey	Sardis		38.4974	28.0424	the index	
+place		Siirt			Turkey	Siirt		37.9293	41.9413	the index	
+place		Silifke			Turkey	Silifke		36.3778	33.9344	the index	Seleucia
+place		Sinope			Turkey	Sinop		42.0268	35.1625	the index	Sinope
+place		Uşak			Turkey	Uşak		38.6833	29.4	the index	
+place		west-central Turkey			Turkey	West-Central Turkey		39.0	36.0	the country's middle	
+place		West Central Turkey			Turkey	West-Central Turkey		39.0	36.0	the country's middle	
+place		Western Turkey			Turkey	Western Turkey		39.0	36.0	the country's middle	
+place		Yortan Kélembo			Turkey	Yortan		39.0	36.0	the country's middle	
+place		Yozgat			Turkey	Yozgat		39.82	34.804	GeoNames	
+place		Aeané			Greece	Aiani		40.1638	21.8195	the index	
+place		Aghia Triada			Greece	Hagia Triada		38.995	21.988	the country's middle	
+place		Amyclées			Greece	Amyclae		37.03	22.44	GeoNames	
+place		Anaphè			Greece	Anafi		36.3623	25.7849	the index	
+place		Andritséna			Greece	Andritsaina		37.4838	21.9055	the index	
+place		Arcades			Greece	Arkades		38.995	21.988	the country's middle	
+place		Astacos			Greece	Astakos		38.5356	21.0814	the index	
+place		Attique			Greece	Attica		38.0	23.7	the index	
+place		Axos			Greece	Axos		35.309	24.842	GeoNames	
+place		Béotie			Greece	Boeotia		38.3574	23.1101	the index	
+place		Boeotia			Greece	Boeotia		38.3574	23.1101	the index	
+place		Béroia			Greece	Veria		40.5236	22.2028	the index	
+place		Bréxiza			Greece	Brexiza		38.995	21.988	the country's middle	
+place		Carystos			Greece	Karystos		38.995	21.988	the country's middle	
+place		Castellorizo			Greece	Kastellorizo		36.143	29.5819	the index	
+place		Céphalonie			Greece	Kefalonia		38.25	20.583	GeoNames	
+place		Chania			Greece	Chania		35.511	24.029	GeoNames	
+place		Cleitor			Greece	Kleitor		37.8849	22.0443	the index	
+place		Cléonées			Greece	Kleonai		37.85	22.8333	the index	
+place		Corinthie			Greece	Corinthia		37.9167	22.6667	the index	
+place		Dodécanèse			Greece	Dodecanese		36.8433	27.1481	the index	
+place		Édessa			Greece	Edessa		40.798	21.9293	the index	
+place		Elatée			Greece	Elateia		38.628	22.765	GeoNames	
+place		Éleutherne			Greece	Eleutherna		35.3291	24.6693	the index	
+place		Grèce centrale			Greece	Central Greece		38.873	24.5245	the index	
+place		Grèce continentale			Greece	Mainland Greece		38.995	21.988	the country's middle	
+place		Grèce insulaire			Greece	Greek Islands		37.597	23.0756	the index	
+place		Îles grecques			Greece	Greek Islands		37.597	23.0756	the index	
+place		Halai			Greece	Halai		38.995	21.988	the country's middle	
+place		Héraia			Greece	Heraia		37.6057	21.8579	the index	
+place		Hermione			Greece	Ermioni		37.3849	23.2469	the index	Hermione
+place		Hiérapétra			Greece	Ierapetra		35.0154	25.7401	the index	
+place		Hyrtakina			Greece	Hyrtakina		38.995	21.988	the country's middle	
+place		Icarie			Greece	Ikaria		37.5963	26.1519	the index	
+place		Ioannina			Greece	Ioannina		39.6634	20.8519	the index	
+place		Kenchrées			Greece	Kechries		37.883	22.989	GeoNames	
+place		Kératéa			Greece	Keratea		37.8059	23.9774	the index	
+place		Kéros			Greece	Keros		36.897	25.6335	the index	
+place		Kouvara			Greece	Kouvaras		37.827	23.967	GeoNames	
+place		Kythnos			Greece	Kythnos		37.3833	24.4167	the index	
+place		Lamia			Greece	Lamia		38.8972	22.4311	the index	
+place		Lato			Greece	Lato		35.1782	25.6543	the index	
+place		Leivadia			Greece	Livadeia		38.4119	22.8353	the index	
+place		Lindos			Greece	Lindos		36.091	28.0857	the index	
+place		Livanates			Greece	Livanates		38.711	23.0503	the index	Kynos
+place		Locride			Greece	Locris		38.995	21.988	the country's middle	
+place		Phthiode			Greece	Locris		38.995	21.988	the country's middle	
+place		Lycastos			Greece	Lykastos		38.995	21.988	the country's middle	
+place		Lycosoura			Greece	Lykosoura		37.3921	22.0145	the index	
+place		Malessina			Greece	Malesina		38.6223	23.2337	the index	
+place		Marathoképhalo			Greece	Marathokefalo		35.52	23.77	GeoNames	
+place		Maronée			Greece	Maroneia		40.9066	25.5191	the index	
+place		Maroussi			Greece	Marousi		38.05	23.8	the index	
+place		Ménidi			Greece	Acharnes		38.1507	23.7529	the index	
+place		Messène			Greece	Messene		37.0546	21.8932	the index	
+place		Myconos			Greece	Mykonos		37.4453	25.3287	the index	
+place		Nisyros			Greece	Nisyros		36.5929	27.1529	the index	
+place		Northern Greece			Greece	Northern Greece		41.0508	23.2306	the index	
+place		Égée du Nord			Greece	North Aegean		38.995	21.988	the country's middle	
+place		Olympie			Greece	Olympia		37.6383	21.6308	the index	
+place		Olonte			Greece	Olous		35.27	25.72	GeoNames	
+place		Pagées			Greece	Pagai		38.995	21.988	the country's middle	
+place		Pélinna			Greece	Pelinna		39.574	21.9238	the index	
+place		Phalasarna			Greece	Phalasarna		35.502	23.5799	the index	
+place		Pharsale			Greece	Farsala		39.305	22.4377	the index	
+place		Phères			Greece	Pherae		39.38	22.75	GeoNames	
+place		Pinde			Greece	Pindus		40.0849	20.9252	the index	
+place		Platées			Greece	Plataea		38.2136	23.2675	the index	
+place		Podochori			Greece	Podochori		40.8311	24.0248	the index	
+place		Ptoion			Greece	Ptoion		38.995	21.988	the country's middle	
+place		Siphnos			Greece	Sifnos		36.9708	24.7027	the index	
+place		Skyros			Greece	Skyros		38.8625	24.5498	the index	
+place		Spata			Greece	Spata		37.962	23.915	GeoNames	
+place		Sélino			Greece	Selino		38.995	21.988	the country's middle	
+place		Thoricos			Greece	Thorikos		37.7347	24.0472	the index	
+place		Doride			Greece	Doris		38.995	21.988	the country's middle	
+place		Vélanidéza			Greece	Velanideza		37.9689	23.9786	the index	
+place		Akhna temple			Cyprus	Achna		35.0552	33.7839	the index	
+place		Alambra			Cyprus	Alambra		34.989	33.3989	the index	
+place		Arpera			Cyprus	Arpera		34.868	33.5424	the index	
+place		Chypre Carpas			Cyprus	Karpas Peninsula		35.5232	34.2493	the index	
+place		Chypre côte Ouest			Cyprus	Western Cyprus		34.982	33.145	the country's middle	
+place		Chytroi			Cyprus	Kythrea		35.2504	33.4806	the index	Chytroi
+place		Dhrymou			Cyprus	Drymou		34.9255	32.5134	the index	
+place		Lapéthos			Cyprus	Lapithos		35.3565	33.2027	the index	
+place		Limnitis			Cyprus	Limnitis		35.1675	32.7351	the index	
+place		Milea			Cyprus	Milia		34.982	33.145	the country's middle	
+place		Paleokastro de Larnaca			Cyprus	Larnaca	Paleokastro	34.9232	33.6308	the index	
+place		Paphos			Cyprus	Paphos		34.7768	32.4245	the index	
+place		Salamine de Chypre			Cyprus	Salamis		35.1729	33.8941	the index	
+place		Soloi			Cyprus	Soloi		35.1401	32.811	the index	
+place		Tamassos			Cyprus	Tamassos		35.0297	33.2443	the index	
+place		Goshi			Cyprus	Goshi		34.9667	33.55	the index	
+place		Koschi			Cyprus	Goshi		34.9667	33.55	the index	
+place		Sinda			Cyprus	Sinda		35.1571	33.7011	the index	
+place		Trapeza			Cyprus	Trapeza		34.982	33.145	the country's middle	
+place		Adria			Italy	Adria		45.054	12.056	GeoNames	
+place		Armento			Italy	Armento		40.3077	16.065	the index	
+place		Atella			Italy	Atella		40.8803	15.6502	the index	
+place		Bacoli			Italy	Bacoli		40.7995	14.0783	the index	
+place		Bagheria			Italy	Bagheria		38.0794	13.5094	the index	
+place		Bénévent			Italy	Benevento		41.131	14.778	GeoNames	
+place		Boscoréale			Italy	Boscoreale		40.775	14.475	the index	
+place		Brindisi			Italy	Brindisi		40.6322	17.9361	the index	Brundisium
+place		Brivio			Italy	Brivio		45.7373	9.4425	the index	
+place		Cagli			Italy	Cagli		43.5457	12.6527	the index	
+place		Camarine			Italy	Kamarina		36.8732	14.4415	the index	
+place		Capoue			Italy	Capua		41.1052	14.2127	the index	
+place		Cappella dei Picenardi			Italy	Cappella de' Picenardi		45.1586	10.23	the index	
+place		Capri			Italy	Capri		40.551	14.243	GeoNames	
+place		Caserte			Italy	Caserta		41.0832	14.3349	the index	
+place		Catane			Italy	Catania		37.492	15.07	GeoNames	
+place		Civita d'Antino			Italy	Civita d'Antino		41.8857	13.4715	the index	
+place		Civitanova Marche			Italy	Civitanova Marche		43.3034	13.7204	the index	
+place		Civitavecchia			Italy	Civitavecchia		42.093	11.797	GeoNames	
+place		Cortone			Italy	Cortona		43.2745	11.9871	the index	
+place		Fiano Romano			Italy	Fiano Romano		42.1595	12.5942	the index	
+place		Ginosa			Italy	Ginosa		40.577	16.757	GeoNames	
+place		Industria			Italy	Monteu da Po		45.1509	8.0171	the index	Industria
+place		Isernia			Italy	Isernia		41.6002	14.2382	the index	
+place		Lecce			Italy	Lecce		40.357	18.172	the index	
+place		Mantoue			Italy	Mantua		45.1603	10.7978	the index	
+place		Marino			Italy	Marino		41.77	12.659	GeoNames	
+place		Messine			Italy	Messina		38.194	15.553	GeoNames	
+place		Misène			Italy	Miseno		40.7863	14.0844	the index	
+place		Montefiascone			Italy	Montefiascone		42.5333	12.0333	the index	
+place		Otricoli			Italy	Otricoli		42.4215	12.4773	the index	
+place		Padoue			Italy	Padua		45.408	11.8859	the index	
+place		Perusia			Italy	Perugia		43.107	12.403	the index	
+place		Petrucci			Italy	Siena	Palazzo Petrucci	43.3182	11.3306	the index	
+place		Poggio Sommavilla			Italy	Poggio Sommavilla		42.3073	12.5245	the index	
+place		Populonia			Italy	Populonia		42.9894	10.4914	the index	
+place		Refrancore			Italy	Refrancore		44.9364	8.3408	the index	
+place		Rhegion			Italy	Reggio Calabria		38.1105	15.6613	the index	Rhegion
+place		Rome - à la fin du XVIe s			Italy	Rome		41.8919	12.5113	the index	
+place		Rosarno			Italy	Rosarno		38.4841	15.979	the index	Medma
+place		Samnium			Italy	Samnium		42.638	12.674	the country's middle	
+place		Santa Maria		Torcello	Italy	Torcello	Santa Maria Assunta, Torcello	45.4979	12.4179	the index	
+place		Sovana			Italy	Sovana		42.6578	11.646	the index	
+place		Syracuse			Italy	Syracuse		37.0692	15.2875	the index	
+place		Terracina			Italy	Terracina		41.2863	13.2217	the index	
+place		Vado Ligure			Italy	Vado Ligure		44.2691	8.4338	the index	
+place		Italie - XVIe siècle			Italy	Italy		42.638	12.674	the country's middle	
+place		Aoste			Italy	Aosta		45.738	7.317	GeoNames	
+place		Torre Nova			Italy	Rome	Torre Nova	41.8919	12.5113	the index	
+place		Pays italiques			Italy	Italy		42.638	12.674	the country's middle	
+place		Agost			Spain	Agost		38.4486	-0.6176	the index	
+place		Alcalá de los Gazules			Spain	Alcalá de los Gazules		36.4621	-5.7238	the index	
+place		Cabezo Lucero			Spain	Guardamar del Segura	Cabezo Lucero	38.0786	-0.6536	the index	
+place		Cadix			Spain	Cádiz		36.527	-6.289	GeoNames	Gades
+place		Castille			Spain	Castile		41.0	-3.5	the index	
+place		Cehegin			Spain	Cehegín		38.0924	-1.7985	the index	
+place		Cerro de Montemolin			Spain	Marchena	Cerro de Montemolín	37.329	-5.417	GeoNames	
+place		Denia			Spain	Dénia		38.8277	0.0678	the index	
+place		Elche			Spain	Elche		38.2622	-0.7011	the index	
+place		Espagne du nord-ouest			Spain	Northwestern Spain		39.326	-4.838	the country's middle	
+place		Fuente Tojar			Spain	Fuente-Tójar		37.511	-4.1463	the index	
+place		Gérone			Spain	Girona		41.9831	2.8249	the index	
+place		Huesca			Spain	Huesca		42.136	-0.409	GeoNames	
+place		Llano de la Consolacion			Spain	Montealegre del Castillo	Llano de la Consolación	38.7886	-1.3272	the index	
+place		Malaga			Spain	Málaga		36.7202	-4.4203	the index	
+place		Saragosse			Spain	Zaragoza		41.6561	-0.8773	the index	
+place		Tarragone			Spain	Tarragona		41.1191	1.2454	the index	
+place		Tolède			Spain	Toledo		39.8561	-4.024	the index	
+place		Villasabariego			Spain	Villasabariego		42.5461	-5.3873	the index	Lancia
+place		Canary Islands			Spain	Canary Islands		28.536	-15.749	the index	
+place		Lisbonne			Portugal	Lisbon		38.725	-9.15	GeoNames	
+place		Alise -Sainte-Reine			France	Alise-Sainte-Reine		47.5379	4.486	the index	Alesia
+place		Angoulême			France	Angoulême		45.65	0.1535	the index	
+place		Antibes			France	Antibes		43.5813	7.1249	the index	Antipolis
+place		Argenteuil			France	Argenteuil		48.948	2.247	GeoNames	
+place		Auch			France	Auch		43.6534	0.6547	the index	
+place		Bélâbre			France	Bélâbre		46.5512	1.1579	the index	
+place		Bourbonne-les-Bains			France	Bourbonne-les-Bains		47.9531	5.748	the index	
+place		Cadarcet			France	Cadarcet		43.0138	1.5002	the index	
+place		Cambieure			France	Cambieure		43.1264	2.1333	the index	
+place		Camon			France	Camon (Somme)		49.888	2.345	GeoNames	
+place		Carrières-sur-Seine			France	Carrières-sur-Seine		48.9081	2.1781	the index	
+place		Cavaillon			France	Cavaillon		43.8313	5.0359	the index	
+place		Cîteaux			France	Saint-Nicolas-lès-Cîteaux	Cîteaux Abbey	47.1148	5.055	the index	
+place		Cusset			France	Cusset		46.1345	3.4564	the index	
+place		Domart-en-Ponthieu			France	Domart-en-Ponthieu		50.0744	2.126	the index	
+place		Épagnette			France	Épagne-Épagnette		50.0718	1.8733	the index	
+place		Erquy			France	Erquy		48.6317	-2.4642	the index	
+place		Famars			France	Famars		50.3174	3.5195	the index	
+place		France de l'est			France	Eastern France		47.0	2.0	the country's middle	
+place		France de l'ouest			France	Western France		47.0	2.0	the country's middle	
+place		France du centre			France	Central France		47.0	2.0	the country's middle	
+place		France du nord-est			France	Northeastern France		47.0	2.0	the country's middle	
+place		France du sud-ouest			France	Southwestern France		47.0	2.0	the country's middle	
+place		Gannat			France	Gannat		46.0999	3.1984	the index	
+place		Grasse			France	Grasse		43.7364	6.9414	the index	
+place		Guéret			France	Guéret		46.1565	1.7778	the index	
+place		Guilherand-Granges			France	Guilherand-Granges		44.9328	4.8737	the index	
+place		Homblières			France	Homblières		49.8503	3.3646	the index	
+place		Humbécourt			France	Humbécourt		48.5828	4.9014	the index	
+place		Issenheim			France	Issenheim		47.9036	7.2524	the index	
+place		Langres			France	Langres		47.8626	5.3331	the index	
+place		Le Cendre			France	Le Cendre		45.7227	3.1877	the index	
+place		Le Pouget - site de Saint-Jean, Sainte-Eulalie			France	Le Pouget		43.592	3.525	GeoNames	
+place		Louveciennes			France	Louveciennes		48.8612	2.1146	the index	
+place		Maisons-Laffitte			France	Maisons-Laffitte		48.9461	2.145	the index	
+place		Mas-Saint-Antonin			France	Pamiers	Mas-Saint-Antonin	43.116	1.611	GeoNames	
+place		Massingy-les-Vitteaux			France	Massingy-lès-Vitteaux		47.3989	4.5819	the index	
+place		Mathay			France	Mathay		47.4369	6.7833	the index	
+place		Miannay			France	Miannay		50.0969	1.7186	the index	
+place		Montdidier			France	Montdidier		49.7055	2.5806	the index	
+place		Montigny-sur-Vingeanne			France	Montigny-Mornay-Villeneuve-sur-Vingeanne		47.565	5.4386	the index	
+place		Moutiers-Saint-Jean			France	Moutiers-Saint-Jean		47.5619	4.2201	the index	
+place		Nîmes			France	Nîmes		43.8367	4.3579	the index	
+place		Notre-Dame d'Allençon			France	Notre-Dame-d'Allençon		47.3022	-0.4497	the index	
+place		Picquiny			France	Picquigny		49.9441	2.1438	the index	
+place		Pierre-de-Bresse			France	Pierre-de-Bresse		46.8833	5.25	the index	
+place		Plaine de Merdogne			France	La Roche-Blanche	Gergovia	45.701	3.126	GeoNames	
+place		Plaisance			France	Plaisance (Gers)		47.0	2.0	the country's middle	
+place		Plombières-les-Dijon			France	Plombières-lès-Dijon		47.3333	4.9667	the index	
+place		Pont-Saint-Vincent			France	Pont-Saint-Vincent		48.6052	6.0985	the index	
+place		Privas			France	Privas		44.638	4.6135	the index	
+place		Puy-Saint-Martin			France	Puy-Saint-Martin		44.6283	4.9733	the index	
+place		Rigneux-le-Franc			France	Rigneux-le-Franc		47.0	2.0	the country's middle	
+place		Rigny-le-Ferron			France	Rigny-le-Ferron		48.2085	3.6327	the index	
+place		Saint-Amour			France	Saint-Amour		46.436	5.344	GeoNames	
+place		Saint-Béat			France	Saint-Béat		42.9143	0.6925	the index	
+place		Saint-Brice Courcelles			France	Saint-Brice-Courcelles		49.2667	3.9833	the index	
+place		Saint-Cyr-sur-Menthon			France	Saint-Cyr-sur-Menthon		46.2756	4.9731	the index	
+place		Saint-Désirat			France	Saint-Désirat		45.2561	4.785	the index	
+place		Saint-Germain du Plain			France	Saint-Germain-du-Plain		46.7006	4.9844	the index	
+place		Saint-Jean-lès-Buzy			France	Saint-Jean-lès-Buzy		49.1661	5.7283	the index	
+place		Saint-Jean Pied de Port			France	Saint-Jean-Pied-de-Port		43.1647	-1.2373	the index	
+place		Saint-Martin-de-Crau			France	Saint-Martin-de-Crau		43.6397	4.8125	the index	
+place		Saint-Savin-sur-Gartempe			France	Saint-Savin		46.566	0.864	GeoNames	
+place		Soings			France	Soings-en-Sologne		47.4133	1.525	the index	
+place		Toulon-sur-Arroux			France	Toulon-sur-Arroux		46.6935	4.1387	the index	
+place		Uzès			France	Uzès		44.0125	4.4197	the index	
+place		Vaugneray			France	Vaugneray		45.7378	4.6564	the index	
+place		Ventavon			France	Ventavon		44.3707	5.9057	the index	
+place		Vieille-Toulouse			France	Vieille-Toulouse		43.5244	1.4464	the index	
+place		Fossés de la Colonnade			France	Paris	Palais du Louvre	48.8534	2.3488	the index	
+place		Guichet du Louvre			France	Paris	Palais du Louvre	48.8534	2.3488	the index	
+place		Jardin de l'Infante-Est			France	Paris	Palais du Louvre	48.8534	2.3488	the index	
+place		Saint-Peyret			France	Guilherand-Granges	Saint-Peyret	44.9328	4.8737	the index	
+place		Valdonne			France	Peypin	Valdonne	43.385	5.578	GeoNames	
+place		Gaule Aquitaine			France	Gallia Aquitania		47.0	2.0	the country's middle	
+place		Gaule narbonnaise			France	Gallia Narbonensis		43.1833	3.003	the index	
+place		Binson-et-Orquigny			France	Binson-et-Orquigny		49.0936	3.7867	the index	
+place		Allemagne du nord			Germany	Northern Germany		51.0	10.0	the country's middle	
+place		Between Neuss and Xanten			Germany	Rhineland		50.277	6.8607	the index	
+place		Bingen sur le Rhin			Germany	Bingen am Rhein		49.9668	7.8992	the index	
+place		Cologne			Germany	Cologne		50.9422	6.9578	the index	
+place		Kronach			Germany	Kronach		50.3181	11.3986	the index	
+place		Main near Rüsselsheim			Germany	Rüsselsheim am Main		49.9896	8.4225	the index	
+place		Mannheim			Germany	Mannheim		49.489	8.467	GeoNames	
+place		Rheinzabern			Germany	Rheinzabern		49.1181	8.2781	the index	
+place		Xanten			Germany	Xanten		51.6622	6.4539	the index	
+place		Germanie			Germany	Rhineland		50.277	6.8607	the index	
+place		Le Titelberg			Luxembourg	Pétange	Titelberg	49.5583	5.8806	the index	
+place		Britannia			United Kingdom	United Kingdom		54.6	-2.0	the country's middle	
+place		Grande Bretagne			United Kingdom	United Kingdom		54.6	-2.0	the country's middle	
+place		Hastings			United Kingdom	Hastings		50.8557	0.5801	the index	
+place		Peint en Ecosse avant de s'installer à Londres			United Kingdom	Scotland		57.0	-5.0	the index	
+place		Jersey			Jersey	Jersey		49.21667	-2.11667	GeoNames	
+place		Islande			Iceland	Iceland		65.0	-19.0	the country's middle	
+place		Suisse allemande			Switzerland	German-speaking Switzerland		46.799	8.232	the country's middle	
+place		Suisse centrale			Switzerland	Central Switzerland		46.799	8.232	the country's middle	
+place		Suisse orientale			Switzerland	Eastern Switzerland		47.4132	9.0363	the index	
+place		Silésie			Poland	Silesia		51.0	18.0	GeoNames	
+place		Pomorié			Bulgaria	Pomorie		42.563	27.63	GeoNames	Anchialos
+place		Stara Zagora			Bulgaria	Stara Zagora		42.4321	25.6426	the index	
+place		Tomis			Romania	Constanța		44.1807	28.6343	the index	Tomis
+place		Sébastopol			Ukraine	Sevastopol		44.608	33.5213	the index	
+place		Krasnodar			Russia	Krasnodar		45.0453	38.9818	the index	
+place		Phanagoria			Russia	Phanagoria		64.6863	97.7453	the country's middle	
+place		Siberia			Russia	Southern Siberia		64.6863	97.7453	the country's middle	
+place		Western Siberia			Russia	Western Siberia		60.0	75.0	GeoNames	
+place		Northern Yakutia			Russia	Northern Yakutia		64.6863	97.7453	the country's middle	
+place		Artik			Armenia	Artik		40.619	43.972	GeoNames	
+place		plaine d'Afghanistan du Nord			Afghanistan	Northern Afghanistan		36.3712	70.0065	the index	
+place		Mohenjo-Daro			Pakistan	Mohenjo-daro		27.33	68.14	GeoNames	
+place		Northwest Pakistan			Pakistan	Northwestern Pakistan		30.0	71.0	the country's middle	
+place		West Pakistan			Pakistan	Pakistan		30.0	71.0	the country's middle	
+place		Allahabad			India	Prayagraj		25.45	81.85	the index	Allahabad
+place		Benares			India	Varanasi		25.3356	83.0076	the index	Benares
+place		Bijapur			India	Vijayapura		16.8244	75.7154	the index	Bijapur
+place		Chamba			India	Chamba		32.5553	76.1265	the index	
+place		Fatehpur Sikri			India	Fatehpur Sikri		27.0937	77.66	the index	
+place		Gwalior			India	Gwalior		26.2298	78.1734	the index	
+place		India			India	India		22.458	78.311	the country's middle	
+place		Mewar			India	Mewar		25.0001	73.3723	the index	
+place		Odisha			India	Odisha		20.5431	84.6897	the index	
+place		Southern Kerala			India	Southern Kerala		22.458	78.311	the country's middle	
+place		West Indies			India	Western India		22.458	78.311	the country's middle	
+place		Ho Chi Minh City			Vietnam	Ho Chi Minh City		10.823	106.6297	the index	Saigon
+place		Kota Baharu			Malaysia	Kota Bharu		6.1236	102.2433	the index	
+place		Peninsular Malaysia			Malaysia	Peninsular Malaysia		4.0	102.0	the index	
+place		Malay Peninsula			Malaysia	Malay Peninsula		4.15	101.934	the index	
+place		Bali			Indonesia	Bali		-8.335	115.0881	the index	
+place		Île de Célèbes			Indonesia	Sulawesi		-2.0	121.0	the index	
+place		Chine du sud			China	Southern China		35.0001	104.9999	the country's middle	
+place		South China			China	Southern China		35.0001	104.9999	the country's middle	
+place		Eastern Tibet			China	Eastern Tibet		35.0001	104.9999	the country's middle	
+place		Longquan Kilns			China	Longquan	Longquan Kilns	28.0808	119.1206	the index	
+place		Schensi Province			China	Shaanxi		36.0	109.0	the index	
+place		Yangtze River			China	Yangtze River		35.0001	104.9999	the country's middle	
+place		Xinjang			China	Xinjiang		42.4805	85.4633	the index	
+place		Mongolie			Mongolia	Mongolia		47.0	104.0	the country's middle	
+place		Ryôtsu (City)			Japan	Sado	Ryōtsu	38.07	138.3875	the index	
+place		Arabie Saoudite			Saudi Arabia	Saudi Arabia		25.6243	42.3528	the country's middle	
+place		Dedan			Saudi Arabia	Al-'Ula		26.6085	37.9232	the index	Dedan
+place		Hedjaz			Saudi Arabia	Hejaz		24.4976	38.5065	the index	
+place		La Mecque			Saudi Arabia	Mecca		21.4266	39.8256	the index	
+place		La Mecque, Arabie Saoudite			Saudi Arabia	Mecca		21.4266	39.8256	the index	
+place		Arabie méridionale			Yemen	Southern Arabia		16.347	47.892	the country's middle	
+place		Awsan			Yemen	Awsan		16.347	47.892	the country's middle	
+place		Hadramaout			Yemen	Hadhramaut		15.0	50.0	the index	
+place		Hayd ibn 'Aqil			Yemen	Timna (Yemen)	Hayd ibn 'Aqil	15.0017	45.8158	the index	
+place		Saba			Yemen	Saba		15.38	44.709	GeoNames	
+place		Sanaa			Yemen	Sanaa		15.35	44.2	the index	
+place		Southern Yemen			Yemen	Southern Yemen		16.347	47.892	the country's middle	
+place		Dahlak			Eritrea	Dahlak Archipelago		15.8333	40.2	the index	
+place		Abyssinie			Ethiopia	Ethiopia		9.0	40.0	the country's middle	
+place		Marsaxlokk			Malta	Marsaxlokk		35.8421	14.543	the index	
+place		Leptis Magna			Libya	Leptis Magna		32.639	14.2906	the index	
+place		Africa Proconsularis			Tunisia	Africa Proconsularis		36.8688	10.3326	the index	
+place		Aïn Djouggar			Tunisia	Ain Djougar		33.844	9.4	the country's middle	Zucchar
+place		Bir bou Rekba			Tunisia	Bir Bouregba		36.4333	10.5833	the index	
+place		Bizerte			Tunisia	Bizerte		37.2744	9.8739	the index	Hippo Diarrhytus
+place		Bou Ghrara			Tunisia	Bou Ghrara		33.5385	10.6762	the index	Gigthis
+place		Bou Salem			Tunisia	Bou Salem		36.6073	8.9698	the index	
+place		Carthage Bir Ftouha			Tunisia	Carthage	Bir Ftouha	36.8667	10.3333	the index	
+place		Carthage Douar ech Chott			Tunisia	Carthage	Douar ech-Chott	36.8667	10.3333	the index	
+place		Carthage sanctuaire de Tanit			Tunisia	Carthage	Sanctuary of Tanit	36.8667	10.3333	the index	
+place		Gabès			Tunisia	Gabès		33.8815	10.0982	the index	
+place		Grich el Oued			Tunisia	Grich el Oued		36.6782	9.6659	the index	
+place		Hammam Lif			Tunisia	Hammam Lif		36.7192	10.3223	the index	Naro
+place		Hammamet			Tunisia	Hammamet		36.4	10.6167	the index	Pupput
+place		Henchir Alaouin			Tunisia	Henchir Alaouine		33.844	9.4	the country's middle	
+place		Henchir Guergour			Tunisia	Henchir Guergour		33.844	9.4	the country's middle	Masculula
+place		Henchir Msaadine			Tunisia	Henchir Msaadine		33.844	9.4	the country's middle	Furnos Minus
+place		Henchir Srira			Tunisia	Henchir Es Srira		33.844	9.4	the country's middle	
+place		Henchir Thyna			Tunisia	Thyna		34.6542	10.6764	the index	Thaenae
+place		Lemta			Tunisia	Lamta		35.6667	10.8833	the index	Leptis Minor
+place		Téboursouk			Tunisia	Téboursouk		36.4569	9.2475	the index	
+place		Thélepte			Tunisia	Thélepte		34.9778	8.5926	the index	
+place		Tunis Sidi Daoud			Tunisia	Tunis	Sidi Daoud	36.8548	10.331	the index	
+place		Tunis Sidi Ghrib			Tunisia	Sidi Ghrib		33.844	9.4	the country's middle	
+place		Uthina			Tunisia	Oudna		36.609	10.173	the index	
+place		Aïn Beida			Algeria	Aïn Beïda		35.7964	7.3928	the index	
+place		Aïn Fakroun			Algeria	Aïn Fakroun		35.9711	6.8737	the index	
+place		Hammam Dalaa			Algeria	Hammam Dalaa		35.9261	4.3747	the index	
+place		Hammam R'hira			Algeria	Hammam Righa		36.3797	2.3989	the index	Aquae Calidae
+place		Jijel			Algeria	Jijel		36.821	5.764	GeoNames	Igilgili
+place		Montenotte			Algeria	Sidi Akkacha		36.4647	1.3026	the index	
+place		Ouled Mimoun			Algeria	Ouled Mimoun		34.9047	-1.0339	the index	Altava
+place		Souk Ahras			Algeria	Souk Ahras		36.286	7.951	GeoNames	Thagaste
+place		Tementfoust			Algeria	Tamentfoust		36.798	3.2375	the index	Rusguniae
+place		Maurétanie Césarienne			Algeria	Mauretania Caesariensis		36.6075	2.1909	the index	
+place		Oued Yquem			Morocco	Oued Ykem		33.8924	-7.0043	the index	
+place		Cape Verde			Cape Verde	Cape Verde		16.0	-24.0	GeoNames	
+place		Northern Liberia			Liberia	Northern Liberia		5.75	-9.366	the country's middle	
+place		Northern Namibia			Namibia	Northern Namibia		-23.234	17.323	the country's middle	
+place		Southern Nigeria			Nigeria	Southern Nigeria		9.0	8.0	the country's middle	
+place		Bornu (Lake Chad)			Nigeria	Bornu		10.2167	10.1833	the index	
+place		Bambata near Kete Krachi			Ghana	Kete Krachi		7.8	-0.0167	the index	
+place		Lake Rukwa			Tanzania	Lake Rukwa		-8.0	32.4167	the index	
+place		South Usaramo			Tanzania	Uzaramo		-6.307	34.854	the country's middle	
+place		Western Ugogo			Tanzania	Ugogo		-6.0444	35.3729	the index	
+place		Loango Coast			Republic of the Congo	Loango		-4.6562	11.8115	the index	
+place		Upper White Nile			South Sudan	Upper White Nile		7.87	29.667	the country's middle	
+place		Northwest Coast of Canada			Canada	Northwest Coast (Canada)		61.0667	-107.9917	the country's middle	
+place		Alaska (Northwest Coast)			United States	Alaska		64.0	-150.0	the index	
+place		Nouveau Mexique			United States	New Mexico		34.0	-106.0	the index	
+place		Apizaco near Puebla			Mexico	Apizaco		19.4133	-98.1436	the index	
+place		Cerro de Caletras near Misantla			Mexico	Misantla	Cerro de Caletras	20.0056	-96.8401	the index	
+place		Cerro de Lajas near Misantla			Mexico	Misantla	Cerro de Lajas	20.0056	-96.8401	the index	
+place		Cerro del Mocillon near Misantla			Mexico	Misantla	Cerro del Mocillón	20.0056	-96.8401	the index	
+place		Cerro de S. Pedro (near Misantla)			Mexico	Misantla	Cerro de San Pedro	20.0056	-96.8401	the index	
+place		El Chorro near Misantla			Mexico	Misantla	El Chorro	20.0056	-96.8401	the index	
+place		Finca Las Ánimas (near Misantla)			Mexico	Misantla	Finca Las Ánimas	20.0056	-96.8401	the index	
+place		Rancho de S. Eligio near Misantla			Mexico	Misantla	Rancho de San Eligio	20.0056	-96.8401	the index	
+place		S. Isidro near Misantla			Mexico	Misantla	San Isidro	20.0056	-96.8401	the index	
+place		S. Pedro near Misantla			Mexico	Misantla	San Pedro	20.0056	-96.8401	the index	
+place		Fortín (near Veracruz)			Mexico	Veracruz	Fortín	19.8394	-96.0556	the index	
+place		Los Manueles near Coatepec			Mexico	Coatepec	Los Manueles	19.4553	-96.9586	the index	
+place		Rancho de las Cayoles near Coatepec			Mexico	Coatepec	Rancho de las Cayoles	19.4553	-96.9586	the index	
+place		Near Papantla			Mexico	Papantla		20.4489	-97.3244	the index	
+place		Near San Andrés Tuxtla			Mexico	San Andrés Tuxtla		18.4414	-95.2142	the index	
+place		Pánuco region			Mexico	Pánuco		22.0538	-98.1819	the index	
+place		Santiago Anizotla (near Azcapotzalco)			Mexico	Mexico City	Santiago Ahuizotla	19.3538	-99.1359	the index	
+place		Cave near Villa Alta			Mexico	Villa Alta		17.338	-96.153	GeoNames	
+place		Nouvelle-Espagne			Mexico	Mexico		23.0	-102.0	the country's middle	
+place		Cave of Campur			Guatemala	Campur		15.634	-90.048	GeoNames	
+place		Vicinity of Bugaba			Panama	Bugaba		8.4861	-82.6202	the index	
+place		Lake Managua			Nicaragua	Lake Managua		12.3397	-86.3506	the index	
+place		Guachicono near El Bordo			Colombia	El Bordo	Guachicono	2.117	-76.982	GeoNames	
+place		Magdalena (near Lima)			Peru	Lima	Magdalena	-12.06	-77.0375	the index	
+place		Near Arica			Chile	Arica		-18.4784	-70.3212	the index	
+place		Licerra (near Arica)			Chile	Arica	Licerra	-18.4784	-70.3212	the index	
+place		Tomates (near Tarija)			Bolivia	Tarija	Tomates	-21.5833	-63.8333	the index	
+place		Pucarilla (near Icla)			Bolivia	Icla	Pucarilla	-19.3636	-64.7929	the index	
+place		Amaicha near Tucumán			Argentina	Amaicha del Valle		-26.5937	-65.9202	the index	
+place		Calchaqui (Area)			Argentina	Calchaquí Valleys		-26.4485	-65.9764	the index	
+place		Chorro Morro (near Rosario de la Frontera)			Argentina	Rosario de la Frontera	Chorro Morro	-25.799	-64.974	GeoNames	
+place		Paso near Amaicha			Argentina	Amaicha del Valle	Paso	-26.5937	-65.9202	the index	
+place		Paso (near Fuerte Quemado)			Argentina	Fuerte Quemado	Paso	-26.6267	-66.0501	the index	
+place		Hoyvík near Tórshavn			Faroe Islands	Tórshavn	Hoyvík	62.0097	-6.7716	the index	
+place		Zian			Tunisia	Zian		33.844	9.4	the country's middle	
+place		La Ghorfa			Tunisia	La Ghorfa		33.844	9.4	the country's middle	
+place		Ain Nechma			Algeria	Ain Nechma		36.773	3.059	the country's middle	
+place		Olymos			Turkey	Olymos		39.0	36.0	the country's middle	
+place		Soğuksu			Turkey	Soğuksu		39.0	36.0	the country's middle	Poemanenum
+place		Ambelliri			Cyprus	Ambelliri		34.982	33.145	the country's middle	
+place		Korsiai			Greece	Korsiai		38.995	21.988	the country's middle	
+place		Si'			Syria	Si'		34.64	39.049	the country's middle	
+place		Si' temple de Baal Shamin			Syria	Si'	Temple of Baalshamin	34.64	39.049	the country's middle	
+place		Ada			Syria	Tell Ada		34.64	39.049	the country's middle	
+place		Tell Ghamqe			Syria	Tell Ghamqa		34.64	39.049	the country's middle	
+place		Thinis			Egypt	Thinis		26.254	29.2675	the country's middle	
+place		Qaou el-Kebir			Egypt	Qaw el-Kebir		26.254	29.2675	the country's middle	
+place		Médinet en Nahas			Egypt	Medinet en-Nahas		26.254	29.2675	the country's middle	
+place		Tomadjan			Iran	Tomajan		32.648	54.564	the country's middle	
+place		Bard e Neshandeh )			Iran	Bard-e Neshandeh		32.648	54.564	the country's middle	
+place		Tepe Dehno			Iran	Tepe Dehno		32.648	54.564	the country's middle	
+place		Tepe Haft Chaghal			Iran	Tepe Haft Chaghal		32.648	54.564	the country's middle	
+place		Ismailabad			Iran	Esmailabad		32.648	54.564	the country's middle	
+place		Damery			France	Damery		47.0	2.0	the country's middle	
+place		Richelieu			France	Richelieu		47.014	0.324	GeoNames	
+place		Parfondeval			France	Parfondeval		47.0	2.0	the country's middle	
+place		Marly			France	Marly		47.0	2.0	the country's middle	
+place		Saint-George de Montagne			France	Montagne (Gironde)	Saint-Georges-de-Montagne	44.93	-0.13	GeoNames	
+place		Pays-Bas du nord			Netherlands	Northern Netherlands		52.3167	5.55	the country's middle	
+place		Monticelli			Italy	Monticelli		42.638	12.674	the country's middle	
+place		Redjom el A'Abed			Jordan	Rujm al-Abd		31.1667	36.9416	the country's middle	
+place		Machouk			Lebanon	Tell el-Mashouk		33.875	35.843	the country's middle	
+place		Orman			Bulgaria	Orman		42.607	25.486	the country's middle	
+place		S. Juanico near Tamba D.F.			Mexico	Mexico City	San Juanico	19.3538	-99.1359	the index	
+place		Asia Minor			Turkey	Anatolia		39.0	32.0	the index	
+place		Ionia			Turkey	Ionia		39.0	36.0	the country's middle	
+place		Eski Saray			Turkey	Istanbul		41.01	28.9603	the index	
+place		Takkeci Ibrahim Aga			Turkey	Istanbul		41.01	28.9603	the index	
+place		Yavuz Sultan Selim Cami			Turkey	Istanbul		41.01	28.9603	the index	
+place		Rüstem Pasha			Turkey	Istanbul		41.01	28.9603	the index	
+place		Hatice Sultan			Turkey	Istanbul		41.01	28.9603	the index	
+place		Murrad III			Turkey	Istanbul		41.01	28.9603	the index	
+place		Selim II			Turkey	Istanbul		41.01	28.9603	the index	
+place		Carie			Turkey	Caria		37.19533	28.19092	GeoNames 8261116	
+place		Eastern Turkey			Turkey	Eastern Anatolia		40.0	42.0	the index	
+place		southeastern Turkey			Turkey	Southeastern Anatolia		39.0	36.0	the country's middle	
+place		Miletus			Turkey	Miletus		37.51278	27.27917	GeoNames 322215	
+place		Khirokitia			Cyprus	Khirokitia		34.79747	33.33519	GeoNames 146491	
+place		Sotira			Cyprus	Sotira		34.71189	32.8634	GeoNames 146069	
+place		Angerville			France	Angerville		48.314	1.999	the index	
+place		Mérouville			France	Mérouville		48.2962	1.8979	the index	
+place		Bourgogne			France	Burgundy		47.25	4.16667	GeoNames 3030967	
+place		Limousin			France	Limousin		45.5	1.8333	the index	
+place		Vitteaux			France	Vitteaux		47.39732	4.5419	GeoNames 2967847	
+place		Languedoc			France	Languedoc		47.0	2.0	the country's middle	
+place		Provence			France	Provence		44.0	6.0	GeoNames 2985246	
+place		Pyrénées-Orientales			France	Pyrénées-Orientales		42.60075	2.58889	GeoNames 2984885	
+place		France méridionale			France	Southern France		43.7155	1.604	the index	
+place		Italie du sud			Italy	Southern Italy		41.1942	15.2424	the index	
+place		Sicile			Italy	Sicily		37.623	13.9346	the index	
+place		Toscane			Italy	Tuscany		43.7698	11.2556	the index	
+place		Lombardie			Italy	Lombardy		45.4642	9.1896	the index	
+place		Duché d'Urbino			Italy	Urbino		43.7262	12.6363	the index	
+place		Ardée			Italy	Ardea		41.6074	12.5416	the index	
+place		Vescovio			Italy	Vescovio		42.638	12.674	the country's middle	
+place		Locres			Italy	Locri		38.2385	16.2655	the index	
+place		Ruvo			Italy	Ruvo di Puglia		41.1173	16.4837	the index	
+place		Pisticci			Italy	Pisticci		40.39062	16.55679	GeoNames 6537651	
+place		Albanella			Italy	Albanella		40.47891	15.11625	GeoNames 6542064	
+place		Sélinonte			Italy	Selinunte		37.5888	12.8245	the index	
+place		Gnathia			Italy	Egnazia		40.8878	17.3907	the index	
+place		Medma			Italy	Rosarno		38.4841	15.979	the index	
+place		Ostia Antica			Italy	Ostia Antica		41.77471	12.30255	GeoNames 11396141	
+place		Italie			Italy	Italy		42.638	12.674	the country's middle	
+place		Velzna			Italy	Orvieto		42.7167	12.1	the index	
+place		villa Albani			Italy	Rome		41.8919	12.5113	the index	
+place		Rhénanie			Germany	Rhineland		50.277	6.8607	the index	
+place		Saxe			Germany	Saxony		51.0	13.25	the index	
+place		Bavière			Germany	Bavaria		49.0	11.5	GeoNames 2951839	
+place		Rhin moyen			Germany	Rhineland		50.277	6.8607	the index	
+place		Silos			Spain	Santo Domingo de Silos		41.96639	-3.43475	GeoNames 6356599	
+place		Catalogne			Spain	Catalonia		41.81	1.47	the index	
+place		Southern Spain			Spain	Southern Spain		39.326	-4.838	the country's middle	
+place		Pays-Bas septentrionaux			Netherlands	Northern Netherlands		52.3167	5.55	the country's middle	
+place		Golconde			India	Golconda		17.3833	78.4042	the index	
+place		Southern India			India	Southern India		22.458	78.311	the country's middle	
+place		Sind			Pakistan	Sindh		25.896	68.521	the index	
+place		northern Pakistan			Pakistan	Northern Pakistan		30.0	71.0	the country's middle	
+place		Ceylan			Sri Lanka	Sri Lanka		7.555	80.714	the country's middle	
+place		Republic of Congo			Republic of the Congo	Republic of the Congo		-0.726	15.642	the country's middle	
+place		DRC			Democratic Republic of the Congo	Democratic Republic of the Congo		-2.981	23.822	the country's middle	
+place		Democratic Republic of Congo			Democratic Republic of the Congo	Democratic Republic of the Congo		-2.981	23.822	the country's middle	
+place		Kingdom of Swaziland			Eswatini	Eswatini		-26.562	31.399	the country's middle	
+place		Cabinda			Angola	Cabinda		-5.562	12.1948	the index	
+place		Tunesia			Tunisia	Tunisia		33.844	9.4	the country's middle	
+place		Chemtou			Tunisia	Chemtou		36.4898	8.57655	GeoNames 2466919	
+place		Numidie			Algeria	Numidia		35.49048	6.25637	GeoNames 8378522	
+place		al-Ghiyathiyya			Iran	Khargird		34.5358	60.1775	the index	
+place		Imamzadeh Yahya			Iran	Varamin		35.3283	51.646	the index	
+place		Tchehel Sutun			Iran	Isfahan		32.6525	51.6746	the index	
+place		Sultaniye			Iran	Soltaniyeh		36.4332	48.7947	the index	
+place		Aghkand			Iran	Aghkand		37.2578	48.0655	the index	
+place		Hécatompylos			Iran	Hecatompylos		32.648	54.564	the country's middle	
+place		Deh Luran			Iran	Dehloran		32.6941	47.2679	GeoNames 136702	
+place		Tell Mostaï			Egypt	Tell Mostai		26.254	29.2675	the country's middle	
+place		Licht			Egypt	Lisht		29.5703	31.2311	the index	
+place		Deir el-Bercheh			Egypt	Deir el-Bersha		27.7572	30.91	the index	
+place		Karnak Nord			Egypt	Luxor		25.721	32.61	GeoNames	
+place		Thebes West			Egypt	Luxor		25.721	32.61	GeoNames	
+place		Assassif			Egypt	Luxor		25.721	32.61	GeoNames	
+place		Deir el-Gebraoui			Egypt	Deir el-Gabrawi		26.254	29.2675	the country's middle	
+place		El-Ataoula			Egypt	El-Atawla		26.254	29.2675	the country's middle	
+place		oasis de Kharga			Egypt	Kharga		25.45101	30.54653	GeoNames 360923	
+place		El-Lahoun			Egypt	Lahun		29.241	30.971	the index	
+place		Boubastis			Egypt	Bubastis		30.5728	31.51	the index	
+place		Deir el-Medina			Egypt	Luxor		25.721	32.61	GeoNames	
+place		Dra Aboul el-Naga			Egypt	Luxor		25.721	32.61	GeoNames	
+place		Saqqarah			Egypt	Saqqara		29.85	31.2167	the index	
+place		Kish tell el Bender			Iraq	Kish		32.5333	44.7	the index	
+place		Khafadje			Iraq	Khafajah		33.3677	44.5902	the index	
+place		Guzana			Syria	Tell Halaf		36.8268	40.0397	the index	
+place		Élide			Greece	Elis		37.8924	21.3744	the index	
+place		Aptère			Greece	Aptera		35.4641	24.1338	the index	
+place		Lesbos			Greece	Lesbos		39.21	26.28	the index	
+place		Beit Djala			Palestine	Beit Jala		31.71545	35.18788	GeoNames 284324	
+place		Jérusalem église Sainte-Anne			Palestine	Jerusalem		31.769	35.2163	the index	
+place		Jérusalem piscine de Bethzatha			Palestine	Jerusalem		31.769	35.2163	the index	
+place		Dalmatie			Croatia	Dalmatia		43.8128	16.2188	the index	
+place		Southern Mexico			Mexico	Southern Mexico		23.0	-102.0	the country's middle	
+place		Eastern Turkmenistan			Turkmenistan	Eastern Turkmenistan		39.376	59.392	the country's middle	
+place		Besneray			France	Besneray		47.0	2.0	the country's middle	
+place		Rouvroy			France	Rouvroy		47.0	2.0	the country's middle	
+place		Bretigny			France	Brétigny		47.0	2.0	the country's middle	
+place		Agora	Antikensammlung		Turkey	Magnesia on the Maeander	Agora	37.8527	27.5271	the index	
+place		Temple of Artemis	Antikensammlung		Turkey	Magnesia on the Maeander	Temple of Artemis Leucophryene	37.8527	27.5271	the index	
+place		Altar of Artemis	Antikensammlung		Turkey	Magnesia on the Maeander	Altar of Artemis	37.8527	27.5271	the index	
+place		Temple of Zeus	Antikensammlung		Greece	Olympia	Temple of Zeus	37.6383	21.6308	the index	
+place		Province d'Alicante			Spain	Province of Alicante		38.5	-0.5	GeoNames	
+place		Kamna		Madahwu	Yemen	Kamna		16.347	47.892	the country's middle	
+place		Sudan (region)		Fachoda	South Sudan	Kodok		9.89	32.11	GeoNames	Fashoda
+place		Sudan (region)		Afrique du Nord|Afrique Orientale|Afrique de l.est	Sudan	Sudan		14.584	29.492	the country's middle	
+place		Congo		Moyen[ -]Congo|Congo français|Brazzaville|Loango	Republic of the Congo	Republic of the Congo		-0.726	15.642	the country's middle	
+place		Congo		Bas-Congo	Democratic Republic of the Congo	Lower Congo		-5.33	14.33	GeoNames	
+place		West Shore of Northern Lake Nyasa			Malawi	Lake Malawi		-12.0	34.5	GeoNames	
+place		Phoenicia			Phoenicia	Phoenicia		33.65	35.72	region_points.py	
+place		Caucase			Caucasus	Caucasus		42.75	44.5	region_points.py	
+place		Asie centrale			Central Asia	Central Asia		45.3	63.9	region_points.py	
+place		Asie du sud-est			Southeast Asia	Southeast Asia		12.0	105.1	region_points.py	
+place		Asie orientale			East Asia	East Asia		47.210278	102.847778	region_points.py	
+place		Afrique noire			Sub-Saharan Africa	Sub-Saharan Africa		-10.0	23.0	region_points.py	
+place		Indochina			Indochina	Indochina		18.0	101.0	region_points.py	
+place		New Guinea			New Guinea	New Guinea		-5.0	140.0	region_points.py	
+place		Nubia			Nubia	Nubia		18.98	32.19	region_points.py	
+place		Thrace			Thrace	Thrace		41.33	26.75	region_points.py	
+place		Kurdistan			Kurdistan	Kurdistan		37.0	44.0	region_points.py	
+place		Borneo			Borneo	Borneo		1.0	114.0	region_points.py	
+place		Guianas			The Guianas	The Guianas		4.0	-56.0	region_points.py	
+place		Great Lakes region			African Great Lakes	African Great Lakes		0.66	33.73	region_points.py	
+place		Persian Gulf			Persian Gulf	Persian Gulf		27.0	51.0	region_points.py	
+place		Amu Darya plain			Amu Darya	Amu Darya		43.67	59.02	region_points.py	
+place		Amazonia			Amazonia	Amazonia		-2.5	-60.0	region_points.py	
+place		Patagonia			Patagonia	Patagonia		-44.0	-68.0	region_points.py	
+place		Sous-continent indien			South Asia	South Asia		26.9	72.2	region_points.py	
+place		Indian subcontinent			South Asia	South Asia		26.9	72.2	region_points.py	
+place		Lake Chad			Lake Chad	Lake Chad		13.12	14.45	region_points.py	
+place		Lake Mweru			Lake Mweru	Lake Mweru		-9.0	28.75	region_points.py	
+place		Lake Ohrid			Lake Ohrid	Lake Ohrid		41.0	20.75	region_points.py	
+place		Scandinavie			Scandinavia	Scandinavia		63.0	12.0	region_points.py	
+place		Péninsule ibérique			Iberian Peninsula	Iberian Peninsula		40.0	-5.0	region_points.py	
+place		Europe du nord			Northern Europe	Northern Europe		57.0	14.0	region_points.py	
+place		Europe centrale			Central Europe	Central Europe		50.29	15.19	region_points.py	
+place		Europe occidentale			Western Europe	Western Europe		50.22	7.43	region_points.py	
+place		Europe du sud			Southern Europe	Southern Europe		41.34	-3.34	region_points.py	
+place		Pont-Euxin			Black Sea	Black Sea		43.41	34.3	region_points.py	
+place		Monts Rhodope			Rhodope Mountains	Rhodope Mountains		41.5	24.5	region_points.py	
+place		Gaule Belgique			Gallia Belgica	Gallia Belgica		49.26	4.03	region_points.py	
+place		Brabant			Brabant	Brabant		50.85	4.35	region_points.py	
+place		Corée			Korea	Korea		38.62545	127.55127	region_points.py	
+place		Mesoamerica (Maya)			Mesoamerica	Mesoamerica		16.0	-93.0	region_points.py	
+place		Empire ottoman			Ottoman Empire	Ottoman Empire		41.01	28.96	region_points.py	
+place		Pays-Bas du sud			Southern Netherlands	Southern Netherlands		50.85	4.35	region_points.py	
+place		Pays-Bas méridionaux			Southern Netherlands	Southern Netherlands		50.85	4.35	region_points.py	
+place		Black Sea Coast			Black Sea	Black Sea		43.41	34.3	region_points.py	
+place		Ubangi			Ubangi	Ubangi		4.42	21.0	region_points.py	
+place		Congo		(?<!Gabon - )Congo	Congo Basin	Congo Basin		0.0	20.0	region_points.py	
+place		Murghab			Murghab River	Murghab River		37.56	61.88	region_points.py	
