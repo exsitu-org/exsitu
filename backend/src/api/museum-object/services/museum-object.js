@@ -1315,6 +1315,13 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
       let whereClause = `WHERE published_at IS NOT NULL`;
       const bindings = {};
 
+      // A record that names several places ("Syria or Lebanon") is on the points under each
+      // of them, not under its own label. Its page links to that label under "Other places",
+      // so a site there is looked up in the records themselves.
+      const source = country === OTHER_PLACES && site
+        ? '(SELECT mo.*, 1 AS origin_ordinal FROM museum_objects mo) AS object_rows'
+        : 'museum_object_points';
+
       if (country === OTHER_PLACES) {
         whereClause += ` AND ${OTHER_PLACES_WHERE}`;
       } else if (country) {
@@ -1360,7 +1367,7 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
       const countQuery = `
         SELECT COUNT(*)::integer as total FROM (
           SELECT DISTINCT ON (${DEDUP_KEY}) id
-          FROM museum_object_points
+          FROM ${source}
           ${whereClause}
           ORDER BY ${DEDUP_KEY}, id
         ) deduped
@@ -1385,7 +1392,7 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
             SELECT DISTINCT ON (${DEDUP_KEY}) id,
               NULLIF(BTRIM(COALESCE(img_url, '')), '') IS NOT NULL AS has_image,
               ${latExpr} AS point_lat, ${lonExpr} AS point_lon
-            FROM museum_object_points
+            FROM ${source}
             ${whereClause}
             ORDER BY ${DEDUP_KEY}, id, origin_ordinal
           ) deduped
