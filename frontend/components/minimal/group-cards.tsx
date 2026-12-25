@@ -8,7 +8,7 @@ import type { EraDateFilters } from "@/lib/era-buckets"
 import { LARGE_WIDTH, resolveImageSrc, THUMB_WIDTH } from "@/lib/image-src"
 import { cardPhoto, loadCardImages, MOSAIC_IMAGES, type Group } from "./group-card-images"
 import { measureImage, withDeadline } from "./measure-image"
-import { MosaicLoader } from "./mosaic-loader"
+import { SpinnerMark } from "@/components/ui/spinner"
 import { turnedImageRatio } from "./grid-image-layout"
 import { inkFor, ratioFor, STRIP, stripFor } from "./palette"
 
@@ -178,7 +178,7 @@ function BatchSentinel({ load }: { load: () => void }) {
     return () => { active = false; io.disconnect() }
   }, [load])
   // Shown for as long as more cards are still to come.
-  return <div ref={ref} className="fd-group-sentinel fd-loading" role="status" aria-label={label}><MosaicLoader /></div>
+  return <div ref={ref} className="fd-group-sentinel fd-loading" role="status" aria-label={label}><SpinnerMark size="2" /></div>
 }
 
 // An artifact with no place of its own, ready for the attached rows of the feed.
