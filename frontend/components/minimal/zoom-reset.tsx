@@ -24,7 +24,23 @@ export function ZoomReset() {
     const mark = () => document.documentElement.classList.toggle("fd-zoomed", zoomed())
     mark()
     window.visualViewport?.addEventListener("resize", mark)
-    return () => window.visualViewport?.removeEventListener("resize", mark)
+    // Where the page does not zoom, Safari takes two fingers on a picture for "open the link in a
+    // new tab" (a click with the Command key) and leaves for the museum's site. Not here.
+    let two = 0
+    const fingers = (e: TouchEvent) => { if (e.touches.length > 1) two = Date.now() }
+    const click = (e: MouseEvent) => {
+      if (!e.metaKey || Date.now() - two > 1000) return
+      e.preventDefault()
+      e.stopPropagation()
+    }
+    const touches = ["touchstart", "touchmove"] as const
+    for (const name of touches) document.addEventListener(name, fingers, { passive: true })
+    document.addEventListener("click", click, true)
+    return () => {
+      window.visualViewport?.removeEventListener("resize", mark)
+      for (const name of touches) document.removeEventListener(name, fingers)
+      document.removeEventListener("click", click, true)
+    }
   }, [])
   return null
 }
