@@ -9,6 +9,7 @@ import { NavLink } from "./nav-link"
 import { AboutMenu } from "./about-menu"
 import { TrackOutbound } from "./track-outbound"
 import { NavAway } from "./nav-away"
+import { ZoomReset } from "./zoom-reset"
 import "./minimal.css"
 
 
@@ -28,6 +29,7 @@ export function MinimalShell({ left, right, children, split, full, count, dock, 
       <a href="#fd-menu" className="fd-skip">{t("skip")}</a>
       <TrackOutbound />
       <NavAway />
+      <ZoomReset />
       <div className="fd-top">
         <header>
           {/* The logo shows everything: a mix of all countries. */}

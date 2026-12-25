@@ -1112,8 +1112,10 @@ html[data-fd-theme="dark"]:has(.fd), html[data-fd-theme="dark"]:has(.fd) body { 
   .fd[data-a-big] .fd-bar .fd-access > button, .fd[data-a-big] .fd-bar .fd-about > button { min-width: 0; padding: 0 2px; white-space: nowrap; font-size: calc(14px * min(1, 1.15 / var(--fd-a-size, 1))); }
 }
 
-/* iPhone: a double tap or a stray second finger zoomed the page a little and left the
-   bottom bar off screen. No double-tap zoom anywhere, no pinch on the search panel and
-   the bar; artifacts can still be pinched to look closer. */
+/* iPhone: a double tap or a stray second finger zoomed the page a little: everything sat off
+   centre and the bottom bar was off screen until the page was pinched back. The feed no longer
+   zooms; an opened artifact and the text pages still can. A page that is already zoomed
+   (.fd-zoomed, zoom-reset.tsx) can always be pinched back. */
 .fd { touch-action: manipulation; }
 .fd .fd-panel, .fd .fd-bar { touch-action: pan-x pan-y; }
+html:not(.fd-zoomed) .fd:has(.fd-grid, .fd-groups, .fd-listwrap):not(:has(.fd-info)) { touch-action: pan-x pan-y; }

@@ -7,6 +7,7 @@ import { useEffect, useRef, type ReactNode } from "react"
 import { LogoLower } from "./logo"
 import { CiteButton } from "./cite-button"
 import { RecordBody, useShare } from "./record"
+import { normalSize, zoomed } from "./zoom-reset"
 import { arcOf } from "@/lib/record-arc"
 import { ERA_BUCKETS } from "@/lib/era-buckets"
 import { imageCreditLine } from "@/lib/image-rights"
@@ -46,7 +47,7 @@ export function InfoPanel({ object, photo, mapOpen, onClose, onNavigate, onPrev,
       if (e.key === "ArrowRight") keys.current.onNext?.()
     }
     window.addEventListener("keydown", key)
-    return () => { window.removeEventListener("keydown", key); document.body.style.overflow = overflow; before?.focus?.() }
+    return () => { window.removeEventListener("keydown", key); document.body.style.overflow = overflow; normalSize(); before?.focus?.() }
   }, [])
 
   const a = object.attributes
@@ -84,14 +85,15 @@ export function InfoPanel({ object, photo, mapOpen, onClose, onNavigate, onPrev,
 
   return (
     <div ref={box} className="fd-info" role="dialog" aria-modal="true" aria-label={a.inventory_number ?? t("artifact")} tabIndex={-1} onClick={(e) => { if (e.target === e.currentTarget) onClose() }}
-      onTouchStart={(e) => { touch.current = e.touches.length === 1 && !(e.target as HTMLElement).closest(".fd-rec-map, .fd-cite") ? [e.touches[0].clientX, e.touches[0].clientY] : null }}
+      onTouchStart={(e) => { touch.current = e.touches.length === 1 && !zoomed() && !(e.target as HTMLElement).closest(".fd-rec-map, .fd-cite") ? [e.touches[0].clientX, e.touches[0].clientY] : null }}
       onTouchEnd={(e) => {
         const from = touch.current
         touch.current = null
         if (!from) return
         const dx = e.changedTouches[0].clientX - from[0]
         const dy = e.changedTouches[0].clientY - from[1]
-        // A clear sideways swipe steps through the pictures; anything else is scrolling.
+        // A clear sideways swipe steps through the pictures; anything else is scrolling,
+        // and in a zoomed picture it moves the picture.
         if (Math.abs(dx) > 60 && Math.abs(dx) > 1.5 * Math.abs(dy)) (dx < 0 ? onNext : onPrev)?.()
       }}>
       <div className="fd-info-sheet fd-rec">
