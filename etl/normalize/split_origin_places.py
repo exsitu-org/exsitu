@@ -333,12 +333,19 @@ def plan(cur):
            WHERE published_at IS NOT NULL AND COALESCE(place_name_normalized, place_name) ~* '\\mor\\M'
            ORDER BY id"""
     )
+    rows = cur.fetchall()
+    # Places another step or a review gave a record stay as they are.
+    cur.execute("SELECT DISTINCT object_id FROM museum_object_origins WHERE source NOT LIKE %s", (f"%{NOTE_TAG}%",))
+    placed = {oid for (oid,) in cur.fetchall()}
     split, review, kept = [], [], []
-    for oid, inst, link, raw, label, country, lat, lon, verified in cur.fetchall():
+    for oid, inst, link, raw, label, country, lat, lon, verified in rows:
         row = {"id": oid, "institution": inst, "source_link": link, "place_name": raw, "label": label,
                "country_en": country or "", "lat": lat, "lon": lon}
         if verified:
             kept.append({**row, "reason": "verified"})
+            continue
+        if oid in placed:
+            kept.append({**row, "reason": "places already set by another step"})
             continue
         if region_of(label) or region_of(raw):
             kept.append({**row, "reason": "one region (region_points.py)"})

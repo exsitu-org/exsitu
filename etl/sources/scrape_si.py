@@ -73,7 +73,6 @@ ETL = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # etl/
 sys.path.insert(0, ETL)  # modules in etl/ itself and in its folders
 from sources.scrape_europeana import GAZETTEER_DIR, Gazetteer, stable_object_id
 from sources.scrape_rijks import country_iso
-from institution_coords import get_institution_coords
 from audit.audit_places import key as fold
 
 ETL_DIR = ETL
@@ -574,6 +573,7 @@ def main():
                  for reason in SET_ASIDE} if args.apply else {}
     seen = set()
     for unit in args.unit or list(UNITS):
+        from institution_coords import get_institution_coords  # local file, not in the repository
         institution = get_institution_coords(UNITS[unit]["institution"])
         if not institution:
             sys.exit(f"{UNITS[unit]['institution']} missing from institution_coords.py")

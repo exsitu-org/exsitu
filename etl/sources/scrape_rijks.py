@@ -50,7 +50,6 @@ sys.path.insert(0, ETL)  # modules in etl/ itself and in its folders
 from sources.scrape_europeana import (
     GAZETTEER_DIR, GEONAMES_RE, OPEN_RIGHTS, Gazetteer, place_labels, stable_object_id,
 )
-from institution_coords import get_institution_coords
 from audit.audit_places import COUNTRY_ALIASES, key as fold
 
 ETL_DIR = ETL
@@ -440,6 +439,7 @@ def main():
     args = parse_args()
     if args.verbose:
         logger.setLevel(logging.DEBUG)
+    from institution_coords import get_institution_coords  # local file, not in the repository
     institution = get_institution_coords(INSTITUTION)
     if not institution:
         sys.exit(f"{INSTITUTION} missing from institution_coords.py")

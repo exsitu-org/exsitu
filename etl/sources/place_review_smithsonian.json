@@ -1,0 +1,2674 @@
+{
+ "_about": "Desk review (2026-12-23) of Smithsonian place values the exact GeoNames lookup cannot place, each with its source or reason. Not verified. terms: one part of a comma path, used only inside its own country (cc); level country means the place stays at country level. texts: whole source values (unlocated: several countries; hold: needs a person's decision; home: Europe, US or Canada). broad: areas of several countries, and bare names without a country, outside or at home (Europe, US, Canada). cultures: the museum's culture values that put an Asian Art record without a place in scope. attributions: the museum's own words on the maker, by record; used only while the record still carries them. country_points: the point existing records use for the country; the map's own label point where none does.",
+ "terms": {
+  "Lake Tai region": {
+   "cc": "CN",
+   "label": "Lake Tai",
+   "point": [
+    31.21649,
+    120.19814
+   ],
+   "level": "region",
+   "source": "GeoNames 1793666; the lake; Jiangsu and Zhejiang"
+  },
+  "Ordos": {
+   "cc": "CN",
+   "label": "Ordos",
+   "point": [
+    39.0,
+    109.0
+   ],
+   "level": "region",
+   "source": "Point existing records use"
+  },
+  "Ordos region": {
+   "cc": "CN",
+   "label": "Ordos",
+   "point": [
+    39.0,
+    109.0
+   ],
+   "level": "region",
+   "source": "Point existing records use"
+  },
+  "Inner Mongolia/Ordos": {
+   "cc": "CN",
+   "label": "Ordos",
+   "point": [
+    39.0,
+    109.0
+   ],
+   "level": "region",
+   "source": "Point existing records use"
+  },
+  "Inner Mongolia": {
+   "cc": "CN",
+   "label": "Inner Mongolia",
+   "point": [
+    44.0,
+    113.0
+   ],
+   "level": "region",
+   "source": "Point existing records use"
+  },
+  "Tibet": {
+   "cc": "CN",
+   "label": "Tibet",
+   "point": [
+    29.856,
+    90.875
+   ],
+   "level": "region",
+   "source": "Point existing records use"
+  },
+  "Guangxi": {
+   "cc": "CN",
+   "label": "Guangxi",
+   "point": [
+    24,
+    109
+   ],
+   "level": "region",
+   "source": "GeoNames 1809867; ADM1"
+  },
+  "Jincun": {
+   "cc": "CN",
+   "label": "Jincun",
+   "point": [
+    34.74117,
+    112.62389
+   ],
+   "level": "settlement",
+   "source": "GeoNames 13193538; chosen among many villages of this name: the Jincun tombs lie at old Luoyang, where this one is; CHECK"
+  },
+  "Ce xian": {
+   "cc": "CN",
+   "level": "country",
+   "source": "Ci county (Cizhou) is in Hebei today, the source says Henan: country level",
+   "issue": "country level"
+  },
+  "Ci xian": {
+   "cc": "CN",
+   "level": "country",
+   "source": "Ci county (Cizhou) is in Hebei today, the source says Henan: country level",
+   "issue": "country level"
+  },
+  "Shenmu Shimao": {
+   "cc": "CN",
+   "label": "Shenmu",
+   "point": [
+    38.82444,
+    110.48306
+   ],
+   "level": "settlement",
+   "source": "GeoNames 1795617; seat of Shenmu, where the Shimao site lies"
+  },
+  "Houma foundry": {
+   "cc": "CN",
+   "label": "Houma",
+   "point": [
+    35.61358,
+    111.3566
+   ],
+   "level": "settlement",
+   "source": "GeoNames 1807818; seat of Houma, Shanxi"
+  },
+  "Liyu": {
+   "cc": "CN",
+   "label": "Liyu",
+   "point": [
+    39.64018,
+    113.6375
+   ],
+   "level": "settlement",
+   "source": "GeoNames 7520862; the Liyu bronzes were found in Hunyuan county, Shanxi, where this village is; CHECK"
+  },
+  "Quyang": {
+   "cc": "CN",
+   "label": "Quyang",
+   "point": [
+    38.62085,
+    114.70388
+   ],
+   "level": "settlement",
+   "source": "GeoNames 1797270; seat of Quyang county, Hebei"
+  },
+  "Xinzheng": {
+   "cc": "CN",
+   "label": "Xinzheng",
+   "point": [
+    34.3966,
+    113.74162
+   ],
+   "level": "settlement",
+   "source": "GeoNames 1788466; the one in Henan"
+  },
+  "northern Xiangtangshan": {
+   "cc": "CN",
+   "label": "Fengfeng",
+   "point": [
+    36.475,
+    114.20722
+   ],
+   "level": "settlement",
+   "source": "GeoNames 1811384; cave temples; another record of the museum gives their town, Fengfeng"
+  },
+  "southern Xiangtangshan": {
+   "cc": "CN",
+   "label": "Fengfeng",
+   "point": [
+    36.475,
+    114.20722
+   ],
+   "level": "settlement",
+   "source": "GeoNames 1811384; cave temples; another record of the museum gives their town, Fengfeng"
+  },
+  "Northwest China": {
+   "cc": "CN",
+   "level": "country",
+   "source": "Part of the country without a point of its own: country level",
+   "issue": "country level"
+  },
+  "Northern China": {
+   "cc": "CN",
+   "level": "country",
+   "source": "Part of the country without a point of its own: country level",
+   "issue": "country level"
+  },
+  "Southern China": {
+   "cc": "CN",
+   "level": "country",
+   "source": "Part of the country without a point of its own: country level",
+   "issue": "country level"
+  },
+  "North China": {
+   "cc": "CN",
+   "level": "country",
+   "source": "Part of the country without a point of its own: country level",
+   "issue": "country level"
+  },
+  "South China": {
+   "cc": "CN",
+   "level": "country",
+   "source": "Part of the country without a point of its own: country level",
+   "issue": "country level"
+  },
+  "Lake Tai Region": {
+   "cc": "CN",
+   "label": "Lake Tai",
+   "point": [
+    31.21649,
+    120.19814
+   ],
+   "level": "region",
+   "source": "GeoNames 1793666; the lake; Jiangsu and Zhejiang"
+  },
+  "Imbe": {
+   "cc": "JP",
+   "label": "Bizen",
+   "point": [
+    34.78674,
+    134.23542
+   ],
+   "level": "settlement",
+   "source": "GeoNames 11611946; Imbe is a district of Bizen"
+  },
+  "Shigaraki": {
+   "cc": "JP",
+   "label": "Shigaraki",
+   "point": [
+    34.878,
+    136.059
+   ],
+   "level": "settlement",
+   "source": "Point existing records use"
+  },
+  "Iga kilns": {
+   "cc": "JP",
+   "label": "Iga",
+   "point": [
+    34.75797,
+    136.13468
+   ],
+   "level": "settlement",
+   "source": "GeoNames 11468270"
+  },
+  "Tokoname kilns": {
+   "cc": "JP",
+   "label": "Tokoname",
+   "point": [
+    34.88333,
+    136.85
+   ],
+   "level": "settlement",
+   "source": "GeoNames 1850185"
+  },
+  "Seto kilns": {
+   "cc": "JP",
+   "label": "Seto",
+   "point": [
+    35.23333,
+    137.1
+   ],
+   "level": "settlement",
+   "source": "GeoNames 1852663"
+  },
+  "Shidoro kilns": {
+   "cc": "JP",
+   "label": "Shimada",
+   "point": [
+    34.81667,
+    138.18333
+   ],
+   "level": "settlement",
+   "source": "GeoNames 1852472; the Shidoro kilns are in Shimada"
+  },
+  "Kani city": {
+   "cc": "JP",
+   "label": "Kani",
+   "point": [
+    35.40435,
+    137.05595
+   ],
+   "level": "settlement",
+   "source": "GeoNames 6822216"
+  },
+  "Tachikui": {
+   "cc": "JP",
+   "label": "Tamba-Sasayama",
+   "point": [
+    35.07318,
+    135.21781
+   ],
+   "level": "settlement",
+   "source": "GeoNames 13132798; Tachikui is a village of Tamba-Sasayama"
+  },
+  "Tachiku": {
+   "cc": "JP",
+   "label": "Tamba-Sasayama",
+   "point": [
+    35.07318,
+    135.21781
+   ],
+   "level": "settlement",
+   "source": "GeoNames 13132798; Tachikui is a village of Tamba-Sasayama"
+  },
+  "Tamba": {
+   "cc": "JP",
+   "level": "country",
+   "source": "Former province in Kyoto and Hyogo prefectures; not the present city of Tamba: country level",
+   "issue": "country level"
+  },
+  "Kosobe": {
+   "cc": "JP",
+   "level": "country",
+   "source": "The Kosobe kiln was in Osaka prefecture, the source says Hyogo: country level",
+   "issue": "country level"
+  },
+  "Miyama (Naeshirogawa)": {
+   "cc": "JP",
+   "label": "Hioki",
+   "point": [
+    31.58333,
+    130.35
+   ],
+   "level": "settlement",
+   "source": "GeoNames 1862569; Miyama is a village of Hioki"
+  },
+  "Hiyamizu kiln": {
+   "cc": "JP",
+   "label": "Kagoshima",
+   "point": [
+    31.56667,
+    130.55
+   ],
+   "level": "settlement",
+   "source": "GeoNames 1860827; other records of the museum place the kiln in Kagoshima"
+  },
+  "Rakuzan kiln": {
+   "cc": "JP",
+   "label": "Matsue",
+   "point": [
+    35.48333,
+    133.05
+   ],
+   "level": "settlement",
+   "source": "GeoNames 1857550; other records of the museum place the kiln in Matsue"
+  },
+  "Awaji island": {
+   "cc": "JP",
+   "label": "Awaji Island",
+   "point": [
+    34.399,
+    134.833
+   ],
+   "level": "region",
+   "source": "Point existing records use"
+  },
+  "Honshu": {
+   "cc": "JP",
+   "label": "Honshu",
+   "point": [
+    36.0,
+    138.0
+   ],
+   "level": "region",
+   "source": "GeoNames 1862185; ISL"
+  },
+  "Kyushu": {
+   "cc": "JP",
+   "label": "Kyushu",
+   "point": [
+    32.42944,
+    130.99099
+   ],
+   "level": "region",
+   "source": "GeoNames 1857892; ISL"
+  },
+  "Golconda": {
+   "cc": "IN",
+   "label": "Golconda",
+   "point": [
+    17.383,
+    78.404
+   ],
+   "level": "settlement",
+   "source": "Point existing records use"
+  },
+  "Mathura": {
+   "cc": "IN",
+   "label": "Mathura",
+   "point": [
+    27.504,
+    77.672
+   ],
+   "level": "settlement",
+   "source": "Point existing records use"
+  },
+  "Allahabad": {
+   "cc": "IN",
+   "label": "Prayagraj",
+   "point": [
+    25.45,
+    81.85
+   ],
+   "level": "settlement",
+   "source": "Point existing records use; present-day name"
+  },
+  "Hyderabad": {
+   "cc": "IN",
+   "label": "Hyderabad",
+   "point": [
+    17.361,
+    78.474
+   ],
+   "level": "settlement",
+   "source": "Point existing records use; in Telangana since 2014"
+  },
+  "Delhi": {
+   "cc": "IN",
+   "label": "Delhi",
+   "point": [
+    28.65195,
+    77.23149
+   ],
+   "level": "settlement",
+   "source": "GeoNames 1273294"
+  },
+  "Mewar": {
+   "cc": "IN",
+   "label": "Mewar",
+   "point": [
+    25.0,
+    73.372
+   ],
+   "level": "region",
+   "source": "Point existing records use"
+  },
+  "Garhwal": {
+   "cc": "IN",
+   "label": "Garhwal",
+   "point": [
+    29.96366,
+    78.92853
+   ],
+   "level": "region",
+   "source": "GeoNames 1271535; ADM2"
+  },
+  "Ahmadnagar": {
+   "cc": "IN",
+   "label": "Ahilyanagar",
+   "point": [
+    19.09457,
+    74.73843
+   ],
+   "level": "settlement",
+   "source": "GeoNames 1279228; renamed from Ahmednagar in 2024",
+   "former_name": "Ahmednagar"
+  },
+  "Bijapur": {
+   "cc": "IN",
+   "label": "Vijayapura",
+   "point": [
+    16.824,
+    75.715
+   ],
+   "level": "settlement",
+   "source": "Point existing records use; present-day name",
+   "former_name": "Bijapur"
+  },
+  "Orissa": {
+   "cc": "IN",
+   "label": "Odisha",
+   "point": [
+    20.5,
+    84.417
+   ],
+   "level": "region",
+   "source": "Point existing records use; present-day name"
+  },
+  "Bengal": {
+   "cc": "IN",
+   "label": "Bengal",
+   "point": [
+    24.0,
+    88.0
+   ],
+   "level": "region",
+   "source": "Point existing records use"
+  },
+  "Coromandel Coast": {
+   "cc": "IN",
+   "label": "Coromandel Coast",
+   "point": [
+    12.5,
+    80.25
+   ],
+   "level": "region",
+   "source": "Point existing records use"
+  },
+  "North India": {
+   "cc": "IN",
+   "label": "North India",
+   "point": [
+    30.109,
+    75.085
+   ],
+   "level": "region",
+   "source": "Point existing records use"
+  },
+  "Northern India": {
+   "cc": "IN",
+   "label": "North India",
+   "point": [
+    30.109,
+    75.085
+   ],
+   "level": "region",
+   "source": "Point existing records use"
+  },
+  "Northeast India": {
+   "cc": "IN",
+   "level": "country",
+   "source": "Part of the country without a point of its own: country level",
+   "issue": "country level"
+  },
+  "Punjab Hills": {
+   "cc": "IN",
+   "level": "country",
+   "source": "Part of the country without a point of its own: country level",
+   "issue": "country level"
+  },
+  "South India": {
+   "cc": "IN",
+   "level": "country",
+   "source": "Part of the country without a point of its own: country level",
+   "issue": "country level"
+  },
+  "Southern India": {
+   "cc": "IN",
+   "level": "country",
+   "source": "Part of the country without a point of its own: country level",
+   "issue": "country level"
+  },
+  "Western India": {
+   "cc": "IN",
+   "level": "country",
+   "source": "Part of the country without a point of its own: country level",
+   "issue": "country level"
+  },
+  "Eastern India": {
+   "cc": "IN",
+   "level": "country",
+   "source": "Part of the country without a point of its own: country level",
+   "issue": "country level"
+  },
+  "Kashmir": {
+   "cc": "IN",
+   "country": "Kashmir",
+   "label": "Kashmir",
+   "point": [
+    34.5,
+    76.0
+   ],
+   "level": "region",
+   "source": "Point existing records use; METHODOLOGY, Country labels",
+   "admin1": "12"
+  },
+  "Jammu and Kashmir": {
+   "cc": "IN",
+   "country": "Kashmir",
+   "label": "Kashmir",
+   "point": [
+    34.5,
+    76.0
+   ],
+   "level": "region",
+   "source": "Point existing records use; METHODOLOGY, Country labels",
+   "admin1": "12"
+  },
+  "Jammu": {
+   "cc": "IN",
+   "country": "Kashmir",
+   "label": "Jammu",
+   "point": [
+    32.735,
+    74.862
+   ],
+   "level": "settlement",
+   "source": "Point existing records use"
+  },
+  "Basohli": {
+   "cc": "IN",
+   "country": "Kashmir",
+   "label": "Basohli",
+   "point": [
+    32.56801,
+    75.80172
+   ],
+   "level": "region",
+   "source": "GeoNames 12685247; ADM3"
+  },
+  "Pondicherry": {
+   "cc": "IN",
+   "label": "Puducherry",
+   "point": [
+    11.93381,
+    79.82979
+   ],
+   "level": "settlement",
+   "source": "GeoNames 1259425; present-day name"
+  },
+  "Java": {
+   "cc": "ID",
+   "label": "Java",
+   "point": [
+    -7.312,
+    109.418
+   ],
+   "level": "region",
+   "source": "Point existing records use"
+  },
+  "Sumatra": {
+   "cc": "ID",
+   "label": "Sumatra",
+   "point": [
+    -0.299,
+    101.271
+   ],
+   "level": "region",
+   "source": "Point existing records use"
+  },
+  "Bali": {
+   "cc": "ID",
+   "label": "Bali",
+   "point": [
+    -8.335,
+    115.088
+   ],
+   "level": "region",
+   "source": "Point existing records use"
+  },
+  "Sulawesi": {
+   "cc": "ID",
+   "label": "Sulawesi",
+   "point": [
+    -2.0,
+    121.0
+   ],
+   "level": "region",
+   "source": "Point existing records use"
+  },
+  "Lampung": {
+   "cc": "ID",
+   "label": "Lampung",
+   "point": [
+    -5,
+    105
+   ],
+   "level": "region",
+   "source": "GeoNames 1638535; ADM1"
+  },
+  "Aceh": {
+   "cc": "ID",
+   "label": "Aceh",
+   "point": [
+    4.0,
+    97.0
+   ],
+   "level": "region",
+   "source": "Point existing records use"
+  },
+  "Pekalongan": {
+   "cc": "ID",
+   "label": "Pekalongan",
+   "point": [
+    -6.8886,
+    109.6753
+   ],
+   "level": "settlement",
+   "source": "GeoNames 1631766; the city, largest of 18 entries"
+  },
+  "Borobudur": {
+   "cc": "ID",
+   "label": "Borobudur",
+   "point": [
+    -7.608,
+    110.204
+   ],
+   "level": "settlement",
+   "source": "Point existing records use"
+  },
+  "Kashan": {
+   "cc": "IR",
+   "label": "Kashan",
+   "point": [
+    33.988,
+    51.443
+   ],
+   "level": "settlement",
+   "source": "Point existing records use"
+  },
+  "Sultanabad": {
+   "cc": "IR",
+   "label": "Arak",
+   "point": [
+    34.09493,
+    49.69809
+   ],
+   "level": "settlement",
+   "source": "GeoNames 143127; Sultanabad is the former name of Arak",
+   "former_name": "Sultanabad"
+  },
+  "Khurasan": {
+   "cc": "IR",
+   "label": "Khurasan",
+   "point": [
+    34,
+    56
+   ],
+   "level": "region",
+   "source": "GeoNames 127377; RGN"
+  },
+  "Bokhara": {
+   "cc": "UZ",
+   "label": "Bukhara",
+   "point": [
+    39.775,
+    64.429
+   ],
+   "level": "settlement",
+   "source": "Point existing records use"
+  },
+  "Bukhara": {
+   "cc": "UZ",
+   "label": "Bukhara",
+   "point": [
+    39.775,
+    64.429
+   ],
+   "level": "settlement",
+   "source": "Point existing records use"
+  },
+  "Raqqa": {
+   "cc": "SY",
+   "label": "Raqqa",
+   "point": [
+    35.953,
+    39.008
+   ],
+   "level": "settlement",
+   "source": "Point existing records use"
+  },
+  "Burraq": {
+   "cc": "SY",
+   "label": "Burraq",
+   "point": [
+    33.18434,
+    36.48092
+   ],
+   "level": "settlement",
+   "source": "GeoNames 171193; chosen among four of this name: the sketches pair it with Al-Masmiyah, 10 km away; CHECK"
+  },
+  "Burak": {
+   "cc": "SY",
+   "label": "Burraq",
+   "point": [
+    33.18434,
+    36.48092
+   ],
+   "level": "settlement",
+   "source": "GeoNames 171193; chosen among four of this name: the sketches pair it with Al-Masmiyah, 10 km away; CHECK"
+  },
+  "Al-Masmiyah": {
+   "cc": "SY",
+   "label": "Al-Masmiyah",
+   "point": [
+    33.12902,
+    36.39402
+   ],
+   "level": "settlement",
+   "source": "GeoNames 173462"
+  },
+  "Souk Wadi Barada": {
+   "cc": "SY",
+   "label": "Suq Wadi Barada",
+   "point": [
+    33.62504,
+    36.10816
+   ],
+   "level": "settlement",
+   "source": "GeoNames 163917"
+  },
+  "Souq Wadi Barada": {
+   "cc": "SY",
+   "label": "Suq Wadi Barada",
+   "point": [
+    33.62504,
+    36.10816
+   ],
+   "level": "settlement",
+   "source": "GeoNames 163917"
+  },
+  "Suq Wadi Barada": {
+   "cc": "SY",
+   "label": "Suq Wadi Barada",
+   "point": [
+    33.62504,
+    36.10816
+   ],
+   "level": "settlement",
+   "source": "GeoNames 163917"
+  },
+  "Al-Zabadani": {
+   "cc": "SY",
+   "label": "Al-Zabadani",
+   "point": [
+    33.72488,
+    36.1005
+   ],
+   "level": "settlement",
+   "source": "GeoNames 172059"
+  },
+  "Ain al-Fijah": {
+   "cc": "SY",
+   "label": "Ain al-Fijah",
+   "point": [
+    33.61529,
+    36.18285
+   ],
+   "level": "settlement",
+   "source": "GeoNames 172232"
+  },
+  "Petra": {
+   "cc": "JO",
+   "label": "Wadi Musa",
+   "point": [
+    30.32096,
+    35.47895
+   ],
+   "level": "settlement",
+   "source": "GeoNames 246008; Petra lies at the town of Wadi Musa",
+   "former_name": "Petra"
+  },
+  "Fustat": {
+   "cc": "EG",
+   "label": "Cairo",
+   "point": [
+    30.007,
+    31.239
+   ],
+   "level": "settlement",
+   "source": "Point existing records use; Fustat is in Cairo",
+   "former_name": "Fustat"
+  },
+  "Azemmour": {
+   "cc": "MA",
+   "label": "Azemmour",
+   "point": [
+    33.28952,
+    -8.3425
+   ],
+   "level": "settlement",
+   "source": "GeoNames 2556657; the town, others are hamlets"
+  },
+  "Tetuan": {
+   "cc": "MA",
+   "label": "Tétouan",
+   "point": [
+    35.57845,
+    -5.36837
+   ],
+   "level": "settlement",
+   "source": "GeoNames 2528910"
+  },
+  "Fez": {
+   "cc": "MA",
+   "label": "Fez",
+   "point": [
+    34.03313,
+    -5.00028
+   ],
+   "level": "settlement",
+   "source": "GeoNames 2548885"
+  },
+  "Tarkwa": {
+   "cc": "GH",
+   "label": "Tarkwa",
+   "point": [
+    5.30383,
+    -1.98956
+   ],
+   "level": "settlement",
+   "source": "GeoNames 2294768; the town, largest of 4 entries"
+  },
+  "Kasai": {
+   "cc": "CD",
+   "label": "Kasai",
+   "point": [
+    -5.35,
+    21.41667
+   ],
+   "level": "region",
+   "source": "GeoNames 214140; ADM1"
+  },
+  "Old Calabar": {
+   "cc": "NG",
+   "label": "Calabar",
+   "point": [
+    4.95893,
+    8.32695
+   ],
+   "level": "settlement",
+   "source": "GeoNames 2346229",
+   "former_name": "Old Calabar"
+  },
+  "Guerrero": {
+   "cc": "MX",
+   "label": "Guerrero",
+   "point": [
+    17.66667,
+    -100
+   ],
+   "level": "region",
+   "source": "GeoNames 3527213; ADM1"
+  },
+  "Yucatan": {
+   "cc": "MX",
+   "label": "Yucatán",
+   "point": [
+    20.75,
+    -88.833
+   ],
+   "level": "region",
+   "source": "Point existing records use"
+  },
+  "Yucatán": {
+   "cc": "MX",
+   "label": "Yucatán",
+   "point": [
+    20.75,
+    -88.833
+   ],
+   "level": "region",
+   "source": "Point existing records use"
+  },
+  "Hidalgo": {
+   "cc": "MX",
+   "label": "Hidalgo",
+   "point": [
+    20.5,
+    -99
+   ],
+   "level": "region",
+   "source": "GeoNames 3527115; ADM1"
+  },
+  "Nayarit": {
+   "cc": "MX",
+   "label": "Nayarit",
+   "point": [
+    22.0,
+    -105.0
+   ],
+   "level": "region",
+   "source": "Point existing records use",
+   "admin1": "18"
+  },
+  "Puebla": {
+   "cc": "MX",
+   "label": "Puebla",
+   "point": [
+    19.004,
+    -97.888
+   ],
+   "level": "region",
+   "source": "Point existing records use for the state",
+   "admin1": "21"
+  },
+  "Jalapa": {
+   "cc": "MX",
+   "label": "Xalapa",
+   "point": [
+    19.53124,
+    -96.91589
+   ],
+   "level": "settlement",
+   "source": "GeoNames 3526617; the state capital, among 37 entries; CHECK"
+  },
+  "Orizaba": {
+   "cc": "MX",
+   "label": "Orizaba",
+   "point": [
+    18.85195,
+    -97.09957
+   ],
+   "level": "settlement",
+   "source": "GeoNames 3522307; the city, others are hamlets"
+  },
+  "Cuautla": {
+   "cc": "MX",
+   "label": "Cuautla",
+   "point": [
+    18.81302,
+    -98.95513
+   ],
+   "level": "settlement",
+   "source": "GeoNames 3529982; the city in Morelos; the sketches name places next to it"
+  },
+  "San Mateo Tezoquipan Miraflores": {
+   "cc": "MX",
+   "label": "Miraflores",
+   "point": [
+    19.2221,
+    -98.80741
+   ],
+   "level": "settlement",
+   "source": "GeoNames 3761194"
+  },
+  "Texcoco": {
+   "cc": "MX",
+   "label": "Texcoco",
+   "point": [
+    19.51194,
+    -98.88293
+   ],
+   "level": "settlement",
+   "source": "GeoNames 3515715; the city, others are hamlets"
+  },
+  "Lagos de Moreno": {
+   "cc": "MX",
+   "label": "Lagos de Moreno",
+   "point": [
+    21.35875,
+    -101.93311
+   ],
+   "level": "settlement",
+   "source": "GeoNames 4002224"
+  },
+  "Celaya": {
+   "cc": "MX",
+   "label": "Celaya",
+   "point": [
+    20.52181,
+    -100.81399
+   ],
+   "level": "settlement",
+   "source": "GeoNames 4014875; the city, others are hamlets"
+  },
+  "Tlalmanalco de Velázquez": {
+   "cc": "MX",
+   "label": "Tlalmanalco",
+   "point": [
+    19.205,
+    -98.801
+   ],
+   "level": "settlement",
+   "source": "Point existing records use"
+  },
+  "the town of Tepetlixpa": {
+   "cc": "MX",
+   "label": "Tepetlixpa",
+   "point": [
+    19.02893,
+    -98.82129
+   ],
+   "level": "settlement",
+   "source": "GeoNames 3817608"
+  },
+  "Tepetlixpa": {
+   "cc": "MX",
+   "label": "Tepetlixpa",
+   "point": [
+    19.02893,
+    -98.82129
+   ],
+   "level": "settlement",
+   "source": "GeoNames 3817608"
+  },
+  "Guanacaste": {
+   "cc": "CR",
+   "label": "Guanacaste",
+   "point": [
+    10.5,
+    -85.25
+   ],
+   "level": "region",
+   "source": "GeoNames 3623582; ADM1"
+  },
+  "Cocle": {
+   "cc": "PA",
+   "label": "Coclé",
+   "point": [
+    8.56667,
+    -80.41667
+   ],
+   "level": "region",
+   "source": "GeoNames 3712162; ADM1"
+  },
+  "Coclé": {
+   "cc": "PA",
+   "label": "Coclé",
+   "point": [
+    8.56667,
+    -80.41667
+   ],
+   "level": "region",
+   "source": "GeoNames 3712162; ADM1"
+  },
+  "Bellevue": {
+   "cc": "JM",
+   "level": "country",
+   "source": "Several places of this name: country level",
+   "issue": "country level"
+  },
+  "Cartago": {
+   "cc": "CO",
+   "label": "Cartago",
+   "point": [
+    4.7454,
+    -75.91247
+   ],
+   "level": "settlement",
+   "source": "GeoNames 3687230; the city, 90 times larger than the next of 8"
+  },
+  "Santa Cruz de Mompox": {
+   "cc": "CO",
+   "label": "Mompox",
+   "point": [
+    9.24194,
+    -74.42667
+   ],
+   "level": "settlement",
+   "source": "GeoNames 3674597"
+  },
+  "El Bordo": {
+   "cc": "CO",
+   "label": "El Bordo",
+   "point": [
+    2.11696,
+    -76.98214
+   ],
+   "level": "settlement",
+   "source": "GeoNames 3684860"
+  },
+  "Puracé": {
+   "cc": "CO",
+   "label": "Puracé",
+   "point": [
+    2.33851,
+    -76.38759
+   ],
+   "level": "region",
+   "source": "GeoNames 3671223; ADM2"
+  },
+  "Popoyan": {
+   "cc": "CO",
+   "label": "Popayán",
+   "point": [
+    2.43823,
+    -76.61316
+   ],
+   "level": "settlement",
+   "source": "GeoNames 3671916; misspelled in the source"
+  },
+  "Honda": {
+   "cc": "CO",
+   "label": "Honda",
+   "point": [
+    5.20856,
+    -74.73584
+   ],
+   "level": "settlement",
+   "source": "GeoNames 3680840; the river town in Tolima; CHECK"
+  },
+  "Calamar": {
+   "cc": "CO",
+   "level": "country",
+   "source": "Not in GeoNames, or several places of this name: country level",
+   "issue": "country level"
+  },
+  "Mojarras": {
+   "cc": "CO",
+   "level": "country",
+   "source": "Not in GeoNames, or several places of this name: country level",
+   "issue": "country level"
+  },
+  "Naré": {
+   "cc": "CO",
+   "level": "country",
+   "source": "Not in GeoNames, or several places of this name: country level",
+   "issue": "country level"
+  },
+  "Toche": {
+   "cc": "CO",
+   "level": "country",
+   "source": "Not in GeoNames, or several places of this name: country level",
+   "issue": "country level"
+  },
+  "Alatico": {
+   "cc": "CO",
+   "level": "country",
+   "source": "Not in GeoNames, or several places of this name: country level",
+   "issue": "country level"
+  },
+  "San Miguel": {
+   "cc": "EC",
+   "level": "country",
+   "source": "Not in GeoNames, or several places of this name: country level",
+   "issue": "country level"
+  },
+  "San Juan": {
+   "cc": "EC",
+   "level": "country",
+   "source": "Not in GeoNames, or several places of this name: country level",
+   "issue": "country level"
+  },
+  "San Miguel de Chimbo": {
+   "cc": "EC",
+   "level": "country",
+   "source": "Not in GeoNames, or several places of this name: country level",
+   "issue": "country level"
+  },
+  "Jorje": {
+   "cc": "EC",
+   "level": "country",
+   "source": "Not in GeoNames, or several places of this name: country level",
+   "issue": "country level"
+  },
+  "Ysapan": {
+   "cc": "EC",
+   "level": "country",
+   "source": "Not in GeoNames, or several places of this name: country level",
+   "issue": "country level"
+  },
+  "southeast of Quito": {
+   "cc": "EC",
+   "level": "country",
+   "source": "Not in GeoNames, or several places of this name: country level",
+   "issue": "country level"
+  },
+  "Nazca": {
+   "cc": "PE",
+   "label": "Nasca",
+   "point": [
+    -14.829,
+    -74.944
+   ],
+   "level": "settlement",
+   "source": "Point existing records use"
+  },
+  "Nasca": {
+   "cc": "PE",
+   "label": "Nasca",
+   "point": [
+    -14.829,
+    -74.944
+   ],
+   "level": "settlement",
+   "source": "Point existing records use"
+  },
+  "Chancay": {
+   "cc": "PE",
+   "label": "Chancay",
+   "point": [
+    -11.57139,
+    -77.26722
+   ],
+   "level": "settlement",
+   "source": "GeoNames 3944399; the town in Lima, others are hamlets"
+  },
+  "Tiahuanaco": {
+   "cc": "PE",
+   "level": "country",
+   "source": "The site is in Bolivia, the source says Peru; not the hamlet of this name in Puno: country level",
+   "issue": "country level"
+  },
+  "Saint Pierre": {
+   "cc": "MQ",
+   "label": "Saint-Pierre",
+   "point": [
+    14.74309,
+    -61.17541
+   ],
+   "level": "settlement",
+   "source": "GeoNames 3569907"
+  },
+  "Popayan": {
+   "cc": "CO",
+   "label": "Popayán",
+   "point": [
+    2.43823,
+    -76.61316
+   ],
+   "level": "settlement",
+   "source": "GeoNames 3671916"
+  },
+  "Bogota": {
+   "cc": "CO",
+   "label": "Bogotá",
+   "point": [
+    4.60971,
+    -74.08175
+   ],
+   "level": "settlement",
+   "source": "GeoNames 3688689"
+  },
+  "Tuquerres": {
+   "cc": "CO",
+   "label": "Túquerres",
+   "point": [
+    1.08647,
+    -77.61858
+   ],
+   "level": "settlement",
+   "source": "GeoNames 3666582"
+  },
+  "Boquia": {
+   "cc": "CO",
+   "label": "Boquía",
+   "point": [
+    4.64252,
+    -75.58587
+   ],
+   "level": "settlement",
+   "source": "GeoNames 3688585"
+  }
+ },
+ "texts": {
+  "Ottoman Empire (present day Syria)": {
+   "cc": "SY",
+   "level": "country",
+   "source": "The museum names the present-day country"
+  },
+  "Ottoman Empire (possibly Syria)": {
+   "cc": "SY",
+   "level": "country",
+   "source": "The museum names the present-day country"
+  },
+  "Mali (formerly known as French Sudan)": {
+   "cc": "ML",
+   "level": "country",
+   "source": "The museum names the present-day country"
+  },
+  "Iran (formerly known as Persia)": {
+   "cc": "IR",
+   "level": "country",
+   "source": "The museum names the present-day country"
+  },
+  "Turkey (Byzantium)": {
+   "cc": "TR",
+   "level": "country",
+   "source": "The museum names the present-day country"
+  },
+  "China, for export to Europe": {
+   "cc": "CN",
+   "level": "country",
+   "source": "\"for export\" names the buyer, not the place"
+  },
+  "Izmir, Tenedos, and Istanbul, Turkey": {
+   "cc": "TR",
+   "level": "country",
+   "source": "Three places in Turkey: country level"
+  },
+  "probably Shaanxi province, but purportedly found at Shanxi, China": {
+   "cc": "CN",
+   "level": "country",
+   "source": "Made and found in two provinces: country level"
+  },
+  "purportedly found at Shaanxi province, Xi'an, China": {
+   "cc": "CN",
+   "label": "Xi'an",
+   "point": [
+    34.258,
+    108.929
+   ],
+   "level": "settlement",
+   "source": "Point existing records use"
+  },
+  "purportedly found at Shaanxi province, Xi'ian, China": {
+   "cc": "CN",
+   "label": "Xi'an",
+   "point": [
+    34.258,
+    108.929
+   ],
+   "level": "settlement",
+   "source": "Point existing records use; misspelled in the source"
+  },
+  "Bahu or Jammu, Himachal Pradesh state, India": {
+   "cc": "IN",
+   "country": "Kashmir",
+   "label": "Jammu",
+   "point": [
+    32.735,
+    74.862
+   ],
+   "level": "settlement",
+   "source": "Point existing records use; Bahu is the fort of Jammu; CHECK"
+  },
+  "Baalbek, Syria": {
+   "cc": "LB",
+   "label": "Baalbek",
+   "point": [
+    34.00583,
+    36.21806
+   ],
+   "level": "settlement",
+   "source": "GeoNames 277130; in Lebanon today"
+  },
+  "Gandbara, India": {
+   "unlocated": "Gandhara: a historical region of Pakistan and Afghanistan"
+  },
+  "Israel (then Palestine) or Jordan (then Syria)": {
+   "unlocated": "several source countries"
+  },
+  "North or South America": {
+   "unlocated": "area of several countries"
+  },
+  "Pacific Ocean": {
+   "unlocated": "area of several countries"
+  },
+  "Hebron, Palestine": {
+   "cc": "PS",
+   "label": "Hebron",
+   "point": [
+    31.529,
+    35.094
+   ],
+   "level": "settlement",
+   "source": "Point existing records use"
+  },
+  "Bethlehem, Palestine": {
+   "cc": "PS",
+   "label": "Bethlehem",
+   "point": [
+    31.70487,
+    35.20376
+   ],
+   "level": "settlement",
+   "source": "GeoNames 284315"
+  },
+  "as-Samu, Palestine": {
+   "cc": "PS",
+   "label": "As-Samu",
+   "point": [
+    31.39671,
+    35.06611
+   ],
+   "level": "settlement",
+   "source": "GeoNames 284583"
+  },
+  "Tel Aviv, Israel": {
+   "cc": "IL",
+   "label": "Tel Aviv",
+   "point": [
+    32.08088,
+    34.78057
+   ],
+   "level": "settlement",
+   "source": "GeoNames 293397"
+  },
+  "Haifa, Israel": {
+   "cc": "IL",
+   "label": "Haifa",
+   "point": [
+    32.81303,
+    34.99928
+   ],
+   "level": "settlement",
+   "source": "GeoNames 294801"
+  },
+  "Tel-Aviv, Israel": {
+   "cc": "IL",
+   "label": "Tel Aviv",
+   "point": [
+    32.08088,
+    34.78057
+   ],
+   "level": "settlement",
+   "source": "GeoNames 293397"
+  },
+  "Tel Aviv-Jaffa, Israel, Middle East, Asia": {
+   "cc": "IL",
+   "label": "Tel Aviv",
+   "point": [
+    32.08088,
+    34.78057
+   ],
+   "level": "settlement",
+   "source": "GeoNames 293397"
+  },
+  "Palestine (present-day Israel)": {
+   "hold": "needs existing territorial review"
+  },
+  "present-day Israel": {
+   "hold": "needs existing territorial review"
+  },
+  "Ottoman Empire (present-day Israel)": {
+   "hold": "needs existing territorial review"
+  },
+  "Ramla, present-day Israel": {
+   "hold": "needs existing territorial review"
+  },
+  "Jerusalem, present-day Israel": {
+   "hold": "needs existing territorial review"
+  },
+  "Jerusalem": {
+   "hold": "needs existing territorial review"
+  },
+  "Ashkelon, present-day Israel": {
+   "hold": "needs existing territorial review"
+  },
+  "Jaffa, present-day Tel Aviv, Israel": {
+   "hold": "needs existing territorial review"
+  },
+  "Jaffa, present-day Tel Aviv, Palestine, present-day Israel": {
+   "hold": "needs existing territorial review"
+  },
+  "Palestine, present-day Israel": {
+   "hold": "needs existing territorial review"
+  },
+  "Puebla, Puebla, Mexico, Latin America, North and Central America": {
+   "cc": "MX",
+   "label": "Puebla",
+   "point": [
+    19.04778,
+    -98.20723
+   ],
+   "level": "settlement",
+   "source": "GeoNames 3521081; the source names the city in the state"
+  },
+  "Augsberg, Aceh, Germany": {
+   "home": true
+  },
+  "Italy Possibly Spain": {
+   "home": true
+  },
+  "England (possibly Anglo-Indian)": {
+   "home": true
+  },
+  "Italy/ Verso France": {
+   "home": true
+  },
+  "Germany (Present day France)": {
+   "home": true
+  },
+  "Alsace, France (formerly Germany)": {
+   "home": true
+  },
+  "Handle probably Germany": {
+   "home": true
+  },
+  "Blade: England": {
+   "home": true
+  },
+  "Cincinnati, Ohio, USA (pottery)": {
+   "home": true
+  },
+  "Providence, Rhode Island, USA (silver)": {
+   "home": true
+  },
+  "France (sticks)": {
+   "home": true
+  },
+  "England (leaf)": {
+   "home": true
+  }
+ },
+ "broad": {
+  "Africa": "outside",
+  "Asia": "outside",
+  "Central America": "outside",
+  "South America": "outside",
+  "Latin America": "outside",
+  "Caribbean": "outside",
+  "West Africa": "outside",
+  "East Africa": "outside",
+  "Central Africa": "outside",
+  "Southern Africa": "outside",
+  "North Africa": "outside",
+  "West and Central Africa": "outside",
+  "Middle East": "outside",
+  "Near East": "outside",
+  "Oceania": "outside",
+  "Korea": "outside",
+  "Eastern Mediterranean": "outside",
+  "Central Asia": "outside",
+  "Southeast Asia": "outside",
+  "S.E. Asia": "outside",
+  "Mesopotamia": "outside",
+  "Ottoman Empire": "outside",
+  "Central or East Africa": "outside",
+  "Levant": "outside",
+  "Turkestan": "outside",
+  "Polynesia": "outside",
+  "Melanesia": "outside",
+  "Europe": "home",
+  "Scandinavia": "home",
+  "Balkans": "home",
+  "Flanders": "home",
+  "Eastern Europe": "home",
+  "Northern Europe": "home",
+  "Western Europe": "home",
+  "Southern Europe": "home",
+  "Central Europe": "home",
+  "Soviet Union": "home",
+  "Prussia": "home",
+  "Colonial America": "home",
+  "Bohemia": "home",
+  "North and Central America": "unclear",
+  "North America": "unclear",
+  "America": "unclear",
+  "Americas": "unclear",
+  "North or South America": "unclear",
+  "Roman Empire": "unclear",
+  "Mediterranean": "unclear",
+  "Lorraine": "home",
+  "Alsace": "home",
+  "Augsburg": "home",
+  "Venice": "home",
+  "Sicily": "home",
+  "Czechoslovakia": "home",
+  "Northern Italy": "home",
+  "Rome": "home",
+  "Berchtesgaden, Bavaria": "home",
+  "Bavaria": "home",
+  "Northern Germany": "home",
+  "Southern Germany": "home",
+  "Carlsbad": "home",
+  "Sarajevo": "home",
+  "Bosnia": "home",
+  "Austria-Hungary": "home",
+  "Antwerpen": "home",
+  "Antwerp": "home",
+  "The Vatican": "home",
+  "Frankfurt": "home",
+  "Doccia": "home",
+  "Majorca": "home",
+  "Silesia": "home",
+  "Danzig": "home",
+  "Meissen": "home",
+  "Newbury": "home",
+  "Paris": "home",
+  "Pennsylvania": "home",
+  "N. Europe": "home",
+  "Macedonia": "home",
+  "Belguim": "home",
+  "Germnay": "home",
+  "Alcora": "home",
+  "Marseille": "home",
+  "present-day Germany": "home",
+  "German colony in USA": "home",
+  "Saxony (present-day Germany)": "home",
+  "Massachusetts": "home",
+  "New York": "home",
+  "Greenpoint": "home",
+  "Yugoslavia": "home",
+  "Savoy": "home",
+  "Catalonia": "home",
+  "Low Countries": "home",
+  "Congo": "outside",
+  "Gandhara": "outside",
+  "Kurdistan": "outside",
+  "Caucasus": "outside",
+  "Indochina": "outside",
+  "Bessarabia": "outside"
+ },
+ "cultures": [
+  "Chinese",
+  "Middle Easterners",
+  "Southeast Asians",
+  "Muslims"
+ ],
+ "attributions": {
+  "chndm_1943-44-2": {
+   "quote": "made by Sioux tribe"
+  },
+  "nmaahc_2017.108.6": {
+   "quote": "handmade by an enslaved person near Macon, Georgia"
+  },
+  "nmaahc_2017.108.5": {
+   "quote": "made by enslaved persons from the home of Sidney Lanier"
+  },
+  "nmaahc_2017.108.18.2": {
+   "quote": "identified as being made by an enslaved person on the South Carolina coast"
+  },
+  "nmaahc_2017.108.4": {
+   "quote": "made by an enslaved woman"
+  },
+  "nmaahc_2016.57": {
+   "quote": "a formerly enslaved man in Virginia"
+  },
+  "nmaahc_2017.108.3": {
+   "quote": "woven by an unidentified enslaved person in the James River area of Virginia"
+  },
+  "nmaahc_2017.108.24.4": {
+   "quote": "fashioned by Peter Simmons, a formerly enslaved blacksmith"
+  },
+  "nmaahc_2013.46.3": {
+   "quote": "A wooden cradle made by an enslaved person"
+  }
+ },
+ "country_points": {
+  "Afghanistan": [
+   33.768,
+   66.239
+  ],
+  "Albania": [
+   41.0,
+   20.0
+  ],
+  "Algeria": [
+   36.773,
+   3.059
+  ],
+  "American Samoa": [
+   -14.3267,
+   -170.7472
+  ],
+  "Andorra": [
+   42.5476,
+   1.5394
+  ],
+  "Angola": [
+   -11.878,
+   17.569
+  ],
+  "Anguilla": [
+   18.243,
+   -63.0264
+  ],
+  "Antarctica": [
+   -79.8432,
+   35.8855
+  ],
+  "Antigua and Barbuda": [
+   17.3522,
+   -61.7906
+  ],
+  "Argentina": [
+   -34.996,
+   -64.967
+  ],
+  "Armenia": [
+   40.77,
+   44.674
+  ],
+  "Aruba": [
+   12.501,
+   -69.962
+  ],
+  "Ashmore and Cartier Islands": [
+   -12.4326,
+   123.5864
+  ],
+  "Australia": [
+   -28,
+   137
+  ],
+  "Australian Indian Ocean Territories": [
+   -10.4908,
+   105.6726
+  ],
+  "Austria": [
+   47.594,
+   14.125
+  ],
+  "Azerbaijan": [
+   40.3,
+   47.7
+  ],
+  "Bahrain": [
+   26.067,
+   50.551
+  ],
+  "Bangladesh": [
+   24.477,
+   90.293
+  ],
+  "Barbados": [
+   13.15,
+   -59.525
+  ],
+  "Belarus": [
+   53.8219,
+   28.4177
+  ],
+  "Belgium": [
+   50.785,
+   4.8
+  ],
+  "Belize": [
+   17.2021,
+   -88.713
+  ],
+  "Benin": [
+   9.529,
+   2.258
+  ],
+  "Bermuda": [
+   32.304,
+   -64.756
+  ],
+  "Bhutan": [
+   27.55,
+   90.512
+  ],
+  "Bolivia": [
+   -17.057,
+   -64.991
+  ],
+  "Bosnia and Herzegovina": [
+   44.305,
+   17.596
+  ],
+  "Botswana": [
+   -23.168,
+   24.593
+  ],
+  "Brazil": [
+   -10.333,
+   -53.2
+  ],
+  "British Virgin Islands": [
+   18.4266,
+   -64.6366
+  ],
+  "Brunei": [
+   4.414,
+   114.565
+  ],
+  "Bulgaria": [
+   42.607,
+   25.486
+  ],
+  "Burkina Faso": [
+   12.075,
+   -1.688
+  ],
+  "Burundi": [
+   -3.426,
+   29.932
+  ],
+  "Cabo Verde": [
+   15.0748,
+   -23.6394
+  ],
+  "Cambodia": [
+   12.543,
+   104.814
+  ],
+  "Cameroon": [
+   4.613,
+   13.154
+  ],
+  "Canada": [
+   61.067,
+   -107.992
+  ],
+  "Cayman Islands": [
+   19.3199,
+   -81.2405
+  ],
+  "Central African Republic": [
+   7.032,
+   19.998
+  ],
+  "Chad": [
+   15.613,
+   19.016
+  ],
+  "Chagos Archipelago": [
+   -6.1908,
+   71.3483
+  ],
+  "Chile": [
+   -31.761,
+   -71.319
+  ],
+  "China": [
+   35.0,
+   105.0
+  ],
+  "Colombia": [
+   4.1,
+   -72.909
+  ],
+  "Comoros": [
+   -11.7277,
+   43.3181
+  ],
+  "Cook Islands": [
+   -21.216,
+   -159.7857
+  ],
+  "Costa Rica": [
+   10.274,
+   -84.074
+  ],
+  "Croatia": [
+   45.366,
+   15.658
+  ],
+  "Cuba": [
+   23.013,
+   -80.833
+  ],
+  "Curaçao": [
+   12.145,
+   -68.9206
+  ],
+  "Cyprus": [
+   34.982,
+   33.145
+  ],
+  "Czechia": [
+   49.8824,
+   15.3776
+  ],
+  "Côte d'Ivoire": [
+   7.99,
+   -5.568
+  ],
+  "Democratic Republic of the Congo": [
+   -2.981,
+   23.822
+  ],
+  "Denmark": [
+   56.0,
+   10.0
+  ],
+  "Djibouti": [
+   11.815,
+   42.845
+  ],
+  "Dominica": [
+   15.411,
+   -61.365
+  ],
+  "Dominican Republic": [
+   19.097,
+   -70.303
+  ],
+  "Ecuador": [
+   -1.34,
+   -79.367
+  ],
+  "Egypt": [
+   26.821,
+   30.802
+  ],
+  "El Salvador": [
+   13.8,
+   -88.914
+  ],
+  "Equatorial Guinea": [
+   1.613,
+   10.517
+  ],
+  "Eritrea": [
+   15.95,
+   38.0
+  ],
+  "Estonia": [
+   58.7249,
+   25.8671
+  ],
+  "Eswatini": [
+   -26.562,
+   31.399
+  ],
+  "Ethiopia": [
+   9,
+   40
+  ],
+  "Falkland Islands (Malvinas)": [
+   -51.6089,
+   -58.7386
+  ],
+  "Faroe Islands": [
+   61.97,
+   -6.844
+  ],
+  "Federated States of Micronesia": [
+   8.606,
+   151.833
+  ],
+  "Fiji": [
+   -18.124,
+   179.012
+  ],
+  "Finland": [
+   63.252,
+   27.276
+  ],
+  "France": [
+   47.0,
+   2.0
+  ],
+  "French Guiana": [
+   4.004,
+   -53.0
+  ],
+  "French Polynesia": [
+   -17.6281,
+   -149.4616
+  ],
+  "French Southern and Antarctic Lands": [
+   -49.3037,
+   69.1221
+  ],
+  "Gabon": [
+   -0.9,
+   11.69
+  ],
+  "Georgia": [
+   41.681,
+   44.029
+  ],
+  "Germany": [
+   51.0,
+   10.0
+  ],
+  "Ghana": [
+   8.03,
+   -1.08
+  ],
+  "Greece": [
+   38.995,
+   21.988
+  ],
+  "Greenland": [
+   77.619,
+   -42.813
+  ],
+  "Grenada": [
+   12.136,
+   -61.69
+  ],
+  "Guadeloupe": [
+   16.25,
+   -61.583
+  ],
+  "Guam": [
+   13.3542,
+   144.7036
+  ],
+  "Guatemala": [
+   15.586,
+   -90.346
+  ],
+  "Guernsey": [
+   49.4635,
+   -2.5617
+  ],
+  "Guinea": [
+   10.723,
+   -10.708
+  ],
+  "Guinea-Bissau": [
+   11.815,
+   -15.235
+  ],
+  "Guyana": [
+   4.842,
+   -58.642
+  ],
+  "Haiti": [
+   19,
+   -72.8
+  ],
+  "Heard Island and McDonald Islands": [
+   -53.1035,
+   73.5052
+  ],
+  "Honduras": [
+   15.257,
+   -86.076
+  ],
+  "Hong Kong": [
+   22.282,
+   114.158
+  ],
+  "Hungary": [
+   47.182,
+   19.506
+  ],
+  "Iceland": [
+   65.0,
+   -19.0
+  ],
+  "India": [
+   22.458,
+   78.311
+  ],
+  "Indonesia": [
+   -2.483,
+   117.89
+  ],
+  "Iran": [
+   32.648,
+   54.564
+  ],
+  "Iraq": [
+   33.096,
+   44.175
+  ],
+  "Ireland": [
+   52.865,
+   -7.979
+  ],
+  "Isle of Man": [
+   54.2208,
+   -4.5301
+  ],
+  "Israel": [
+   30.812,
+   34.859
+  ],
+  "Italy": [
+   42.638,
+   12.674
+  ],
+  "Jamaica": [
+   18.185,
+   -77.395
+  ],
+  "Japan": [
+   35,
+   136
+  ],
+  "Jersey": [
+   49.2208,
+   -2.0901
+  ],
+  "Jordan": [
+   31.167,
+   36.942
+  ],
+  "Kashmir": [
+   34.5,
+   76.0
+  ],
+  "Kazakhstan": [
+   48.101,
+   66.778
+  ],
+  "Kenya": [
+   1.442,
+   38.431
+  ],
+  "Kiribati": [
+   0.345,
+   173.664
+  ],
+  "Kosovo": [
+   42.5936,
+   20.8607
+  ],
+  "Kuwait": [
+   29.273,
+   47.498
+  ],
+  "Kyrgyzstan": [
+   41,
+   75
+  ],
+  "Laos": [
+   20.017,
+   103.378
+  ],
+  "Latvia": [
+   57.0669,
+   25.4587
+  ],
+  "Lebanon": [
+   33.875,
+   35.843
+  ],
+  "Lesotho": [
+   -29.604,
+   28.335
+  ],
+  "Liberia": [
+   5.75,
+   -9.366
+  ],
+  "Libya": [
+   26.823,
+   18.124
+  ],
+  "Liechtenstein": [
+   47.1114,
+   9.5594
+  ],
+  "Lithuania": [
+   55.2,
+   24.0
+  ],
+  "Luxembourg": [
+   49.734,
+   6.078
+  ],
+  "Macau": [
+   22.176,
+   113.551
+  ],
+  "Madagascar": [
+   -18.925,
+   46.442
+  ],
+  "Malawi": [
+   -13.269,
+   33.93
+  ],
+  "Malaysia": [
+   4.569,
+   102.266
+  ],
+  "Maldives": [
+   4.1744,
+   73.5076
+  ],
+  "Mali": [
+   16.37,
+   -2.29
+  ],
+  "Malta": [
+   35.931,
+   14.395
+  ],
+  "Marshall Islands": [
+   7.0826,
+   171.1936
+  ],
+  "Martinique": [
+   14.611,
+   -60.962
+  ],
+  "Mauritania": [
+   20.254,
+   -9.24
+  ],
+  "Mauritius": [
+   -20.276,
+   57.57
+  ],
+  "Mexico": [
+   23,
+   -102
+  ],
+  "Moldova": [
+   47.435,
+   28.4879
+  ],
+  "Monaco": [
+   43.7397,
+   7.3983
+  ],
+  "Mongolia": [
+   47,
+   104
+  ],
+  "Montenegro": [
+   42.8031,
+   19.1437
+  ],
+  "Montserrat": [
+   16.7372,
+   -62.1883
+  ],
+  "Morocco": [
+   28.335,
+   -10.371
+  ],
+  "Mozambique": [
+   -19.302,
+   34.914
+  ],
+  "Myanmar": [
+   17.175,
+   96.0
+  ],
+  "Namibia": [
+   -23.234,
+   17.323
+  ],
+  "Nauru": [
+   -0.526,
+   166.935
+  ],
+  "Nepal": [
+   28.378,
+   84.0
+  ],
+  "Netherlands": [
+   52.317,
+   5.55
+  ],
+  "New Caledonia": [
+   -20.94,
+   164.979
+  ],
+  "New Zealand": [
+   -41.2,
+   174
+  ],
+  "Nicaragua": [
+   12.351,
+   -85.784
+  ],
+  "Niger": [
+   17.736,
+   9.324
+  ],
+  "Nigeria": [
+   9,
+   8
+  ],
+  "Niue": [
+   -19.05,
+   -169.917
+  ],
+  "Norfolk Island": [
+   -29.033,
+   167.9545
+  ],
+  "North Korea": [
+   40.374,
+   127.087
+  ],
+  "North Macedonia": [
+   41.5582,
+   21.5558
+  ],
+  "Northern Mariana Islands": [
+   15.1882,
+   145.7344
+  ],
+  "Norway": [
+   65.0,
+   11.0
+  ],
+  "Oman": [
+   21,
+   57
+  ],
+  "Pakistan": [
+   30,
+   71
+  ],
+  "Palau": [
+   7.467,
+   134.55
+  ],
+  "Palestine": [
+   31.625,
+   35.145
+  ],
+  "Panama": [
+   8.56,
+   -81.131
+  ],
+  "Papua New Guinea": [
+   -5.682,
+   144.249
+  ],
+  "Paraguay": [
+   -23.317,
+   -58.169
+  ],
+  "Peru": [
+   -9.4,
+   -76
+  ],
+  "Philippines": [
+   12.75,
+   122.731
+  ],
+  "Pitcairn Islands": [
+   -24.3646,
+   -128.3175
+  ],
+  "Poland": [
+   52.0,
+   19.0
+  ],
+  "Portugal": [
+   38.7,
+   -9.183
+  ],
+  "Puerto Rico": [
+   18.225,
+   -66.486
+  ],
+  "Qatar": [
+   25.27,
+   51.213
+  ],
+  "Republic of the Congo": [
+   -0.726,
+   15.642
+  ],
+  "Reunion": [
+   -21.1,
+   55.6
+  ],
+  "Romania": [
+   45.985,
+   24.686
+  ],
+  "Russia": [
+   64.686,
+   97.745
+  ],
+  "Rwanda": [
+   -2,
+   30
+  ],
+  "Saint Barthélemy": [
+   17.897,
+   -62.826
+  ],
+  "Saint Helena": [
+   -15.9505,
+   -5.7126
+  ],
+  "Saint Kitts and Nevis": [
+   17.3366,
+   -62.758
+  ],
+  "Saint Lucia": [
+   13.825,
+   -60.975
+  ],
+  "Saint Martin": [
+   18.0813,
+   -63.0494
+  ],
+  "Saint Pierre and Miquelon": [
+   47.0403,
+   -56.3324
+  ],
+  "Saint Vincent and the Grenadines": [
+   13.167,
+   -61.233
+  ],
+  "Samoa": [
+   -14,
+   -172
+  ],
+  "San Marino": [
+   43.9339,
+   12.4412
+  ],
+  "Saudi Arabia": [
+   25.624,
+   42.353
+  ],
+  "Senegal": [
+   14.475,
+   -14.453
+  ],
+  "Serbia": [
+   44.024,
+   21.077
+  ],
+  "Seychelles": [
+   -4.6767,
+   55.4802
+  ],
+  "Sierra Leone": [
+   8.64,
+   -11.84
+  ],
+  "Singapore": [
+   1.357,
+   103.819
+  ],
+  "Sint Maarten": [
+   18.042,
+   -63.055
+  ],
+  "Slovakia": [
+   48.741,
+   19.453
+  ],
+  "Slovenia": [
+   46.0,
+   15.0
+  ],
+  "Solomon Islands": [
+   -8.705,
+   159.107
+  ],
+  "Somalia": [
+   8.368,
+   49.083
+  ],
+  "Somaliland": [
+   9.4439,
+   46.7316
+  ],
+  "South Africa": [
+   -28.817,
+   24.992
+  ],
+  "South Georgia and the South Sandwich Islands": [
+   -55.6834,
+   -31.0632
+  ],
+  "South Korea": [
+   36.638,
+   127.696
+  ],
+  "South Sudan": [
+   7.87,
+   29.667
+  ],
+  "Spain": [
+   39.326,
+   -4.838
+  ],
+  "Sri Lanka": [
+   7.555,
+   80.714
+  ],
+  "Sudan": [
+   14.584,
+   29.492
+  ],
+  "Suriname": [
+   4.141,
+   -56.077
+  ],
+  "Sweden": [
+   65.859,
+   19.017
+  ],
+  "Switzerland": [
+   46.799,
+   8.232
+  ],
+  "Syria": [
+   34.64,
+   39.049
+  ],
+  "São Tomé and Príncipe": [
+   0.9709,
+   7.021
+  ],
+  "Taiwan": [
+   23.974,
+   120.982
+  ],
+  "Tajikistan": [
+   38.583,
+   71.367
+  ],
+  "Tanzania": [
+   -6.307,
+   34.854
+  ],
+  "Thailand": [
+   14.897,
+   100.833
+  ],
+  "The Bahamas": [
+   26.4018,
+   -77.1467
+  ],
+  "The Gambia": [
+   13.6417,
+   -14.9983
+  ],
+  "Timor-Leste": [
+   -8.744,
+   126.063
+  ],
+  "Togo": [
+   8.78,
+   1.02
+  ],
+  "Tonga": [
+   -20.588,
+   -174.81
+  ],
+  "Trinidad and Tobago": [
+   10.9989,
+   -60.9184
+  ],
+  "Tunisia": [
+   33.844,
+   9.4
+  ],
+  "Turkey": [
+   39,
+   36
+  ],
+  "Turkmenistan": [
+   39.376,
+   59.392
+  ],
+  "Turks and Caicos Islands": [
+   21.8166,
+   -71.7527
+  ],
+  "Tuvalu": [
+   -7.475,
+   178.006
+  ],
+  "Uganda": [
+   1.533,
+   32.217
+  ],
+  "Ukraine": [
+   49.7247,
+   32.1409
+  ],
+  "United Arab Emirates": [
+   24.0,
+   53.999
+  ],
+  "United Kingdom": [
+   54.6,
+   -2.0
+  ],
+  "United States": [
+   39.784,
+   -100.446
+  ],
+  "United States Virgin Islands": [
+   17.7467,
+   -64.7792
+  ],
+  "Uruguay": [
+   -32.876,
+   -56.02
+  ],
+  "Uzbekistan": [
+   41.324,
+   63.953
+  ],
+  "Vanuatu": [
+   -17,
+   168
+  ],
+  "Vatican City": [
+   41.9033,
+   12.4534
+  ],
+  "Venezuela": [
+   8.002,
+   -66.111
+  ],
+  "Vietnam": [
+   16,
+   108
+  ],
+  "Wallis and Futuna": [
+   -14.2864,
+   -178.1374
+  ],
+  "Western Sahara": [
+   24.5,
+   -13.0
+  ],
+  "Yemen": [
+   16.347,
+   47.892
+  ],
+  "Zambia": [
+   -14.519,
+   27.559
+  ],
+  "Zimbabwe": [
+   -18.455,
+   29.747
+  ],
+  "Åland": [
+   60.1565,
+   19.8697
+  ]
+ }
+}
