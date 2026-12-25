@@ -28,6 +28,7 @@ import { LogoLower } from "@/components/minimal/logo"
 import dynamic from "next/dynamic"
 import { GroupCards, type RestItem } from "@/components/minimal/group-cards"
 import { SpinnerMark } from "@/components/ui/spinner"
+import { MosaicLoader } from "./mosaic-loader"
 import { EXPORT_ROW_CAP, buildGeoJson, buildCsv, buildJson, buildMarkdown, exportFilename, triggerDownload } from "@/lib/object-export"
 import type { MuseumObject } from "@/types"
 import { track } from "@/lib/analytics"
@@ -1283,7 +1284,7 @@ export default function FeedClient({ country, site, precise, institution, era, m
         </nav>
       </div>
       {groupsLoading && !grouped ? (
-        <div className="fd-loading" role="status" aria-label={t("loadingGroups")}><SpinnerMark size="2" /></div>
+        <div className={mapOpen ? "fd-loading" : "fd-loading fd-boot"} role="status" aria-label={t("loadingGroups")}><MosaicLoader /></div>
       ) : grouped ? (
         <GroupCards groups={groupList} unlocatedSite={unlocatedSite} unplaced={level && (country || institution) ? level : undefined} dates={dates} institution={institution} country={country} site={site} onPick={level ? (_, g) => pickLevel(g as LevelGroup) : site ? pickPrecise : country ? pickSite : pickPlace} mapOpen={mapOpen} onInfo={openInfo} renderRest={(rest) => (
           <main className="fd-grid" data-view="rows">
@@ -1301,7 +1302,7 @@ export default function FeedClient({ country, site, precise, institution, era, m
       )}
       {!grouped && view !== "list" && <div ref={sentinel} aria-hidden="true" />}
       {!feedOff && (loading || !done) && (
-        <div className="fd-loading" role="status" aria-label={t("loading")}><SpinnerMark size="2" /></div>
+        <div className={!items.length && !mapOpen ? "fd-loading fd-boot" : "fd-loading"} role="status" aria-label={t("loading")}><MosaicLoader /></div>
       )}
       {mapOpen && (
         <aside className="fd-map" aria-label={tNav("map")}>

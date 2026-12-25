@@ -150,7 +150,14 @@ html[data-fd-theme="dark"]:has(.fd) { background: #0b0b0b; }
 .fd a[href^="http"]:not(.fd-tile):hover, .fd .fd-doc a[href^="http"]:hover { color: var(--fd-link); text-decoration: underline; }
 
 .fd .fd-loading { display: flex; justify-content: center; padding: 28px 0 60px; color: var(--fd-g1); }
-.fd .fd-loading .spinner { opacity: 1; }
+/* The first load, with nothing on the page yet: the mark sits in the middle of the screen. */
+.fd .fd-loading.fd-boot { position: fixed; inset: 0; align-items: center; padding: 0; pointer-events: none; }
+.fd .fd-loader { display: block; position: relative; width: 16px; height: 16px; }
+/* 7 squares x 130ms = one turn of the spiral; three turns, a colour each. The negative delays (set on
+   the squares) start every square filled, in its first colour. */
+.fd .fd-loader i { position: absolute; animation: fd-loader 2730ms step-end infinite; }
+@keyframes fd-loader { 0% { background: var(--a); } 33.333% { background: var(--b); } 66.667% { background: var(--c); } }
+@media (prefers-reduced-motion: reduce) { .fd .fd-loader i { animation: none; background: var(--a); } }
 .fd .fd-panel-loading { display: flex; padding: 14px 0; color: var(--fd-g1); }
 .fd .fd-panel-loading .spinner { opacity: 1; }
 
