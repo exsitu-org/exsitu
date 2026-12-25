@@ -13,7 +13,7 @@
 
 ---
 
-**Status:** Actively developed. Started as an MA thesis in 2022, now indexing 740,000+ artifacts from 234 collections (15 indexed directly, 51 via Europeana, 168 via Joconde), 623,000+ of them on the map.
+**Status:** Actively developed. Started as an MA thesis in 2022, now indexing 748,000+ artifacts from 237 collections (18 indexed directly, 51 via Europeana, 168 via Joconde), 633,000+ of them on the map.
 
 ---
 
@@ -209,7 +209,7 @@ See [COLLECTIONS.md](COLLECTIONS.md) for the full collection roadmap.
 - [Joconde](https://pop.culture.gouv.fr) (Ministère de la Culture, Licence Ouverte 2.0) — catalogue data of 168 French museums; each record links to its page there and each image carries the credit given there
 - [Europeana](https://www.europeana.eu) — aggregator API used to find records of further European institutions; each record is credited to, and links to, its holding institution
 
-**Institutional data sources:** Staatliche Museen zu Berlin (SMB-Digital), The Metropolitan Museum of Art (CC0), Victoria and Albert Museum, Art Institute of Chicago (CC0), Rijksmuseum (open data), The Walters Art Museum (CC0), The Cleveland Museum of Art (CC0), Penn Museum, Weltmuseum Wien, and others — see the map for the full, current list of indexed collections. Institutions reached via Europeana are listed in [COLLECTIONS.md](COLLECTIONS.md); their image credits show each image's own licence.
+**Institutional data sources:** Staatliche Museen zu Berlin (SMB-Digital), The Metropolitan Museum of Art (CC0), Victoria and Albert Museum, Art Institute of Chicago (CC0), Rijksmuseum (open data), The Walters Art Museum (CC0), The Cleveland Museum of Art (CC0), Penn Museum, Weltmuseum Wien, Smithsonian Institution (CC0), and others — see the map for the full, current list of indexed collections. Institutions reached via Europeana are listed in [COLLECTIONS.md](COLLECTIONS.md); their image credits show each image's own licence.
 
 ---
 

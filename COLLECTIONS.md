@@ -1,8 +1,8 @@
 # exsitu — Collection Roadmap
 
-Current (24 December 2026, from the public API): **740,576 artifacts indexed · 623,516 on the map · 234 collections**
+Current (25 December 2026, from the public API): **748,016 artifacts indexed · 633,000+ on the map · 237 collections**
 
-The others have no located origin in their institution's record yet. 15 collections are indexed directly; the others via Europeana.
+The others have no located origin in their institution's record yet. 18 collections are indexed directly; the others via Europeana.
 
 This document tracks indexed collections, planned integrations, and contribution priorities.
 
@@ -27,6 +27,9 @@ This document tracks indexed collections, planned integrations, and contribution
 | 13 | Musée du Louvre | Paris | 250,863 | Public collection pages (collections.louvre.fr) | ✅ Live |
 | 14 | The Cleveland Museum of Art | Cleveland | 16,830 | Open access API (CC0) | ✅ Live |
 | 15 | Penn Museum (African and Oceanian sections) | Philadelphia | 39,707 | Open data CSV (CC BY 4.0) and record pages | ✅ Live |
+| 16 | National Museum of Asian Art | Washington, D.C. | 3,937 | Smithsonian Open Access (CC0) | ✅ Live |
+| 17 | Cooper Hewitt, Smithsonian Design Museum | New York | 3,415 | Smithsonian Open Access (CC0) | ✅ Live |
+| 18 | National Museum of African American History and Culture | Washington, D.C. | 88 | Smithsonian Open Access (CC0) | ✅ Live |
 
 Weltmuseum Wien (October 2026): the origin is the object page's "Geography", the place of production;
 objects it places in Europe are left out (458, with the Canary Islands and Ceuta). 45,705 records are
@@ -131,7 +134,6 @@ Easy to integrate. API key required where noted.
 |---|-------------|----------|-------------|--------|-------|
 | 9 | Smithsonian NMNH | Washington | ~500k filtered | REST API, key needed | Single key covers 19 Smithsonian museums |
 | 10 | Smithsonian NMAI | Washington | ~800k | Same API | Native American collections |
-| 11 | Smithsonian Freer/Sackler | Washington | ~40k | Same API | Asian + Islamic art |
 | 15 | Harvard Art Museums | Cambridge | ~250k filtered | REST API, key needed | — |
 | 16 | Cooper Hewitt | New York | ~50k | REST API (CC0) | — |
 

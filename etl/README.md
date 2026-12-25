@@ -19,6 +19,8 @@ etl/
 │   ├── backfill_europeana_fields.py # After import: country/city, museum locality, licence, inventory number
 │   ├── scrape_rijks.py          # Rijksmuseum resolver (OAI-PMH)
 │   ├── scrape_si.py             # Smithsonian Open Access resolver — Asian Art, American Indian, NMNH Anthropology
+│   ├── scrape_smithsonian.py    # Smithsonian CC0 images — Cooper Hewitt, Asian Art, African American History and Culture
+│   ├── import_smithsonian.py    # Loads the result of scrape_smithsonian.py into museum_objects
 │   ├── si_points.py             # Smithsonian: county, state and place points from GeoNames allCountries
 │   ├── scrape_penn.py           # Penn Museum resolver — phase 1 CSV and record pages
 │   ├── scrape_joconde.py        # French museums — artifacts of non-European domains in the Joconde open data
@@ -155,6 +157,32 @@ every record by exact name in GeoNames allCountries (`data/gazetteer/allcountrie
 download from download.geonames.org): town or site inside the record's state and county, else the
 county, else the state; the label is the matched GeoNames name, with the state added for names that
 occur in several states ("Bethel, Alaska"). Country-only records get no point here.
+
+### Smithsonian CC0 images
+
+`scrape_smithsonian.py` reads the same bulk metadata for `chndm` (Cooper Hewitt), `fsg` (National
+Museum of Asian Art) and `nmaahc` (African American History and Culture) and keeps only records with
+a CC0 image; it links the image and copies none. It writes JSON files and no database rows.
+
+```bash
+python sources/scrape_smithsonian.py fetch          # one file per second → data/smithsonian/, resumable, stops on 403/429
+python sources/scrape_smithsonian.py map --write    # → data/smithsonian/smithsonian_{objects,review,flagged,…}.json
+python -m unittest tests.test_scrape_smithsonian
+```
+
+- Origin is the place made or found (`made in`, `Origin`, `Place made`; `Place captured` for
+  photographs only). Places used, depicted, published or without a role go to review.
+- Artifacts from Europe, the US or Canada are mapped only when the record states the maker's
+  community in the museum's own words (quoted in `place_review_smithsonian.json`), or when they are
+  ancient Greek or Roman.
+- Places: the desk-review table first, then exact GeoNames names inside the country, else the wider
+  area or country with a flag. Several countries, or a historical area over several: no point.
+- Possible human remains, sensitivity notices and unclear Israel/Palestine values are held.
+- `makers_to_review` lists records whose maker entry names a European, US or Canadian nationality. They
+  are imported: nearly all are sketches drawn on the spot by travelling artists.
+- `import_smithsonian.py` loads the result; then run `after_import.py` and `fixes/complete_places.py`.
+- The museums' own pages answered plain requests with a bot check (HTTP 403, 2026-12-23): open a
+  sample of `source_link`s in a browser before importing.
 
 ### Weltmuseum Wien
 

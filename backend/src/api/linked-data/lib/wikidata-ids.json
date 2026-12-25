@@ -2040,6 +2040,27 @@
    "method": "wbsearch+type+country",
    "qid": "Q1285902"
   },
+  "Cooper Hewitt, Smithsonian Design Museum": {
+   "confidence": "accepted",
+   "label": "Cooper Hewitt, Smithsonian Design Museum",
+   "matched_on": "type: design museum; country agrees (US vs US); name equal to the Wikidata label",
+   "method": "wbsearch+type+country",
+   "qid": "Q1129820"
+  },
+  "National Museum of African American History and Culture": {
+   "confidence": "accepted",
+   "label": "National Museum of African American History and Culture",
+   "matched_on": "type: museum; country agrees (US vs US); name equal to the Wikidata label",
+   "method": "wbsearch+type+country",
+   "qid": "Q3073495"
+  },
+  "National Museum of Asian Art": {
+   "confidence": "accepted",
+   "label": "National Museum of Asian Art",
+   "matched_on": "type: art museum; country agrees (US vs US); name equal to the Wikidata label",
+   "method": "wbsearch+type+country",
+   "qid": "Q105749808"
+  },
   "The Cleveland Museum of Art": {
    "confidence": "accepted",
    "label": "Cleveland Museum of Art",

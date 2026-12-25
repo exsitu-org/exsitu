@@ -144,7 +144,7 @@ SKIP_PREFIXES = (
 # Imports whose country and point were both read from one GeoNames entry or the desk-reviewed table.
 # The source often names the state of the time (Asmara under Ethiopia, Bougainville under the
 # Solomon Islands), so its country is no reason to remove the point. UN usage still applies.
-REVIEWED_SOURCES = {"penn", "joconde"}
+REVIEWED_SOURCES = {"penn", "joconde", "smithsonian"}
 COUNTRY = {
     "Bahrain (Swat)": "Pakistan",  # Bahrain, a town in the Swat valley; the point is right
     "Faras (Sudan)": "Sudan",      # Faras, on the Sudanese side of the border; the point is right
