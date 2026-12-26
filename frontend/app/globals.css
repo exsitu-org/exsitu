@@ -838,6 +838,6 @@ button.maplibregl-ctrl-icon svg {
   input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
   select,
   textarea {
-    font-size: 16px !important;
+    font-size: var(--field-size, 16px) !important;
   }
 }
