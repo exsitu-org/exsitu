@@ -3,6 +3,8 @@
 // stays as-is in the data and in exports. Words it doesn't know pass through
 // untouched, so an unusual dating is never rewritten into something it didn't say.
 
+import { englishFromFrench, translateDating } from "./date-words"
+
 const ORDINAL_SUFFIX = (n: number) => {
   const mod100 = n % 100
   if (mod100 >= 11 && mod100 <= 13) return "th"
@@ -52,22 +54,11 @@ function englishObjectDate(raw: string | null | undefined): string {
   return s.replace(/\s{2,}/g, " ").trim()
 }
 
-
-// Translate recognized date patterns and let free-text datings pass through with their source wording.
+// German and Turkish pages translate what they understand whole; any other dating keeps its
+// source wording.
 export function displayObjectDate(raw: string | null | undefined, locale = "en"): string {
-  const english = englishObjectDate(raw)
+  const english = englishFromFrench((raw ?? "").trim()) ?? englishObjectDate(raw)
   if (locale !== "de" && locale !== "tr") return english
   if (/^\d{1,4}(?:[–-]\d{1,4})?$/.test(english)) return english
-  const century = /^(\d{1,2})(?:st|nd|rd|th) century(?: (BCE|CE))?$/.exec(english)
-  if (century) {
-    const [, n, era] = century
-    return locale === "de" ? `${n}. Jahrhundert${era === "BCE" ? " v. Chr." : ""}` : `${era === "BCE" ? "MÖ " : ""}${n}. yüzyıl`
-  }
-  const years = /^(c\. )?(\d{1,4}(?:[–-]\d{1,4})?) (BCE|CE)$/.exec(english)
-  if (years) {
-    const [, approx, value, era] = years
-    if (locale === "de") return `${approx ? "ca. " : ""}${value} ${era === "BCE" ? "v. Chr." : "n. Chr."}`
-    return `${approx ? "yaklaşık " : ""}${era === "BCE" ? "MÖ" : "MS"} ${value}`
-  }
-  return (raw ?? "").trim()
+  return translateDating(english, locale) ?? (raw ?? "").trim()
 }

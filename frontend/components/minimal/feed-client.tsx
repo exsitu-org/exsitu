@@ -4,6 +4,7 @@ import { InfoPanel } from "./info-panel"
 import { inkFor, ratioFor, stripFor } from "./palette"
 import { bringForward, loadPicture } from "./image-queue"
 import { turnedImageRatio } from "./grid-image-layout"
+import { zoomed } from "./zoom-reset"
 import { useLocale, useTranslations } from "next-intl"
 import { getPathname, Link, useRouter } from "@/i18n/navigation"
 import { eraLabel } from "@/lib/era-label"
@@ -322,7 +323,7 @@ function Acc({ id, title, meta, open, onToggle, children }: { id: string; title:
 type View = "column" | "rows" | "grid" | "group" | "list"
 const VIEWS = [{ id: "column", label: "viewColumn" }, { id: "grid", label: "viewGrid" }, { id: "group", label: "viewGroup" }, { id: "list", label: "viewList" }] as const
 // What Group and the search panel list: countries, sites, or the precise places inside sites.
-// Spots come first on the open index; a picked country opens with its own sites (Places).
+// Spots come first on the open index; a picked country opens with its own sites.
 type LevelChoice = "places" | PlaceLevel
 const LEVELS = [{ id: "places", label: "places" }, { id: "sites", label: "sites" }, { id: "spots", label: "spots" }] as const
 
@@ -333,6 +334,12 @@ export default function FeedClient({ country, site, precise, institution, era, m
   const wantedLevel: LevelChoice = site ? "places" : levelChoice ?? (country ? "places" : "spots")
   const shownLevel: LevelChoice = wantedLevel === "spots" && noSpots === filterKey ? "sites" : wantedLevel
   const level = shownLevel === "places" ? undefined : shownLevel
+  // The search panel lists a picked country's sites under the Sites tab, not under the country's
+  // row; Places leads back to the countries.
+  const [backToCountries, setBackToCountries] = useState(false)
+  useEffect(() => { setBackToCountries(false) }, [country, site])
+  const countrySites = !!country && !backToCountries && (!!site || !levelChoice || levelChoice === "sites")
+  const panelTab: LevelChoice = countrySites ? "sites" : backToCountries ? "places" : shownLevel
   const router = useRouter()
   const t = useTranslations("feed")
   const tNav = useTranslations("nav")
@@ -846,11 +853,19 @@ export default function FeedClient({ country, site, precise, institution, era, m
   })
   // On phones, most filter choices close Search so the feed is visible.
   const closeOnPhone = () => { if (!desktop) setSearchOpen(false) }
-  const pickPlace = (name: string) => { if (palette) { closeOnPhone(); track("search_pick", { kind: "place" }) } go({ place: name, site: null }) }
+  const pickPlace = (name: string) => { if (palette) { closeOnPhone(); track("search_pick", { kind: "place" }) } setBackToCountries(false); go({ place: name, site: null, level: levelChoice === "places" ? null : levelChoice ?? null }) }
   const selectSite = (name: string) => { if (palette) track("search_pick", { kind: "site" }); go({ site: site && siteKey(name) === siteKey(site) ? null : name }) }
   const selectPrecise = (name: string) => go({ precise: name === precise ? null : name })
   const pickSite = (name: string) => { closeOnPhone(); selectSite(name) }
   const pickPrecise = (name: string) => { closeOnPhone(); selectPrecise(name) }
+  const pickTab = (tab: LevelChoice) => {
+    setBackToCountries(tab === "places" && !!country)
+    if (tab === "places") { if (!country) go({ level: "places" }) }
+    else if (tab === "sites" && country) { if (!countrySites || site) go({ level: null, site: null }) }
+    else go({ level: tab, site: null })
+  }
+  // A new list starts at its top, not where the last one was scrolled to.
+  useEffect(() => { if (!site) document.getElementById("fd-acc-places")?.scrollTo(0, 0) }, [panelTab, country, site])
   const activeSite = sites.find((r) => site && siteKey(r.name) === siteKey(site))?.name ?? site
   const preciseLevel = {
     rows: precisePlaces ?? [], active: precise, onPick: selectPrecise,
@@ -986,6 +1001,7 @@ export default function FeedClient({ country, site, precise, institution, era, m
   }, [items, gridCols])
   const [info, setInfo] = useState<OpenRecord | null>(null)
   const lastRecord = useRef<OpenRecord | null>(null)
+  const underCards = useRef<{ object: MuseumObject; photo: string | null }[]>([]) // Group: the artifacts shown below the cards
   const openInfo = useCallback((object: MuseumObject, photo: string | null) => {
     const record = { object, photo }
     const href = getPathname({ href: `/object/${object.id}`, locale })
@@ -1046,6 +1062,25 @@ export default function FeedClient({ country, site, precise, institution, era, m
     document.body.style.overflow = "hidden"
     return () => { document.body.style.overflow = prev }
   }, [desktop, mapOpen, mapFull, searchOpen])
+  // While the search field is being typed in, Safari scrolls the page behind the panel all the same.
+  // Dragging the panel puts the keyboard away, and only the panel's own lists move.
+  useEffect(() => {
+    if (desktop || !searchOpen) return
+    let from = 0
+    const start = (e: TouchEvent) => { from = e.touches[0].clientY }
+    const move = (e: TouchEvent) => {
+      const panel = e.target instanceof Element ? e.target.closest(".fd-panel") : null
+      if (!panel || e.touches.length > 1 || zoomed()) return
+      if (Math.abs(e.touches[0].clientY - from) > 8) searchInput.current?.blur()
+      for (let el: Element | null = e.target as Element; el && panel.contains(el); el = el.parentElement) {
+        if (el.scrollHeight > el.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(el).overflowY)) return
+      }
+      if (e.cancelable) e.preventDefault()
+    }
+    document.addEventListener("touchstart", start, { passive: true })
+    document.addEventListener("touchmove", move, { passive: false })
+    return () => { document.removeEventListener("touchstart", start); document.removeEventListener("touchmove", move) }
+  }, [desktop, searchOpen])
   // The chosen place is brought into view when the panel opens.
   useEffect(() => {
     if (!panelOn) return
@@ -1250,17 +1285,22 @@ export default function FeedClient({ country, site, precise, institution, era, m
               <Acc id="places" title={t("places")} open={drill.has("places")} onToggle={toggleDrill}>
                 {worldStatus === "loading" && <div className="fd-panel-loading"><SpinnerMark size="1" /></div>}
                 <div className="fd-levels" role="group" aria-label={t("places")}>
-                  {LEVELS.map((l) => <button key={l.label} type="button" className={shownLevel === l.id ? "on" : undefined} aria-pressed={shownLevel === l.id} onClick={() => go(l.id === "places" ? { level: l.id } : { level: l.id, site: null })}>{t(l.label)}</button>)}
+                  {LEVELS.map((l) => <button key={l.label} type="button" className={panelTab === l.id ? "on" : undefined} aria-pressed={panelTab === l.id} onClick={() => pickTab(l.id)}>{t(l.label)}</button>)}
                 </div>
                 <ul className="fd-everywhere"><li><button type="button" className={!country && !institution && !eraBucket && !migrationBucket ? "on" : undefined} aria-label={t("everywhereLabel")} onClick={() => { closeOnPhone(); go({ place: null, site: null, institution: null, era: null, migration: null }) }}>{t("everywhere")}</button></li></ul>
-                {level ? (
+                {countrySites ? (
+                  <>
+                    {localStatus === "loading" && <div className="fd-panel-loading"><SpinnerMark size="1" /></div>}
+                    <Section rows={sites} active={activeSite} onPick={selectSite} childLevel={preciseLevel} />
+                  </>
+                ) : panelTab !== "places" ? (
                   <>
                     {levelLoading && <div className="fd-panel-loading"><SpinnerMark size="1" /></div>}
                     {listed && !listed.rows && <div className="fd-panel-loading"><button type="button" onClick={() => setIndexAttempt((attempt) => attempt + 1)}>{t("loadFailed")}</button></div>}
                     {listed?.rows && levelGroups.length === 0 && <p className="fd-muted">{t("noArtifacts")}</p>}
                     <Section rows={(country || institution ? levelGroups : levelGroups.slice(0, 1000)).map(levelRow)} onPick={(name) => { const g = levelGroups.find((x) => levelRow(x).name === name); if (g) pickLevel(g) }} />
                   </>
-                ) : <Section rows={displayPlaces} active={country} onPick={pickPlace} childLevel={siteLevel} />}
+                ) : <Section rows={displayPlaces} active={country} onPick={pickPlace} />}
               </Acc>
               <Acc id="collections" title={t("collections")} open={drill.has("collections")} onToggle={toggleDrill}>
                 {(country ? localStatus : worldStatus) === "loading" && <div className="fd-panel-loading"><SpinnerMark size="1" /></div>}
@@ -1285,11 +1325,14 @@ export default function FeedClient({ country, site, precise, institution, era, m
       {groupsLoading && !grouped ? (
         <div className={mapOpen ? "fd-loading" : "fd-loading fd-boot"} role="status" aria-label={t("loadingGroups")}><SpinnerMark size="2" /></div>
       ) : grouped ? (
-        <GroupCards groups={groupList} unlocatedSite={unlocatedSite} unplaced={level && (country || institution) ? level : undefined} dates={dates} institution={institution} country={country} site={site} onPick={level ? (_, g) => pickLevel(g as LevelGroup) : site ? pickPrecise : country ? pickSite : pickPlace} mapOpen={mapOpen} onInfo={openInfo} renderRest={(rest) => (
-          <main className="fd-grid" data-view="rows">
-            {rest.map((it) => <Tile key={it.object.id} item={it} broken={broken.has(it.object.id)} onBroken={markBroken} selected={picked?.id === it.object.id} onSelect={showOnMap} mapOpen={mapOpen} onInfo={openInfo} />)}
-          </main>
-        )} />
+        <GroupCards groups={groupList} unlocatedSite={unlocatedSite} unplaced={level && (country || institution) ? level : undefined} dates={dates} institution={institution} country={country} site={site} onPick={level ? (_, g) => pickLevel(g as LevelGroup) : site ? pickPrecise : country ? pickSite : pickPlace} mapOpen={mapOpen} onInfo={openInfo} renderRest={(rest) => {
+          underCards.current = rest
+          return (
+            <main className="fd-grid" data-view="rows">
+              {rest.map((it) => <Tile key={it.object.id} item={it} broken={broken.has(it.object.id)} onBroken={markBroken} selected={picked?.id === it.object.id} onSelect={showOnMap} mapOpen={mapOpen} onInfo={openInfo} />)}
+            </main>
+          )
+        }} />
       ) : view === "list" ? (
         <ListView items={items} sentinel={sentinel} onInfo={openInfo} />
       ) : (
@@ -1310,7 +1353,7 @@ export default function FeedClient({ country, site, precise, institution, era, m
       )}
       {info && (() => {
         // Left and right step through what the feed holds, in its order.
-        const sequence = items
+        const sequence = grouped ? underCards.current : items
         const at = sequence.findIndex((it) => it.object.id === info.object.id)
         const step = (to: number) => (at >= 0 && sequence[to] ? () => { if (mapOpen) pickObject(sequence[to].object); openInfo(sequence[to].object, sequence[to].photo) } : undefined)
         return <InfoPanel object={info.object} photo={info.photo} mapOpen={mapOpen} onClose={() => window.history.back()} onNavigate={() => setInfo(null)} onPrev={step(at - 1)} onNext={step(at + 1)} />

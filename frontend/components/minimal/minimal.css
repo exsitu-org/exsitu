@@ -1122,3 +1122,9 @@ html[data-fd-theme="dark"]:has(.fd), html[data-fd-theme="dark"]:has(.fd) body { 
 .fd .fd-panel, .fd .fd-bar { touch-action: pan-x pan-y; }
 html.fd-zoomed .fd .fd-panel, html.fd-zoomed .fd .fd-panel .fd-acc-body, html.fd-zoomed .fd .fd-bar { touch-action: manipulation; }
 html:not(.fd-zoomed) .fd:has(.fd-grid, .fd-groups, .fd-listwrap):not(:has(.fd-info)) { touch-action: pan-x pan-y; }
+
+/* The Search panel sits inside the bottom menu, so it would slide away with it: while it is open,
+   the menu stays. */
+@media (max-width: 899px) {
+  .fd.fd-nav-away:not(.fd-full) .fd-bar:has(.fd-panel) { transform: none; }
+}

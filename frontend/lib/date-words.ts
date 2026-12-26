@@ -1,0 +1,212 @@
+// German and Turkish wording for the datings museums write in English ("1st quarter of the
+// 6th century BCE; late 5th century BCE"). A dating is translated whole or not at all: when
+// any piece isn't understood the result is null, and the source's own wording is shown.
+
+type Lang = "de" | "tr"
+type Era = "BCE" | "CE" | undefined
+type Atom = { approx: boolean; part?: string; ord?: number; n: string; unit: "year" | "decade" | "century" | "millennium" | "open"; era: Era }
+
+const ORDINALS: Record<string, number> = { first: 1, second: 2, third: 3, fourth: 4, last: 0 }
+const PIECES: Record<string, number> = { quarter: 4, half: 2, third: 3 }
+
+// Periods with one settled name in both languages; the rest stay in the source's wording.
+const PERIODS: Record<string, [de: string, tr: string]> = {
+  "byzantine period": ["Byzantinische Zeit", "Bizans dönemi"],
+  "roman period": ["Römische Zeit", "Roma dönemi"],
+  "roman imperial": ["Römische Kaiserzeit", "Roma İmparatorluk dönemi"],
+  "ptolemaic period": ["Ptolemäische Zeit", "Ptolemaios dönemi"],
+  "hellenistic": ["Hellenistisch", "Helenistik"],
+  "hellenistic period": ["Hellenistische Zeit", "Helenistik dönem"],
+  "islamic period": ["Islamische Zeit", "İslam dönemi"],
+  "early islamic period": ["Frühislamische Zeit", "Erken İslam dönemi"],
+  "late period": ["Spätzeit", "Geç Dönem"],
+  "old kingdom": ["Altes Reich", "Eski Krallık"],
+  "middle kingdom": ["Mittleres Reich", "Orta Krallık"],
+  "new kingdom": ["Neues Reich", "Yeni Krallık"],
+  "first intermediate period": ["Erste Zwischenzeit", "Birinci Ara Dönem"],
+  "second intermediate period": ["Zweite Zwischenzeit", "İkinci Ara Dönem"],
+  "third intermediate period": ["Dritte Zwischenzeit", "Üçüncü Ara Dönem"],
+  "predynastic period": ["Prädynastische Zeit", "Hanedan öncesi dönem"],
+  "ramesside period": ["Ramessidenzeit", "Ramses dönemi"],
+  "neolithic": ["Neolithikum", "Neolitik"],
+  "bronze age": ["Bronzezeit", "Tunç Çağı"],
+  "early bronze age": ["Frühbronzezeit", "Erken Tunç Çağı"],
+  "middle bronze age": ["Mittelbronzezeit", "Orta Tunç Çağı"],
+  "late bronze age": ["Spätbronzezeit", "Geç Tunç Çağı"],
+  "iron age": ["Eisenzeit", "Demir Çağı"],
+  "achaemenid": ["Achämenidisch", "Ahameniş dönemi"],
+  "parthian": ["Parthisch", "Part dönemi"],
+  "sasanian": ["Sasanidisch", "Sasani dönemi"],
+  "seleucid": ["Seleukidisch", "Seleukos dönemi"],
+  "first dynasty of babylon": ["Erste Dynastie von Babylon", "Birinci Babil Hanedanı"],
+  ...Object.fromEntries(["Han", "Tang", "Song", "Yuan", "Ming", "Qing"].map((d) => [`${d.toLowerCase()} dynasty`, [`${d}-Dynastie`, `${d} Hanedanı`] as [string, string]])),
+}
+
+const ATOM = /^(c\. )?(?:(early|mid|late)[ -]|(?:([1-4])(?:st|nd|rd|th)|(first|second|third|fourth|last)) (quarter|half|third) (?:of )?(?:the )?)?(\d{1,4}(?:\/\d{1,4})?)(st|nd|rd|th|s|\.)?(?: (century|millennium))?(?: (BCE|CE))?$/i
+
+function atom(s: string): Atom | null {
+  const m = ATOM.exec(s)
+  if (!m) return null
+  const [, approx, when, digit, word, piece, n, suffix, unitWord, era] = m
+  const ordinal = !!suffix && suffix !== "s"
+  if (unitWord && !ordinal) return null
+  const unit = unitWord ? (unitWord.toLowerCase() as "century" | "millennium") : ordinal ? "open" : suffix === "s" ? "decade" : "year"
+  if (unit === "year" && (when || piece)) return null
+  if (unit === "decade" && (piece || era || !/0$/.test(n))) return null
+  if (unit !== "year" && n.includes("/")) return null
+  let ord: number | undefined
+  if (piece) {
+    const of = PIECES[piece.toLowerCase()]
+    ord = digit ? Number(digit) : ORDINALS[word.toLowerCase()] || of
+    if (ord > of) return null
+  }
+  return { approx: !!approx, part: (when ?? piece)?.toLowerCase(), ord, n, unit, era: era?.toUpperCase() as Era }
+}
+
+const TR_ORDINALS = ["", "ilk", "ikinci", "üçüncü", "dördüncü"]
+const TR_PIECE: Record<string, string> = { quarter: "çeyreği", half: "yarısı", third: "üçte biri" }
+const TR_WHEN: Record<string, string> = { early: "başı", mid: "ortası", late: "sonu" }
+const DE_PIECE: Record<string, string> = { quarter: "Viertel", half: "Hälfte", third: "Drittel" }
+const DE_WHEN: Record<string, string> = { early: "Anfang", mid: "Mitte", late: "Ende" }
+
+// 1800'ler, 1810'lar: the ending follows the last word of the number read aloud.
+const trPlural = (n: string) => (/[13469]0$/.test(n) ? "lar" : "ler")
+
+function say(a: Atom, lang: Lang, mixed: boolean): string {
+  // Centuries carry CE only next to a BCE one; a year keeps whatever the museum wrote.
+  const era = a.era === "CE" && a.unit !== "year" && !mixed ? undefined : a.era
+  const chr = era ? (era === "BCE" ? " v. Chr." : " n. Chr.") : ""
+  if (lang === "de") {
+    const approx = a.approx ? "ca. " : ""
+    if (a.unit === "year") return `${approx}${a.n}${chr}`
+    const lead = a.part ? (a.ord ? `${a.ord}. ${DE_PIECE[a.part]}` : DE_WHEN[a.part]) : ""
+    if (a.unit === "decade") return `${approx}${lead ? `${lead} der ` : ""}${a.n}er Jahre`
+    const unit = a.unit === "century" ? "Jahrhundert" : "Jahrtausend"
+    return `${approx}${lead ? `${lead} des ${a.n}. ${unit}s` : `${a.n}. ${unit}`}${chr}`
+  }
+  const lead = `${a.approx ? "yaklaşık " : ""}${era ? (era === "BCE" ? "MÖ " : "MS ") : ""}`
+  if (a.unit === "year") return `${lead}${a.n}`
+  if (a.unit === "decade") {
+    const plural = `${a.n}'${trPlural(a.n)}`
+    return `${lead}${plural}${a.part ? `${plural.endsWith("lar") ? "ın" : "in"} ${TR_WHEN[a.part]}` : ""}`
+  }
+  const unit = a.unit === "century" ? "yüzyıl" : "binyıl"
+  if (!a.part) return `${lead}${a.n}. ${unit}`
+  if (!a.ord) return `${lead}${a.n}. ${unit} ${TR_WHEN[a.part]}`
+  const last = a.ord === PIECES[a.part] && a.ord > 2
+  return `${lead}${a.n}. ${unit}ın ${last ? "son" : TR_ORDINALS[a.ord]} ${TR_PIECE[a.part]}`
+}
+
+function range(s: string, lang: Lang, mixed: boolean): string | null {
+  for (const sep of s.matchAll(/ ?[–—-] ?| to |(?<=\d(?:st|nd|rd|th|\.))\/(?=\d)/g)) {
+    const from = atom(s.slice(0, sep.index))
+    const to = atom(s.slice(sep.index + sep[0].length))
+    if (!from || !to || to.unit === "open") continue
+    // "late 19th–early 20th century BCE": the first end takes its unit and era from the second.
+    if (from.unit === "open") from.unit = to.unit === "century" || to.unit === "millennium" ? to.unit : "open"
+    if (from.unit === "open" || from.unit !== to.unit) return null
+    if (!from.era) from.era = to.era
+    if (from.era === "BCE" && !to.era) return null // "600 BCE – 400": which side is meant isn't said
+    if (!to.era) to.era = from.era
+    if (!from.part && !to.part && !to.approx && from.era === to.era && from.unit !== "decade") {
+      const slash = sep[0] === "/" ? "/" : "–"
+      const n = from.unit === "year" ? `${from.n}${slash}${to.n}` : `${from.n}.${slash}${to.n}`
+      return say({ ...from, n }, lang, mixed)
+    }
+    return `${say(from, lang, mixed)} – ${say(to, lang, mixed)}`
+  }
+  return null
+}
+
+function phrase(s: string, lang: Lang, mixed: boolean): string | null {
+  const again = (x: string) => phrase(x.trim(), lang, mixed)
+  const de = lang === "de"
+  let m: RegExpExecArray | null
+  if ((m = /^(.+?)\s*\(\?\)$/.exec(s))) { const x = again(m[1]); return x && `${x} (?)` }
+  if ((m = /^(probably|possibly) (.+)$/i.exec(s))) {
+    const x = again(m[2])
+    const maybe = m[1].toLowerCase() === "possibly"
+    return x && `${de ? (maybe ? "möglicherweise" : "wahrscheinlich") : (maybe ? "olasılıkla" : "muhtemelen")} ${x}`
+  }
+  if ((m = /^between (.+) and (.+)$/i.exec(s))) {
+    const b = atom(m[2])
+    const a = atom(m[1])
+    if (!a || !b || a.unit !== "year" || b.unit !== "year") return null
+    if (!a.era) a.era = b.era
+    return de ? `zwischen ${say(a, lang, mixed)} und ${say(b, lang, mixed)}` : `${say(a, lang, mixed)} – ${say(b, lang, mixed)} arası`
+  }
+  if ((m = /^(c\. )?(in or before|not before|not after|before|after) (?:the )?(.+)$/i.exec(s))) {
+    const a = atom(m[3])
+    if (!a || a.part || a.unit === "decade" || a.unit === "open") return null
+    const x = `${say({ ...a, approx: a.approx || !!m[1] }, lang, mixed)}`
+    const word = m[2].toLowerCase()
+    if (word === "not before") return `${de ? "frühestens" : "en erken"} ${x}`
+    if (word === "in or before" || word === "not after") return `${de ? "spätestens" : "en geç"} ${x}`
+    if (!de) return `${x} ${word === "before" ? "öncesi" : "sonrası"}`
+    if (a.unit !== "year" && a.approx) return null
+    return `${word === "before" ? "vor" : "nach"} ${a.unit === "year" ? "" : "dem "}${x}`
+  }
+  // "–" inside "in or before" ranges: "c. 1887 - in or before 1897"
+  if ((m = /^(.+?) ?[–-] ?((?:in or before|before|after) .+)$/i.exec(s))) {
+    const a = again(m[1])
+    const b = again(m[2])
+    return a && b && `${a} – ${b}`
+  }
+  if ((m = /^(.+?),? (or|and) (.+)$/.exec(s))) {
+    const a = again(m[1])
+    const b = again(m[3])
+    return a && b && `${a} ${de ? (m[2] === "or" ? "oder" : "und") : (m[2] === "or" ? "veya" : "ve")} ${b}`
+  }
+  if ((m = /^(early |late )?(\d{1,2})(?:st|nd|rd|th) Dynasty$/i.exec(s))) {
+    const when = m[1]?.trim().toLowerCase()
+    return de
+      ? `${when ? (when === "early" ? "frühe " : "späte ") : ""}${m[2]}. Dynastie`
+      : `${when ? (when === "early" ? "erken " : "geç ") : ""}${m[2]}. Hanedan`
+  }
+  const named = PERIODS[s.toLowerCase()]
+  if (named) return named[de ? 0 : 1]
+  if ((m = /^([^(]+?),? \(([^()]+)\)$/.exec(s))) {
+    const a = PERIODS[m[1].toLowerCase()] && again(m[1])
+    const b = a && again(m[2])
+    return a && b ? `${a} (${b})` : null
+  }
+  const one = atom(s)
+  if (one) return one.unit === "open" ? null : say(one, lang, mixed)
+  return range(s, lang, mixed)
+}
+
+/** The dating in German or Turkish, or null when a piece of it isn't understood. */
+export function translateDating(english: string, lang: Lang): string | null {
+  const s = english
+    .replace(/\b(?:ca?\.|circa|around) ?(?=\S)/gi, "c. ")
+    .replace(/\bBC\b/g, "BCE")
+    .replace(/\s{2,}/g, " ")
+    .trim()
+  if (!s) return null
+  const mixed = /\bBCE\b/.test(s) && /\bCE\b/.test(s)
+  const parts = s.split(/\s*;\s*/).filter(Boolean).map((p) => phrase(p, lang, mixed))
+  return parts.length && parts.every((p) => p !== null) ? [...new Set(parts)].join("; ") : null
+}
+
+const FRENCH_PIECE: Record<string, string> = { quart: "quarter", moitié: "half", tiers: "third" }
+const ordinal = (n: string) => `${n}${{ 1: "st", 2: "nd", 3: "rd" }[Number(n) % 10] && !/1\d$/.test(n) ? { 1: "st", 2: "nd", 3: "rd" }[Number(n) % 10] : "th"}`
+const bce = (y: string) => (y.startsWith("-") ? `${y.slice(1)} BCE` : y)
+
+/** French datings ("2e moitié 20e siècle", "Entre 1800 et 1911", "1990 vers") in English;
+ *  null when anything but a plain dating remains. */
+export function englishFromFrench(raw: string): string | null {
+  if (!/siècle|\b(?:entre|vers|avant|après|en)\b|\bav\.? ?J/i.test(raw)) return null
+  const parts = raw.split(/\s*;\s*/).filter(Boolean).map((p) => p
+    .replace(/^entre (-?\d{1,4}) et (-?\d{1,4})$/i, (_, a, b) => `between ${bce(a)} and ${bce(b)}`)
+    .replace(/^en (\d{1,4})$/i, "$1")
+    .replace(/^(?:vers (\d{1,4})|(\d{1,4}) vers)$/i, (_, a, b) => `c. ${a ?? b}`)
+    .replace(/^(?:avant (\d{1,4})|(\d{1,4}) avant)$/i, (_, a, b) => `before ${a ?? b}`)
+    .replace(/^(?:après (\d{1,4})|(\d{1,4}) après)$/i, (_, a, b) => `after ${a ?? b}`)
+    .replace(/\bav\.? ?J\.?-?C\.?/gi, "BCE")
+    .replace(/\bap\.? ?J\.?-?C\.?/gi, "CE")
+    .replace(/\b([1-4])(?:ère|er|ème|e) (quart|moitié|tiers) (?:du )?/g, (_, n, p) => `${ordinal(n)} ${FRENCH_PIECE[p]} of the `)
+    .replace(/\b(\d{1,2})(?:er|ème|e)(?= ?[-/]| siècle)/g, (_, n) => ordinal(n))
+    .replace(/ siècle\b/g, " century"))
+  const s = parts.join("; ")
+  return translateDating(s, "de") ? s : null
+}

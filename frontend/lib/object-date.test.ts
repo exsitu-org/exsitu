@@ -44,4 +44,30 @@ describe("displayObjectDate", () => {
     expect(displayObjectDate("Edo period")).toBe("Edo period")
     expect(displayObjectDate(null)).toBe("")
   })
+
+  it("translates the parts of centuries, lists and ranges", () => {
+    const both = (d: string) => [displayObjectDate(d, "tr"), displayObjectDate(d, "de")]
+    expect(both("c. 1st quarter of the 6th century BCE; 2nd quarter of the 6th century BCE")).toEqual([
+      "yaklaşık MÖ 6. yüzyılın ilk çeyreği; MÖ 6. yüzyılın ikinci çeyreği",
+      "ca. 1. Viertel des 6. Jahrhunderts v. Chr.; 2. Viertel des 6. Jahrhunderts v. Chr.",
+    ])
+    expect(both("late 19th–early 20th century")).toEqual(["19. yüzyıl sonu – 20. yüzyıl başı", "Ende des 19. Jahrhunderts – Anfang des 20. Jahrhunderts"])
+    expect(both("5th–2nd century BCE")).toEqual(["MÖ 5.–2. yüzyıl", "5.–2. Jahrhundert v. Chr."])
+    expect(both("1st century BCE (?); 1st century CE (?)")).toEqual(["MÖ 1. yüzyıl (?); MS 1. yüzyıl (?)", "1. Jahrhundert v. Chr. (?); 1. Jahrhundert n. Chr. (?)"])
+    expect(both("c. 1887 - in or before 1897")).toEqual(["yaklaşık 1887 – en geç 1897", "ca. 1887 – spätestens 1897"])
+    expect(both("early 1900s")).toEqual(["1900'lerin başı", "Anfang der 1900er Jahre"])
+    expect(both("before 16th century")).toEqual(["16. yüzyıl öncesi", "vor dem 16. Jahrhundert"])
+    expect(both("New Kingdom (c.1569-1081 BC)")).toEqual(["Yeni Krallık (yaklaşık MÖ 1569–1081)", "Neues Reich (ca. 1569–1081 v. Chr.)"])
+  })
+
+  it("reads French datings", () => {
+    expect(displayObjectDate("2e moitié 20e siècle")).toBe("2nd half of the 20th century")
+    expect(displayObjectDate("4e quart 19e siècle;1er quart 20e siècle", "tr")).toBe("19. yüzyılın son çeyreği; 20. yüzyılın ilk çeyreği")
+    expect(displayObjectDate("Entre -1000 et -750", "tr")).toBe("MÖ 1000 – MÖ 750 arası")
+  })
+
+  it("keeps the source's wording when a piece isn't understood", () => {
+    for (const d of ["Susa III (Proto-Elamite)", "19th century; Susa III", "1960-01-01", "600 BCE–400", "1971, printed 2017", "5th quarter of the 6th century"])
+      expect(displayObjectDate(d, "tr")).toBe(d)
+  })
 })
