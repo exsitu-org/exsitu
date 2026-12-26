@@ -1120,4 +1120,5 @@ html[data-fd-theme="dark"]:has(.fd), html[data-fd-theme="dark"]:has(.fd) body { 
    (.fd-zoomed, zoom-reset.tsx) can always be pinched back. */
 .fd { touch-action: manipulation; }
 .fd .fd-panel, .fd .fd-bar { touch-action: pan-x pan-y; }
+html.fd-zoomed .fd .fd-panel, html.fd-zoomed .fd .fd-panel .fd-acc-body, html.fd-zoomed .fd .fd-bar { touch-action: manipulation; }
 html:not(.fd-zoomed) .fd:has(.fd-grid, .fd-groups, .fd-listwrap):not(:has(.fd-info)) { touch-action: pan-x pan-y; }
