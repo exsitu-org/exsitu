@@ -5,13 +5,14 @@ after_import.py — the place steps every import needs, in order, for every muse
   1  fixes/correct_place_levels.py    reviewed names → site, country, point
   2  normalize/place_unlabelled.py    country or region named in the museum's own text
   3  normalize/split_origin_places.py "X or Y" → shown at both
-  4  refresh_geospatial_views()
-  5  audit/audit_countries.py         lists every name still without a country or a point
+  4  normalize/share_points.py        one place, one point ("Japan" at one middle, not three)
+  5  refresh_geospatial_views()
+  6  audit/audit_countries.py         lists every name still without a country or a point
 
 Then normalize/build_place_aliases.py --apply renews the names search knows; commit its file.
 
 Run it after the steps in docs/ETL.md ("After an import"). From etl/:
-  python3 after_import.py                      # dry run of 1–3, then the audit
+  python3 after_import.py                      # dry run of 1–4, then the audit
   python3 after_import.py --apply --backup-dir /path/outside/the/repo
 """
 import argparse
@@ -47,6 +48,7 @@ def main():
     run("fixes/correct_place_levels.py", *text, *write("place-levels"))
     run("normalize/place_unlabelled.py", *write("place-unlabelled"))
     run("normalize/split_origin_places.py", *(["--apply"] if args.apply else []))
+    run("normalize/share_points.py", *write("one-point"))
     if args.apply:
         sys.path.insert(0, ETL)
         from audit.audit_places import get_conn

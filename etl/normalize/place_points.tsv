@@ -1,0 +1,994 @@
+country	label	place_name	from_latitude	from_longitude	new_label	latitude	longitude
+Afghanistan		Herat	34.351	62.216		34.348	62.2
+Afghanistan		Herat	34.374	62.179		34.348	62.2
+Afghanistan		Paktia	33.600	69.500		33.667	69.333
+Afghanistan		possibly Afghanistan	36.595	71.774	Afghanistan?	36.595	71.774
+Afghanistan	Afghanistan	Afghanistan, Bactria	33.768	66.239	Bactria	36.758	66.899
+Afghanistan	Bamyan	Bamyan	34.822	67.827		34.817	67.817
+Afghanistan	Ghazni	Ghazni	33.545	68.413		33.554	68.421
+Afghanistan	Herat	Herat, Iran	34.351	62.216		34.348	62.2
+Afghanistan	Kabul	Kabul	34.527	69.185		34.533	69.166
+Afghanistan	Kandahar	Kandahar	31.621	65.716		31.608	65.705
+Algeria	Algiers	Alger	36.732	3.087		36.776	3.059
+Algeria	Algiers	Algier	36.732	3.087		36.776	3.059
+Algeria	Skikda	Skikda	36.867	6.900		36.876	6.909
+Angola	Cabinda	Cabinda, Angola	-5.056	12.321		-5.562	12.195
+Argentina		Buenos Aires	-34.600	-58.382		-34.613	-58.377
+Australia		New South Wales	-32.000	147.000		-33.0	146.0
+Australia		Queensland	-20.000	143.000		-20.0	145.0
+Australia		Western Australia	-25.230	121.019		-25.0	122.0
+Australia		Canberra	-35.298	149.101	Canberra	-35.298	149.101
+Australia	New South Wales	New South Wales	-32.000	147.000		-33.0	146.0
+Australia	New South Wales	New South Wales, Australia	-31.876	147.287		-33.0	146.0
+Australia	Northern Territory	Northern Territory, Australia	-19.852	133.230		-20.0	134.0
+Australia	Queensland	Queensland	-20.000	143.000		-20.0	145.0
+Australia	Western Australia	Western Australia, Australia	-25.230	121.019		-25.0	122.0
+Bangladesh		Dhaka	23.716	90.396		23.764	90.389
+Bangladesh	Dhaka	Dhaka	23.710	90.407		23.764	90.389
+Barbados		Bridgetown	13.097	-59.617		13.099	-59.602
+Belgium	Flanders	Flandre (Europe)	50.785	4.800		51.0	4.5
+Belgium	Flanders?	Flandre (Europe) (?)	50.785	4.800		51.0	4.5
+Benin		Porto-Novo	6.483	2.617		6.496	2.604
+Benin		Republic of Benin	9.529	2.258	Benin		
+Benin		Republic of Benin (?)	9.529	2.258	Benin?	9.529	2.258
+Bolivia	Cochabamba	Cochabamba	-17.394	-66.157		-17.401	-66.168
+Bolivia	La Paz	La Paz	-16.500	-68.150		-16.496	-68.134
+Bolivia	Oruro	Oruro	-17.972	-67.093		-17.967	-67.117
+Brazil	Bahia	Bahia	-12.520	-41.690		-12.285	-41.929
+Brazil		Brazil (?)	-10.333	-53.200	Brazil?	-10.333	-53.2
+Brazil	Mato Grosso do Sul	Mato Grosso do sul	-20.500	-55.000		-19.585	-54.479
+Brazil	Rio de Janeiro	Rio de Janeiro	-22.906	-43.182		-22.911	-43.209
+Brazil	Rio de Janeiro	Rio de Janeiro (stad)	-22.906	-43.182		-22.911	-43.209
+Burkina Faso	Banfora	Banfora	10.641	-4.753		10.631	-4.759
+Burkina Faso		Burkina Faso (?)	12.075	-1.688	Burkina Faso?	12.075	-1.688
+Cambodia		Phnom Penh	11.570	104.921		11.562	104.916
+Cambodia	Angkor?	Angkor, Cambodia (?)	13.433	103.833		13.413	103.867
+Cambodia	Phnom Penh	Phnom Penh	11.570	104.921		11.562	104.916
+Cameroon		Bangangté	5.250	10.833		5.141	10.525
+Cameroon	Cameroon	Region Adamawa (Kamerun)	7.321	13.584	Adamawa Region	7.321	13.584
+Cameroon	Cameroon	Baham (Kamerun)	5.333	10.400	Baham	5.333	10.4
+Cameroon	Cameroon	Bandeng (Kamerun)	5.587	10.369	Bandeng	5.587	10.369
+Cameroon	Cameroon	Bati bei Bali (Kamerun)	4.000	10.000	Bati	4.0	10.0
+Cameroon	Cameroon	Binka (Kamerun)	6.567	10.750	Binka	6.567	10.75
+Cameroon	Cameroon	Region Centre (Kamerun)	4.750	11.833	Centre Region	4.75	11.833
+Cameroon	Cameroon	Victoria (Kamerun)	4.017	9.217	Limbe	4.017	9.217
+Cameroon	Cameroon	Region Littoral (Kamerun)	4.046	9.699	Littoral Region	4.046	9.699
+Cameroon	Cameroon	Mandara-Gebiet (Kamerun)	10.467	13.600	Mandara Mountains	10.467	13.6
+Cameroon	Cameroon	Mbolo (Kamerun)	4.217	11.917	Mbolo	4.217	11.917
+Cameroon	Cameroon	Region Nord (Kamerun)	9.321	13.396	North Region	9.321	13.396
+Cameroon	Cameroon	Region Nord-Ouest (Kamerun)	5.961	10.152	Northwest Region	5.961	10.152
+Cameroon	Cameroon	Noun (Kamerun)	5.732	10.882	Noun	5.732	10.882
+Cameroon	Cameroon	Region Sud (Kamerun)	2.919	11.152	South Region	2.919	11.152
+Cameroon	Cameroon	Region Sud-Ouest (Kamerun)	4.150	9.238	Southwest Region	4.15	9.238
+Cameroon	Cameroon	Tinto (Kamerun)	5.546	9.589	Tinto	5.546	9.589
+Canada		Haida Gwaii	53.000	-132.000		53.004	-132.034
+Canada	Alberta	Alberta	52.283	-117.469		54.5	-115.0
+Canada	Alberta	Provinz Alberta	55.000	-115.000		54.5	-115.0
+Canada	British Columbia	British Columbia	54.000	-125.003		55.001	-125.002
+Canada	British Columbia	Brits-Columbia	54.500	-124.500		55.001	-125.002
+Canada	Ottawa	Ottawa	45.411	-75.698		45.425	-75.695
+Canada	Ucluelet	Ucluelet	48.942	-125.546		48.945	-125.56
+Canada	Vancouver	Vancouver	49.250	-123.119		49.261	-123.114
+Chad		Tibesti	20.783	18.050		20.333	16.667
+Chile	Concepción	Concepción	-36.827	-73.050		-36.829	-73.007
+Chile	Santiago	Santiago de Chile	-33.457	-70.648		-33.438	-70.651
+China		Guangdong	23.400	113.500		23.136	113.198
+China		Hebei	38.042	114.509		39.0	116.0
+China		Jingdezhen	29.269	117.178		29.295	117.208
+China		Kuqa	41.715	82.960		41.82	83.453
+China		Shaanxi	34.267	108.900		36.0	109.0
+China		Shanghai	31.167	121.467		31.233	121.469
+China	Beijing	Beijing	39.904	116.408		39.906	116.391
+China	Beijing	Beijing (Peking)	39.904	116.408		39.906	116.391
+China	Beijing	Chine,Beijing	39.904	116.408		39.906	116.391
+China	Beijing	Peking	39.904	116.408		39.906	116.391
+China	Changsha	Changsha	28.145	113.238		28.199	112.971
+China	Fujian	Fujian	26.000	118.000		26.193	118.221
+China		Fujian	35.000	105.000	Fujian	26.193	118.221
+China	Fuzhou	Fuzhou	26.077	119.292		26.061	119.306
+China	Fuzhou	Fuzhou	26.078	119.292		26.061	119.306
+China	Gansu	Gansu	38.000	102.000		37.75	102.75
+China	Gansu	Kansu, China	38.000	102.000		37.75	102.75
+China	China	Asie,Chine (lieu de création),Asie,Chine,Guangxi (lieu d'utilisation)	35.000	105.000	Guangxi	24.0	109.0
+China	Guangzhou	Guangzhou	23.129	113.259		23.117	113.25
+China	China	Asie,Chine (lieu de création),Asie,Chine,Guizhou (lieu d'utilisation)	35.000	105.000	Guizhou	27.0	107.0
+China	China	Asie,Chine (lieu de création),Asie,Chine,Hainan (lieu d'utilisation)	35.000	105.000	Hainan	19.2	109.6
+China	Hangzhou	Hangzhou	30.250	120.168		30.249	120.205
+China	Hebei	Hebei province, China	39.000	115.667		39.0	116.0
+China	Henan	Henan	34.000	113.667		34.0	114.0
+China	Henan	Henan province, China	34.000	113.667		34.0	114.0
+China	Henan	Honan, China	33.900	113.500		34.0	114.0
+China	Henan?	Henan, probably Henan province, China	34.000	113.667		34.0	114.0
+China	Henan?	Honan, China (?)	33.900	113.500		34.0	114.0
+China	Henan?	Probably Henan province, China	34.000	113.667		34.0	114.0
+China	Henan?	probably Henan province, China	34.000	113.667		34.0	114.0
+China	Hotan	Khotan	37.109	79.934		37.111	79.921
+China		Jiangsu	35.000	105.000	Jiangsu	33.0	120.0
+China	Jiangxi	Jiangxi, China	27.300	116.000		28.0	116.0
+China	Jingdezhen	Asie, Asie Orientale, Chine, Jingdezhen (lieu de création)	29.271	117.173		29.295	117.208
+China	Jingdezhen	Asie, Asie Orientale, Chine, Jingdezhen (lieu de création),Asie, Asie Orientale, Chine (lieu de création)	29.271	117.173		29.295	117.208
+China	Jingdezhen	Asie, Chine, Jingdezhen (lieu de création)	29.271	117.173		29.295	117.208
+China	Jingdezhen	Asie,Chine,Jingdezhen (lieu d'exécution)	29.271	117.173		29.295	117.208
+China	Jingdezhen	Chine, Jingdezhen (lieu de fabrication),Europe (lieu d'utilisation)	29.271	117.173		29.295	117.208
+China	Jingdezhen	Chine, Jingdezhen (lieu de fabrication),Europe (lieu de fabrication),Europe (lieu d'utilisation)	29.271	117.173		29.295	117.208
+China	Jingdezhen	Chine,Jingdezhen	29.271	117.173		29.295	117.208
+China	Jingdezhen	Chine,Jingdezhen,Europe (lieu d'exécution du décor)	29.271	117.173		29.295	117.208
+China	Jingdezhen	Jingdezhen	29.271	117.173		29.295	117.208
+China	Kashgar	Kaxgar (Stadt)	39.450	75.983		39.467	75.987
+China	Lhasa	Lhassa	29.650	91.100		29.646	91.141
+China	Nanjing	Nanking	32.061	118.779		32.044	118.779
+China	Nanjing	Nanking	32.062	118.778		32.044	118.779
+China		Northern China	39.854	116.750	Northern China	39.854	116.75
+China	Shaanxi	Shaanxi	35.590	109.301		36.0	109.0
+China	Shache	Shache	38.345	77.034		38.417	77.241
+China	Shandong	Shandong	36.333	118.250		36.4	118.4
+China	Shandong	Shandong Province, China	36.333	118.250		36.4	118.4
+China	Shandong	Shandong province, China	36.333	118.250		36.4	118.4
+China	Shanghai	Schanghai (Shanghai)	31.222	121.458		31.233	121.469
+China	Shanghai	Shanghai	31.222	121.458		31.233	121.469
+China	Shanghai	Shanghai, China	31.222	121.458		31.233	121.469
+China	Shanxi	Shanxi	37.873	112.564		37.0	112.0
+China	Shanxi	Shanxi Province, China	37.667	112.250		37.0	112.0
+China	Shanxi	Shanxi [Shansi], China	37.873	112.564		37.0	112.0
+China	Sichuan	Sichuan	30.500	102.667		30.5	102.5
+China	Sichuan	Sichuan Province, China	30.500	102.667		30.5	102.5
+China	Tianjin	Tianjin	39.147	117.206		39.142	117.177
+China	Turpan	Turpan	42.950	89.182		42.951	89.064
+China	Xi'an	Xi’an	34.267	108.900		34.258	108.929
+China	Xiamen	Xiamen	24.480	118.082		24.544	118.077
+China	Yangzhou	Yangzhou	32.397	119.408		32.397	119.436
+China	Yarkand	Yarkand	38.345	77.034		38.417	77.241
+China	Yarkand	Yarkand, China	38.345	77.034		38.417	77.241
+China	China	Asie,Chine (lieu de création),Asie,Chine,Yunnan (lieu d'utilisation)	35.000	105.000	Yunnan	25.608	100.265
+China	Yunnan	Yunnan province, China	25.000	101.500		25.608	100.265
+China	Yunnan	Yunnan, China	25.049	102.709		25.608	100.265
+China	Zhejiang	Chekiang, China	30.267	120.150		29.0	120.0
+China	Zhejiang	Zhejiang	30.267	120.150		29.0	120.0
+China	Zhejiang	Zhejiang Province, China	29.167	120.000		29.0	120.0
+China	Zhejiang	Zhejiang province, China	29.167	120.000		29.0	120.0
+China	Zhejiang?	Possibly Zhejiang province, China	29.167	120.000		29.0	120.0
+China	guangzhou	guangzhou	23.129	113.259		23.117	113.25
+Colombia	Barranquilla	Barranquilla, Colombia	10.969	-74.781		10.983	-74.802
+Colombia	Bogotá	Bogotá	4.610	-74.082		4.653	-74.084
+Colombia	Bogotá	Bogotá, Colombia	4.610	-74.082		4.653	-74.084
+Colombia	Bogotá?	Bogotá, Colombia	4.610	-74.082		4.653	-74.084
+Colombia	Cali	Cali	3.440	-76.520		3.452	-76.533
+Colombia	Cali	Cali, Colombia	3.431	-76.520		3.452	-76.533
+Colombia	Santa Marta	Santa Marta	11.236	-74.202		11.196	-74.202
+Colombia	Santa Marta	Santa Marta (Magdalena)	11.236	-74.202		11.196	-74.202
+Cook Islands	Cook Islands	Cook Islands, Cook Islands	-19.997	-157.786	Cook Islands	-19.997	-157.786
+Cook Islands	Manihiki	Cook Islands,Manihiki	-10.425	-161.004		-10.4	-161.0
+Costa Rica		Chira	10.251	-85.470		10.099	-85.168
+Costa Rica		Turrialba	9.890	-83.681		9.784	-83.5
+Costa Rica	Chira	Chira	10.251	-85.470		10.099	-85.168
+Costa Rica	Nicoya (City)	Nicoya	10.103	-85.415		10.15	-85.45
+Costa Rica	Taboga	Taboga	10.350	-85.178		10.333	-85.2
+Cuba	Havana	Havanna	23.133	-82.383		23.137	-82.359
+Cyprus		Polis	35.034	32.426	Polis	35.034	32.426
+Democratic Republic of the Congo		Mbandaka	0.067	18.281		0.049	18.26
+Democratic Republic of the Congo		Democratic Republic of the Congo, Central Africa	-2.981	23.822	Democratic Republic of the Congo	-2.981	23.822
+Dominican Republic		Dominican Republic, Caribbean	19.097	-70.303	Dominican Republic	19.097	-70.303
+Dominican Republic		Dominican Republic, Mesoamerica	19.097	-70.303	Dominican Republic	19.097	-70.303
+Ecuador		Pujilí	-0.950	-78.690		-0.958	-78.696
+Ecuador	Babahoyo	near Babahoyo, Ecuador	-1.805	-79.525		-1.817	-79.517
+Ecuador	Carchi Province	Carchi	0.838	-78.208		0.917	-78.167
+Ecuador	Quito	Quito	-0.230	-78.525		-0.22	-78.512
+Ecuador	Quito	Quito, Ecuador	-0.230	-78.525		-0.22	-78.512
+Ecuador	Quito?	probably Quito, Ecuador	-0.230	-78.525		-0.22	-78.512
+Egypt		Alexandria	31.198	29.892		31.202	29.916
+Egypt		Alexandria	31.199	29.895		31.202	29.916
+Egypt		Asyut	27.187	31.171		27.181	31.184
+Egypt		Cairo	30.044	31.236		30.063	31.25
+Egypt		Heliopolis	30.130	31.289		30.15	31.317
+Egypt		Kom Ombo	24.467	32.950		24.477	32.946
+Egypt		Luxor	25.697	32.642		25.733	32.6
+Egypt		Luxor	25.702	32.647		25.733	32.6
+Egypt		Port Said	31.250	32.283		31.267	32.3
+Egypt	Abu Simbel	Abu Simbel	22.346	31.616		22.337	31.626
+Egypt	Alexandria	Alexandria	31.198	29.893		31.202	29.916
+Egypt	Alexandria	Alexandria, Egypt	31.198	29.893		31.202	29.916
+Egypt	Alexandria	Alexandrië	31.198	29.893		31.202	29.916
+Egypt	Alexandria?	Alexandria?	31.198	29.893		31.202	29.916
+Egypt	Egypt	Égypte; Antinoé	26.821	30.802	Antinoe	27.805	30.874
+Egypt	Armant	Armant	25.630	32.499		25.617	32.55
+Egypt	Aswan	Aswan	24.091	32.899		24.09	32.889
+Egypt	Aswan	Egypt,Aswan	24.091	32.899		24.09	32.889
+Egypt	Aswan?	Aswan, Egypt (?)	24.091	32.899		24.09	32.889
+Egypt	Cairo	Cairo	30.044	31.236		30.063	31.25
+Egypt	Cairo	Cairo, Egypt	30.044	31.236		30.063	31.25
+Egypt	Cairo	Kairo	30.056	31.239		30.063	31.25
+Egypt	El Balyana	al-Balyana	26.233	31.999		26.185	31.919
+Egypt	Giza	Giza	30.009	31.209		29.987	31.212
+Egypt	Giza	Gize	30.009	31.209		29.987	31.212
+Egypt	Giza	Gizeh	30.009	31.209		29.987	31.212
+Egypt	Giza	Gizeh	30.010	31.210		29.987	31.212
+Egypt	Giza?	Giza, Egypt (?)	30.009	31.209		29.987	31.212
+Egypt	Gurob	Gurob	29.240	30.872		29.2	30.95
+Egypt	Luxor	Afrique, Afrique du Nord, Egypte, Louxor (lieu de découverte)	25.718	32.658		25.733	32.6
+Egypt	Luxor	Egypte, Louxor (lieu de création)	25.718	32.658		25.733	32.6
+Egypt	Luxor	Louxor	25.700	32.683		25.733	32.6
+Egypt	Luxor	Luxor	25.697	32.644		25.733	32.6
+Egypt	Luxor	Luxor	25.699	32.642		25.733	32.6
+Egypt	Luxor	Luxor	25.718	32.658		25.733	32.6
+Egypt	Luxor	Luxor, Egypt	25.699	32.642		25.733	32.6
+Egypt	Luxor	Luxor.	25.718	32.658		25.733	32.6
+Egypt	Luxor?	Luxor [?]	25.718	32.658		25.733	32.6
+Egypt	Luxor?	Luxor?	25.718	32.658		25.733	32.6
+Egypt	Qena	Qenah	26.167	32.717		26.142	32.67
+Egypt	Qena	Qinā	26.143	32.728		26.142	32.67
+Egypt	Saqqara	Sakkara	29.850	31.233		29.85	31.217
+Egypt	Saqqara	Saqqara	29.850	31.233		29.85	31.217
+Egypt	Saqqara	Saqqara, Egypt	29.850	31.228		29.85	31.217
+Egypt	Saqqara	Saqqara, Egypt	29.850	31.233		29.85	31.217
+Egypt	Saqqara	Saqqara.	29.850	31.233		29.85	31.217
+Egypt	Saqqara?	Saqqara [?]	29.850	31.233		29.85	31.217
+Egypt	Saqqara?	Saqqara, Egypt (?)	29.850	31.233		29.85	31.217
+Egypt	Saqqara?	Saqqara?	29.850	31.233		29.85	31.217
+Egypt	Suez	Suez, Egypt	29.974	32.526		29.967	32.533
+Egypt		Upper Egypt	24.100	32.700	Upper Egypt	24.1	32.7
+Egypt	cairo	cairo	30.044	31.236		30.063	31.25
+El Salvador		El Salvador, Mesoamerica	13.800	-88.914	El Salvador	13.8	-88.914
+El Salvador	San Salvador	San Salvador	13.689	-89.187		13.698	-89.191
+Ethiopia	Addis Ababa	Addis Abeba	9.027	38.737		9.025	38.747
+Fiji	Taveuni	Taveuni	-16.817	179.967		-16.838	-179.95
+French Polynesia		Marquesas Islands	-9.731	-138.979		-9.319	-139.614
+French Polynesia	Tahiti	Tahiti	-17.656	-149.419		-17.667	-149.467
+Georgia	Caucasus Mountains	Kaukasus	42.491	44.996		42.5	45.0
+Georgia		probably Georgia	41.753	44.309	Georgia?	41.753	44.309
+Georgia	Tbilisi	Tbilisi	41.723	44.793		41.691	44.834
+Ghana	Kumasi	Kumasi, Ghana	6.699	-1.623		6.688	-1.624
+Greece		Aigina	37.747	23.427		37.742	23.72
+Greece		Amorgos	36.500	25.540		36.853	25.899
+Greece		Attica	37.872	23.798		38.0	23.7
+Greece		Epirus	39.650	20.691		39.5	20.833
+Greece		Kythnos	37.413	24.429		37.383	24.417
+Greece		Megara	38.000	23.333		37.995	23.343
+Greece		Milos	36.733	24.417		36.676	24.448
+Greece		Rhodos	36.173	27.919		36.167	28.0
+Greece		Tanagra	38.317	23.533		38.328	23.537
+Greece		Thessalía	39.506	22.319		39.61	22.048
+Greece	Athens	Athen	37.976	23.735		37.984	23.728
+Greece	Athens	Athen	37.979	23.716		37.984	23.728
+Greece	Athens?	Athen?	37.976	23.735		37.984	23.728
+Greece	Attica	Attica, Greece	37.920	23.904		38.0	23.7
+Greece	Attica	Attika	37.920	23.904		38.0	23.7
+Greece	Attica	Attika	37.995	23.799		38.0	23.7
+Greece	Attica?	Attika?	37.995	23.799		38.0	23.7
+Greece	Corinth	Corinth	37.939	22.927		37.906	22.88
+Greece	Corinth	Greece, Corinth	37.939	22.927		37.906	22.88
+Greece	Corinth	Korinth	37.933	22.933		37.906	22.88
+Greece	Crete	Kreta	35.308	24.463		35.205	24.903
+Greece	Crete	Kreta	35.310	24.893		35.205	24.903
+Greece	Crete?	Kreta?	35.308	24.463		35.205	24.903
+Greece	Peloponnese	Peloponnes	37.363	22.240		37.333	22.417
+Greece	Peloponnese	Peloponnes	37.627	22.440		37.333	22.417
+Greece	Thessaly	Greece, Thessaly	39.402	21.984		39.61	22.048
+Greece	Thessaly	Thessalien	39.402	21.984		39.61	22.048
+Guatemala		Escuintla	14.192	-91.026		14.301	-90.788
+Guatemala		Huehuetenango	15.606	-91.644		15.321	-91.47
+Guatemala		Quetzaltenango	14.833	-91.517		14.845	-91.523
+Guatemala		Rabinal	15.108	-90.500		15.085	-90.493
+Guatemala		San Antonio Aguas Calientes	14.533	-90.767		14.547	-90.781
+Guatemala		Totonicapán	15.042	-91.406		14.912	-91.361
+Guatemala	Chichicastenango	Amérique, Amérique Centrale, Guatemala, Chichicastenango  (lieu de fabrication)	14.943	-91.111		14.898	-91.102
+Guatemala	Chichicastenango	Chichicastenango	14.943	-91.111		14.898	-91.102
+Guatemala	Huehuetenango	Huehuetenango	15.606	-91.644		15.321	-91.47
+Guatemala	Sacatepequez	Sacatepequez	14.583	-90.750		14.553	-90.756
+Guatemala	Santa Lucía Cotzumalguapa	Santa Lucia Cotzumalguapa	14.335	-91.023		14.3	-91.078
+Guatemala	Sololá	Solola	14.771	-91.183		14.704	-91.283
+Guinea		Conakry	9.509	-13.712		9.538	-13.677
+Guinea		Kindia	10.050	-12.854		10.057	-12.866
+Guinea-Bissau		Republic of Guinea-Bissau	11.862	-15.585	Guinea-Bissau	11.862	-15.585
+India		Amaravati	16.528	80.468		16.573	80.358
+India		Andhra Pradesh	15.924	80.186		15.833	79.75
+India		Andhra Pradesh	16.000	79.000		15.833	79.75
+India		Bidar	17.900	77.550		17.908	77.515
+India		Bihar	25.370	85.130		25.644	85.907
+India		Burhanpur	21.300	76.227		21.335	76.371
+India		Chota Nagpur Plateau	23.350	85.333		23.0	85.0
+India		Goa	15.402	74.043		15.3	74.086
+India		Gujarat	22.385	71.745		23.156	71.838
+India		Gujarat	23.217	72.683		23.156	71.838
+India		Himachal Pradesh	31.103	77.172		31.929	77.183
+India		Jodhpur	26.467	73.033		26.297	73.035
+India		Karnataka	12.970	77.560		14.956	75.79
+India		Kerala	8.507	76.972		10.353	76.512
+India		Madhya Pradesh	23.250	77.417		23.814	77.534
+India		Maharashtra	19.560	76.420		19.751	75.714
+India		Maharashtra	19.567	76.416		19.751	75.714
+India		Mathura	27.492	77.674		27.504	77.672
+India		Meerut	28.990	77.700		28.98	77.706
+India		Mokokchung	26.320	94.500		26.325	94.518
+India		Mumbai	18.967	72.833		19.073	72.883
+India		Mysore	12.305	76.655		14.956	75.79
+India		Mysuru	12.309	76.653		12.298	76.639
+India		Nagaland	26.229	94.652		26.083	94.5
+India		Odisha	20.150	85.500		20.543	84.69
+India		Rajasthan	26.573	73.839		26.583	73.833
+India		Rajasthan	26.811	73.768		26.583	73.833
+India		Tamil Nadu	13.090	80.270		11.332	78.61
+India		Uttar Pradesh	26.850	80.910		27.13	80.86
+India		Varanasi	25.319	83.013		25.336	83.008
+India		West Bengal	22.996	87.686		24.0	88.0
+India	Agra	Agra	27.175	78.010		27.18	78.02
+India	Ahilyanagar	Ahmadnagar	19.074	74.722		19.095	74.738
+India	Ahilyanagar	Ahmednagar	19.093	74.749		19.095	74.738
+India	Ajmer	Ajmer	26.469	74.639		26.452	74.639
+India	Ajmer	Ajmer, India	26.469	74.639		26.452	74.639
+India	Ajmer	Ajmere	26.469	74.639		26.452	74.639
+India	Alwar	Alwar	27.414	76.617		27.562	76.625
+India	Amritsar	Amritsar	31.636	74.879		31.622	74.875
+India	Andaman Islands	Andamanen	12.416	92.783		12.5	92.75
+India	Andhra Pradesh	Andhra Pradesh	15.924	80.186		15.833	79.75
+India	Andhra Pradesh	Andhra Pradesh	16.000	79.000		15.833	79.75
+India	Andhra Pradesh	Andhra Pradesh	16.850	80.867		15.833	79.75
+India		Assam	22.351	78.668	Assam	26.0	93.0
+India	Assam	Assam	26.407	93.255		26.0	93.0
+India	Assam	Assam, India	26.407	93.255		26.0	93.0
+India	Aurangabad	Aurangabad	19.880	75.320		19.877	75.339
+India	Ballari	Ballari	15.348	76.805		15.143	76.917
+India	Bengal	Asie, Asie du Sud, Inde, Bengale  (lieu de fabrication)	22.500	88.360		23.989	88.731
+India	Bengal	Asie, Bengale, Inde  (lieu d’exécution)	22.500	88.360		23.989	88.731
+India	Bengal	Asie, Inde, Bengale  (lieu d’exécution)	22.500	88.360		23.989	88.731
+India	Bengal	Asie, Inde, Bengale (lieu d'exécution)	22.500	88.360		23.989	88.731
+India	Bengal	Asie, Inde, Bengale (lieu d’exécution)	22.500	88.360		23.989	88.731
+India	Bengal	Bengal, India	24.000	88.000		23.989	88.731
+India	Bengal	Bengalen	24.000	88.000		23.989	88.731
+India	Bengal	Inde,Bengale (lieu d'exécution)	22.500	88.360		23.989	88.731
+India	Bengal	India, Bengal	22.987	87.855		23.989	88.731
+India	Bengaluru	Bengaluru (Indien)	12.970	77.598		12.977	77.59
+India	Bhagalpur	Bhagalpur	25.244	86.972		25.286	87.13
+India	Bharatpur	Bharatpur	27.025	77.292		27.217	77.49
+India	Bharuch	Bharuch	21.695	72.981		21.708	72.996
+India	Bhopal	Bhopal	23.259	77.413		23.258	77.402
+India	Bihar	Bihar	25.370	85.130		25.644	85.907
+India	Bihar	Bihar	25.750	85.750		25.644	85.907
+India	Bihar	Bihar, India	25.370	85.130		25.644	85.907
+India	Bodh Gaya	Bodh Gaya	24.695	84.993		24.683	85.033
+India	Bodh Gaya	Bodh Gaya	24.706	84.979		24.683	85.033
+India	Cachar	Cachar	24.759	92.882		25.083	92.917
+India	India	Central India	22.458	78.311	Central India	22.7	81.6
+India	Chamba	Chamba	32.692	76.163		32.555	76.127
+India	Chamba	Chamba, India	32.500	76.500		32.555	76.127
+India	Chengalpattu	Chengalpattu	12.684	79.984		12.691	79.978
+India	Chhota Udepur	Chhota Udepur	22.315	74.014		22.304	74.016
+India	Cuttack	Cuttack	20.450	85.867		20.469	85.879
+India	Delhi	Dehli, India	28.652	77.231		28.667	77.217
+India	Delhi	Delhi	28.652	77.231		28.667	77.217
+India	Delhi	Delhi, India	28.627	77.172		28.667	77.217
+India	Delhi	Delhi, India	28.652	77.231		28.667	77.217
+India	Delhi	India, Delhi	28.652	77.232		28.667	77.217
+India	Delhi?	Delhi, India (?)	28.652	77.231		28.667	77.217
+India	Dhar	Dhar	22.599	75.303		22.579	75.226
+India	Farrukhabad	Farrukhabad	27.436	79.489		27.391	79.579
+India	Farrukhabad	Farrukhabad, India	27.308	79.454		27.391	79.579
+India	Goa	Goa	15.402	74.043		15.3	74.086
+India	Goa	Goa, India	15.402	74.043		15.3	74.086
+India	Goa?	probably Goa, India	15.402	74.043		15.3	74.086
+India	Gujarat	Gujarat	22.385	71.745		23.156	71.838
+India	Gujarat	Gujarat	23.000	71.750		23.156	71.838
+India	Gujarat	Gujarat state, India	23.000	71.750		23.156	71.838
+India	Gujarat	Gujarat, India	22.385	71.745		23.156	71.838
+India	Gujarat	Gujarat, India	23.000	71.750		23.156	71.838
+India	Gujarat	India, Gujarat	22.385	71.745		23.156	71.838
+India	Gujarat	India, Gujarat	23.000	71.750		23.156	71.838
+India	Gujarat?	Possibly Gujarat, India	23.000	71.750		23.156	71.838
+India	Gwalior	Gwalior	26.204	78.157		26.23	78.173
+India	Gwalior	Gwalior	26.213	78.178		26.23	78.173
+India	Himachal Pradesh	Himachal Pradesh	31.103	77.172		31.929	77.183
+India	Himachal Pradesh	Himachal Pradesh	31.917	77.250		31.929	77.183
+India	Himachal Pradesh	Himachal Pradesh, India	31.103	77.172		31.929	77.183
+India	Himachal Pradesh?	Himachal Pradesh, India (?)	31.103	77.172		31.929	77.183
+India	Hisar	Hisar	29.240	75.817		29.149	75.737
+India	Hyderabad	Hyderabad	17.384	78.456		17.361	78.474
+India	Hyderabad	Hyderabad, India	17.384	78.456		17.361	78.474
+India	Hyderabad?	probably Hyderabad, Deccan, India	17.429	78.456		17.361	78.474
+India		India (?)	22.351	78.668	India?	22.351	78.668
+India		probably India	27.370	88.235	India?	27.37	88.235
+India	Indore	Indore	22.720	75.868		22.718	75.833
+India	Jabalpur	Jabalpur	23.170	79.932		23.167	79.95
+India	Jaipur	Jaipur	26.920	75.788		26.915	75.819
+India	Jaipur	Jaipur, India	26.920	75.788		26.915	75.819
+India	Jodhpur	Jodhpur	26.268	73.006		26.297	73.035
+India	Jodhpur	Jodhpur	26.467	73.033		26.297	73.035
+India	Jodhpur	Jodphur	26.292	73.018		26.297	73.035
+India	Kanchipuram	Kanchipuram	12.965	79.984		12.835	79.7
+India	Kangra	Kangra	32.091	76.263		32.077	76.299
+India	Kangra	Kangra, India	32.091	76.263		32.077	76.299
+India	Kanpur	Kanpur	26.465	80.350		26.461	80.322
+India	Karnataka	Karnataka, India	15.000	76.000		14.956	75.79
+India	Kerala	Kerala	10.000	76.300		10.353	76.512
+India	Kerala	Kerala	10.417	76.500		10.353	76.512
+India	Kerala	Kerala, India	10.000	76.300		10.353	76.512
+India	Kodagu	Kodagu	12.383	75.664		12.421	75.74
+India	Kolkata	Calcutta	22.563	88.363		22.573	88.364
+India	Kolkata	Kalkutta	22.563	88.363		22.573	88.364
+India	Kolkata	Kolkata	22.563	88.363		22.573	88.364
+India	Kota	Kota	25.174	75.857		25.18	75.83
+India	Lucknow	India, Lucknow	26.839	80.923		26.847	80.947
+India	Lucknow	Lucknow	26.838	80.935		26.847	80.947
+India	Lucknow	Lucknow	26.839	80.923		26.847	80.947
+India	Lucknow	Lucknow, India	26.838	80.935		26.847	80.947
+India	Lucknow?	Lucknow, India (?)	26.839	80.923		26.847	80.947
+India	Lucknow?	probably Lucknow, India	26.839	80.923		26.847	80.947
+India	Machilipatnam	Machilipatnam	16.167	81.133		16.182	81.135
+India		Madhya Pradesh	22.973	78.657	Madhya Pradesh	22.973	78.657
+India	Madhya Pradesh	Madhya Pradesh	22.973	78.657		23.814	77.534
+India	Madhya Pradesh	Madhya Pradesh	23.500	78.500		23.814	77.534
+India	Madhya Pradesh	Madhya Pradesh, India	22.973	78.657		23.814	77.534
+India	Madhya Pradesh?	Madhya Pradesh, India (?)	22.973	78.657		23.814	77.534
+India	Madurai	Madurai	9.919	78.120		9.926	78.114
+India	Madurai	Madurai, India	9.919	78.120		9.926	78.114
+India	Maharashtra	Inde,Maharashtra (lieu de création)	19.567	76.416		19.751	75.714
+India	Maharashtra	Maharashtra	19.500	76.000		19.751	75.714
+India	Maharashtra	Maharashtra	19.567	76.416		19.751	75.714
+India	Maharashtra	Maharashtra, India	19.500	76.000		19.751	75.714
+India	Manipur	Manipur	24.721	93.923		24.81	93.94
+India	Marwar	Marwar	24.193	81.011		26.3	73.0
+India	Mathura	Mathura	27.496	77.686		27.504	77.672
+India	Mount Abu	Mount Abu	24.592	72.708		24.594	72.718
+India	Mumbai	Bombay	18.967	72.833		19.073	72.883
+India	Mumbai	Bombay	19.055	72.869		19.073	72.883
+India	Mumbai	Bombay, India	18.973	72.828		19.073	72.883
+India	Mumbai	Mumbai	18.967	72.833		19.073	72.883
+India	Mumbai	Mumbai	19.055	72.869		19.073	72.883
+India	Mysuru	Mysore	12.305	76.655		12.298	76.639
+India	Mysuru	Mysore	12.309	76.653		12.298	76.639
+India	Nagaland	Nagaland	26.163	94.588		26.083	94.5
+India	India	Northeast India	22.458	78.311	Northeast India	26.0	92.7
+India	India	Northern India	22.458	78.311	Northern India	31.056	76.591
+India		Northern India	28.599	77.194	Northern India	31.056	76.591
+India	Odisha	Odisha	20.150	83.500		20.543	84.69
+India	Odisha	Orissa	20.500	84.417		20.543	84.69
+India	Patan	Patan	23.774	71.680		23.851	72.13
+India	Prayagraj	Allahabad	25.438	81.834		25.45	81.85
+India	Punjab	Punjab	30.917	75.417		30.929	75.5
+India	Punjab	Punjab (India)	30.767	75.467		30.929	75.5
+India	Punjab	Punjab (Indien)	30.767	75.467		30.929	75.5
+India	Punjab	Punjab, India	30.767	75.467		30.929	75.5
+India	Punjab	Punjab, India	30.917	75.417		30.929	75.5
+India	Rajasthan	India, Rajasthan	26.811	73.768		26.583	73.833
+India	Rajasthan	Rajasthan	26.573	73.839		26.583	73.833
+India	Rajasthan	Rajasthan	26.811	73.768		26.583	73.833
+India	Rajasthan	Rajasthan, India	26.573	73.839		26.583	73.833
+India	Rajasthan	Rajasthan, India	26.811	73.768		26.583	73.833
+India	Salem	Salem	11.654	78.155		11.647	78.211
+India	Sanganer	Sanganer	26.822	75.742		26.815	75.773
+India	Shahjahanpur	Shahjahanpur	27.913	79.748		27.882	79.909
+India	Sikkim	Sikkim	27.550	88.500		27.75	88.5
+India	Sikkim	Sikkim	27.602	88.455		27.75	88.5
+India	Tamil Nadu	Tamil Nadu	11.000	78.333		11.332	78.61
+India	Tamil Nadu	Tamil Nadu	11.000	79.000		11.332	78.61
+India	Tamil Nadu	Tamil Nadu state, India	11.000	78.333		11.332	78.61
+India	Tamil Nadu	Tamil Nadu, India	10.909	78.367		11.332	78.61
+India	Tamil Nadu	Tamil Nadu, India	11.000	79.000		11.332	78.61
+India	Tamil Nadu?	Tamil Nadu, India (?)	11.000	79.000		11.332	78.61
+India	Thane	Thane	19.365	73.369		19.194	72.97
+India	Thanjavur	Tanjore	10.786	79.138		10.659	79.201
+India	Thanjavur	Tanjore (Thanjavur)	10.785	79.139		10.659	79.201
+India	Thanjavur	Tanjur	10.787	79.138		10.659	79.201
+India	Thanjavur	Thanjavur	10.785	79.139		10.659	79.201
+India	Thanjavur	Thanjavur, India	10.786	79.138		10.659	79.201
+India	Tiruchirappalli	Tiruchirapalli	10.816	78.697		10.807	78.704
+India	Tiruchirappalli	Tiruchirapalli	10.827	78.693		10.807	78.704
+India	Tiruchirappalli	Tiruchirappalli	10.807	78.688		10.807	78.704
+India	Tiruchirappalli	Tiruchirappalli	10.827	78.693		10.807	78.704
+India	Tiruchirappalli	Trichinopoly	10.807	78.688		10.807	78.704
+India	Udaipur	Udaipur	24.586	73.713		24.579	73.686
+India	Uttar Pradesh	Uttar Pradesh	26.850	80.910		27.13	80.86
+India	Uttar Pradesh	Uttar Pradesh	27.250	80.750		27.13	80.86
+India	Uttar Pradesh	Uttar Pradesh, India	26.850	80.910		27.13	80.86
+India	Uttar Pradesh?	Uttar Pradesh, India (?)	26.850	80.910		27.13	80.86
+India	Uttarakhand	Uttarakhand	30.042	79.090		30.25	79.25
+India	Uttarakhand	Uttarakhand	30.511	78.954		30.25	79.25
+India	Vadodara	Vadodara	22.299	73.208		22.297	73.194
+India	Varanasi	Benares	25.317	83.010		25.336	83.008
+India	Varanasi	Benares	25.319	83.013		25.336	83.008
+India	Varanasi	Varanasi	25.317	83.010		25.336	83.008
+India	Varanasi?	Benares, India (?)	25.317	83.010		25.336	83.008
+India	Varanasi?	Varanasi, India (?)	25.317	83.010		25.336	83.008
+India	Vijayapura	Vijayapura	16.814	75.893		16.824	75.715
+India	Visakhapatnam	Vishakhapatnam	17.694	83.292		17.68	83.202
+India	West Bengal	West Bengal	22.996	87.686		24.0	88.0
+India	West Bengal	West Bengal	23.000	87.000		24.0	88.0
+India	West Bengal	West Bengal, India	23.000	87.000		24.0	88.0
+India	West Bengal	West-Bengalen	23.000	87.000		24.0	88.0
+Indonesia		Aceh	4.300	96.900		4.0	97.0
+Indonesia		Bali	-8.227	115.192		-8.335	115.088
+Indonesia		Bandung	-6.950	107.567		-6.922	107.607
+Indonesia		Borneo	1.430	114.741		1.0	114.0
+Indonesia		Central Java	-7.303	110.004		-7.5	110.0
+Indonesia		Halmahera	0.600	127.867		0.6	127.85
+Indonesia		Jakarta	-6.215	106.845		-6.175	106.827
+Indonesia		Java	-6.712	110.634		-7.312	109.418
+Indonesia		Maluku	-3.459	126.657		-2.0	128.0
+Indonesia		Semarang	-6.967	110.417		-6.993	110.421
+Indonesia		Sulawesi	-1.007	121.256		-2.0	121.0
+Indonesia		Sumatra	-0.029	101.338		-0.299	101.271
+Indonesia		Sumatra	0.150	102.820		-0.299	101.271
+Indonesia		Surakarta	-7.567	110.817		-7.556	110.832
+Indonesia	Aceh	Aceh	4.369	97.025		4.0	97.0
+Indonesia	Bali	Bali	-8.500	115.000		-8.335	115.088
+Indonesia	Bali	Bali	-8.227	115.192		-8.335	115.088
+Indonesia	Banda Aceh	Banda Aceh	5.542	95.333		5.55	95.318
+Indonesia	Bengkulu	Bengkulu	-4.004	101.839		-3.821	102.284
+Indonesia	Bengkulu	Bengkulu	-3.800	102.266		-3.821	102.284
+Indonesia	Bengkulu	Bengkulu (stad)	-3.800	102.266		-3.821	102.284
+Indonesia	Bogor	Bogor	-6.594	106.789		-6.598	106.799
+Indonesia	Borneo	Borneo	-1.000	114.000		1.0	114.0
+Indonesia	Central Java	Central Java	-7.303	110.004		-7.5	110.0
+Indonesia	Denpasar	Denpasar	-8.650	115.217		-8.667	115.217
+Indonesia	Flores	Flores (Indonesien)	-8.675	121.384		-8.715	121.496
+Indonesia	Gianyar	Gianyar	-8.482	115.286		-8.544	115.327
+Indonesia	Halmahera Island	Halmahera	0.698	127.841		0.6	127.867
+Indonesia	Jakarta	Jakarta	-6.215	106.845		-6.175	106.827
+Indonesia	Jakarta	Jakarta (stad)	-6.215	106.845		-6.175	106.827
+Indonesia	Java	Java	-7.492	110.004		-7.312	109.418
+Indonesia	Java	Java	-6.712	110.634		-7.312	109.418
+Indonesia	Java	Java (Insel)	-7.492	110.004		-7.312	109.418
+Indonesia	Jayapura	Jayapura	-2.534	140.718		-2.588	140.745
+Indonesia	Kupang	Kupang	-10.171	123.607		-10.163	123.578
+Indonesia	Makassar	Makassar	-5.149	119.432		-5.133	119.414
+Indonesia	Nganjuk	Nganjuk, Indonesia	-7.605	111.904		-7.6	111.933
+Indonesia	Palembang	Palembang	-2.989	104.757		-2.917	104.746
+Indonesia	South Sumatra	South Sumatra	-3.219	104.408		-2.75	103.833
+Indonesia	South Sumatra	South Sumatra, Indonesia	-3.127	104.093		-2.75	103.833
+Indonesia	Sulawesi	Sulawesi	-1.007	121.256		-2.0	121.0
+Indonesia	Sumatra	Sumatra	-0.143	101.624		-0.299	101.271
+Indonesia	Sumatra	Sumatra	-0.029	101.338		-0.299	101.271
+Indonesia	Sumatra	Sumatra	0.000	102.000		-0.299	101.271
+Indonesia	Sumba	Sumba (Indonesien)	-9.667	120.000		-9.796	120.152
+Indonesia	Sumba	Sumba, Indonesia	-9.698	119.966		-9.796	120.152
+Indonesia	Surabaya	Surabaya	-7.246	112.738		-7.249	112.751
+Indonesia	Tenganan	Tenganan	-8.476	115.572		-8.467	115.567
+Indonesia	West Sumatra	West Sumatra, Indonesia	-0.583	100.613		-1.0	100.5
+Indonesia	Wetar	Wetar	-7.800	126.300		-7.801	126.277
+Iran		Hamadan?	34.973	48.656		34.799	48.515
+Iran		Teheran	35.700	51.417		35.689	51.39
+Iran		Tehran	35.689	51.390		35.328	51.646
+Iran		Fars	32.648	54.564	Fars	29.625	52.532
+Iran	Fars Province	Fars	28.669	54.064		29.299	53.218
+Iran	Fars Province	Fars	29.625	52.532		29.299	53.218
+Iran	Gorgan	Gurgan, Iran	36.839	54.432		36.843	54.444
+Iran	Isfahan	Isfahan	32.671	51.665		32.652	51.675
+Iran	Isfahan	Isfahan, Iran	32.671	51.665		32.652	51.675
+Iran	Isfahan	Ispahan	32.671	51.665		32.652	51.675
+Iran	Kashan	Kaschan (Stadt)	33.983	51.433		33.988	51.443
+Iran	Kashan	Kashan	33.982	51.428		33.988	51.443
+Iran	Kashan	Kashan	34.002	51.439		33.988	51.443
+Iran	Khorasan Province	Chorasan	34.386	58.811		35.48	59.024
+Iran	Lorestan	Lorestan, Iran	33.500	48.500		33.487	48.354
+Iran	Mashhad	Maschhad	36.307	59.604		36.297	59.606
+Iran	Qazvin	Qazvin	36.285	50.004		36.269	50.004
+Iran	Qom	Qom (city)	34.566	50.791		34.64	50.876
+Iran	Iran	Iran; Rayy (=Rhaga)	32.648	54.564	Rayy	35.594	51.44
+Iran	Shiraz	Schiras	29.600	52.517		29.606	52.538
+Iran	Iran	Iran; Suse (=Shush)	32.648	54.564	Shush	32.194	48.244
+Iran	Tabriz	Iran ; Tabriz	38.083	46.283		38.074	46.298
+Iran	Tabriz	Täbris	38.083	46.283		38.074	46.298
+Iran	Tehran	Teheran	35.694	51.422		35.689	51.39
+Iran	Tehran	Teheran	35.700	51.417		35.689	51.39
+Iran	Tehran	Tehran (city)	35.694	51.422		35.689	51.39
+Iran	Tehran	Téhéran	35.694	51.422		35.689	51.39
+Iran	Yazd	Yazd	32.041	54.666		31.897	54.368
+Iran	Yazd	Yazd, Iran	32.041	54.666		31.897	54.368
+Iraq		Mosul	36.367	43.117		36.367	43.15
+Iraq	Baghdad	Bagdad	33.341	44.401		33.315	44.366
+Iraq	Baghdad	Bagdad	33.350	44.417		33.315	44.366
+Iraq	Baghdad	Baghdad	33.306	44.387		33.315	44.366
+Iraq	Baghdad	Baghdad	33.341	44.401		33.315	44.366
+Iraq	Baghdad	Baghdad, Iraq	33.306	44.387		33.315	44.366
+Iraq	Baghdad	Baghdad, Iraq	33.341	44.401		33.315	44.366
+Iraq	Baghdad?	Iraq, probably Baghdad	33.341	44.401		33.315	44.366
+Iraq	Basra	Basra	30.515	47.810		30.495	47.809
+Iraq	Hillah	Babylon	32.542	44.432		32.535	44.419
+Iraq	Hillah	Babylon	32.545	44.432		32.535	44.419
+Iraq	Hillah	Hillah	32.464	44.420		32.535	44.419
+Iraq	Iraq	Dur Sharrukin = Khorsabad ; Irak = Mésopotamie	33.096	44.175	Khorsabad	36.509	43.227
+Iraq	Mosul	Mosul, Iraq	36.344	43.100		36.367	43.15
+Iraq	Mosul?	Mosul, Iraq (?)	36.335	43.119		36.367	43.15
+Iraq	Samarra	Samarra	34.196	43.886		34.198	43.874
+Iraq	Sulaymaniyah	Sulaimaniyya	35.565	45.433		35.55	45.433
+Israel	Beersheba	Beersheba	31.096	34.661		31.252	34.791
+Israel	Beersheba	Be’er Scheva	31.259	34.798		31.252	34.791
+Italy		Andria	41.232	16.308		41.228	16.295
+Italy		Apulia	40.984	16.621		41.002	16.734
+Italy		Basilicata	40.501	16.082		40.374	16.81
+Italy		Calabria	39.057	16.525		39.0	16.5
+Italy		Campania	40.861	14.844		40.75	14.783
+Italy		Elba	42.763	10.239		42.79	10.34
+Italy		Emilia-Romagna	44.750	11.000		44.494	11.343
+Italy		Lombardy	45.570	9.773		45.464	9.19
+Italy		Marches	43.346	13.142		43.726	12.636
+Italy		Monteriggioni	43.390	11.224		43.4	11.217
+Italy		Ostia	41.731	12.286		41.753	12.286
+Italy		Perugia	43.112	12.389		43.107	12.403
+Italy		Pozzuoli	40.823	14.122		40.844	14.095
+Italy		Sardinia	40.091	9.031		40.0	9.0
+Italy		Sicily	37.588	14.155		37.623	13.935
+Italy		Tuscany	43.459	11.139		43.77	11.256
+Italy		Umbria	42.966	12.490		42.983	12.567
+Italy		Veneto	45.648	11.867		45.405	12.311
+Italy		Vulci?	42.356	11.592		42.417	11.15
+Italy	Abruzzo	Abruzzen	42.217	13.833		42.25	13.75
+Italy	Central Italy	Italie centrale	42.638	12.674		42.838	12.241
+Italy	Central Italy?	Italie centrale (?)	42.638	12.674		42.838	12.241
+Italy	Cerveteri	Cerveteri/Caere	42.001	12.108		41.991	12.091
+Italy	Florence	Florenz	43.770	11.256		43.779	11.246
+Italy	Florence	Florenz	43.771	11.254		43.779	11.246
+Italy	Liguria	Ligurien	44.450	8.767		44.407	8.934
+Italy	Lombardy	Lombardei	45.650	9.950		45.464	9.19
+Italy	Lucca	Lucca, Italy	44.018	10.454		43.844	10.504
+Italy	Orvieto	Orvieto	42.719	12.113		42.717	12.1
+Italy	Palestrina	Palestrina/Praeneste	41.834	12.887		41.833	12.9
+Italy	Piedmont	Piemont	45.250	7.917		45.068	7.682
+Italy	Rome	Rom	41.893	12.483		41.892	12.511
+Italy	Rome?	Rom?	41.893	12.483		41.892	12.511
+Italy	Sardinia	Sardinien	40.050	9.083		40.0	9.0
+Italy	Sicily	Italy, Sicily	37.588	14.155		37.623	13.935
+Italy	Taranto	Tarent	40.418	17.241		40.464	17.247
+Jamaica	Kingston	Kingston, Jamaica	17.997	-76.794		17.971	-76.793
+Jamaica	Kingston	Near Kingston, Jamaica	17.997	-76.794		17.971	-76.793
+Japan		Fukuoka	33.590	130.402		33.528	130.665
+Japan		Gotemba	35.309	138.935		35.299	138.879
+Japan		Hakone	35.244	139.112		35.242	139.059
+Japan		Hikone	35.274	136.260		35.25	136.25
+Japan		Kagoshima	31.597	130.557		31.567	130.55
+Japan		Kanazawa	36.567	136.650		36.6	136.617
+Japan		Kyūshū	33.000	131.000		32.633	130.286
+Japan		Miyajima	34.276	132.308		34.299	132.322
+Japan		Nagasaki	32.783	129.867		32.75	129.88
+Japan		Nagoya	35.117	136.933		35.181	136.906
+Japan		Nikkō	36.750	139.600		36.72	139.698
+Japan		Yokohama	35.433	139.633		35.45	139.634
+Japan	Aizu-Wakamatsu	Aizu-Wakamatsu	37.491	139.945		37.495	139.93
+Japan	Arita	Arita	33.192	129.867		33.183	129.9
+Japan	Arita	Arita	33.211	129.849		33.183	129.9
+Japan	Bizen	Bizen	34.745	134.188		34.787	134.235
+Japan	Echizen	Echizen	35.903	136.169		35.886	136.171
+Japan	Fukuoka	Fukuoka	33.600	130.417		33.528	130.665
+Japan		Fukuoka	36.575	139.239	Fukuoka	33.528	130.665
+Japan	Fukuoka Prefecture	Fukuoka Prefecture	33.625	130.618		33.6	130.583
+Japan	Hagi	Hagi	34.408	131.399		34.4	131.417
+Japan	Hakone	Hakone	35.189	139.026		35.242	139.059
+Japan	Hakone	Hakone	35.232	139.107		35.242	139.059
+Japan	Himeji	Himeji, Japan	34.817	134.700		34.815	134.685
+Japan	Hokkaido	Hokkaido	43.065	141.347		43.0	142.0
+Japan	Hokkaido	Hokkaido region	43.434	142.952		43.0	142.0
+Japan	Inuyama	Inuyama	35.380	136.943		35.361	136.985
+Japan		Ise-wan	34.800	136.712	Ise-wan	34.8	136.712
+Japan		Izumo	35.367	132.755	Izumo	35.367	132.755
+Japan	Kagoshima	Kagoshima prefecture, Japan	31.593	130.993		31.567	130.55
+Japan	Kanagawa	Kanagawa, Japan	35.448	139.643		35.417	139.333
+Japan	Kanazawa	Kanazawa	36.561	136.657		36.6	136.617
+Japan		Kobe	34.693	135.194	Kobe	34.693	135.194
+Japan	Kobe	Kōbe	34.691	135.183		34.69	135.195
+Japan	Kumamoto	Kumamoto	32.806	130.692		32.8	130.7
+Japan	Kumamoto	Kumamoto prefecture, Japan	32.617	130.750		32.8	130.7
+Japan	Kumamoto	Kumamoto, Japan	32.806	130.692		32.8	130.7
+Japan		Kyoto	35.012	135.768	Kyoto	35.012	135.768
+Japan		Kyoto	35.021	135.754	Kyoto	35.021	135.754
+Japan	Kyoto	Kyoto	35.021	135.754		35.012	135.768
+Japan	Kyoto	Kyoto, Japan	35.021	135.754		35.012	135.768
+Japan	Kyoto	Kyoto, Kyoto prefecture, Japan	35.021	135.754		35.012	135.768
+Japan	Kyoto?	Kyoto, Japan (?)	35.021	135.754		35.012	135.768
+Japan	Kyoto?	probably Kyoto, Japan	35.021	135.754		35.012	135.768
+Japan	Kyushu	Kyushu, Japan	33.000	131.000		32.633	130.286
+Japan	Minamiashigara	Minamiashigara	35.321	139.100		35.302	139.076
+Japan		Mishima	35.119	138.918	Mishima	35.119	138.918
+Japan	Mito?	Mtio, Japan (?)	36.366	140.471		36.35	140.45
+Japan	Nagasaki	Nagasaki	33.115	129.787		32.75	129.88
+Japan		Nagoya	35.181	136.906	Nagoya	35.181	136.906
+Japan	Nikko	Nikko	36.750	139.617		36.72	139.698
+Japan	Okinawa	Okinawa	26.336	127.801		26.5	127.933
+Japan		Osaka	34.694	135.501	Osaka	34.694	135.501
+Japan	Saga	Saga prefecture, Japan	33.289	130.115		33.233	130.3
+Japan	Seto	Seto	35.224	137.084		35.233	137.1
+Japan	Shizuoka Prefecture	Shizuoka Prefecture	34.933	138.096		34.916	138.316
+Japan	Tochigi	Tochigi	36.678	139.810		36.659	139.791
+Japan		Tokyo	35.677	139.764	Tokyo	35.677	139.764
+Japan	Tokyo	Tokyo	35.677	139.764		35.689	139.692
+Japan		Ueno	35.712	139.778	Tokyo	35.712	139.778
+Japan	Tottori	Tottori prefecture, Japan	35.400	133.850		35.5	134.233
+Japan	Tsuyama	Tsuyama, Japan	35.052	133.999		35.069	134.004
+Japan	Wakayama	Wakayama	33.807	135.593		33.775	135.731
+Japan	Wakayama	Wakayama	34.230	135.171		33.775	135.731
+Japan	Wakayama	Wakayama, Japan	34.233	135.167		33.775	135.731
+Japan	Wakayama?	Wakayama, Japan (?)	34.233	135.167		33.775	135.731
+Japan	Yamaguchi	Yamaguchi prefecture, Japan	34.200	131.567		34.183	131.467
+Japan	Yokohama	Yokohama	35.433	139.633		35.45	139.634
+Japan	Yokohama	Yokohama	35.433	139.650		35.45	139.634
+Japan	Yokohama	Yokohama, Japan	35.433	139.650		35.45	139.634
+Kashmir		Jammu-Kashmir	33.665	75.163		34.0	76.5
+Kashmir	Ladakh	Ladakh	33.946	77.657		34.167	77.583
+Kashmir	Srinagar	Srinagar	34.075	74.820		34.091	74.806
+Kashmir	Srinagar	Srinagar, Kashmir	34.075	74.820		34.091	74.806
+Kenya	Nairobi	Nairobi, Kenya	-1.303	36.829		-1.283	36.817
+Kiribati	Gilbert Islands	Gilbert Islands	0.345	173.664		1.42	172.984
+Kiribati	Gilbert Islands	Gilbert Islands,Kiribati	0.345	173.664		1.42	172.984
+Kiribati	Gilbert Islands?	Gilbert Islands (uncertain)	0.345	173.664		1.42	172.984
+Lebanon		Beirut	33.887	35.513		33.893	35.502
+Lebanon		Sidon	33.561	35.398		33.558	35.371
+Lebanon	Beirut	Beiroet	33.887	35.513		33.893	35.502
+Madagascar		Antananarivo	-18.939	47.521		-18.914	47.536
+Malaysia		Johor	1.487	103.781		2.0	103.5
+Malaysia		Sarawak	3.038	113.781		2.5	113.0
+Malaysia		Terengganu	4.750	103.000		4.863	102.995
+Malaysia		Borneo	1.430	113.709	Borneo	1.43	113.709
+Malaysia	Johor	Johor	2.023	103.311		2.0	103.5
+Malaysia	Kelantan	Kelantan	5.402	102.064		5.25	102.0
+Malaysia	Melaka	Malakka	2.196	102.241		2.2	102.251
+Malaysia	Perak	Perak	4.812	100.980		5.0	101.0
+Malaysia	Sarawak	Sarawak	2.500	113.500		2.5	113.0
+Mali		Bamako	12.609	-7.975	Bamako	12.609	-7.975
+Mali	Bamako	Bamako	12.609	-7.975		12.613	-7.985
+Mali	Bamako	Bamako	12.646	-7.992		12.613	-7.985
+Mali	Bamako	Bamako, Mali	12.649	-8.000		12.613	-7.985
+Martinique		Fort-de-France	14.600	-61.083		14.604	-61.074
+Mexico		Chiapas	16.410	-92.409		16.5	-92.5
+Mexico		Colima	19.167	-104.000		19.243	-103.728
+Mexico		Jalisco	20.567	-103.676		20.676	-103.346
+Mexico		Mexico City	19.321	-99.151		19.354	-99.136
+Mexico		Nayarit	21.744	-105.228		22.0	-105.0
+Mexico		Puebla	18.833	-98.000		19.004	-97.888
+Mexico		San Juan del Estado	17.289	-96.795		17.274	-96.799
+Mexico		Tlaxiaco	17.000	-97.683		17.269	-97.68
+Mexico	Campeche	Campeche	19.000	-90.400		18.833	-90.25
+Mexico	Campeche	Campeche, Mexico	19.000	-90.500		18.833	-90.25
+Mexico	Campeche	Campeche, Mexico	19.000	-90.400		18.833	-90.25
+Mexico	Chiapas	Chiapas, Mexico	16.530	-92.450		16.5	-92.5
+Mexico	Chiapas	Chiapas, Mexico, Mesoamerica	16.530	-92.450		16.5	-92.5
+Mexico	Chihuahua	Chihuahua, Mexico, Mesoamerica	28.639	-106.073		28.635	-106.089
+Mexico	Colima	Colima	19.100	-103.900		19.243	-103.728
+Mexico	Colima	Colima	19.245	-103.713		19.243	-103.728
+Mexico	Colima	Colima, Mexico	19.100	-103.900		19.243	-103.728
+Mexico	Guanajuato	Guanajuato	21.000	-101.266		21.0	-101.0
+Mexico	Guerrero	Guerrero, Mexico	17.667	-100.000		17.613	-99.95
+Mexico	Guerrero?	Guerrero (?), Mexico, Mesoamerica	17.667	-100.000		17.613	-99.95
+Mexico	Jalisco	Jalisco	20.333	-103.667		20.676	-103.346
+Mexico		Mexico, Mesoamerica	19.433	-99.133	Mexico	19.433	-99.133
+Mexico	Mexico City	Mexico City	19.428	-99.128		19.354	-99.136
+Mexico	Mexico City	Mexico City	19.433	-99.133		19.354	-99.136
+Mexico	Oaxaca	Oaxaca	17.055	-96.654		17.06	-96.725
+Mexico	Oaxaca	Oaxaca, Mexico	17.000	-96.500		17.06	-96.725
+Mexico	Oaxaca	Oaxaca, Mexico	17.055	-96.654		17.06	-96.725
+Mexico	Oaxaca	Oaxaca, Mexico, Mesoamerica	17.055	-96.654		17.06	-96.725
+Mexico	Oaxaca?	Oaxaca (?), Mexico, Mesoamerica	17.055	-96.654		17.06	-96.725
+Mexico	Puebla	Puebla	19.048	-98.207		19.004	-97.888
+Mexico	Puebla	Puebla, Mexico	18.833	-98.000		19.004	-97.888
+Mexico	Teotihuacan	Mexico, Teotihuacan	19.689	-98.861		19.693	-98.844
+Mexico	Teotihuacan	Mexique ; Amérique centrale ; Teotihuacan	19.689	-98.861		19.693	-98.844
+Mexico	Teotihuacan	Teotihuacan	19.689	-98.861		19.693	-98.844
+Mexico	Teotihuacán	Mexico, Teotihuacan	19.693	-98.883		19.693	-98.844
+Mexico	Veracruz	Mexico, Veracruz	19.333	-96.667		19.839	-96.056
+Mexico	Veracruz	Veracruz, Mexico	19.333	-96.667		19.839	-96.056
+Mexico	Veracruz?	Veracruz (?), Mexico, Mesoamerica	19.333	-96.667		19.839	-96.056
+Mexico	Xalapa	Jalapa, Mexico	19.531	-96.916		19.54	-96.927
+Mexico	Yucatan	Yucatan	20.750	-88.833		20.967	-89.624
+Mexico	Yucatán	Yucatan, Mexico	20.750	-88.833		20.967	-89.624
+Mexico	Yucatán	Yucatan, Mexico, Mesoamerica	21.000	-89.600		20.967	-89.624
+Mexico	Yucatán	Yucatán	20.750	-88.833		20.967	-89.624
+Mexico	Yucatán	Yucatán	20.833	-89.000		20.967	-89.624
+Mexico		Yucatan Peninsula	18.802	-89.743	Yucatán Peninsula	18.802	-89.743
+Moldova		Moldavia	47.288	28.567	Moldova	47.288	28.567
+Mongolia		Ulaanbaatar	47.920	106.917		47.908	106.883
+Mongolia	Ulaanbaatar	Ulaanbaatar	47.921	106.906		47.908	106.883
+Morocco		Casablanca	33.588	-7.611		33.599	-7.62
+Morocco		Rabat	34.025	-6.836		34.013	-6.833
+Morocco	Fez	Fez	34.043	-5.003		34.033	-5.0
+Morocco	Marrakesh	Marrakech	31.629	-7.981		31.634	-8.0
+Morocco	Marrakesh	Marrakesch	31.629	-7.981		31.634	-8.0
+Morocco	Marrakesh	Marrakesh	31.626	-7.989		31.634	-8.0
+Morocco	Marrakesh	Marrakesh, Morocco	31.626	-7.989		31.634	-8.0
+Morocco	Meknes	Meknès	33.898	-5.532		33.894	-5.547
+Morocco		possibly Morocco	31.568	-8.448	Morocco?	31.568	-8.448
+Morocco	Rabat	Rabat	34.021	-6.841		34.013	-6.833
+Morocco	Safi	Safi	32.299	-9.237		32.283	-9.233
+Morocco	Tetouan	Tetouan, Morocco	35.570	-5.374		35.578	-5.368
+Myanmar		Bhamo	24.267	97.233		24.253	97.234
+Myanmar	Bago	Bago	17.335	96.481		17.343	96.498
+Myanmar	Mandalay	Mandalay	21.960	96.095		21.977	96.087
+Myanmar	Pathein	Pathein	16.779	94.732		16.767	94.733
+Myanmar	Yangon	Yangon	16.797	96.161		16.805	96.156
+Namibia	Etosha Pan	Etosha-Pfanne	-18.785	16.264		-18.822	16.336
+Namibia	Windhoek	Windhoek	-22.559	17.083		-22.578	17.077
+Nepal		Kathmandu	27.717	85.367		27.702	85.321
+New Zealand		Auckland	-36.850	174.783		-36.849	174.763
+New Zealand	Auckland	Auckland	-36.850	174.783		-36.849	174.763
+New Zealand	North Island	New Zealand, North Island	-38.004	175.958		-39.0	176.0
+Nigeria		Ibadan	7.396	3.917		7.378	3.906
+Nigeria		Oyo	7.833	3.933		7.854	3.932
+Nigeria	Anka	Anka	12.113	5.927		11.983	6.033
+Nigeria	Calabar	Nigeria,Calabar	4.959	8.327		4.95	8.325
+Nigeria	Ibadan	Ibadan	7.396	3.917		7.378	3.906
+Nigeria	Lagos	Lagos	6.450	3.400		6.538	3.352
+Nigeria		Nigeria (?)	9.600	8.000	Nigeria?	9.6	8.0
+Nigeria	Owo	Owo, Nigeria	7.196	5.587		7.183	5.583
+North Korea	Pyongyang	Pjöngjang	39.030	125.730		39.034	125.754
+North Korea	Pyongyang	Pyongyang	39.017	125.748		39.034	125.754
+North Macedonia		Macedonia	41.617	21.717	North Macedonia	41.617	21.717
+Northern Mariana Islands	Saipan	Saipan	15.212	145.755		15.194	145.748
+Pakistan		Lahore	31.550	74.344		31.558	74.351
+Pakistan		Multan	30.200	71.417		30.198	71.471
+Pakistan		Taxila	33.746	72.787		33.742	72.815
+Pakistan	Pakistan	Pakistan, Gandhara, Kushan period	30.000	71.000	Gandhara	33.756	72.829
+Pakistan	Karāchi	Karachi	24.855	67.021		24.861	67.01
+Pakistan	Kohat	Kohat	33.572	71.451		33.582	71.449
+Pakistan	Lahore	Lahore	31.550	74.344		31.558	74.351
+Pakistan	Lahore	Lahore	31.566	74.314		31.558	74.351
+Pakistan	Lahore?	probably Lahore, present-day Pakistan	31.566	74.314		31.558	74.351
+Pakistan	Peshawar	Peschawar	34.000	71.500		34.008	71.579
+Pakistan	Peshawar	Peshawar	34.014	71.568		34.008	71.579
+Pakistan	Sindh	Sind	25.500	69.000		25.896	68.521
+Pakistan	Sindh	Sindh	24.870	67.050		25.896	68.521
+Pakistan	Sindh	Sindh	26.133	68.767		25.896	68.521
+Pakistan	Swat	Swat	35.232	72.512		35.379	72.176
+Pakistan	lahore	lahore	31.566	74.314		31.558	74.351
+Palestine		Jerusalem	31.783	35.217		31.769	35.216
+Palestine		Jerusalem	31.788	35.219		31.769	35.216
+Palestine	Jerusalem	Jerusalem	31.779	35.226		31.769	35.216
+Palestine	Jerusalem	Jerusalem	31.800	35.300		31.769	35.216
+Palestine	Ramallah	Ramallah	31.900	35.204		31.898	35.192
+Panama	Chiriquí Province	Chiriquí	8.397	-82.322		8.43	-82.43
+Panama	Chiriquí Province?	Chiriquí (?)	8.397	-82.322		8.43	-82.43
+Panama	Coclé	Coclé	8.483	-80.400		8.567	-80.417
+Papua New Guinea		Aitape	-3.137	142.349	Aitape	-3.137	142.349
+Papua New Guinea	Papua New Guinea	Bismarck Archipelago	-5.682	144.249	Bismarck Archipelago	-3.809	149.027
+Papua New Guinea		Buka Island	-5.231	154.631	Buka Island	-5.231	154.631
+Papua New Guinea		Guap Island	-3.405	143.488	Guap Island	-3.405	143.488
+Papua New Guinea		Hanuabada	-9.457	147.155	Hanuabada	-9.457	147.155
+Papua New Guinea	Huon Gulf	Huongolf	-7.310	147.621		-7.183	146.95
+Papua New Guinea		Kabatheron Island	-2.659	150.684	Kabatheron Island	-2.659	150.684
+Papua New Guinea		Kapsu	-2.700	151.050	Kapsu	-2.7	151.05
+Papua New Guinea	King	King	-4.410	152.684		-4.4	152.683
+Papua New Guinea		Manam Island	-4.077	145.038	Manam Island	-4.077	145.038
+Papua New Guinea		Matupi Island	-4.241	152.186	Matupi Island	-4.241	152.186
+Papua New Guinea		Milne Bay Province	-10.553	150.315	Milne Bay Province	-10.553	150.315
+Papua New Guinea	Milne Bay Province	Milne Bay Province, Papua New Guinea	-10.023	151.580		-10.553	150.315
+Papua New Guinea	New Ireland	Neuirland	-3.166	151.694		-3.702	152.436
+Papua New Guinea	New Ireland	New Ireland, Papua New Guinea	-3.330	152.000		-3.702	152.436
+Papua New Guinea		Normanby Island	-10.013	151.010	Normanby Island	-10.013	151.01
+Papua New Guinea		Tupuseleia	-9.549	147.319	Tupuseleia	-9.549	147.319
+Papua New Guinea		Vanimo	-2.684	141.302	Vanimo	-2.684	141.302
+Papua New Guinea		Wari Island	-10.958	151.065	Wari Island	-10.958	151.065
+Peru		Lima	-12.050	-77.033		-12.06	-77.038
+Peru		Lima	-12.046	-77.031		-12.06	-77.038
+Peru	Cusco	Cuzco	-13.532	-71.967		-13.518	-71.978
+Peru	Huarmey Province?	Huarmey province (?), Peru	-10.064	-77.972		-10.069	-78.16
+Peru	Machu Picchu	Machu Picchu	-13.155	-72.524		-13.163	-72.546
+Peru		Peru (?)	-6.870	-75.046	Peru?	-6.87	-75.046
+Peru	Piura	Piura, Peru	-5.000	-80.333		-5.182	-80.657
+Philippines		Manila	14.596	120.977		14.604	120.982
+Philippines	Manila	Manila	14.590	120.980		14.604	120.982
+Philippines		Philippines (?)	12.750	122.731	Philippines?	12.75	122.731
+Poland	Warsaw	Warsaw, Poland	52.232	21.007		52.217	21.033
+Puerto Rico		Puerto Rico, Caribbean	18.225	-66.486	Puerto Rico	18.225	-66.486
+Romania		Bucharest	44.436	26.103	Bucharest	44.436	26.103
+Russia	Maykop	Maikop	44.606	40.104		44.6	40.083
+Russia	Saint Petersburg	Sankt Petersburg	59.950	30.317		59.961	30.159
+Russia	Sakhalin	Sachalin	51.000	143.000		50.5	143.0
+Rwanda	Rwanda	Rwanda,Lake Kivu,Gisenyi	-2.000	30.000	Gisenyi	-1.703	29.256
+Samoa	Apia	Apia	-13.833	-171.833		-13.833	-171.767
+Saudi Arabia		Hofuf	25.361	49.600		25.365	49.588
+Senegal		Dakar	14.732	-17.457		14.694	-17.444
+Senegal		Ziguinchor	12.583	-16.267		12.568	-16.273
+Solomon Islands		Nifiloli	-10.183	166.233		-10.187	166.3
+Solomon Islands		Pileni	-10.183	166.167		-10.173	166.247
+Solomon Islands		Ulawa	-9.767	161.950		-9.786	161.971
+Solomon Islands	Guadalcanal	Guadalcanar	-9.571	160.139		-9.633	160.2
+Solomon Islands	Malaita	Solomon Islands,Malaita	-9.017	160.954		-8.955	160.951
+Solomon Islands	Malaita?	Solomon Islands,Malaita (uncertain)	-9.017	160.954		-8.955	160.951
+Solomon Islands	San Cristobal	San Cristobal	-10.551	161.828		-10.52	161.823
+Solomon Islands	San Cristobal	Solomon Islands,San Cristobal	-10.551	161.828		-10.52	161.823
+South Africa		KwaZulu-Natal	-29.000	31.000		-29.583	30.417
+South Africa	Durban	Durban	-29.862	31.010		-29.858	31.025
+South Africa	Eastern Cape	Eastern Cape, South Africa	-32.217	26.639		-32.0	26.0
+South Africa	Free State	Free State	-29.000	26.000		-29.117	26.217
+South Africa	Karoo	Karoo	-32.270	22.310		-33.0	23.0
+South Africa	KwaZulu-Natal	Natal	-29.000	30.000		-29.583	30.417
+South Korea		Korean Peninsula	36.991	128.120	Korean Peninsula	36.991	128.12
+South Korea	Seoul	Seoul	37.560	126.990		37.567	126.978
+South Korea		Seoul	37.567	126.978	Seoul	37.567	126.978
+Spain		Granada	37.178	-3.601		37.188	-3.607
+Spain		Toledo	39.867	-4.033		39.856	-4.024
+Spain	Granada	Granada (City)	37.177	-3.598		37.188	-3.607
+Spain	Granada	Granada, Spain	37.173	-3.600		37.188	-3.607
+Spain	Spain	Espagne (Europe) ; Manises (Espagne->Valence)	39.326	-4.838	Manises	39.491	-0.463
+Sri Lanka		Colombo	6.917	79.833		6.935	79.849
+Sri Lanka	Peradeniya	Peradeniya	7.268	80.597		7.262	80.584
+Sudan		Meroe	16.935	33.751		16.938	33.71
+Sudan	Khartoum	Khartum	15.603	32.527		15.552	32.532
+Switzerland		Basel	47.561	7.591		47.558	7.573
+Syria	Damascus	Damascus, Syria	33.513	36.277		33.51	36.291
+Tanzania		Fort Ikoma	-2.088	34.635		-2.067	34.617
+Tanzania	Dar es Salaam	Dar es Salaam	-6.823	39.270		-6.8	39.283
+Tanzania	Dar es Salaam	Dar-es-Salam	-6.823	39.270		-6.8	39.283
+Tanzania	Ujiji	Ujiji	-4.906	29.676		-4.917	29.683
+Tanzania	Zanzibar	Sansibar	-6.133	39.317		-6.164	39.198
+Tanzania	Tanzania	Zanzibar	-6.525	35.788	Zanzibar	-6.164	39.198
+Tanzania	Tanzania	Zanzibar	-6.100	39.321	Zanzibar	-6.164	39.198
+Thailand	Ban Chiang	Ban Chieng	17.406	103.239		17.549	103.358
+Thailand	Ban Chiang	Thailand, Ban Chiang	17.407	103.239		17.549	103.358
+Thailand		Bangkok	13.752	100.494	Bangkok	13.752	100.494
+Thailand	Bangkok	Bangkok	13.752	100.494		13.75	100.517
+Thailand	Bangkok	Bangkok	13.754	100.501		13.75	100.517
+Thailand	Nakhon Si Thammarat	Nakhon Si Thammarat	8.677	99.731		8.419	99.964
+Thailand	Nakhon Si Thammarat	Nakhon Si Thammarat, Thailand	8.433	99.967		8.419	99.964
+Thailand	Sukhothai	Sukothai	17.250	99.667		17.006	99.826
+The Bahamas		Bahamas	24.774	-78.000	The Bahamas	24.774	-78.0
+The Gambia		Gambia	13.470	-15.490	The Gambia	13.47	-15.49
+Timor-Leste		East Timor	-8.744	126.063	Timor-Leste	-8.744	126.063
+Timor-Leste		Republic of Timor-Leste	-8.744	126.063	Timor-Leste	-8.744	126.063
+Togo	Lome	Lome, Togo	6.158	1.252		6.13	1.216
+Tunisia	Carthage	Carthago	36.853	10.323		36.867	10.333
+Tunisia	Tunisia	Tunis	33.844	9.400	Tunis	36.819	10.166
+Turkey		Adana	37.000	35.325		36.986	35.325
+Turkey		Eskişehir	39.682	31.072		39.777	30.521
+Turkey		Gaziantep	37.067	37.383		37.0	37.333
+Turkey		Izmir	38.232	27.030		38.413	27.138
+Turkey		Kahramanmaraş	37.588	36.945		37.585	36.926
+Turkey		Samsun?	41.295	36.332		41.28	36.336
+Turkey		İzmit	40.764	29.942		40.765	29.929
+Turkey	Anatolia	Anatolia, Turkey	39.000	36.000		39.0	35.0
+Turkey	Anatolia	Anatolie (lieu de création)	39.000	36.000		39.0	35.0
+Turkey	Anatolia	Anatolie = Turquie	39.000	36.000		39.0	35.0
+Turkey	Anatolia	Turkey, Anatolia	39.000	36.000		39.0	35.0
+Turkey	Anatolia	Turquie,Anatolie (lieu de création)	39.000	36.000		39.0	35.0
+Turkey	Anatolia?	Anatolie = Turquie (?)	39.000	36.000		39.0	35.0
+Turkey	Anatolia?	Anatolie = Turquie (?) (?)	39.000	36.000		39.0	35.0
+Turkey	Anatolia?	probably Anatolia	39.000	36.000		39.0	35.0
+Turkey	Ankara	Ankara	39.920	32.854		39.867	32.867
+Turkey	Ankara	Ankara	39.921	32.854		39.867	32.867
+Turkey	Ankara	Ankara, Turkey	39.920	32.854		39.867	32.867
+Turkey	Ankara	Ankara, Turkey	39.921	32.854		39.867	32.867
+Turkey	Bursa	Bursa	40.191	29.081		40.196	29.06
+Turkey	Canakkale	Canakkale, Turkey	40.055	26.928		40.156	26.413
+Turkey	Turkey	Cilicia	39.000	36.000	Cilicia	37.0	36.0
+Turkey	Istanbul	Constantinopel	41.012	28.976		41.01	28.96
+Turkey	Istanbul	Istanbul	41.006	28.976		41.01	28.96
+Turkey	Istanbul	Istanbul, Turkey	41.006	28.976		41.01	28.96
+Turkey	Istanbul	Istanbul, Turkey	41.077	29.052		41.01	28.96
+Turkey	Turkey	Turquie; Istanbul (= Constantinople)	39.000	36.000	Istanbul	41.01	28.96
+Turkey	Kutahya	Kutahya, Turkey	39.252	29.494		39.424	29.983
+Turkey	Turkey	Cappadoce ; Kanesh = Kara Hüyük = Kultepe	39.000	36.000	Kültepe	38.85	35.633
+Turkey	Samsun	Samsun	41.230	35.968		41.28	36.336
+Turkey		possibly Turkey	36.747	28.117	Turkey?	36.747	28.117
+Turkey		probably Turkey	38.296	34.267	Turkey?	38.296	34.267
+Turkey	Van	Van	38.495	43.383		38.521	43.404
+Turkey	İzmir	Smyrna	38.419	27.128		38.413	27.138
+Uganda	Entebbe	Entebbe	0.056	32.479		0.061	32.47
+Ukraine	Kerch	Kertsch	45.339	36.468		45.357	36.475
+Ukraine	Kerch	Kertsch/Pantikapaion	45.353	36.454		45.357	36.475
+United Kingdom		England	53.000	-1.000		52.531	-1.265
+United Kingdom	England	England	53.000	-1.000		52.531	-1.265
+United States		Kodiak Island	57.467	-153.433		57.396	-153.483
+United States	California	California, United States	37.000	-120.000		36.701	-118.756
+United States	California	Californie (lieu d'exécution)	37.000	-120.000		36.701	-118.756
+United States	California	Californië	37.000	-120.000		36.701	-118.756
+United States	Florida	Florida	28.751	-82.500		28.133	-81.632
+United States	Hawaii	Hawaii	19.594	-155.428		21.5	-158.0
+United States	Kansas City	Kansas City (Kansas)	39.107	-94.676		39.05	-94.583
+United States	Michigan	Michigan	44.340	-85.580		44.25	-85.5
+United States	Minnesota	Minnesota	46.250	-94.251		46.0	-94.0
+United States	Missouri	Missouri	38.250	-92.500		38.5	-92.5
+United States	Montana	Montana	47.000	-109.751		47.0	-110.0
+United States	New Mexico	New Mexico	34.500	-106.001		34.0	-106.0
+United States	Niagara Falls	Niagara Falls	43.095	-79.057		43.109	-79.058
+United States	Salt Lake City	Salt Lake City	40.761	-111.891		40.75	-111.883
+United States	Washington	Washington	38.895	-77.036		47.5	-120.5
+United States	Wisconsin	Wisconsin	44.500	-90.000		44.5	-89.5
+Uruguay		Montevideo	-34.867	-56.167		-34.906	-56.191
+Uzbekistan		Samarkand	39.654	66.960		39.655	66.976
+Uzbekistan	Bukhara	Bukhara	39.776	64.415		39.775	64.429
+Uzbekistan	Samarkand	Samarcande	39.655	66.964		39.655	66.976
+Uzbekistan	Samarkand	Samarkand	39.654	66.960		39.655	66.976
+Uzbekistan	Samarkand?	Probably Samarqand, Uzbekistan	39.655	66.964		39.655	66.976
+Uzbekistan	Tashkent	Taschkent	41.265	69.216		41.3	69.267
+Uzbekistan	Tashkent	Tashkent	41.265	69.216		41.3	69.267
+Vanuatu	Erromango	Erromango	-18.800	169.067		-18.8	169.083
+Vanuatu	Espiritu Santo	Espiritu Santo (Vanuatu)	-15.250	166.833		-15.327	166.922
+Vietnam	Huế	Huế	16.456	107.576		16.462	107.595
+Yemen		Aden	12.800	45.033		12.78	45.039
+Yemen	Aden	Aden	12.800	45.033		12.78	45.039
+Yemen	Yemen	Yémen (Aden)	16.347	47.892	Aden	12.78	45.039
+Yemen	Marib	Marib, Yemen	15.450	45.333		15.463	45.326
