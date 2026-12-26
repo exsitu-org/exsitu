@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next'
-import { SITE_URL } from '@/lib/site'
+import { SITE_URL } from '../lib/site'
 
 // Crawlers that collect pages to train models. The ones that search, or that fetch a page
 // when someone asks about it and can link back (OAI-SearchBot, ChatGPT-User,
