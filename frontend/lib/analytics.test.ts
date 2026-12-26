@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest"
-import { applyNoTrack, linkHost, track } from "./analytics"
+import { applyNoTrack, countPeopleOnly, linkHost, track } from "./analytics"
 
 describe("track", () => {
   afterEach(() => {
@@ -61,5 +61,38 @@ describe("linkHost", () => {
     expect(linkHost("https://id.smb.museum/object/794830?x=1")).toBe("id.smb.museum")
     expect(linkHost("not a url")).toBeUndefined()
     expect(linkHost(null)).toBeUndefined()
+  })
+})
+
+describe("countPeopleOnly", () => {
+  const page = (webdriver = false) => {
+    const handlers = new Map<string, (e: Event) => void>()
+    const w = {
+      navigator: { webdriver },
+      addEventListener: (n: string, f: (e: Event) => void) => handlers.set(n, f),
+      removeEventListener: (n: string) => handlers.delete(n),
+    } as unknown as Window
+    return { w, handlers, fire: (n: string, isTrusted = true) => handlers.get(n)?.({ isTrusted } as Event) }
+  }
+  const settled = async (p: Promise<unknown>) => Promise.race([p, new Promise((r) => setTimeout(() => r("held"), 5))])
+
+  it("holds everything until the first real input, then sends it unchanged", async () => {
+    const { w, fire, handlers } = page()
+    const send = countPeopleOnly(w)
+    const view = send("event", { url: "/object/1" })
+    expect(await settled(view)).toBe("held")
+    fire("pointerdown", false) // made by a script
+    expect(await settled(view)).toBe("held")
+    fire("touchstart")
+    expect(await view).toEqual({ url: "/object/1" })
+    expect(await send("event", { name: "map_open" })).toEqual({ name: "map_open" })
+    expect(handlers.size).toBe(0)
+  })
+
+  it("never counts a browser that says it is automated", async () => {
+    const { w, fire } = page(true)
+    const view = countPeopleOnly(w)("event", {})
+    fire("touchstart")
+    expect(await settled(view)).toBe("held")
   })
 })
