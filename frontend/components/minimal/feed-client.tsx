@@ -323,7 +323,7 @@ function Acc({ id, title, meta, open, onToggle, children }: { id: string; title:
 type View = "column" | "rows" | "grid" | "group" | "list"
 const VIEWS = [{ id: "column", label: "viewColumn" }, { id: "grid", label: "viewGrid" }, { id: "group", label: "viewGroup" }, { id: "list", label: "viewList" }] as const
 // What Group and the search panel list: countries, sites, or the precise places inside sites.
-// Spots come first on the open index; a picked country opens with its own sites (Places).
+// Spots come first on the open index; a picked country opens with its own sites.
 type LevelChoice = "places" | PlaceLevel
 const LEVELS = [{ id: "places", label: "places" }, { id: "sites", label: "sites" }, { id: "spots", label: "spots" }] as const
 
@@ -334,6 +334,12 @@ export default function FeedClient({ country, site, precise, institution, era, m
   const wantedLevel: LevelChoice = site ? "places" : levelChoice ?? (country ? "places" : "spots")
   const shownLevel: LevelChoice = wantedLevel === "spots" && noSpots === filterKey ? "sites" : wantedLevel
   const level = shownLevel === "places" ? undefined : shownLevel
+  // The search panel lists a picked country's sites under the Sites tab, not under the country's
+  // row; Places leads back to the countries.
+  const [backToCountries, setBackToCountries] = useState(false)
+  useEffect(() => { setBackToCountries(false) }, [country, site])
+  const countrySites = !!country && !backToCountries && (!!site || !levelChoice || levelChoice === "sites")
+  const panelTab: LevelChoice = countrySites ? "sites" : backToCountries ? "places" : shownLevel
   const router = useRouter()
   const t = useTranslations("feed")
   const tNav = useTranslations("nav")
@@ -847,11 +853,19 @@ export default function FeedClient({ country, site, precise, institution, era, m
   })
   // On phones, most filter choices close Search so the feed is visible.
   const closeOnPhone = () => { if (!desktop) setSearchOpen(false) }
-  const pickPlace = (name: string) => { if (palette) { closeOnPhone(); track("search_pick", { kind: "place" }) } go({ place: name, site: null }) }
+  const pickPlace = (name: string) => { if (palette) { closeOnPhone(); track("search_pick", { kind: "place" }) } setBackToCountries(false); go({ place: name, site: null, level: levelChoice === "places" ? null : levelChoice ?? null }) }
   const selectSite = (name: string) => { if (palette) track("search_pick", { kind: "site" }); go({ site: site && siteKey(name) === siteKey(site) ? null : name }) }
   const selectPrecise = (name: string) => go({ precise: name === precise ? null : name })
   const pickSite = (name: string) => { closeOnPhone(); selectSite(name) }
   const pickPrecise = (name: string) => { closeOnPhone(); selectPrecise(name) }
+  const pickTab = (tab: LevelChoice) => {
+    setBackToCountries(tab === "places" && !!country)
+    if (tab === "places") { if (!country) go({ level: "places" }) }
+    else if (tab === "sites" && country) { if (!countrySites || site) go({ level: null, site: null }) }
+    else go({ level: tab, site: null })
+  }
+  // A new list starts at its top, not where the last one was scrolled to.
+  useEffect(() => { if (!site) document.getElementById("fd-acc-places")?.scrollTo(0, 0) }, [panelTab, country, site])
   const activeSite = sites.find((r) => site && siteKey(r.name) === siteKey(site))?.name ?? site
   const preciseLevel = {
     rows: precisePlaces ?? [], active: precise, onPick: selectPrecise,
@@ -1271,17 +1285,22 @@ export default function FeedClient({ country, site, precise, institution, era, m
               <Acc id="places" title={t("places")} open={drill.has("places")} onToggle={toggleDrill}>
                 {worldStatus === "loading" && <div className="fd-panel-loading"><SpinnerMark size="1" /></div>}
                 <div className="fd-levels" role="group" aria-label={t("places")}>
-                  {LEVELS.map((l) => <button key={l.label} type="button" className={shownLevel === l.id ? "on" : undefined} aria-pressed={shownLevel === l.id} onClick={() => go(l.id === "places" ? { level: l.id } : { level: l.id, site: null })}>{t(l.label)}</button>)}
+                  {LEVELS.map((l) => <button key={l.label} type="button" className={panelTab === l.id ? "on" : undefined} aria-pressed={panelTab === l.id} onClick={() => pickTab(l.id)}>{t(l.label)}</button>)}
                 </div>
                 <ul className="fd-everywhere"><li><button type="button" className={!country && !institution && !eraBucket && !migrationBucket ? "on" : undefined} aria-label={t("everywhereLabel")} onClick={() => { closeOnPhone(); go({ place: null, site: null, institution: null, era: null, migration: null }) }}>{t("everywhere")}</button></li></ul>
-                {level ? (
+                {countrySites ? (
+                  <>
+                    {localStatus === "loading" && <div className="fd-panel-loading"><SpinnerMark size="1" /></div>}
+                    <Section rows={sites} active={activeSite} onPick={selectSite} childLevel={preciseLevel} />
+                  </>
+                ) : panelTab !== "places" ? (
                   <>
                     {levelLoading && <div className="fd-panel-loading"><SpinnerMark size="1" /></div>}
                     {listed && !listed.rows && <div className="fd-panel-loading"><button type="button" onClick={() => setIndexAttempt((attempt) => attempt + 1)}>{t("loadFailed")}</button></div>}
                     {listed?.rows && levelGroups.length === 0 && <p className="fd-muted">{t("noArtifacts")}</p>}
                     <Section rows={(country || institution ? levelGroups : levelGroups.slice(0, 1000)).map(levelRow)} onPick={(name) => { const g = levelGroups.find((x) => levelRow(x).name === name); if (g) pickLevel(g) }} />
                   </>
-                ) : <Section rows={displayPlaces} active={country} onPick={pickPlace} childLevel={siteLevel} />}
+                ) : <Section rows={displayPlaces} active={country} onPick={pickPlace} />}
               </Acc>
               <Acc id="collections" title={t("collections")} open={drill.has("collections")} onToggle={toggleDrill}>
                 {(country ? localStatus : worldStatus) === "loading" && <div className="fd-panel-loading"><SpinnerMark size="1" /></div>}
