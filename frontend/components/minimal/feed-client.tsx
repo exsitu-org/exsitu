@@ -4,6 +4,7 @@ import { InfoPanel } from "./info-panel"
 import { inkFor, ratioFor, stripFor } from "./palette"
 import { bringForward, loadPicture } from "./image-queue"
 import { turnedImageRatio } from "./grid-image-layout"
+import { zoomed } from "./zoom-reset"
 import { useLocale, useTranslations } from "next-intl"
 import { getPathname, Link, useRouter } from "@/i18n/navigation"
 import { eraLabel } from "@/lib/era-label"
@@ -986,6 +987,7 @@ export default function FeedClient({ country, site, precise, institution, era, m
   }, [items, gridCols])
   const [info, setInfo] = useState<OpenRecord | null>(null)
   const lastRecord = useRef<OpenRecord | null>(null)
+  const underCards = useRef<{ object: MuseumObject; photo: string | null }[]>([]) // Group: the artifacts shown below the cards
   const openInfo = useCallback((object: MuseumObject, photo: string | null) => {
     const record = { object, photo }
     const href = getPathname({ href: `/object/${object.id}`, locale })
@@ -1046,6 +1048,25 @@ export default function FeedClient({ country, site, precise, institution, era, m
     document.body.style.overflow = "hidden"
     return () => { document.body.style.overflow = prev }
   }, [desktop, mapOpen, mapFull, searchOpen])
+  // While the search field is being typed in, Safari scrolls the page behind the panel all the same.
+  // Dragging the panel puts the keyboard away, and only the panel's own lists move.
+  useEffect(() => {
+    if (desktop || !searchOpen) return
+    let from = 0
+    const start = (e: TouchEvent) => { from = e.touches[0].clientY }
+    const move = (e: TouchEvent) => {
+      const panel = e.target instanceof Element ? e.target.closest(".fd-panel") : null
+      if (!panel || e.touches.length > 1 || zoomed()) return
+      if (Math.abs(e.touches[0].clientY - from) > 8) searchInput.current?.blur()
+      for (let el: Element | null = e.target as Element; el && panel.contains(el); el = el.parentElement) {
+        if (el.scrollHeight > el.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(el).overflowY)) return
+      }
+      if (e.cancelable) e.preventDefault()
+    }
+    document.addEventListener("touchstart", start, { passive: true })
+    document.addEventListener("touchmove", move, { passive: false })
+    return () => { document.removeEventListener("touchstart", start); document.removeEventListener("touchmove", move) }
+  }, [desktop, searchOpen])
   // The chosen place is brought into view when the panel opens.
   useEffect(() => {
     if (!panelOn) return
@@ -1285,11 +1306,14 @@ export default function FeedClient({ country, site, precise, institution, era, m
       {groupsLoading && !grouped ? (
         <div className={mapOpen ? "fd-loading" : "fd-loading fd-boot"} role="status" aria-label={t("loadingGroups")}><SpinnerMark size="2" /></div>
       ) : grouped ? (
-        <GroupCards groups={groupList} unlocatedSite={unlocatedSite} unplaced={level && (country || institution) ? level : undefined} dates={dates} institution={institution} country={country} site={site} onPick={level ? (_, g) => pickLevel(g as LevelGroup) : site ? pickPrecise : country ? pickSite : pickPlace} mapOpen={mapOpen} onInfo={openInfo} renderRest={(rest) => (
-          <main className="fd-grid" data-view="rows">
-            {rest.map((it) => <Tile key={it.object.id} item={it} broken={broken.has(it.object.id)} onBroken={markBroken} selected={picked?.id === it.object.id} onSelect={showOnMap} mapOpen={mapOpen} onInfo={openInfo} />)}
-          </main>
-        )} />
+        <GroupCards groups={groupList} unlocatedSite={unlocatedSite} unplaced={level && (country || institution) ? level : undefined} dates={dates} institution={institution} country={country} site={site} onPick={level ? (_, g) => pickLevel(g as LevelGroup) : site ? pickPrecise : country ? pickSite : pickPlace} mapOpen={mapOpen} onInfo={openInfo} renderRest={(rest) => {
+          underCards.current = rest
+          return (
+            <main className="fd-grid" data-view="rows">
+              {rest.map((it) => <Tile key={it.object.id} item={it} broken={broken.has(it.object.id)} onBroken={markBroken} selected={picked?.id === it.object.id} onSelect={showOnMap} mapOpen={mapOpen} onInfo={openInfo} />)}
+            </main>
+          )
+        }} />
       ) : view === "list" ? (
         <ListView items={items} sentinel={sentinel} onInfo={openInfo} />
       ) : (
@@ -1310,7 +1334,7 @@ export default function FeedClient({ country, site, precise, institution, era, m
       )}
       {info && (() => {
         // Left and right step through what the feed holds, in its order.
-        const sequence = items
+        const sequence = grouped ? underCards.current : items
         const at = sequence.findIndex((it) => it.object.id === info.object.id)
         const step = (to: number) => (at >= 0 && sequence[to] ? () => { if (mapOpen) pickObject(sequence[to].object); openInfo(sequence[to].object, sequence[to].photo) } : undefined)
         return <InfoPanel object={info.object} photo={info.photo} mapOpen={mapOpen} onClose={() => window.history.back()} onNavigate={() => setInfo(null)} onPrev={step(at - 1)} onNext={step(at + 1)} />
