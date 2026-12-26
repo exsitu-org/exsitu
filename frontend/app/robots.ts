@@ -12,7 +12,8 @@ export default function robots(): MetadataRoute.Robots {
     rules: [
       {
         userAgent: '*',
-        allow: '/',
+        // Each artifact page points to its Linked Art record there.
+        allow: ['/', '/api/linked-data/objects/'],
         disallow: ['/api/'],
       },
       { userAgent: TRAINING_CRAWLERS, disallow: '/' },

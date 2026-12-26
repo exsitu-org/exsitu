@@ -12,6 +12,6 @@ describe("robots.txt", () => {
   it("keeps search, answer and link-preview crawlers under the open rule", () => {
     for (const bot of ["*", "Googlebot", "bingbot", "OAI-SearchBot", "ChatGPT-User", "Claude-User", "Claude-SearchBot", "PerplexityBot", "facebookexternalhit"])
       expect(closed).not.toContain(bot)
-    expect(rules.find((r) => r.userAgent === "*")).toMatchObject({ allow: "/", disallow: ["/api/"] })
+    expect(rules.find((r) => r.userAgent === "*")).toMatchObject({ allow: ["/", "/api/linked-data/objects/"], disallow: ["/api/"] })
   })
 })
