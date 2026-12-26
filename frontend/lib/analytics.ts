@@ -17,6 +17,7 @@ type EventData = Record<string, string | number | boolean | null | undefined>
 declare global {
   interface Window {
     umami?: { track: (event: string, data?: Record<string, string | number | boolean>) => void }
+    exsituBeforeSend?: (type: string, payload: unknown) => Promise<unknown>
   }
 }
 
@@ -51,6 +52,29 @@ export function applyNoTrack(search: string): void {
   } catch {
     // Storage can be blocked; the page works without the flag.
   }
+}
+
+// What a person does within moments of opening a page and a crawler that only loads it does not.
+// "scroll" is left out: the browser fires it by itself when it restores a position.
+const HUMAN_INPUT = ["pointerdown", "pointermove", "touchstart", "wheel", "keydown"] as const
+
+/**
+ * Umami's before-send hook: holds every page view and event back until the visitor first
+ * touches, moves, scrolls or types, then lets them through. Crawlers that run the page in a real
+ * browser under an ordinary name pass Umami's own bot check; since 2026-12-23 they opened
+ * about 2,000 artifact pages a day, one each. A page left without any input isn't counted.
+ */
+export function countPeopleOnly(w: Window): (type: string, payload: unknown) => Promise<unknown> {
+  const person = new Promise<void>((resolve) => {
+    if (w.navigator?.webdriver) return // an automated browser says so itself
+    const seen = (e: Event) => {
+      if (!e.isTrusted) return
+      for (const name of HUMAN_INPUT) w.removeEventListener(name, seen, true)
+      resolve()
+    }
+    for (const name of HUMAN_INPUT) w.addEventListener(name, seen, { capture: true, passive: true })
+  })
+  return (_type, payload) => person.then(() => payload)
 }
 
 /** Hostname of an outbound link (the institution's site), without the path. */

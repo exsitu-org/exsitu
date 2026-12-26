@@ -20,6 +20,12 @@ and that browser is no longer counted; `?notrack=0` counts it again. It is store
 so do it once per device and browser. Clearing site data removes it, and Safari may drop it after
 a week without a visit.
 
+**People only.** Page views and events are held back until the visitor first touches, moves the
+mouse, scrolls or types (`countPeopleOnly` in `lib/analytics.ts`). Crawlers that load a page in a
+real browser and leave are not counted. Neither is a person who opens a page and closes it without
+any input, so the numbers are a little low rather than far too high. Page views between 2026-12-23
+and the day this went live are mostly crawlers; earlier days are close to right.
+
 **Custom events** (`lib/analytics.ts` → `track()`):
 
 | Event | Fired when | Data |

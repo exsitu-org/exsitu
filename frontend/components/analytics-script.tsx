@@ -1,7 +1,7 @@
 "use client"
 
 import Script from "next/script"
-import { applyNoTrack } from "@/lib/analytics"
+import { applyNoTrack, countPeopleOnly } from "@/lib/analytics"
 
 // Umami tracker, only when both env vars are set (so dev and forks send nothing).
 // data-exclude-search: the map writes lat/lng/zoom into the query string on every
@@ -14,7 +14,10 @@ const DOMAINS = process.env.NEXT_PUBLIC_UMAMI_DOMAINS
 
 // At module level: the flag has to be set before the tracker's first page view,
 // and before the feed rewrites the address.
-if (typeof window !== "undefined") applyNoTrack(window.location.search)
+if (typeof window !== "undefined") {
+  applyNoTrack(window.location.search)
+  if (SRC && WEBSITE_ID) window.exsituBeforeSend ??= countPeopleOnly(window)
+}
 
 export default function AnalyticsScript() {
   if (!SRC || !WEBSITE_ID) return null
@@ -25,6 +28,7 @@ export default function AnalyticsScript() {
       data-exclude-search="true"
       data-exclude-hash="true"
       data-do-not-track="true"
+      data-before-send="exsituBeforeSend"
       {...(DOMAINS ? { "data-domains": DOMAINS } : {})}
       strategy="afterInteractive"
     />
