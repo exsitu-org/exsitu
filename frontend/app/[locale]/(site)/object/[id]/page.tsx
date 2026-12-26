@@ -25,6 +25,7 @@ import { OTHER_PLACES, otherPlaceSite } from "@/lib/other-places"
 import { siteUrl } from "@/lib/site"
 import { siteKey } from "@/lib/site-key"
 import { arcOf } from "@/lib/record-arc"
+import { recordData, scriptJson } from "@/lib/record-data"
 import { slugify } from "@/lib/slug"
 import { isWithdrawn, withdrawnSourceUrl } from "@/lib/withdrawn"
 import type { MuseumObject } from "@/types"
@@ -166,9 +167,18 @@ export default async function ObjectPage({ params }: Props) {
     ])
   }
 
+  // Always in English, as in the API, whichever language the page is read in.
+  const named = facts(o, "en").originText
+  const data = isWithdrawn(o) ? null : recordData({
+    id, label, inventory, institution, institutionCity, sourceUrl, country: country && countryDisplay(country, "en"),
+    origin: named && !/^n\/?a$/i.test(named) ? named : null, located: !!ownSite,
+    latitude: a.manual_latitude ?? a.latitude, longitude: a.manual_longitude ?? a.longitude, date: displayObjectDate(a.object_date) || null,
+  })
+
   const image = photo ? <img src={resolveImageSrc(photo.url, LARGE_WIDTH)} alt={label} decoding="async" /> : null
   return (
     <MinimalShell>
+      {data && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: scriptJson(data) }} />}
       <main className="fd-rec-page">
         <Suspense><RecordBackLink /></Suspense>
         <div className="fd-info-sheet fd-rec">
