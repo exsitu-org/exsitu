@@ -563,6 +563,9 @@ export default function FeedClient({ country, site, precise, institution, era, m
   // Desktop focuses the box at once; a phone doesn't, so the keyboard stays down until the box is tapped.
   const setPanelOpen = desktop ? setDesktopSearchOpen : setSearchOpen
   const toggleSearch = () => {
+    // Phone: the panel opening is the start of a search. Desktop shows it from the start,
+    // so there the box getting focus is what counts (below).
+    if (!desktop && !panelOn) track("search_open")
     if (!desktop || panelOn) { setPanelOpen(!panelOn); return }
     flushSync(() => setPanelOpen(true))
     searchInput.current?.focus()
@@ -970,9 +973,11 @@ export default function FeedClient({ country, site, precise, institution, era, m
   ]
 
   // Other pages link here with ?map=1 to land on the map.
+  // A map that the address opened is not one the visitor opened, so it isn't counted.
+  const mapFromAddress = useRef(false)
   useEffect(() => {
     const m = new URLSearchParams(window.location.search).get("map")
-    if (m === "1" || m === "full") setMapOpen(true)
+    if (m === "1" || m === "full") { mapFromAddress.current = true; setMapOpen(true) }
     if (m === "full") setMapFull(true)
   }, [])
   // Grid view: columns are filled here, each picture into the shortest one. CSS multi-column
@@ -1053,7 +1058,10 @@ export default function FeedClient({ country, site, precise, institution, era, m
     const u = new URL(window.location.href)
     if (mapOpen) u.searchParams.set("map", mapFull ? "full" : "1"); else u.searchParams.delete("map")
     window.history.replaceState(window.history.state, "", u)
-    if (mapOpen) track("map_open", { full: mapFull })
+    if (mapOpen) {
+      if (!mapFromAddress.current) track("map_open", { full: mapFull })
+      mapFromAddress.current = false
+    }
   }, [mapOpen, mapFull])
   // Phone: the map is a full-screen overlay, so the page behind it stops scrolling.
   useEffect(() => {
@@ -1229,7 +1237,7 @@ export default function FeedClient({ country, site, precise, institution, era, m
         <div className={`fd-panel${palette ? " fd-palette" : ""}${desktop ? " fd-panel-static" : ""}`}>
           <a href={home} className="fd-panel-logo" aria-label="exsitu"><LogoLower /></a>
           <div className="fd-searchrow">
-            <input ref={searchInput} value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && q.trim().length >= 2) { setWords(q.trim()); closeOnPhone(); e.currentTarget.blur() } if (e.key === "Escape") { if (q) setQ(""); else setPanelOpen(false) } }} placeholder={t("searchPlaceholder")} aria-label={t("searchLabel")} autoComplete="off" enterKeyHint="search" />
+            <input ref={searchInput} value={q} onFocus={() => { if (desktop) track("search_open") }} onChange={(e) => setQ(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && q.trim().length >= 2) { setWords(q.trim()); closeOnPhone(); e.currentTarget.blur() } if (e.key === "Escape") { if (q) setQ(""); else setPanelOpen(false) } }} placeholder={t("searchPlaceholder")} aria-label={t("searchLabel")} autoComplete="off" enterKeyHint="search" />
             <button type="button" onClick={() => setPanelOpen(false)}>{t("close")}</button>
           </div>
           <div className="fd-here">

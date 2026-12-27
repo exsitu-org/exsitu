@@ -5,6 +5,7 @@
 export type AnalyticsEvent =
   // The home feed (components/minimal): what is shown, and what visitors do there.
   | "feed_view"
+  | "search_open"
   | "search_pick"
   | "map_open"
   | "export"
