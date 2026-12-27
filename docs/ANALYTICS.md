@@ -31,8 +31,9 @@ and the day this went live are mostly crawlers; earlier days are close to right.
 | Event | Fired when | Data |
 |---|---|---|
 | `feed_view` | The feed shows a new set (place, site, collection, time, migration or display changes) | `place` (`all` when none), `site`, `institution`, `era`, `migration`, `view` |
+| `search_open` | The search panel is opened (phone), or the search box gets focus (wide screens, where the panel is shown from the start) | none |
 | `search_pick` | A result is picked in the search panel after typing (the typed text is not sent) | `kind` (`place` / `site` / `collection`) |
-| `map_open` | The map is opened, or switched between half and full | `full` |
+| `map_open` | The visitor opens the map, or switches it between half and full (a map opened by the address, `?map=`, is not counted) | `full` |
 | `export` | An export is started | `format` |
 | `outbound_source_click` | **The visitor leaves for the institution's own record** (tile, pick line, list row, search hit, object page) | `host` |
 | `access_change` | An accessibility setting is changed | `setting`, `value` |
