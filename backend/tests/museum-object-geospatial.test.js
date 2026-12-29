@@ -423,3 +423,18 @@ test('getClusteredData: a whole country also lists its sites without a point, wi
   await makeService().getClusteredData(inView, 4, { minLat: 30, maxLat: 40, minLon: 20, maxLon: 40 }, { country: 'Turkey' });
   assert.equal(inView.calls.length, 1);
 });
+
+test('a search narrows the arcs at every level and skips the views, which know no names', async () => {
+  const db = makeDb({ mviews: ['mv_country_institution_stats', 'mv_city_institution_stats'] });
+  const service = withDb(makeService(), db);
+  await service._geospatialData(1, null, { q: 'allah' });
+  await service._geospatialData(4, null, { q: 'allah', country: 'Egypt' });
+  await service._placeList({ level: 'site-arcs', q: 'allah' });
+  await service._placeList({ level: 'spot-arcs', q: 'allah' });
+  assert.equal(db.calls.length, 5); // a country's sites: with and without a point
+  for (const { query, bindings } of db.calls) {
+    assert.match(query, /id IN \(SELECT id FROM museum_objects WHERE published_at IS NOT NULL AND/);
+    assert.equal(bindings.w0, '%allah%');
+    assert.doesNotMatch(query, /FROM mv_/);
+  }
+});

@@ -102,6 +102,16 @@ function objectSearch(query) {
   };
 }
 
+/** The records the words typed in Search find (filters.q), as a filter on the object points. */
+function searchFilter(filters) {
+  const search = objectSearch(filters.q);
+  if (!search) return { clause: '', bindings: {} };
+  return {
+    clause: `AND id IN (SELECT id FROM museum_objects WHERE published_at IS NOT NULL AND ${search.clause})`,
+    bindings: search.bindings,
+  };
+}
+
 // One object per inventory number and institution, so duplicate rows show once;
 // rows without an inventory number stay apart. COLLATE "C" sorts the DISTINCT ON
 // key by bytes: the same groups (equal strings are byte-equal either way), but
@@ -693,10 +703,18 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
    * Get geospatial data based on zoom level, bounding box, and optional filters
    * @param {number} zoom - Map zoom level
    * @param {object} bbox - Bounding box {minLon, minLat, maxLon, maxLat}
-   * @param {object} filters - Optional filters {institution: string (comma-sep), city: string (comma-sep), country: string (comma-sep)}
+   * @param {object} filters - Optional filters {institution: string (comma-sep), city: string (comma-sep), country: string (comma-sep), q: the words typed in Search}
    * @returns {Promise<object>} - Geospatial data with appropriate aggregation
    */
-  async getGeospatialData(zoom, bbox, filters = {}) {
+  getGeospatialData(zoom, bbox, filters = {}) {
+    // A search is counted live: every visitor who opens its map shares one result.
+    if (!filters.q) return this._geospatialData(zoom, bbox, filters);
+    const key = `geospatial:${JSON.stringify([zoom, bbox, filters])}`;
+    return singleFlight(key, () =>
+      cachedUntilDataChanges(strapi.db.connection, key, () => this._geospatialData(zoom, bbox, filters)));
+  },
+
+  async _geospatialData(zoom, bbox, filters) {
     const db = strapi.db.connection;
 
     // Zoom < 4: Return country-level statistics (pre-aggregated)
@@ -750,14 +768,15 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
       const countryFilter = this.buildMultiValueFilter('origin_country', filters.country, 'cs_country');
       const dateFilter = this.buildDateRangeFilter(filters, 'cs_date');
       const acqDateFilter = this.buildAcquisitionDateRangeFilter(filters, 'cs_acq');
+      const search = searchFilter(filters);
 
       // Check if materialized view exists — fall back to raw query if not
       const mvExists = await this._materializedViewExists(db, 'mv_country_institution_stats');
 
-      // The materialized view has no date columns, so any active Time or
-      // Migration filter forces the live fallback query below (same reason
+      // The materialized view has no date columns and no names, so any active Time or
+      // Migration filter or search forces the live fallback query below (same reason
       // `filters.city` does).
-      if (mvExists && !filters.city && !dateFilter.clause && !acqDateFilter.clause) {
+      if (mvExists && !filters.city && !dateFilter.clause && !acqDateFilter.clause && !search.clause) {
         // ── Fast path: pre-aggregated materialized view ──
         const viewCount = viewCounts(filters);
         const query = `
@@ -833,6 +852,7 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
             ${fallbackDateFilter.clause}
             ${fallbackAcqDateFilter.clause}
             ${imageFilter(filters)}
+            ${search.clause}
           GROUP BY
             COALESCE(NULLIF(country_en, ''), 'Unknown'),
             institution_name
@@ -855,6 +875,7 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
         ...fallbackCountryFilter.bindings,
         ...fallbackDateFilter.bindings,
         ...fallbackAcqDateFilter.bindings,
+        ...search.bindings,
       });
       const rows = this.getRows(result);
 
@@ -895,6 +916,7 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
     const institutionFilter = this.buildMultiValueFilter('institution_name', filters.institution, 'op_inst');
     const dateFilter = this.buildDateRangeFilter(filters, 'op_date');
     const acqDateFilter = this.buildAcquisitionDateRangeFilter(filters, 'op_acq');
+    const search = searchFilter(filters);
     const result = await db.raw(`
       SELECT mode() WITHIN GROUP (ORDER BY ${PLACE_DISPLAY_EXPR}) AS place_name, institution_name,
              COUNT(DISTINCT CASE WHEN NULLIF(inventory_number, '') IS NOT NULL THEN inventory_number ELSE id::text END)::integer AS object_count,
@@ -903,10 +925,10 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
              (array_agg(img_url ORDER BY id) FILTER (WHERE NULLIF(BTRIM(img_url), '') IS NOT NULL))[1] AS sample_img_url
       FROM museum_object_points
       WHERE published_at IS NOT NULL AND ${OTHER_PLACES_WHERE}
-        ${institutionFilter.clause} ${dateFilter.clause} ${acqDateFilter.clause} ${imageFilter(filters)}
+        ${institutionFilter.clause} ${dateFilter.clause} ${acqDateFilter.clause} ${imageFilter(filters)} ${search.clause}
       GROUP BY ${PLACE_GROUP_KEY}, institution_name
       ORDER BY object_count DESC
-      LIMIT 5000`, { ...institutionFilter.bindings, ...dateFilter.bindings, ...acqDateFilter.bindings });
+      LIMIT 5000`, { ...institutionFilter.bindings, ...dateFilter.bindings, ...acqDateFilter.bindings, ...search.bindings });
     return {
       type: 'clusters',
       data: this.getRows(result).map((row) => ({
@@ -942,6 +964,7 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
     const countryFilter = this.buildMultiValueFilter('country_en', filters.country, 'np_country');
     const dateFilter = this.buildDateRangeFilter(filters, 'np_date');
     const acqDateFilter = this.buildAcquisitionDateRangeFilter(filters, 'np_acq');
+    const search = searchFilter(filters);
     const result = await db.raw(`
       SELECT mode() WITHIN GROUP (ORDER BY ${PLACE_DISPLAY_EXPR}) AS origin_city,
              ${PLACE_VARIANTS_AGG} AS place_variants, ${HISTORICAL_NAMES_AGG} AS historical_names,
@@ -953,12 +976,12 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
       WHERE published_at IS NOT NULL AND NULLIF(country_en::text, '') IS NOT NULL
         AND NULLIF(BTRIM(COALESCE(place_name_normalized, city_en)), '') IS NOT NULL
         AND (${at('latitude')} IS NULL OR ${at('longitude')} IS NULL)
-        ${institutionFilter.clause} ${cityFilter.clause} ${countryFilter.clause} ${dateFilter.clause} ${acqDateFilter.clause} ${imageFilter(filters)}
+        ${institutionFilter.clause} ${cityFilter.clause} ${countryFilter.clause} ${dateFilter.clause} ${acqDateFilter.clause} ${imageFilter(filters)} ${search.clause}
       GROUP BY ${PLACE_GROUP_KEY}, country_en, institution_name
       ORDER BY object_count DESC
       LIMIT 5000`, {
       ...institutionFilter.bindings, ...cityFilter.bindings, ...countryFilter.bindings,
-      ...dateFilter.bindings, ...acqDateFilter.bindings,
+      ...dateFilter.bindings, ...acqDateFilter.bindings, ...search.bindings,
     });
     return this.getRows(result);
   },
@@ -986,6 +1009,7 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
       const countryFilter = this.buildMultiValueFilter('country_en', filters.country, 'cl_country');
       const dateFilter = this.buildDateRangeFilter(filters, 'cl_date');
       const acqDateFilter = this.buildAcquisitionDateRangeFilter(filters, 'cl_acq');
+      const search = searchFilter(filters);
 
       strapi.log.info(`getClusteredData: zoom=${zoom}, bbox=[${minLat},${maxLat},${minLon},${maxLon}]`);
 
@@ -993,9 +1017,9 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
 
       let rows;
 
-      // The materialized view has no date columns, so any active Time or
-      // Migration filter forces the live fallback query below.
-      if (mvExists && !dateFilter.clause && !acqDateFilter.clause) {
+      // The materialized view has no date columns and no names, so any active Time or
+      // Migration filter or search forces the live fallback query below.
+      if (mvExists && !dateFilter.clause && !acqDateFilter.clause && !search.clause) {
         // ── Fast path: materialized view with bbox filter on pre-computed coords ──
         const viewCount = viewCounts(filters);
         const query = `
@@ -1063,6 +1087,7 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
               ${fbDateFilter.clause}
               ${fbAcqDateFilter.clause}
               ${imageFilter(filters)}
+              ${search.clause}
           ),
           city_aggregations AS (
             SELECT
@@ -1095,6 +1120,7 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
           ...fbCountryFilter.bindings,
           ...fbDateFilter.bindings,
           ...fbAcqDateFilter.bindings,
+          ...search.bindings,
         });
         rows = this.getRows(result);
       }
@@ -1162,6 +1188,7 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
       const countryFilter = this.buildMultiValueFilter('country_en', filters.country, 'io_country');
       const dateFilter = this.buildDateRangeFilter(filters, 'io_date');
       const acqDateFilter = this.buildAcquisitionDateRangeFilter(filters, 'io_acq');
+      const search = searchFilter(filters);
 
       strapi.log.info(`getIndividualObjects: bbox=[${minLat},${maxLat},${minLon},${maxLon}], institution=${filters.institution || 'all'}, city=${filters.city || 'all'}, country=${filters.country || 'all'}`);
 
@@ -1225,6 +1252,7 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
             ${dateFilter.clause}
             ${acqDateFilter.clause}
             ${imageFilter(filters)}
+            ${search.clause}
           ORDER BY ${DEDUP_KEY}, origin_ordinal, id
         ) deduped
         ORDER BY object_id, origin_ordinal
@@ -1241,6 +1269,7 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
         ...countryFilter.bindings,
         ...dateFilter.bindings,
         ...acqDateFilter.bindings,
+        ...search.bindings,
       };
       
       // Debug logging
@@ -1372,9 +1401,10 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
     const bindings = {};
     if (level === 'site-arcs' || level === 'spot-arcs') {
       const spotArcs = level === 'spot-arcs';
-      const noDates = !this.buildDateRangeFilter(dateFilters, 'sa_date').clause && !this.buildAcquisitionDateRangeFilter(dateFilters, 'sa_acq').clause;
-      // Sites without dates: the map's own per-museum view, as the country map draws them.
-      if (!spotArcs && noDates && await this._materializedViewExists(db, 'mv_city_institution_stats')) {
+      const search = searchFilter(dateFilters);
+      const fromView = !search.clause && !this.buildDateRangeFilter(dateFilters, 'sa_date').clause && !this.buildAcquisitionDateRangeFilter(dateFilters, 'sa_acq').clause;
+      // Sites without dates or a search: the map's own per-museum view, as the country map draws them.
+      if (!spotArcs && fromView && await this._materializedViewExists(db, 'mv_city_institution_stats')) {
         const res = await db.raw(`
           SELECT country_en AS country, origin_city AS site, institution_name AS institution,
                  ROUND(origin_lat::numeric, 4)::float AS lat, ROUND(origin_lon::numeric, 4)::float AS lng,
@@ -1392,8 +1422,8 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
       if (institution) { w += ` AND institution_name = :institution`; bindings.institution = institution; }
       const df = this.buildDateRangeFilter(dateFilters, 'sa_date');
       const af = this.buildAcquisitionDateRangeFilter(dateFilters, 'sa_acq');
-      w += ` ${df.clause} ${af.clause} ${imageFilter(dateFilters)}`;
-      Object.assign(bindings, df.bindings, af.bindings);
+      w += ` ${df.clause} ${af.clause} ${imageFilter(dateFilters)} ${search.clause}`;
+      Object.assign(bindings, df.bindings, af.bindings, search.bindings);
       const res = await db.raw(`
         SELECT country_en AS country, place_name_normalized AS site, ${spotArcs ? 'BTRIM(precise_place) AS spot,' : ''} institution_name AS institution,
                ROUND(AVG(${at('latitude')})::numeric, 4)::float AS lat, ROUND(AVG(${at('longitude')})::numeric, 4)::float AS lng,
@@ -1533,11 +1563,9 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
       whereClause += ` ${imageFilter(options)}`;
 
       // The words typed in Search. Titles are matched, never returned.
-      const search = objectSearch(q);
-      if (search) {
-        whereClause += ` AND id IN (SELECT id FROM museum_objects WHERE published_at IS NOT NULL AND ${search.clause})`;
-        Object.assign(bindings, search.bindings);
-      }
+      const search = searchFilter({ q });
+      whereClause += ` ${search.clause}`;
+      Object.assign(bindings, search.bindings);
 
       // Only objects with map coordinates (used by the MCP server's located/unlocated coverage).
       if (located) {
@@ -1578,8 +1606,8 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
       // page. Running those lookups inside the DISTINCT ON evaluated them for every
       // matching row (33k for AIC) and made each page take 1–2 s.
       // mix: one artifact without an image among every MIX_IMAGES with one, for the feed.
-      const mixed = mix && !search;
-      const turn = search ? 'ROW_NUMBER() OVER (PARTITION BY institution_name, has_image ORDER BY id DESC)'
+      const mixed = mix && !search.clause;
+      const turn = search.clause ? 'ROW_NUMBER() OVER (PARTITION BY institution_name, has_image ORDER BY id DESC)'
         : mixed ? `ROW_NUMBER() OVER (PARTITION BY has_image ORDER BY id DESC) * CASE WHEN has_image THEN 1 ELSE ${MIX_IMAGES} END`
         : '0';
       const order = (from) => (mixed ? `${from}turn, ${from}has_image DESC, ` : `${from}has_image DESC, ${from}turn, `);
