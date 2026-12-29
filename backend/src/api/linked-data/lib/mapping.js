@@ -6,8 +6,8 @@
  * No database access: the service passes rows in, these return the documents.
  *
  * Rules carried over from the project:
- *  - origin + source link only: no object type, maker, donor or any person's name
- *    (origin_person_name is never read), no object title (titles are not public);
+ *  - origin + source link only: no object type, no donor or any other person's name
+ *    (origin_person_name is never read; the maker the site shows is not part of these documents), no object title (titles are not public);
  *  - the point is the one the map draws, COALESCE(manual, geocoded); a country-level
  *    point is labelled as the country's, never presented as a site;
  *  - a rejected or invalid geocode carries no coordinates;

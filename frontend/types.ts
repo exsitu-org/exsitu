@@ -42,6 +42,8 @@ export interface MuseumObject {
     historical_name?: string | null
     /** Place inside the site ("Sanctuary of Athena (Pergamon)" in Bergama) */
     precise_place?: string | null
+    /** Who made it, in the museum's own words; empty when the museum names nobody */
+    maker?: string | null
     origin_event_type_en?: string
     origin_is_findspot?: boolean | null
     origin_person_name?: string

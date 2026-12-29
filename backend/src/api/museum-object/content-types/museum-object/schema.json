@@ -225,6 +225,9 @@
     },
     "precise_place": {
       "type": "string"
+    },
+    "maker": {
+      "type": "text"
     }
   }
 }

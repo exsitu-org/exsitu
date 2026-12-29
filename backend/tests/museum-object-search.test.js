@@ -121,3 +121,17 @@ test("a record with no city or country shows its own place text, not 'Unknown'",
   assert.equal(hit.place_name, 'Spain or North Africa');
   assert.equal(hit.match, 'text');
 });
+
+test('makers are searched; words in quotation marks are one phrase', async () => {
+  const { service, calls } = makeService([]);
+  await service.searchObjects('hokusai');
+  assert.match(calls[0].query, /lower\(coalesce\(maker, ''\)\) LIKE :w0/);
+  await service.searchObjects('"Fan Ho"');
+  const { bindings } = calls[1];
+  assert.equal(bindings.w0, '%fan ho%');
+  assert.equal(bindings.w1, '%ho, fan%');
+  assert.ok(new RegExp(bindings.whole0).test('fan ho (chinese, 1937–2016)'));
+  assert.ok(!new RegExp(bindings.whole0).test('fan hong'));
+  await service.searchObjects('"Goldblatt, David"');
+  assert.equal(calls[2].bindings.w1, '%david goldblatt%');
+});

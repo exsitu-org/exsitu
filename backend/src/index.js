@@ -36,6 +36,8 @@ const VA_DEDUPE_INDEX_SQL = `
 const TITLE_SEARCH_INDEX_SQL = `
   CREATE INDEX IF NOT EXISTS idx_museum_objects_title_trgm
       ON public.museum_objects USING gin (lower(coalesce(title, '')) gin_trgm_ops);
+  CREATE INDEX IF NOT EXISTS idx_museum_objects_maker_trgm
+      ON public.museum_objects USING gin (lower(coalesce(maker, '')) gin_trgm_ops);
 `;
 
 const RESTORE_DEPENDENCIES_SQL = `

@@ -36,7 +36,7 @@ Für alle Ländernamen gilt der Sprachgebrauch der Vereinten Nationen und des In
 
 - Datensätze enthalten oft mehrdeutige Ortsangaben, nennen nur eine größere Region oder enthalten keine Datierung. Wir erfinden keine Genauigkeit.
 - Der Index ist eine Momentaufnahme. Der aktuelle Datensatz der Institution kann abweichen.
-- Wir lassen Herstellende, Sammler, Stifter, Titel, Beschreibungen und eigene Kategorien weg. Der Quellenlink führt zum Datensatz der Institution.
+- Wir lassen Sammler, Stifter, Titel, Beschreibungen und eigene Kategorien weg. Der Quellenlink führt zum Datensatz der Institution.
 - Bilder werden mit ihrem Bildnachweis vom Server der Institution geladen. Noch urheberrechtlich geschützte Werke zeigen nur die Inventarnummer.
 
 ## 6. Korrekturen

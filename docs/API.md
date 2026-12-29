@@ -82,7 +82,7 @@ Returns `{total, sample: [{id, title, place_name, institution_name, city_en, cou
 Place-name alias → canonical mappings.
 
 ### `GET /museum-objects`
-Strapi default list with full-text search (`object_date` is the public date, as in `/:id`). Params: `_q`, `pagination[page]`, `pagination[pageSize]`,
+Strapi default list with full-text search (`object_date` is the public date and `maker` who made it in the museum's words, or null; both as in `/:id`). Params: `_q`, `pagination[page]`, `pagination[pageSize]`,
 `filters[latitude][$gte]` etc. Returns `{data, meta.pagination}`.
 
 ### `GET /stats`

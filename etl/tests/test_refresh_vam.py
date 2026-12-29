@@ -18,6 +18,15 @@ class RefreshTests(unittest.TestCase):
                          {"title": "Tea cup", "img_url": IMAGE.format("B2")})
         self.assertEqual(changes(ROW, {**RECORD, "_primaryImageId": ""}), {"img_url": None})
 
+    def test_maker(self):
+        def maker(name, role=""):
+            return changes(ROW, {**RECORD, "_primaryMaker": {"name": name, "association": role}})
+        self.assertEqual(maker("Goldblatt, David", "photographer"), {"maker": "Goldblatt, David"})
+        self.assertEqual(maker("Seifū Yohei III", "workshop of"), {"maker": "Workshop of Seifū Yohei III"})
+        for name, role in (("Unknown", "maker"), ("Kangxi", "Emperor"), ("Suwaraya Mohei", "publisher")):
+            self.assertEqual(maker(name, role), {})
+        self.assertEqual(changes({**ROW, "maker": "X"}, RECORD), {"maker": None})
+
     def test_empty_answers_never_clear_title_or_number(self):
         self.assertEqual(changes(ROW, {**RECORD, "objectType": "", "accessionNumber": None}), {})
 

@@ -16,6 +16,7 @@ import { displayObjectDate } from "@/lib/object-date"
 import { countryDisplay, siteDisplay } from "@/lib/origin-display"
 import { siteKey } from "@/lib/site-key"
 import { originPlaceParts } from "@/lib/place-label"
+import { MakerLinks } from "@/components/minimal/maker-links"
 import { placeSearchHref } from "@/lib/place-search-href"
 import { OTHER_PLACES, otherPlaceSite } from "@/lib/other-places"
 import type { MuseumObject } from "@/types"
@@ -78,6 +79,7 @@ export function InfoPanel({ object, photo, mapOpen, onClose, onNavigate, onPrev,
     {siteLabel && <>{country && ownSite ? link(feed({ place: country, site: ownSite }, mapOpen), siteLabel) : siteLabel}{country && ", "}</>}
     {country && link(feed({ place: country }, mapOpen), countryLabel)}
   </> : t("notRecorded")])
+  if (a.maker) rows.push([t("maker"), <MakerLinks key="m" maker={a.maker} locale={locale} />])
   if (a.institution_name) rows.push([t("institution"), link(feed({ institution: a.institution_name }, mapOpen), a.institution_name)])
   if (a.inventory_number) rows.push([t("inventoryNumber"), link(`/object/${object.id}`, a.inventory_number)])
   if (date) rows.push([t("date"), era ? link(feed({ era: era.id }, mapOpen), date) : date])

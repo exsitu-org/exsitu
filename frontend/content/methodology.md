@@ -36,7 +36,7 @@ Country names follow the usage of the United Nations and the International Court
 
 - Records often have ambiguous places, broad regions or no date. We do not invent precision.
 - The index is a snapshot. The institution’s current record may differ.
-- We leave out makers, collectors, donors, titles, descriptions and categories of our own. The source link leads to the institution’s record.
+- We leave out collectors, donors, titles, descriptions and categories of our own. The source link leads to the institution’s record.
 - Images load from the institution’s server with its credit. Works still in copyright show only the inventory number.
 
 ## 6. Corrections

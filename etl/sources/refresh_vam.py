@@ -3,7 +3,7 @@
 refresh_vam.py — re-read every indexed V&A record from the V&A's API
 
 The V&A's API terms ask that content is not kept for more than four weeks. This reads all indexed
-records again and brings title (or object type), inventory number and image link to the V&A's
+records again and brings title (or object type), inventory number, maker and image link to the V&A's
 current state. A record the V&A has removed (its own page answers 404 or 410) is unpublished, not
 deleted. Verified rows are left alone. A changed place of origin is listed for review, never
 written: places here are reviewed by hand.
@@ -43,6 +43,10 @@ MAX_GONE = 0.01
 MAX_IMAGES_LOST = 0.03
 
 
+# Named on the record for something other than making the artifact.
+NOT_MAKING = re.compile(r"^(author|editor|emperors?|publisher|retailer|proprietor|inventor|advertising agency|after|issued by|commissioned by)$", re.I)
+
+
 def clean(value):
     return re.sub(r"\s+", " ", value).strip() if isinstance(value, str) else ""
 
@@ -59,6 +63,15 @@ def batches(numbers):
         yield batch
 
 
+def maker_of(record):
+    """The person or workshop the V&A names as maker, or None."""
+    maker = record.get("_primaryMaker") or {}
+    name, role = clean(maker.get("name")), clean(maker.get("association"))
+    if not name or re.match(r"\W*(unknown|unidentified|anonymous)\b", name, re.I) or NOT_MAKING.match(role):
+        return None
+    return f"Workshop of {name}" if role.lower() == "workshop of" else name
+
+
 def changes(row, record):
     """Fields of a stored row that differ from the V&A's current record."""
     new = {}
@@ -68,6 +81,8 @@ def changes(row, record):
     number = clean(record.get("accessionNumber"))
     if number and number != (row["inventory_number"] or ""):
         new["inventory_number"] = number
+    if maker_of(record) != (row.get("maker") or None):
+        new["maker"] = maker_of(record)
     asset = clean(record.get("_primaryImageId"))
     stored = ASSET.search(row["img_url"] or "")
     if asset and not (stored and stored[1] == asset):
@@ -135,7 +150,7 @@ def main():
 
     conn = get_conn()
     cur = conn.cursor()
-    cur.execute("""SELECT id, source_link, title, inventory_number, img_url, place_name FROM museum_objects
+    cur.execute("""SELECT id, source_link, title, inventory_number, maker, img_url, place_name FROM museum_objects
                    WHERE institution_name = %s AND published_at IS NOT NULL
                      AND review_status IS DISTINCT FROM 'verified' ORDER BY id""", (VAM,))
     names = [c[0] for c in cur.description]
@@ -185,9 +200,9 @@ def main():
 
     with open(args.out_dir / f"undo_{time.strftime('%Y%m%d-%H%M%S')}.csv", "w", newline="", encoding="utf-8") as f:
         writer = csv.writer(f)
-        writer.writerow(["id", "source_link", "title", "inventory_number", "img_url", "unpublished"])
+        writer.writerow(["id", "source_link", "title", "inventory_number", "maker", "img_url", "unpublished"])
         for row in [r for r, _ in updates] + gone:
-            writer.writerow([row["id"], row["source_link"], row["title"], row["inventory_number"], row["img_url"],
+            writer.writerow([row["id"], row["source_link"], row["title"], row["inventory_number"], row["maker"], row["img_url"],
                              records[row["number"]] is None])
     for row, new in updates:
         cur.execute(f"UPDATE museum_objects SET {', '.join(f + ' = %s' for f in new)}, updated_at = now() "
