@@ -93,7 +93,7 @@
     "onlyWithImage": "Nur mit Bild",
     "noneWithImage": "Hier gibt es keine Objekte mit Bild.",
     "showWithoutImage": "Objekte ohne Bild zeigen",
-    "whyNoImage": "Objekte ohne Bild: Das Museum zeigt keins online oder gibt es nicht zur Nutzung frei.",
+    "whyNoImage": "Ohne Bild: keins online oder nicht offen.",
     "tableLabel": "Datenbanktabelle, in beide Richtungen scrollbar",
     "colImage": "Bild",
     "colInventory": "Inventarnummer",
@@ -146,7 +146,7 @@
     "artifactNumber": "Objekt {id}",
     "imageCredit": "Bildnachweis",
     "imageLabel": "Bild",
-    "imageNotOpen": "Keins online oder vom Museum nicht zur Nutzung freigegeben",
+    "imageNotOpen": "Keins online oder nicht offen",
     "imageLicence": "Bildlizenz",
     "from": "Herkunft",
     "notRecorded": "Nicht erfasst",
@@ -245,6 +245,10 @@
       "penn": {
         "source": "Penn Museum",
         "field": "Das Feld „place name“, gelesen vom genauesten Ort an. Wird dieser Ort nicht gefunden, die größere Region oder das Land."
+      },
+      "mqb": {
+        "source": "Musée du quai Branly – Jacques Chirac",
+        "field": "Der Ort im Katalogeintrag, der genaueste Name zuerst. Nur Einträge, ohne Bilder."
       },
       "smvk": {
         "source": "Swedish National Museums of World Culture",

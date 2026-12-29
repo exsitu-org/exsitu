@@ -93,7 +93,7 @@
     "onlyWithImage": "Yalnızca görselli",
     "noneWithImage": "Burada görselli eser yok.",
     "showWithoutImage": "Görselsiz olanları göster",
-    "whyNoImage": "Görselsiz eserler: müzenin çevrimiçi görseli yok ya da müze görseli kullanıma açmamış.",
+    "whyNoImage": "Görselsiz: çevrimiçi yok ya da açık değil.",
     "tableLabel": "Veritabanı tablosu, iki yönde kaydırılır",
     "colImage": "Görsel",
     "colInventory": "Envanter no.",
@@ -146,7 +146,7 @@
     "artifactNumber": "Eser {id}",
     "imageCredit": "Görsel kaynağı",
     "imageLabel": "Görsel",
-    "imageNotOpen": "Çevrimiçi yok ya da müze kullanıma açmamış",
+    "imageNotOpen": "Çevrimiçi yok ya da açık değil",
     "imageLicence": "Görsel lisansı",
     "from": "Köken",
     "notRecorded": "Kayıtlı değil",
@@ -245,6 +245,10 @@
       "penn": {
         "source": "Penn Museum",
         "field": "“Place name” alanı, en ayrıntılı yerden başlanarak okunur. O yer bulunamazsa daha geniş bölge ya da ülke."
+      },
+      "mqb": {
+        "source": "Musée du quai Branly – Jacques Chirac",
+        "field": "Katalog kaydındaki yer, en kesin addan başlayarak. Yalnızca kayıtlar, görselsiz."
       },
       "smvk": {
         "source": "Swedish National Museums of World Culture",

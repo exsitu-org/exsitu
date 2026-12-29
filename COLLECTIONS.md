@@ -1,8 +1,8 @@
 # exsitu — Collection Roadmap
 
-Current (25 December 2026, from the public API): **748,016 artifacts indexed · 633,000+ on the map · 237 collections**
+Current (29 December 2026, from the public API): **1,212,316 artifacts indexed · 1,087,000+ on the map · 238 collections**
 
-The others have no located origin in their institution's record yet. 18 collections are indexed directly; the others via Europeana.
+The others have no located origin in their institution's record yet. 19 collections are indexed directly; the others via Joconde and Europeana.
 
 This document tracks indexed collections, planned integrations, and contribution priorities.
 
@@ -26,10 +26,11 @@ This document tracks indexed collections, planned integrations, and contribution
 | 12 | Weltmuseum Wien | Vienna | 50,288 | Online collection pages (sitemap) | ✅ Live |
 | 13 | Musée du Louvre | Paris | 250,863 | Public collection pages (collections.louvre.fr) | ✅ Live |
 | 14 | The Cleveland Museum of Art | Cleveland | 16,830 | Open access API (CC0) | ✅ Live |
-| 15 | Penn Museum (African and Oceanian sections) | Philadelphia | 39,707 | Open data CSV (CC BY 4.0) and record pages | ✅ Live |
+| 15 | Penn Museum (African, American and Oceanian sections) | Philadelphia | 204,787 | Open data CSV (CC BY 4.0) and record pages | ✅ Live |
 | 16 | National Museum of Asian Art | Washington, D.C. | 3,937 | Smithsonian Open Access (CC0) | ✅ Live |
 | 17 | Cooper Hewitt, Smithsonian Design Museum | New York | 3,415 | Smithsonian Open Access (CC0) | ✅ Live |
 | 18 | National Museum of African American History and Culture | Washington, D.C. | 88 | Smithsonian Open Access (CC0) | ✅ Live |
+| 19 | Musée du quai Branly – Jacques Chirac | Paris | 291,959 | Catalogue records, without images | ✅ Live |
 
 Weltmuseum Wien (October 2026): the origin is the object page's "Geography", the place of production;
 objects it places in Europe are left out (458, with the Canary Islands and Ceuta). 45,705 records are
@@ -155,12 +156,11 @@ No public API. Requires Playwright or requests-based scraper.
 
 | # | Institution | Location | Est. Artifacts | Priority | Notes |
 |---|-------------|----------|-------------|----------|-------|
-| 21 | Musée du quai Branly | Paris | ~300k | 🔴 High | Africa, Americas, Asia, Oceania — most politically relevant after Ethnologisches |
 | 22 | RMCA Tervuren | Belgium | ~180k | 🔴 High | Central Africa focus |
 | 24 | Tropenmuseum Amsterdam | Amsterdam | ~100k | 🔴 High | Colonial collection |
 | 25 | Museum am Rothenbaum Hamburg | Hamburg | ~320k | 🟡 Medium | MARKK, non-European |
 | 26 | Pitt Rivers Oxford | Oxford | ~30k | 🟡 Medium | Anthropological, dense provenance data |
-| 27 | Penn Museum, other sections | Philadelphia | ~165k (Americas) | 🟡 Medium | African and Oceanian sections are live; Americas, Near East and Asia are not |
+| 27 | Penn Museum, other sections | Philadelphia | — | 🟡 Medium | African, American and Oceanian sections are live; Near East and Asia are not |
 | 28 | Peabody Museum Harvard | Cambridge | ~500k | 🟡 Medium | Archaeology + anthropology |
 | 29 | Brooklyn Museum | New York | ~100k filtered | 🟡 Medium | African + Asian collections strong |
 | 30 | LACMA | Los Angeles | ~150k filtered | 🟡 Medium | Asia + ancient Americas |
