@@ -275,6 +275,8 @@ html[data-fd-theme="dark"]:has(.fd) { background: #0b0b0b; }
 .fd .fd-access { display: flex; flex-direction: column; align-items: flex-end; }
 .fd .fd-access > button { color: var(--fd-g2); font-size: 14px; line-height: 18.62px; }
 .fd .fd-access > button:hover, .fd .fd-access > button.fd-on { color: var(--fd-fg); }
+/* Desktop: the label is a span; the global `*` size made it smaller than the other links. */
+@media (min-width: 900px) { .fd .fd-access > button > span { font-size: inherit; } }
 .fd .fd-short { display: none; }
 .fd .fd-a-panel { position: fixed; right: 10px; bottom: 120px; width: 260px; padding: 10px 12px; background: var(--fd-bg); z-index: 101; text-align: left; }
 .fd .fd-a-row { display: flex; justify-content: space-between; align-items: baseline; font-size: 13px; line-height: 190%; }
