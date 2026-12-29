@@ -31,7 +31,7 @@ export default async function UpdatesPage({ params }: Props) {
                   <li key={"collection" in u ? u.collection : "group" in u ? u.group : u.change}>
                     <time dateTime={u.date}>{day(u.date, { day: "numeric", month: "short" })}</time>
                     <span>
-                      {"collection" in u ? <Link href={`/collection/${u.slug}`}>{u.collection}</Link> : "group" in u ? <Link href="/collections">{t(u.group)}</Link> : t(u.change)}
+                      {"collection" in u ? <Link href={`/?institution=${encodeURIComponent(u.collection)}`} prefetch={false}>{u.collection}</Link> : "group" in u ? <Link href="/collections">{t(u.group)}</Link> : t(u.change)}
                       {"count" in u && <small>{t("artifacts", { count: u.count })}</small>}
                     </span>
                   </li>

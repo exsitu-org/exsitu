@@ -1,5 +1,6 @@
 // Country → institution arc totals (geospatial zoom=1), for server-side metadata and the sitemap.
 // One cached request serves every place/institution page.
+import { objectsAcrossPlaces } from "./arc-total"
 
 const API_BASE = process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:1337/api"
 
@@ -7,6 +8,7 @@ export interface ArcTotal {
   place_name: string
   institution_name: string
   object_count: number
+  primary_count?: number
 }
 
 export async function fetchArcTotals(): Promise<ArcTotal[]> {
@@ -37,14 +39,17 @@ export interface Group {
 function groupBy(arcs: ArcTotal[], key: "place_name" | "institution_name"): Group[] {
   const other = key === "place_name" ? "institution_name" : "place_name"
   const groups = new Map<string, Map<string, number>>()
+  // A museum's total spans places, so a record naming two places counts once (see arc-total.ts).
+  const totals = new Map<string, number>()
   for (const a of arcs) {
     const g = groups.get(a[key]) ?? new Map<string, number>()
     g.set(a[other], (g.get(a[other]) ?? 0) + (a.object_count ?? 0))
     groups.set(a[key], g)
+    totals.set(a[key], (totals.get(a[key]) ?? 0) + (key === "institution_name" ? objectsAcrossPlaces(a) : (a.object_count ?? 0)))
   }
   return [...groups].map(([name, rel]) => {
     const related = [...rel].map(([n, count]) => ({ name: n, count })).sort((x, y) => y.count - x.count)
-    return { name, count: related.reduce((s, r) => s + r.count, 0), related }
+    return { name, count: totals.get(name) ?? 0, related }
   })
 }
 
