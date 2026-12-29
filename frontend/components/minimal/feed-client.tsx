@@ -1,5 +1,6 @@
 "use client"
 
+import { IMAGE_USES, imageUse, parseImageUses, type ImageUse } from "@/lib/image-uses"
 import { InfoPanel } from "./info-panel"
 import { inkFor, ratioFor, stripFor } from "./palette"
 import { bringForward, loadPicture } from "./image-queue"
@@ -209,6 +210,17 @@ function objectPosition(object: MuseumObject) {
 // "All": there is no unfiltered list in the API, so the feed mixes the countries: each batch
 // takes ten objects from each of six countries, in a shuffled order, then goes round again.
 const MIX_COUNTRIES = 6
+/** The cards at equal steps among the pictures, so that they never stand in a block. */
+function spread<T>(pictures: T[], cards: T[]): T[] {
+  const out: T[] = []
+  const step = pictures.length / (cards.length + 1)
+  let c = 0
+  pictures.forEach((p, i) => {
+    out.push(p)
+    while (c < cards.length && i + 1 >= Math.round(step * (c + 1))) out.push(cards[c++])
+  })
+  return [...out, ...cards.slice(c)]
+}
 const MIX_PER_COUNTRY = 10
 // The country level of the index (the arcs the map draws at zoom 1, ~0.5 MB): fetched once per
 // date filter and shared. Every list and feed must send the same filter, or they disagree.
@@ -244,7 +256,7 @@ async function loadPool(dates: Dates): Promise<{ slots: [string, number][]; tota
     m.set(r.place_name, e)
   }
   // Unfiltered, only countries with pictures; a filtered set is shown whole, pictures first.
-  const pool = [...m.entries()].filter(([, e]) => filtered || e.img).map(([name, e]) => ({ name, ...e }))
+  const pool = [...m.entries()].filter(([, e]) => filtered || e.img || !dates.images || dates.images.includes("none")).map(([name, e]) => ({ name, ...e }))
   for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]] }
   pool.sort((a, b) => Number(b.img) - Number(a.img))
   // Unfiltered: three rounds through every country, then it ends.
@@ -327,10 +339,10 @@ const VIEWS = [{ id: "column", label: "viewColumn" }, { id: "grid", label: "view
 type LevelChoice = "places" | PlaceLevel
 const LEVELS = [{ id: "places", label: "places" }, { id: "sites", label: "sites" }, { id: "spots", label: "spots" }] as const
 
-export default function FeedClient({ country, site, precise, institution, era, migration, view, level: levelChoice, allRecords = false, search, searchQuery }: { country: string | null; site?: string; precise?: string; institution?: string; era?: string; migration?: string; view: View; level?: LevelChoice; allRecords?: boolean; search?: boolean; searchQuery?: string }) {
+export default function FeedClient({ country, site, precise, institution, era, migration, view, level: levelChoice, images, search, searchQuery }: { country: string | null; site?: string; precise?: string; institution?: string; era?: string; migration?: string; view: View; level?: LevelChoice; images?: string; search?: boolean; searchQuery?: string }) {
   // Some museums record no spots (Penn): filters found to have none show Sites instead.
   const [noSpots, setNoSpots] = useState<string | null>(null)
-  const filterKey = JSON.stringify([country, institution, era, migration, allRecords])
+  const filterKey = JSON.stringify([country, institution, era, migration, images])
   const wantedLevel: LevelChoice = site ? "places" : levelChoice ?? (country ? "places" : "spots")
   const shownLevel: LevelChoice = wantedLevel === "spots" && noSpots === filterKey ? "sites" : wantedLevel
   const level = shownLevel === "places" ? undefined : shownLevel
@@ -382,7 +394,9 @@ export default function FeedClient({ country, site, precise, institution, era, m
   }, [migration])
   // What every list, count and arc is asked for: the dates, and only artifacts with an image
   // unless the reader asks for all records (?images=all).
-  const dates = useMemo(() => ({ ...eraToDateFilters(eraBucket, migrationBucket), onlyWithImages: allRecords ? undefined : true }), [eraBucket, migrationBucket, allRecords])
+  const dates = useMemo(() => ({ ...eraToDateFilters(eraBucket, migrationBucket), images: parseImageUses(images) }), [eraBucket, migrationBucket, images])
+  // Artifacts without an image come among the pictures, not after them.
+  const mixed = useMemo(() => ({ ...dates, mix: !dates.images || (dates.images.includes("none") && dates.images.length > 1) || undefined }), [dates])
 
   const load = useCallback(async () => {
     if (busy.current) return
@@ -393,9 +407,11 @@ export default function FeedClient({ country, site, precise, institution, era, m
       let r: { objects: MuseumObject[]; pagination: { pageCount: number; total: number } }
       if (words) {
         const scope = searchScope(words, country, site, precise)
-        r = await fetchObjectsByCountry(scope.country, page.current, PAGE_SIZE, scope.site, institution, false, dates, scope.precise, undefined, scope.words)
+        r = await fetchObjectsByCountry(scope.country, page.current, PAGE_SIZE, scope.site, institution, false, mixed, scope.precise, undefined, scope.words)
       } else if (viewport && !country && !institution) {
         r = await fetchMuseumObjects(viewport, page.current, PAGE_SIZE, 7, dates)
+        // Strapi's own list knows with or without an image only: the uses are told apart here.
+        if (dates.images) r = { ...r, objects: r.objects.filter(({ attributes: a }) => dates.images!.includes(imageUse(a.institution_name, a.image_rights, a.img_url))) }
       } else if (!country && !institution) {
         const key = JSON.stringify(dates)
         if (pool.current?.key !== key) pool.current = { key, ...(await loadPool(dates)) }
@@ -407,7 +423,7 @@ export default function FeedClient({ country, site, precise, institution, era, m
         while (objects.length === 0 && page.current <= pageCount && gen === generation.current) {
           const start = (page.current - 1) * MIX_COUNTRIES
           const results = await Promise.all(
-            slots.slice(start, start + MIX_COUNTRIES).map(([name, p]) => fetchObjectsByCountry(name, p, MIX_PER_COUNTRY, undefined, undefined, false, dates).catch(() => null)),
+            slots.slice(start, start + MIX_COUNTRIES).map(([name, p]) => fetchObjectsByCountry(name, p, MIX_PER_COUNTRY, undefined, undefined, false, mixed).catch(() => null)),
           )
           // One from each country in turn, so the mix never shows ten of one series in a row.
           const lists = results.map((x) => x?.objects ?? [])
@@ -443,7 +459,7 @@ export default function FeedClient({ country, site, precise, institution, era, m
             const results = await Promise.all(
               Array.from({ length: MIX_COUNTRIES }, (_, i) => {
                 const k = start + i
-                return fetchObjectsByCountry(country, Math.floor(k / il.length) + 1, MIX_PER_COUNTRY, site, il[k % il.length].name, false, dates).catch(() => null)
+                return fetchObjectsByCountry(country, Math.floor(k / il.length) + 1, MIX_PER_COUNTRY, site, il[k % il.length].name, false, mixed).catch(() => null)
               }),
             )
             // Take turns inside the batch too: one from each museum, then the next one from each.
@@ -453,7 +469,7 @@ export default function FeedClient({ country, site, precise, institution, era, m
           }
           r = { objects, pagination: { total, pageCount } } as never
         } else {
-          r = await fetchObjectsByCountry(country, page.current, PAGE_SIZE, site, institution, false, dates, precise)
+          r = await fetchObjectsByCountry(country, page.current, PAGE_SIZE, site, institution, false, mixed, precise)
         }
       }
       if (gen === generation.current) setTotal(r.pagination.total)
@@ -467,7 +483,9 @@ export default function FeedClient({ country, site, precise, institution, era, m
       }))
       if (gen !== generation.current) return
       const measured = await new Promise<Item[]>((resolve) => {
-        const n = out.length
+        // Cards without a picture have nothing to measure.
+        const waiting = out.filter((item) => item.photo)
+        const n = waiting.length
         let count = 0
         let timer: ReturnType<typeof setTimeout> | undefined
         let closed = false
@@ -480,8 +498,8 @@ export default function FeedClient({ country, site, precise, institution, era, m
         }
         const latest = setTimeout(finish, FIRST_WAIT_MS)
         if (n === 0) return finish()
-        out.forEach(async (item) => {
-          item.late = !!item.photo
+        waiting.forEach(async (item) => {
+          item.late = true
           const picture = item.photo ? await loadPicture(resolveImageSrc(item.photo, LARGE_WIDTH), () => gen === generation.current) : null
           if (closed) {
             if (picture && gen === generation.current) setItems((prev) => prev.map((it) => it.object.id === item.object.id ? { ...it, ...picture } : it))
@@ -496,7 +514,8 @@ export default function FeedClient({ country, site, precise, institution, era, m
       })
       if (gen !== generation.current) return
       // Images first; the ones without a loadable image follow as their inventory number.
-      const batch = [...measured.filter((m) => m.ratio), ...measured.filter((m) => !m.ratio)]
+      const pictures = measured.filter((m) => m.ratio), late = measured.filter((m) => !m.ratio && m.photo), cards = measured.filter((m) => !m.photo)
+      const batch = mixed.mix ? spread([...pictures, ...late], cards) : [...pictures, ...measured.filter((m) => !m.ratio)]
       setItems((prev) => [...prev, ...batch])
       if (page.current >= r.pagination.pageCount || r.objects.length === 0) setDone(true)
       page.current += 1
@@ -506,7 +525,7 @@ export default function FeedClient({ country, site, precise, institution, era, m
       busy.current = false
       if (gen === generation.current) setLoading(false)
     }
-  }, [country, site, precise, institution, dates, viewport, words])
+  }, [country, site, precise, institution, dates, mixed, viewport, words])
 
 
   const [mapOpen, setMapOpen] = useState(false)
@@ -582,6 +601,7 @@ export default function FeedClient({ country, site, precise, institution, era, m
   const [subArcs, setSubArcs] = useState<SubArc[]>([])
   const [buckets, setBuckets] = useState<DateBucket[]>([])
   const [acqBuckets, setAcqBuckets] = useState<DateBucket[]>([])
+  const [useCounts, setUseCounts] = useState<{ id: ImageUse; count: number }[]>([])
   const [acqExact, setAcqExact] = useState<number | null>(null)
   const [yearInput, setYearInput] = useState("")
   const [worldColl, setWorldColl] = useState<Row[]>([])
@@ -631,7 +651,7 @@ export default function FeedClient({ country, site, precise, institution, era, m
   }, [country, dates, indexAttempt])
   useEffect(() => {
     let off = false
-    fetchDateBucketCounts({ countries: country ? [country] : undefined, cities: site ? [site] : undefined, precise, institutions: institution ? [institution] : undefined, dates }).then((d) => { if (!off) { setBuckets(d.objectDateBuckets ?? []); setAcqBuckets(d.acquisitionBuckets ?? []); setAcqExact(d.acquisitionExactCount ?? 0) } }).catch(() => {})
+    fetchDateBucketCounts({ countries: country ? [country] : undefined, cities: site ? [site] : undefined, precise, institutions: institution ? [institution] : undefined, dates }).then((d) => { if (!off) { setBuckets(d.objectDateBuckets ?? []); setAcqBuckets(d.acquisitionBuckets ?? []); setAcqExact(d.acquisitionExactCount ?? 0); setUseCounts(d.imageUses ?? []) } }).catch(() => {})
     return () => { off = true }
   }, [country, site, precise, institution, dates])
 
@@ -692,12 +712,12 @@ export default function FeedClient({ country, site, precise, institution, era, m
     const words = q.trim()
     const t = setTimeout(() => {
       const results: Promise<Hit[]> = countryQuery
-        ? fetchObjectsByCountry(countryQuery, 1, 20, undefined, undefined, !allRecords).then(({ objects }) => objects.map(({ id, attributes: a }) => ({
+        ? fetchObjectsByCountry(countryQuery, 1, 20, undefined, undefined, false, { images: parseImageUses(images) }).then(({ objects }) => objects.map(({ id, attributes: a }) => ({
           id: Number(id), inventory_number: a.inventory_number ?? null, institution_name: a.institution_name ?? null,
           place_name: originFromLabel(a), country_en: a.country_en ?? countryQuery, source_link: a.source_link ?? null,
           object_date: a.object_date ?? null,
         })))
-        : fetch(`/api/proxy/museum-objects/search?${new URLSearchParams({ q: words, limit: "20", ...(allRecords ? {} : { onlyWithImages: "true" }) })}`)
+        : fetch(`/api/proxy/museum-objects/search?${new URLSearchParams({ q: words, limit: "20", ...(images ? { images } : {}) })}`)
           .then((r) => r.ok ? r.json() : { data: [] })
           .then((d: { data?: Hit[] }) => d.data ?? [])
       // The feed follows once the words find something.
@@ -705,7 +725,7 @@ export default function FeedClient({ country, site, precise, institution, era, m
         .catch(() => { if (!off) { setHits([]); setSearching(false) } })
     }, 250)
     return () => { off = true; clearTimeout(t) }
-  }, [q, needle, panelOn, countryQuery, allRecords])
+  }, [q, needle, panelOn, countryQuery, images])
   // Typing also looks for sites anywhere in the index (Istanbul), not just in the chosen country.
   useEffect(() => {
     if (!panelOn || needle.length < 2) { setPlaceHits([]); setPlaceSearching(false); return }
@@ -713,7 +733,7 @@ export default function FeedClient({ country, site, precise, institution, era, m
     setPlaceSearching(true)
     const t = setTimeout(() => {
       const words = q.trim()
-      const upstream = fetch(`/api/proxy/museum-objects/suggest?${new URLSearchParams({ q: countryQuery ?? words, limit: "12", ...(allRecords ? {} : { onlyWithImages: "true" }) })}`)
+      const upstream = fetch(`/api/proxy/museum-objects/suggest?${new URLSearchParams({ q: countryQuery ?? words, limit: "12", ...(images ? { images } : {}) })}`)
         .then((r) => r.ok ? r.json() : { data: [] })
         .then((d: { data?: { place_name: string; country_en: string | null; object_count: number }[] }) => d.data ?? [])
         .catch(() => [])
@@ -741,7 +761,7 @@ export default function FeedClient({ country, site, precise, institution, era, m
       })
     }, 250)
     return () => { off = true; clearTimeout(t) }
-  }, [q, needle, panelOn, locale, countryQuery, allRecords])
+  }, [q, needle, panelOn, locale, countryQuery, images])
   const pickPlaceRow = (name: string) => {
     const [c, st, spot] = name.split("\u0001")
     // Spots are counted under the current museum and dates, so those stay.
@@ -831,7 +851,7 @@ export default function FeedClient({ country, site, precise, institution, era, m
   // its artifacts are listed instead of an empty panel.
   const shownHits = listAll || (!placeSearching && searchPlaces.length === 0) ? hits : hits?.filter((h) => h.match === "title") ?? null
 
-  const filters = { place: country, site: site ?? null, precise: precise ?? null, institution: institution ?? null, era: era ?? null, migration: migration ?? null, view: view === "column" ? null : view, level: levelChoice ?? null, images: allRecords ? "all" : null }
+  const filters = { place: country, site: site ?? null, precise: precise ?? null, institution: institution ?? null, era: era ?? null, migration: migration ?? null, view: view === "column" ? null : view, level: levelChoice ?? null, images: images ?? null }
   const feedParams = (values: Record<string, string | null>) => {
     const params = new URLSearchParams()
     for (const [key, value] of Object.entries(values)) if (value) params.set(key, value)
@@ -860,7 +880,15 @@ export default function FeedClient({ country, site, precise, institution, era, m
     href: `/object/${id}?${new URLSearchParams({ results: resultsHref })}`,
     onNavigate: () => window.history.replaceState(window.history.state, "", getPathname({ href: resultsHref, locale })),
   })
-  const toggleImages = () => { track("images_filter", { all: !allRecords }); go({ images: allRecords ? null : "all" }) }
+  const allUses = () => go({ images: null })
+  // The last use left stays on: with none there would be nothing to show.
+  const toggleUse = (use: ImageUse) => {
+    const now = parseImageUses(images) ?? [...IMAGE_USES]
+    const next = now.includes(use) ? now.filter((u) => u !== use) : IMAGE_USES.filter((u) => u === use || now.includes(u))
+    if (next.length === 0) return
+    track("images_filter", { uses: next.join(",") })
+    go({ images: next.length === IMAGE_USES.length ? null : next.join(",") })
+  }
   // On phones, most filter choices close Search so the feed is visible.
   const closeOnPhone = () => { if (!desktop) setSearchOpen(false) }
   const pickPlace = (name: string) => { if (palette) { closeOnPhone(); track("search_pick", { kind: "place" }) } setBackToCountries(false); go({ place: name, site: null, level: levelChoice === "places" ? null : levelChoice ?? null }) }
@@ -981,6 +1009,7 @@ export default function FeedClient({ country, site, precise, institution, era, m
     ...(institution ? [{ key: "i", label: institution, remove: () => go({ institution: null }) }] : []),
     ...(eraBucket ? [{ key: "e", label: eraLabel(eraBucket.id, eraBucket.label, tEra), remove: () => go({ era: null }) }] : []),
     ...(migrationBucket ? [{ key: "m", label: t("acquisitionYearOf", { year: migrationBucket.label }), remove: () => go({ migration: null }) }] : []),
+    ...(dates.images ? [{ key: "u", label: dates.images.map((use) => t(`use_${use}`)).join(", "), remove: allUses }] : []),
   ]
   // The breadcrumb under the logo: place / site / collection / period, each one a way back.
   const crumbs: { key: string; node: React.ReactNode }[] = [
@@ -1055,7 +1084,7 @@ export default function FeedClient({ country, site, precise, institution, era, m
   }, [locale])
   const [picked, setPicked] = useState<MuseumObject | null>(null)
   const [focus, setFocus] = useState<{ lng: number; lat: number; key: number } | null>(null)
-  useEffect(() => { setInfo(null); setPicked(null); setFocus(null) }, [country, site, precise, institution, era, migration, view, allRecords])
+  useEffect(() => { setInfo(null); setPicked(null); setFocus(null) }, [country, site, precise, institution, era, migration, view, images])
   const pickObject = (o: MuseumObject) => {
     const position = objectPosition(o)
     if (!position) return
@@ -1272,8 +1301,6 @@ export default function FeedClient({ country, site, precise, institution, era, m
               ))}
             </ul>
             <span className="fd-here-count">{panelTotal !== null ? t("artifacts", { count: panelTotal }) : ""}{!words && collections.length > 0 ? ` · ${t("collectionCount", { count: collections.length })}` : ""}</span>
-            <label className="fd-only"><input type="checkbox" checked={!allRecords} onChange={toggleImages} /> {t("onlyWithImage")}</label>
-            {allRecords && <p className="fd-only-note">{t("whyNoImage")}</p>}
           </div>
           {(worldStatus === "error" || (country && localStatus === "error")) && (
             <div className="fd-panel-loading">
@@ -1281,7 +1308,7 @@ export default function FeedClient({ country, site, precise, institution, era, m
             </div>
           )}
           {palette && needle.length >= 2 && !placeSearching && !searching && worldStatus !== "loading" && searchPlaces.length + searchCollections.length + hit(times).length + hit(migrations).length === 0 && !(hits && hits.length) && (
-            <p className="fd-muted" role="status">{t("noResults", { query: q.trim() })}{!allRecords && <> <button type="button" className="fd-showall" onClick={toggleImages}>{t("showWithoutImage")}</button></>}</p>
+            <p className="fd-muted" role="status">{t("noResults", { query: q.trim() })}{images && <> <button type="button" className="fd-showall" onClick={allUses}>{t("showAllUses")}</button></>}</p>
           )}
           {palette ? (
             <>
@@ -1339,6 +1366,15 @@ export default function FeedClient({ country, site, precise, institution, era, m
               </Acc>
               <Acc id="time" title={t("time")} open={drill.has("time")} onToggle={toggleDrill}><Section rows={times} active={eraBucket?.label} onPick={pickTime} /></Acc>
               {showMigration && <Acc id="migration" title={t("acquisitionYear")} open={drill.has("migration")} onToggle={toggleDrill}>{migrationBody(migrations)}</Acc>}
+              <Acc id="images" title={t("image")} open={drill.has("images")} onToggle={toggleDrill}>
+                <ul className="fd-uses">
+                  {IMAGE_USES.map((use) => {
+                    const on = !dates.images || dates.images.includes(use)
+                    return <li key={use}><label><input type="checkbox" checked={on} disabled={on && dates.images?.length === 1} onChange={() => toggleUse(use)} /> <span className="fd-lbl">{t(`use_${use}`)}</span> <span className="fd-cnt">{(useCounts.find((u) => u.id === use)?.count ?? 0).toLocaleString(locale)}</span></label></li>
+                  })}
+                </ul>
+                <p className="fd-only-note">{t("whyNoImage")}</p>
+              </Acc>
             </>
           )}
         </div>
@@ -1377,8 +1413,8 @@ export default function FeedClient({ country, site, precise, institution, era, m
       {!feedOff && (loading || !done) && (
         <div className={!items.length && !mapOpen ? "fd-loading fd-boot" : "fd-loading"} role="status" aria-label={t("loading")}><SpinnerMark size="2" /></div>
       )}
-      {!feedOff && !loading && done && items.length === 0 && !allRecords && (
-        <p className="fd-empty" role="status">{t("noneWithImage")} <button type="button" className="fd-showall" onClick={toggleImages}>{t("showWithoutImage")}</button></p>
+      {!feedOff && !loading && done && items.length === 0 && images && (
+        <p className="fd-empty" role="status">{t("noArtifacts")} <button type="button" className="fd-showall" onClick={allUses}>{t("showAllUses")}</button></p>
       )}
       {mapOpen && (
         <aside className="fd-map" aria-label={tNav("map")}>

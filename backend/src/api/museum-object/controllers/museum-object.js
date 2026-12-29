@@ -6,18 +6,27 @@
 
 const { createCoreController } = require('@strapi/strapi').factories;
 const { buildPublicDateFields } = require('../services/date-display');
+const { IMAGE_USES } = require('../services/has-image');
+
+/** The uses of the picture asked for; nothing when all are, or none is named. */
+function parseImageUses(query) {
+  const uses = IMAGE_USES.filter((use) => String(query.images || '').split(',').includes(use));
+  if (uses.length > 0 && uses.length < IMAGE_USES.length) return { images: uses };
+  return query.onlyWithImages === 'true' ? { onlyWithImages: true } : {};
+}
 
 /**
  * Parse the Time (dateStart/dateEnd/undated) and Migration
  * (acqDateStart/acqDateEnd/acqUndated) query params shared by the
- * geospatial and by-country endpoints, and onlyWithImages=true (services/has-image.js),
+ * geospatial and by-country endpoints, and images=open,nc,museum,none (services/has-image.js;
+ * onlyWithImages=true is the first three),
  * which they all take too. Returns { filters } on success or
  * { error } with a message suitable for ctx.badRequest on invalid input.
  */
 function parseDateQueryFilters(query) {
   const { dateStart, dateEnd, undated, acqDateStart, acqDateEnd, acqUndated } = query;
   const filters = {};
-  if (query.onlyWithImages === 'true') filters.onlyWithImages = true;
+  Object.assign(filters, parseImageUses(query));
 
   if (undated === 'true' || undated === '1') {
     filters.undated = true;
@@ -234,7 +243,7 @@ module.exports = createCoreController('api::museum-object.museum-object', ({ str
       if (institution) filters.institution = institution;
       if (city) filters.city = city;
       if (country) filters.country = country;
-      if (ctx.query.onlyWithImages === 'true') filters.onlyWithImages = true;
+      Object.assign(filters, parseImageUses(ctx.query));
 
       const data = await strapi
         .service('api::museum-object.museum-object')
@@ -317,6 +326,7 @@ module.exports = createCoreController('api::museum-object.museum-object', ({ str
           pageSize: size,
           located: located === 'true',
           countOnly: countOnly === 'true',
+          mix: ctx.query.mix === 'true',
           unplaced: ['sites', 'spots'].includes(unplaced) ? unplaced : null,
           q: q || null,
           ...dateFilters,
@@ -488,7 +498,7 @@ module.exports = createCoreController('api::museum-object.museum-object', ({ str
       }
       const results = await strapi
         .service('api::museum-object.museum-object')
-        .searchObjects(q, limit, { onlyWithImages: ctx.query.onlyWithImages === 'true' });
+        .searchObjects(q, limit, parseImageUses(ctx.query));
       ctx.send({ data: results });
     } catch (error) {
       strapi.log.error('search endpoint error:', error.message);
@@ -508,7 +518,7 @@ module.exports = createCoreController('api::museum-object.museum-object', ({ str
       }
       const results = await strapi
         .service('api::museum-object.museum-object')
-        .getSuggestions(q, limit, { onlyWithImages: ctx.query.onlyWithImages === 'true' });
+        .getSuggestions(q, limit, parseImageUses(ctx.query));
       ctx.send({ data: results });
     } catch (error) {
       strapi.log.error('suggest endpoint error:', error.message);

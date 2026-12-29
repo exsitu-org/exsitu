@@ -18,7 +18,8 @@ Filter values are exact strings as stored, e.g. `country=Egypt`, `institution=An
 | `dateStart`, `dateEnd` | Object date range (years, negative = BCE) |
 | `undated=true` | Only objects without an object date |
 | `acqDateStart`, `acqDateEnd`, `acqUndated=true` | Same, for acquisition date |
-| `onlyWithImages=true` | Only artifacts whose record gives a picture; the counts are of those too. The site asks for this unless "Only with image" is switched off (`?images=all`) |
+| `images` | What the record's picture may be used for, comma-separated: `open` (CC0, public domain, CC BY, CC BY-SA), `nc` (non-commercial Creative Commons), `museum` (the museum's own terms, or no licence stored), `none` (no picture). Left out: all four. The counts follow it |
+| `onlyWithImages=true` | Short for `images=open,nc,museum` |
 
 ## Endpoints
 

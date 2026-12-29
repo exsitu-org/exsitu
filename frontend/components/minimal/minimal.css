@@ -532,12 +532,14 @@ html[data-fd-theme="dark"]:has(.fd) { background: #0b0b0b; }
 .fd .fd-badge button { color: var(--fd-g1); padding: 0 6px 0 4px; font-size: 14px; line-height: 150%; }
 .fd .fd-badge button:hover { color: var(--fd-fg); }
 .fd .fd-here-count { color: var(--fd-g1); }
-.fd .fd-only { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; cursor: pointer; }
-.fd .fd-only input { width: 13px; height: 13px; margin: 0; accent-color: var(--fd-fg); cursor: pointer; }
+.fd .fd-uses label { display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: 13px; line-height: 165%; color: var(--fd-g1); }
+.fd .fd-uses label:has(input:checked) { color: var(--fd-fg); }
+.fd .fd-uses .fd-lbl { flex: 1 1 auto; }
+.fd .fd-uses input { width: 13px; height: 13px; margin: 0; accent-color: var(--fd-fg); cursor: pointer; }
 .fd .fd-only-note { color: var(--fd-g1); font-size: 12px; line-height: 150%; margin: 0; }
 .fd .fd-showall { text-decoration: underline; text-underline-offset: 2px; }
 .fd .fd-empty { text-align: center; font-size: 13px; line-height: 165%; padding: 80px 20px; }
-@media (max-width: 899px), (pointer: coarse) { .fd .fd-only { min-height: 36px; } .fd .fd-only input { width: 16px; height: 16px; } }
+@media (max-width: 899px), (pointer: coarse) { .fd .fd-uses label { min-height: 40px; } .fd .fd-uses input { width: 16px; height: 16px; } }
 @media (max-width: 899px), (pointer: coarse) { .fd .fd-bar .fd-badge button, .fd .fd-badge button { min-height: 30px; min-width: 30px; } }
 
 /* A picked object: its tile is marked, the map shows where it comes from, a line offers the source. */

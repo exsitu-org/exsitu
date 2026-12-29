@@ -6,7 +6,7 @@ const MAX_AGE_GLOBAL = 300 // zoom < 7: country/city stats
 const MAX_AGE_LOCAL = 60 // zoom >= 7: viewport-dependent
 
 // Only forward known safe parameters — prevent Strapi filter injection
-const ALLOWED_GEO_PARAMS = new Set(['zoom', 'minLon', 'minLat', 'maxLon', 'maxLat', 'institution', 'city', 'country', 'dateStart', 'dateEnd', 'undated', 'acqDateStart', 'acqDateEnd', 'acqUndated', 'onlyWithImages'])
+const ALLOWED_GEO_PARAMS = new Set(['zoom', 'minLon', 'minLat', 'maxLon', 'maxLat', 'institution', 'city', 'country', 'dateStart', 'dateEnd', 'undated', 'acqDateStart', 'acqDateEnd', 'acqUndated', 'onlyWithImages', 'images'])
 
 export async function GET(request: NextRequest) {
   const searchParams = request.nextUrl.searchParams

@@ -1,3 +1,5 @@
+import type { ImageUse } from "./image-uses"
+
 /**
  * Time-period buckets for the search-panel date filter.
  *
@@ -75,8 +77,8 @@ export interface EraDateFilters {
   acqDateStart?: number
   acqDateEnd?: number
   acqUndated?: boolean
-  /** Only artifacts whose record gives a picture. Travels with the dates, so that every list, count and arc agrees. */
-  onlyWithImages?: boolean
+  /** What the picture may be used for (lib/image-uses.ts). Travels with the dates, so that every list, count and arc agrees. */
+  images?: ImageUse[]
 }
 
 /**
@@ -103,7 +105,9 @@ export function eraToDateFilters(era?: EraBucket | null, migrationEra?: EraBucke
  */
 export function strapiDateFilters(dates: EraDateFilters): Record<string, string> {
   const f: Record<string, string> = {}
-  if (dates.onlyWithImages) f["filters[img_url][$ne]"] = "" // leaves out NULL as well
+  // With or without a picture; the uses among them are told apart by the caller (imageUse).
+  if (dates.images && !dates.images.includes("none")) f["filters[img_url][$ne]"] = "" // leaves out NULL as well
+  if (dates.images?.length === 1 && dates.images[0] === "none") { f["filters[$and][0][$or][0][img_url][$null]"] = "true"; f["filters[$and][0][$or][1][img_url][$eq]"] = "" }
   if (dates.undated) f["filters[object_date_precision][$eq]"] = "unknown"
   if (dates.dateEnd !== undefined) f["filters[object_date_earliest][$lte]"] = String(dates.dateEnd)
   if (dates.dateStart !== undefined) f["filters[object_date_latest][$gte]"] = String(dates.dateStart)
@@ -119,7 +123,7 @@ export function strapiDateFilters(dates: EraDateFilters): Record<string, string>
 }
 
 /** Whether a period or an acquisition year is picked. */
-export const hasDates = ({ onlyWithImages: _, ...dates }: EraDateFilters) => dateParams(dates).size > 0
+export const hasDates = ({ images: _, ...dates }: EraDateFilters) => dateParams(dates).size > 0
 
 /** The date selections as query params of the geospatial and by-country endpoints. */
 export function dateParams(dates: EraDateFilters, params = new URLSearchParams()) {
