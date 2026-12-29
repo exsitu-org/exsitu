@@ -1017,7 +1017,8 @@ html[data-fd-theme="dark"]:has(.fd), html[data-fd-theme="dark"]:has(.fd) body { 
   .fd .fd-info-bar { padding-left: 14px; padding-right: 8px; }
   .fd .fd-info-bar button { min-width: 0; padding: 0 8px; white-space: nowrap; }
 }
-.fd .fd-info .fd-info-sheet.fd-rec { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
+/* Room for the phone's bottom bar; on desktop the sheet keeps its own 24px. */
+@media (max-width: 899px) { .fd .fd-info .fd-info-sheet.fd-rec { padding-bottom: calc(72px + env(safe-area-inset-bottom)); } }
 /* One record (record.tsx): the panel a picture opens and the artifact page. Stacked on phones. */
 .fd .fd-info-head { margin: 0 0 14px; text-align: left; }
 .fd .fd-info-head h1, .fd .fd-info-head h2 { margin: 0 0 4px; font-size: 20px; line-height: 135%; font-weight: 400; overflow-wrap: anywhere; }
