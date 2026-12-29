@@ -67,7 +67,25 @@ describe("displayObjectDate", () => {
   })
 
   it("keeps the source's wording when a piece isn't understood", () => {
-    for (const d of ["Susa III (Proto-Elamite)", "19th century; Susa III", "1960-01-01", "600 BCE–400", "1971, printed 2017", "5th quarter of the 6th century"])
+    for (const d of ["Susa III (Proto-Elamite)", "19th century; Susa III", "1960-01-01", "600 BCE–400", "5th quarter of the 6th century"])
       expect(displayObjectDate(d, "tr")).toBe(d)
+  })
+
+  it("translates French datings and datings of parts", () => {
+    const cases: [string, string, string][] = [
+      ["text, ca. 1500; borders, first quarter 17th century", "Text: ca. 1500; Rahmen: 1. Viertel des 17. Jahrhunderts", "metin: yaklaşık 1500; bordürler: 17. yüzyılın ilk çeyreği"],
+      ["Première moitié du 20ème siècle.", "1. Hälfte des 20. Jahrhunderts", "20. yüzyılın ilk yarısı"],
+      ["fin du 19e - début du 20e siècle", "Ende des 19. Jahrhunderts – Anfang des 20. Jahrhunderts", "19. yüzyıl sonu – 20. yüzyıl başı"],
+      ["2e siècle avant JC - 14e siècle après JC", "2. Jahrhundert v. Chr. – 14. Jahrhundert n. Chr.", "MÖ 2. yüzyıl – MS 14. yüzyıl"],
+      ["Années 1970", "1970er Jahre", "1970'ler"],
+      ["Date indéterminée", "Datierung unbestimmt", "tarihi belirlenmemiş"],
+      ["dated 905 AH/1500 CE", "datiert 905 d. H. / 1500 n. Chr.", "Hicri 905 / Miladi 1500 tarihli"],
+      ["1121 AH/AD 1717 (Ottoman)", "1121 d. H. / 1717 n. Chr. (Osmanische Zeit)", "Hicri 1121 / Miladi 1717 (Osmanlı dönemi)"],
+      ["Folio: 10th century AH/AD 16th century (Safavid)", "Blatt: 10. Jahrhundert d. H. / 16. Jahrhundert n. Chr. (Safawidische Zeit)", "yaprak: Hicri 10. yüzyıl / Miladi 16. yüzyıl (Safevi dönemi)"],
+      ["1971, printed 2017", "1971, gedruckt 2017", "1971, baskı 2017"],
+    ]
+    for (const [raw, de, tr] of cases) expect([displayObjectDate(raw, "de"), displayObjectDate(raw, "tr")]).toEqual([de, tr])
+    expect(displayObjectDate("Début du 20e siècle")).toBe("early 20th century")
+    expect(displayObjectDate("Dynastie des Shutrukides : Shutruk-Nahhunte I", "tr")).toBe("Dynastie des Shutrukides : Shutruk-Nahhunte I")
   })
 })
