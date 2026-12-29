@@ -1168,6 +1168,15 @@ html:not(.fd-zoomed) .fd:has(.fd-grid, .fd-groups, .fd-listwrap):not(:has(.fd-in
     animation: fd-fade-end linear both;
     animation-timeline: scroll(self inline); /* runs only while the name overflows */
   }
+  /* A window too short for all sections: the panel scrolls, with the same fade at its edges. */
+  .fd .fd-panel, .fd .fd-panel.fd-panel-static {
+    overflow-y: auto; scrollbar-width: none; overscroll-behavior: contain;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 var(--fd-fade-top), #000 calc(100% - var(--fd-fade-bottom)), transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0, #000 var(--fd-fade-top), #000 calc(100% - var(--fd-fade-bottom)), transparent 100%);
+    animation: fd-fade-in-top linear both, fd-fade-out-bottom linear both;
+    animation-timeline: scroll(self), scroll(self);
+    animation-range: 0 22px, calc(100% - 22px) 100%;
+  }
   @keyframes fd-fade-in-top { from { --fd-fade-top: 0px; } to { --fd-fade-top: 22px; } }
   @keyframes fd-fade-out-bottom { from { --fd-fade-bottom: 22px; } to { --fd-fade-bottom: 0px; } }
   @keyframes fd-fade-end { from, to { --fd-fade-end: 18px; } }
