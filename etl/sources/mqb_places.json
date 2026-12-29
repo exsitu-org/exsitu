@@ -1,0 +1,732 @@
+{
+ "_about": "French place names of the musée du quai Branly thesaurus that sources/joconde_places.json does not hold. Desk review 2026-12-29, not verified. countries: present-day country label used by exsitu and the thesaurus's names for it. inside: names that stand at the top of a path but lie in one country. regions: names that belong to no single present-day country, with the English label of normalize/region_points.py or of region_points here. places: \"country: name\" -> GeoNames id, where the exact lookup finds homonyms or nothing, with the English label and an older name to show. not_matches: names whose only GeoNames match is another place. geonames_labels: English label for a GeoNames name. labels, words: English for the French words in a more precise name. skipped_when_inner: groupings that do not narrow the search for the names below them.",
+ "countries": {
+  "Republic of the Congo": [
+   "Congo"
+  ],
+  "Democratic Republic of the Congo": [
+   "Congo, république démocratique"
+  ],
+  "South Korea": [
+   "Corée, république de"
+  ],
+  "North Korea": [
+   "Corée, république populaire démocratique de"
+  ],
+  "Russia": [
+   "Fédération de Russie"
+  ],
+  "Timor-Leste": [
+   "Timor-Leste"
+  ],
+  "El Salvador": [
+   "El Salvador"
+  ],
+  "Federated States of Micronesia": [
+   "Micronésie, états fédérés de"
+  ],
+  "Sudan": [
+   "Soudan"
+  ],
+  "Samoa": [
+   "Samoa"
+  ],
+  "Palestine": [
+   "Territoires palestiniens"
+  ],
+  "Guam": [
+   "Guam"
+  ],
+  "Northern Mariana Islands": [
+   "Mariannes"
+  ],
+  "Marshall Islands": [
+   "Marshall"
+  ],
+  "Niue": [
+   "Niué"
+  ],
+  "Saint Helena": [
+   "Sainte-Hélène"
+  ],
+  "Pitcairn Islands": [
+   "Pitcairn"
+  ],
+  "Nauru": [
+   "Nauru"
+  ],
+  "Tuvalu": [
+   "Tuvalu"
+  ],
+  "The Bahamas": [
+   "Bahamas"
+  ],
+  "Saint Pierre and Miquelon": [
+   "Saint-Pierre-et-Miquelon"
+  ],
+  "São Tomé and Príncipe": [
+   "Sao Tomé-et-Principe"
+  ],
+  "Brunei": [
+   "Brunéi darussalam"
+  ],
+  "Czechia": [
+   "Tchèque, république"
+  ],
+  "Dominica": [
+   "Dominique"
+  ],
+  "Hong Kong": [
+   "Hong-Kong"
+  ],
+  "Macau": [
+   "Macao"
+  ]
+ },
+ "regions": {
+  "Nile": [
+   "Nil Blanc",
+   "Nil Bleu",
+   "Nil"
+  ],
+  "Ubangi": [
+   "Oubangui"
+  ],
+  "Tierra del Fuego": [
+   "Terre de Feu"
+  ],
+  "African Great Lakes": [
+   "région des Grands Lacs"
+  ],
+  "Congo Basin": [
+   "Moyen Congo"
+  ],
+  "Lake Chad": [
+   "Lac Tchad"
+  ],
+  "The Guianas": [
+   "Guyanes"
+  ],
+  "Persian Gulf": [
+   "Golfe Persique"
+  ],
+  "West Asia": [
+   "Asie antérieure"
+  ],
+  "Gran Chaco": [
+   "Gran Chaco"
+  ],
+  "Patagonia": [
+   "Patagonie"
+  ],
+  "Arabian Peninsula": [
+   "Arabie"
+  ],
+  "Sub-Saharan Africa": [
+   "Afrique sub-saharienne"
+  ],
+  "North Africa": [
+   "Afrique septentrionale"
+  ],
+  "Andes": [
+   "Aire andine"
+  ],
+  "Great Plains": [
+   "Plaines"
+  ],
+  "Sahara": [
+   "Sahara"
+  ],
+  "Antilles": [
+   "Antilles françaises",
+   "Antilles néerlandaises"
+  ]
+ },
+ "places": {
+  "Mexico: Mexico (état)": {
+   "id": "3523272",
+   "label": "State of Mexico"
+  },
+  "Mexico: Mexico (bassin)": {
+   "id": "3523270",
+   "label": "Valley of Mexico"
+  },
+  "Mexico: Huaxtèque": {
+   "id": "3527001",
+   "label": "Huasteca"
+  },
+  "Mexico: Teotihuacan": {
+   "id": "3515936",
+   "label": "Teotihuacan"
+  },
+  "Mexico: Distrito Federal": {
+   "id": "3530597",
+   "label": "Mexico City"
+  },
+  "Mexico: Casas Grandes": {
+   "id": "4015076"
+  },
+  "Mexico: Olinalá": {
+   "id": "3522364"
+  },
+  "Mexico: Veracruz (état)": {
+   "id": "3514780",
+   "label": "Veracruz"
+  },
+  "Peru: Lima (département)": {
+   "id": "3936452",
+   "label": "Lima Region"
+  },
+  "Peru: Lima (province)": {
+   "id": "3936451",
+   "label": "Lima"
+  },
+  "Peru: Ancon": {
+   "id": "3947775",
+   "label": "Ancón"
+  },
+  "Laos: Xieng Khouang": {
+   "id": "1652077",
+   "label": "Xiangkhouang"
+  },
+  "Laos: Houa Phan": {
+   "id": "1657114",
+   "label": "Houaphan"
+  },
+  "Cambodia: Kandaal": {
+   "id": "1831095",
+   "label": "Kandal"
+  },
+  "Cambodia: Phnom Penh": {
+   "id": "1821306",
+   "label": "Phnom Penh"
+  },
+  "Iran: Khouzistan": {
+   "id": "127082",
+   "label": "Khuzestan"
+  },
+  "Iran: Louristan": {
+   "id": "125605",
+   "label": "Luristan"
+  },
+  "Iran: Machhad": {
+   "id": "124665",
+   "label": "Mashhad"
+  },
+  "Vietnam: Dak Lak": {
+   "id": "13494355",
+   "label": "Dak Lak"
+  },
+  "Vietnam: Lai Chau": {
+   "id": "1577954",
+   "label": "Lai Chau"
+  },
+  "Vietnam: Mai Chau": {
+   "id": "1575061",
+   "label": "Mai Chau"
+  },
+  "Vietnam: Gia Lai": {
+   "id": "1569684",
+   "label": "Pleiku"
+  },
+  "China: Shanxi": {
+   "id": "1795912",
+   "label": "Shanxi"
+  },
+  "China: Lhassa": {
+   "id": "1280737",
+   "label": "Lhasa"
+  },
+  "Philippines: Mindanao": {
+   "id": "1699597",
+   "label": "Mindanao"
+  },
+  "Philippines: Basilan": {
+   "id": "1726402",
+   "label": "Basilan"
+  },
+  "Philippines: Sulu": {
+   "id": "1685370",
+   "label": "Sulu"
+  },
+  "Central African Republic: Mambéré-Kadéï": {
+   "id": "2386161",
+   "label": "Mambéré-Kadéï"
+  },
+  "South Korea: Seoul Teugbyeolsi": {
+   "id": "1835848",
+   "label": "Seoul"
+  },
+  "Indonesia: Bali": {
+   "id": "1650535",
+   "label": "Bali"
+  },
+  "Indonesia: Sulawesi": {
+   "id": "1626233",
+   "label": "Sulawesi"
+  },
+  "Indonesia: Nias": {
+   "id": "1214404",
+   "label": "Nias"
+  },
+  "Indonesia: Kalimantan": {
+   "id": "12060433",
+   "label": "Kalimantan"
+  },
+  "Indonesia: Lampung": {
+   "id": "1638535",
+   "label": "Lampung"
+  },
+  "Indonesia: Aceh": {
+   "id": "1215638",
+   "label": "Aceh"
+  },
+  "Indonesia: Sumatera Utara": {
+   "id": "1213642",
+   "label": "North Sumatra"
+  },
+  "Indonesia: Papouasie": {
+   "id": "1643012",
+   "label": "Western New Guinea"
+  },
+  "Indonesia: Irian Jaya Barat": {
+   "id": "1996549",
+   "label": "West Papua"
+  },
+  "Indonesia: Ubud": {
+   "id": "1622846"
+  },
+  "Indonesia: Sanur": {
+   "id": "1902387"
+  },
+  "Indonesia: Denpasar": {
+   "id": "1645528"
+  },
+  "Indonesia: Ujung Pandang": {
+   "id": "1622786",
+   "label": "Makassar",
+   "historical_name": "Ujung Pandang"
+  },
+  "Morocco: Rif": {
+   "id": "2549315",
+   "label": "Rif"
+  },
+  "Morocco: Moyen Atlas": {
+   "id": "2541692",
+   "label": "Middle Atlas"
+  },
+  "Morocco: Haut Atlas": {
+   "id": "2547766",
+   "label": "High Atlas"
+  },
+  "Morocco: Anti-Atlas": {
+   "id": "2557676",
+   "label": "Anti-Atlas"
+  },
+  "Morocco: Khenifra": {
+   "id": "2544333",
+   "label": "Khenifra"
+  },
+  "Algeria: Djanet": {
+   "id": "2500275"
+  },
+  "Algeria: Aurès": {
+   "id": "2506085",
+   "label": "Aurès"
+  },
+  "Martinique: Marigot": {
+   "id": "3570323",
+   "label": "Le Marigot"
+  },
+  "Martinique: François l'Espérance": {
+   "id": "3570429",
+   "label": "Le François"
+  },
+  "Martinique: Saint Pierre": {
+   "id": "3569907",
+   "label": "Saint-Pierre"
+  },
+  "Martinique: Le Prêcheur": {
+   "id": "3570416"
+  },
+  "Martinique: Anse-Belleville": {
+   "id": "3570416",
+   "label": "Le Prêcheur"
+  },
+  "Madagascar: Fianarantsoa": {
+   "id": "1064890"
+  },
+  "Madagascar: Vohémar": {
+   "id": "1064311",
+   "label": "Vohemar"
+  },
+  "Madagascar: Androy": {
+   "id": "7670911",
+   "label": "Androy"
+  },
+  "Madagascar: Miarinarivo": {
+   "id": "1059011"
+  },
+  "Madagascar: Anivorano-Nord": {
+   "id": "1073851",
+   "label": "Anivorano Nord"
+  },
+  "Madagascar: Sainte-Marie": {
+   "id": "1057213",
+   "label": "Île Sainte-Marie"
+  },
+  "Chile: Atacama (désert d')": {
+   "id": "3899192",
+   "label": "Atacama Desert"
+  },
+  "Chile: San Pedro de Atacama": {
+   "id": "3871781"
+  },
+  "Chile: Chiu Chiu": {
+   "id": "3894952",
+   "label": "Chiu Chiu"
+  },
+  "Bolivia: La Paz (ville)": {
+   "id": "3911925",
+   "label": "La Paz"
+  },
+  "Bolivia: Copacabana": {
+   "id": "3919187",
+   "label": "Copacabana"
+  },
+  "Ecuador: Pichincha": {
+   "id": "3653224",
+   "label": "Pichincha"
+  },
+  "Ecuador: Guayas": {
+   "id": "3657505",
+   "label": "Guayas"
+  },
+  "Republic of the Congo: Loango": {
+   "id": "2258375",
+   "label": "Loango"
+  },
+  "Senegal: Etyolo": {
+   "id": "2252017",
+   "label": "Etyolo"
+  },
+  "Mauritania: Oualata": {
+   "id": "2377327"
+  },
+  "Ghana: Ashanti": {
+   "id": "2304116",
+   "label": "Ashanti"
+  },
+  "Afghanistan: Nurestan": {
+   "id": "1444363",
+   "label": "Nuristan"
+  },
+  "Afghanistan: Parwan": {
+   "id": "1131054",
+   "label": "Parwan"
+  },
+  "Guinea: Fouta-Djalon": {
+   "id": "2420896",
+   "label": "Fouta Djallon"
+  },
+  "Guinea-Bissau: Bissagos": {
+   "id": "2374876",
+   "label": "Bijagós Archipelago"
+  },
+  "Côte d'Ivoire: Nzi-Comoé": {
+   "id": "2597331",
+   "label": "N'zi-Comoé"
+  },
+  "India: Ladakh": {
+   "id": "12096464",
+   "label": "Ladakh"
+  },
+  "Japan: Aomori": {
+   "id": "2130658"
+  },
+  "Japan: Aichi": {
+   "id": "1865694",
+   "label": "Aichi"
+  },
+  "New Caledonia: Pins": {
+   "id": "2138787",
+   "label": "Isle of Pines"
+  },
+  "Papua New Guinea: New-Britain": {
+   "id": "2089703",
+   "label": "New Britain"
+  },
+  "Papua New Guinea: Amirauté": {
+   "id": "2101359",
+   "label": "Admiralty Islands"
+  },
+  "Papua New Guinea: Péninsule de la Gazelle": {
+   "id": "2097080",
+   "label": "Gazelle Peninsula"
+  },
+  "Russia: République du Daghestan": {
+   "id": "567293",
+   "label": "Dagestan"
+  },
+  "Russia: Territoire de Perm": {
+   "id": "511180",
+   "label": "Perm Krai"
+  },
+  "Russia: Territoire de Transbaïkalie": {
+   "id": "7779061",
+   "label": "Transbaikal"
+  },
+  "Russia: Sibérie": {
+   "id": "2016590",
+   "label": "Siberia"
+  },
+  "Russia: Sibérie occidentale": {
+   "id": "1485483",
+   "label": "Western Siberia"
+  },
+  "Argentina: Calchaqui": {
+   "id": "3863412",
+   "label": "Calchaquí Valleys"
+  },
+  "Israel: Beit-Dajan": {
+   "id": "295475",
+   "label": "Bet Dagan",
+   "historical_name": "Beit Dajan"
+  },
+  "Israel: Majdal": {
+   "id": "295620",
+   "label": "Ashkelon",
+   "historical_name": "al-Majdal"
+  },
+  "Palestine: Jérusalem": {
+   "id": "281184",
+   "label": "Jerusalem"
+  },
+  "Malaysia: Penang": {
+   "id": "1733047",
+   "label": "Penang"
+  }
+ },
+ "not_matches": [
+  "Canada: Labrador",
+  "Papua New Guinea: Iafar",
+  "Malaysia: Kinta",
+  "Suriname: Cottica",
+  "Cameroon: Bangwa",
+  "Philippines: Ilongot",
+  "Mexico: Hueyapan",
+  "Algeria: Atlas saharien",
+  "Bhutan: Bumthang",
+  "Côte d'Ivoire: Abrébi",
+  "Syria: Andivar",
+  "Madagascar: Cap Sainte-Marie"
+ ],
+ "inside": {
+  "Palestine": [
+   "Jérusalem"
+  ],
+  "French Polynesia": [
+   "Marquises",
+   "Sous le vent"
+  ],
+  "Nepal": [
+   "Dolpo"
+  ],
+  "Algeria": [
+   "Iflissen LebÖhar"
+  ]
+ },
+ "region_points": {
+  "Great Plains": {
+   "country": "North America",
+   "latitude": 39.41667,
+   "longitude": -101.29211,
+   "source": "exsitu's existing region point"
+  }
+ },
+ "labels": {
+  "Côte centrale": "Central Coast",
+  "région côtière": "Coast",
+  "Côte Nord": "North Coast",
+  "Côte Sud": "South Coast",
+  "Côte atlantique": "Atlantic Coast",
+  "Côte du Golfe": "Gulf Coast",
+  "Côte de Guinée": "Guinea Coast",
+  "Côte Nord-Ouest Sakalava": "Northwest Coast (Sakalava)",
+  "Boucle du Niger": "Niger Bend",
+  "Timor occidental": "West Timor",
+  "Présahara": "Pre-Saharan Morocco",
+  "Grand Sud": "Far South",
+  "Centre": "Central region",
+  "Hauts plateaux": "Highlands",
+  "Hautes Terres": "Highlands",
+  "Hautes Terres du Sud": "Southern Highlands",
+  "Sierra septentrionale": "Northern Highlands",
+  "Sierra méridionale": "Southern Highlands",
+  "Sierra centrale": "Central Highlands",
+  "Cordillère centrale": "Cordillera Central",
+  "Plateau central": "Central Plateau",
+  "Désert de Syrie": "Syrian Desert",
+  "Zambèze": "Zambezi",
+  "Amazone": "Amazon",
+  "Haut-Amazone": "Upper Amazon",
+  "Bas-Amazone": "Lower Amazon",
+  "Moyen Amazone": "Middle Amazon",
+  "Bassin de l'Amazone": "Amazon Basin",
+  "Orénoque": "Orinoco",
+  "Haut-Orénoque": "Upper Orinoco",
+  "Bassin du Congo": "Congo Basin",
+  "Haut Oubangui": "Upper Ubangi",
+  "Bas Oubangui": "Lower Ubangi",
+  "Moyen Oubangui": "Middle Ubangi",
+  "Haut Zaïre": "Upper Congo",
+  "Bas-Zaïre": "Lower Congo",
+  "Bénoué": "Benue",
+  "Nil Blanc": "White Nile",
+  "Nil Bleu": "Blue Nile",
+  "Chari": "Chari",
+  "Kivu": "Kivu",
+  "Sahara Oriental": "Eastern Sahara",
+  "Sahara Sud": "Southern Sahara",
+  "Sahara Nord Occidental": "Northwestern Sahara",
+  "Sahara algéro-marocain": "Algerian-Moroccan Sahara",
+  "Sibérie extrême-orientale": "Russian Far East",
+  "District Fédéral d'Extrême-Orient": "Russian Far East",
+  "District Fédéral du Caucase du Nord": "North Caucasus",
+  "District Fédéral sibérien": "Siberia",
+  "District Fédéral de la Volga": "Volga region",
+  "District Fédéral de l'Oural": "Ural region",
+  "District Fédéral du Nord-Ouest": "Northwestern Russia",
+  "République du Tatarstan": "Tatarstan",
+  "République des Maris": "Mari El",
+  "Territoire de Krasnoïarsk": "Krasnoyarsk Krai",
+  "Territoire du Kamtchatka": "Kamchatka",
+  "District autonome des Khantys-Mansis - Iougra": "Khanty-Mansi",
+  "Tchouktches": "Chukchi",
+  "Amour": "Amur",
+  "Poronaï": "Poronai",
+  "Haut Saint-Laurent": "Upper Saint Lawrence",
+  "Grands Lacs": "Great Lakes",
+  "Pointe Barrow": "Point Barrow",
+  "Amazonie colombienne": "Colombian Amazon",
+  "régions boisées de l'Est": "Eastern Woodlands",
+  "confluent de la Nicola et de la Thompson": "Nicola and Thompson confluence",
+  "Réserve de Fort Berthold": "Fort Berthold Reservation",
+  "Pueblo d'Acoma": "Acoma Pueblo",
+  "Pueblo de Nambe": "Nambe Pueblo",
+  "Pueblo de Santa Clara": "Santa Clara Pueblo",
+  "Pueblo de Céa": "Zia Pueblo",
+  "Péninsule de la Gazelle": "Gazelle Peninsula",
+  "Terre d'Arnhem": "Arnhem Land",
+  "Golfe de Carpentarie": "Gulf of Carpentaria",
+  "Moyenne Vallée de la Waghi": "Middle Waghi Valley",
+  "Ancien Emirat de Boukhara": "Emirate of Bukhara",
+  "Royaume de Bénin": "Kingdom of Benin",
+  "Haute-Egypte": "Upper Egypt",
+  "Haute Egypte": "Upper Egypt",
+  "Grotte du Mylodon": "Mylodon Cave",
+  "Isthme de Tehuantepec": "Isthmus of Tehuantepec",
+  "Chutes de Stanley": "Stanley Falls",
+  "Falaises de Bandiagara": "Bandiagara Escarpment",
+  "Cavernes de Hombori": "Hombori caves",
+  "Abri des Moutons, Oosin Aike": "Oosin Aike",
+  "Paraderos du Bas Rio Negro": "Lower Rio Negro",
+  "région du Paine": "Paine",
+  "Haute Salouen": "Upper Salween",
+  "Salouen": "Salween",
+  "Lagunes de Minas": "Minas lagoons",
+  "Mines de Tecali": "Tecali mines",
+  "Vallée de la Soummam": "Soummam Valley",
+  "Plaine du Séno": "Séno Plain",
+  "Temple d'Ayanar": "Ayanar temple",
+  "Embouchure du Ruki": "Mouth of the Ruki",
+  "Aul de Karabudakhkent": "Karabudakhkent",
+  "Petites îles de la Sonde": "Lesser Sunda Islands",
+  "Grandes îles de la Sonde": "Greater Sunda Islands",
+  "Ladakh": "Ladakh",
+  "Kafiristan": "Nuristan",
+  "Archipel californien": "Channel Islands",
+  "Turkestan occidental": "Western Turkestan",
+  "Grandes Antilles": "Greater Antilles",
+  "Petites Antilles": "Lesser Antilles",
+  "La Sépulture": "La Sépulture",
+  "Calédonie": "New Caledonia",
+  "Sahara-Oasis": "Sahara oases",
+  "Bengale": "Bengal",
+  "Laponie": "Lapland",
+  "Nord-Est": "Northeast",
+  "Labrador": "Labrador"
+ },
+ "words": {
+  "Sibérie": "Siberia",
+  "Viet Nam": "Vietnam",
+  "Inde": "India",
+  "Mexique": "Mexico",
+  "Cameroun": "Cameroon",
+  "Bolivie": "Bolivia",
+  "Algérie": "Algeria",
+  "Maroc": "Morocco",
+  "Ethiopie": "Ethiopia",
+  "Groenland": "Greenland",
+  "Sénégal": "Senegal",
+  "Birmanie": "Myanmar",
+  "Costa-Rica": "Costa Rica",
+  "Tibet": "Tibet",
+  "Nigeria": "Nigeria",
+  "Andaman": "Andaman",
+  "Lombok": "Lombok",
+  "Sumba": "Sumba",
+  "Flores": "Flores",
+  "Makassar": "Makassar",
+  "Iran": "Iran",
+  "Burkina Faso": "Burkina Faso",
+  "Shan": "Shan",
+  "Alaska": "Alaska",
+  "Anti-Atlas": "Anti-Atlas",
+  "Teraï": "Terai",
+  "Azerbaijan": "Azerbaijan",
+  "Ambrym": "Ambrym",
+  "Tanimbar": "Tanimbar"
+ },
+ "skipped_when_inner": [
+  "Petites îles de la Sonde",
+  "Grandes îles de la Sonde",
+  "Archipel californien",
+  "Papouasie",
+  "Maluku",
+  "Highlands"
+ ],
+ "geonames_labels": {
+  "Sitío Arqueológico Mixco Viejo": "Mixco Viejo",
+  "Sitio Arqueológico Iximché": "Iximché",
+  "Île de la Tortue": "Tortuga",
+  "Isla de Coiba": "Coiba",
+  "Valle de Viru": "Viru Valley",
+  "Baie de Tisbel": "Tisbel Bay",
+  "Archipel des Tuamotu": "Tuamotu Islands",
+  "San Cristobal": "Makira",
+  "Kawula": "Lembata",
+  "Samegrelo-Zemo Svanetis Mkhare": "Samegrelo-Zemo Svaneti",
+  "Jazirat Arwad": "Arwad",
+  "Ilha de Marajó": "Marajó",
+  "Grande Região Nordeste": "Northeast Region",
+  "Bahr al Ghazal Wilayat": "Bahr el Ghazal",
+  "Îles Sous le Vent": "Leeward Islands",
+  "Selatkisar": "Kisar",
+  "Taigong": "Taijiang",
+  "Danjiang": "Leishan",
+  "Bingmei": "Congjiang",
+  "Liuchuan": "Jianhe",
+  "Lac Ntomba": "Lake Tumba",
+  "Tarai": "Terai",
+  "Ndzuwani": "Anjouan",
+  "Wilaya de tiaret": "Tiaret",
+  "Laguna de Chapala": "Lake Chapala",
+  "Laguna Naha": "Lake Nahá",
+  "Khouèng Phôngsali": "Phongsali",
+  "tiaret kabas": "Tiaret",
+  "Pédima": "Malavate",
+  "Arimacho": "Arima",
+  "Kié": "Isle of Pines"
+ }
+}

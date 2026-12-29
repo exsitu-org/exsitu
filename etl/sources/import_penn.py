@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """
-import_penn.py — load data/penn/penn_objects.json (scrape_penn.py map --all --write-reports) into museum_objects
+import_penn.py — load the files of scrape_penn.py map --all --write-reports into museum_objects:
+data/penn/penn_objects.json (African, Oceanian) or, with -i, data/penn/penn_american_objects.json
 
 Upserts the rows with institution_name = 'Penn Museum' by object_id in one
-transaction: existing rows keep their id (so artifact links stay), new artifacts are inserted,
-artifacts no longer in the data are deleted; time / link components are rebuilt. Rows with
+transaction: existing rows keep their id (so artifact links stay) and new artifacts are inserted;
+time / link components are rebuilt. Each file holds one part of the collection, so rows missing from
+it are only counted; --delete-missing deletes them. Rows with
 review_status = 'verified' are never touched. Rows are marked [penn] in geocoding_notes.
 
 Records without an image show as inventory-number cards. The year Penn's credit line ends with is
@@ -71,6 +73,8 @@ def row_values(r: dict) -> dict:
 def main():
     p = argparse.ArgumentParser(description="Import penn_objects.json into museum_objects")
     p.add_argument("--apply", action="store_true", help="Write to the database (default: dry run)")
+    p.add_argument("--delete-missing", action="store_true",
+                   help="Delete Penn Museum rows that are not in the input; needs a file with every section")
     p.add_argument("-i", "--input", default=os.path.join(HERE, "data", "penn", "penn_objects.json"))
     args = p.parse_args()
 
@@ -91,10 +95,11 @@ def main():
                 (INSTITUTION, [r["source_link"] for r in records]))
     elsewhere = cur.fetchone()[0]
     wanted = set(ids)
-    gone = [mid for oid, (mid, status) in existing_rows.items() if oid not in wanted and status != "verified"]
+    missing = [mid for oid, (mid, status) in existing_rows.items() if oid not in wanted and status != "verified"]
+    gone = missing if args.delete_missing else []
     print(f"{len(records)} records: {sum(1 for i in ids if i in existing_rows)} update existing rows (ids and "
-          f"artifact links kept), {sum(1 for i in ids if i not in existing_rows)} new; {len(gone)} rows no longer "
-          f"in the data will be deleted; {elsewhere} source links already held by another institution's rows")
+          f"artifact links kept), {sum(1 for i in ids if i not in existing_rows)} new; {len(missing)} rows are "
+          f"not in this file, {len(gone)} of them will be deleted; {elsewhere} source links already held by another institution's rows")
     if skipped:
         print("Columns not in this database (left out):", ", ".join(skipped))
     if not args.apply:

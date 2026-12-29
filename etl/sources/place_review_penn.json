@@ -1606,5 +1606,5056 @@
    36.776,
    3.059
   ]
+ },
+ "american": {
+  "_about": "Desk review (2026-12-23) of placeName values in Penn's American section. Not verified. countries: names of present-day countries. regions: first-level regions by GeoNames code; labels and points of existing exsitu records where there is one, else GeoNames. terms: one part of the path; cc and region say where it applies, any_region that the source files it under another region, wide that it is used only when no region is named beside it; an entry without a point stands for its region or country. broad: areas of several countries, ignored; alone they leave a record without a country. inside: excavation areas, sites and landscapes inside the place named beside them, without a point in GeoNames; ignored, so the record goes to that wider place. texts: whole placeName values.",
+  "countries": {
+   "United States of America": "US",
+   "Unites States of America": "US",
+   "USA": "US",
+   "Mexico (Central America)": "MX",
+   "Saint Vincent": "VC",
+   "St. Vincent": "VC",
+   "British Honduras": "BZ",
+   "British Guiana": "GY",
+   "Dutch Guiana": "SR",
+   "Surinam": "SR",
+   "Danish West Indies": "VI",
+   "Canal Zone": "PA",
+   "Saint Lucia (Island)": "LC",
+   "Puerto Rico": "PR",
+   "St. Kitts": "KN",
+   "Island of Granada": "GD",
+   "Island of Grenada": "GD"
+  },
+  "extra_countries": {
+   "GF": "French Guiana",
+   "GP": "Guadeloupe",
+   "MQ": "Martinique"
+  },
+  "renamed": {
+   "Anadir": [
+    "2127202",
+    false
+   ],
+   "Angmagssalik": [
+    "3424607",
+    true
+   ],
+   "Archangelsk": [
+    "581049",
+    false
+   ],
+   "Barrow": [
+    "5880054",
+    true
+   ],
+   "Bismark": [
+    "5688025",
+    false
+   ],
+   "Cape Roman": [
+    "4170462",
+    false
+   ],
+   "Cape Smythe": [
+    "5874584",
+    false
+   ],
+   "Chalchicomula": [
+    "3530584",
+    true
+   ],
+   "Church's Island": [
+    "4460765",
+    false
+   ],
+   "Duke": [
+    "4465463",
+    true
+   ],
+   "Durango City": [
+    "4011743",
+    false
+   ],
+   "Dutotsburg": [
+    "5186696",
+    true
+   ],
+   "Egedesminde": [
+    "3424901",
+    true
+   ],
+   "Forbidden Canyon": [
+    "5539322",
+    false
+   ],
+   "Fort Duquesne": [
+    "5206379",
+    true
+   ],
+   "Fort Rosalie": [
+    "4437982",
+    true
+   ],
+   "Frenchman's Bay": [
+    "4964912",
+    false
+   ],
+   "Ft. Collins": [
+    "5577147",
+    false
+   ],
+   "Godhavn": [
+    "3420635",
+    true
+   ],
+   "Haldeman's Island": [
+    "5192366",
+    false
+   ],
+   "Hosororo Hill": [
+    "3378362",
+    false
+   ],
+   "Indian Point": [
+    "4031763",
+    false
+   ],
+   "Ivigtut": [
+    "3422861",
+    false
+   ],
+   "Kuujjuaraapik": [
+    "5994519",
+    false
+   ],
+   "Lake Atitlan": [
+    "3599628",
+    false
+   ],
+   "Lake Nicaragua": [
+    "3617477",
+    false
+   ],
+   "Lake Patzcuaro": [
+    "3993177",
+    false
+   ],
+   "Lake Titicaca": [
+    "3927364",
+    false
+   ],
+   "Makaka Point": [
+    "5868180",
+    false
+   ],
+   "Queen Anne County": [
+    "4366351",
+    false
+   ],
+   "Quetzaltepeque": [
+    "3590973",
+    false
+   ],
+   "San Juan Atitlan": [
+    "3589925",
+    false
+   ],
+   "Shipaulovi": [
+    "5314547",
+    false
+   ],
+   "Sia": [
+    "5498952",
+    false
+   ],
+   "Sierra de Merida": [
+    "3632307",
+    false
+   ],
+   "St. Lawrence Bay": [
+    "2119248",
+    false
+   ],
+   "Stillwater": [
+    "5645893",
+    true
+   ],
+   "Teller Mission": [
+    "5858025",
+    true
+   ],
+   "Tewa": [
+    "5297320",
+    false
+   ],
+   "Tromso": [
+    "3133895",
+    false
+   ],
+   "Uintah Mountains": [
+    "5783904",
+    false
+   ],
+   "Whale Sound": [
+    "3831390",
+    false
+   ],
+   "Whalen": [
+    "4031533",
+    false
+   ],
+   "Yakima Reservation": [
+    "5816591",
+    false
+   ],
+   "Yardleyville": [
+    "5220281",
+    false
+   ]
+  },
+  "country_points": {
+   "Antigua and Barbuda": [17.05, -61.8],
+   "Netherlands": [52.3167, 5.55],
+   "United States Virgin Islands": [
+    17.7467,
+    -64.7792
+   ],
+   "Venezuela": [
+    8.002,
+    -66.111
+   ],
+   "Honduras": [
+    15.257,
+    -86.076
+   ],
+   "Nicaragua": [
+    12.351,
+    -85.784
+   ],
+   "Grenada": [
+    12.136,
+    -61.69
+   ],
+   "Saint Vincent and the Grenadines": [
+    13.167,
+    -61.233
+   ],
+   "Poland": [
+    52.0,
+    19.0
+   ],
+   "Puerto Rico": [
+    18.225,
+    -66.486
+   ],
+   "Finland": [
+    63.252,
+    27.276
+   ],
+   "Jamaica": [
+    18.185,
+    -77.395
+   ],
+   "Suriname": [
+    4.141,
+    -56.077
+   ],
+   "Guadeloupe": [
+    16.25,
+    -61.583
+   ],
+   "Dominica": [
+    15.411,
+    -61.365
+   ],
+   "Martinique": [
+    14.611,
+    -60.962
+   ],
+   "Uruguay": [
+    -32.876,
+    -56.02
+   ],
+   "Barbados": [
+    13.15,
+    -59.525
+   ],
+   "Saint Lucia": [
+    13.825,
+    -60.975
+   ],
+   "French Guiana": [
+    4.004,
+    -53.0
+   ],
+   "Norway": [
+    65.0,
+    11.0
+   ],
+   "Belize": [
+    17.2021,
+    -88.713
+   ],
+   "Montserrat": [
+    16.7372,
+    -62.1883
+   ],
+   "Saint Kitts and Nevis": [
+    17.3366,
+    -62.758
+   ],
+   "Ukraine": [
+    49.7247,
+    32.1409
+   ]
+  },
+  "broad": [
+   "Amazon Headwaters",
+   "Amazon River",
+   "Amazonia",
+   "Andes",
+   "Antilles",
+   "Arctic",
+   "Arctic Coast",
+   "Asia",
+   "Austria-Hungary",
+   "Bering Strait",
+   "Brazilian Amazonas",
+   "Caribbean",
+   "Central America",
+   "Central Plains",
+   "Columbia River",
+   "Eastern Plains",
+   "Eastern Prairie",
+   "Eastern Woodlands",
+   "Europe",
+   "Gran Chaco",
+   "Great Basin",
+   "Great Lakes",
+   "Great Plains",
+   "Great Plains (Plain)",
+   "Great Slave Lake (uncertain)",
+   "Greater Antilles",
+   "Greater Southwest",
+   "Guiana",
+   "Gulf Coast",
+   "Lake Superior",
+   "Leeward Islands",
+   "Lesser Antilles",
+   "Mackenzie River Region",
+   "Mesoamerica",
+   "Middle America",
+   "Mississippi River",
+   "Mississippi Valley",
+   "Missouri River",
+   "New World",
+   "North America",
+   "Northeast",
+   "Northern Europe",
+   "Northern Scandinavia",
+   "Northwest Coast",
+   "Oceania",
+   "Orinoco River",
+   "Pacific Coast",
+   "Patagonia",
+   "Plains",
+   "Plains Area",
+   "Plateau",
+   "Polar Regions",
+   "Prairie",
+   "Rocky Mountains",
+   "Scandinavia",
+   "South America",
+   "Southeast",
+   "Southeast Coast",
+   "Southeast Coast (Alaska)",
+   "Southwest",
+   "Southwest Coast (Florida)",
+   "St. Lawrence River",
+   "Subarctic",
+   "Upper Amazon",
+   "Upper Great Lakes",
+   "Upper Missouri River",
+   "Virgin Islands",
+   "West Indies",
+   "Windward Islands",
+   "Windward Isles",
+   "Woodlands"
+  ],
+  "loci": [
+   "Balanced Rock",
+   "Bartlett Shellheep",
+   "Beneath The Temple",
+   "Between San Juan and Colorado Rivers",
+   "Camutins",
+   "Canyon",
+   "Cave Near Col River",
+   "Chama-Chichun",
+   "Club Hipico Cemetery",
+   "Colorado River Region",
+   "Cottonwood Creek",
+   "Cottonwood Creek (Alaska)",
+   "Daxatkanada Fort",
+   "Delaware Valley",
+   "Ewing and Bragdon Site",
+   "Found In A House",
+   "Fox Farm",
+   "Gould Ruin",
+   "Gravefield I",
+   "Gravefield I, Oldest Part",
+   "Gravefield I, West Part",
+   "Gravefield I, Younger Part",
+   "Gravefield II",
+   "Gravefield III",
+   "Gravefield IV",
+   "Handley Ranch",
+   "Huaca El Palmo",
+   "Huaca el Palma",
+   "Iyatayet",
+   "Kaiser's Bottom",
+   "Kugusugaruk",
+   "Little Colorado Area",
+   "Little Colorado Culture Area",
+   "Little Jesus",
+   "Little Mike Point",
+   "Little Mike Point Region",
+   "Lower Yukon River Valley",
+   "Madjujuinuk Site",
+   "Milford Road",
+   "Mixteca",
+   "Mixteca Alta",
+   "Morgantown Road",
+   "Mound A",
+   "Mound B",
+   "Near Canadian River",
+   "Near Wall Niche",
+   "Northwest of the Town",
+   "Nunavak",
+   "Ohio River Valley",
+   "Old Town",
+   "Oldest Part",
+   "Owl House",
+   "Palugvik Village",
+   "Pueblo Bonito",
+   "Rio Grande Region",
+   "Rock Retreat",
+   "Salt Area",
+   "San Juan Area",
+   "San Juan Culture Area",
+   "San Juan Drainage",
+   "San Juan Drainage Area",
+   "Sao Lorenco River",
+   "Sun Temple",
+   "Susquehanna Valley",
+   "Town",
+   "Upper Gila Area",
+   "Upper Paraguay River",
+   "Upper Xingu River",
+   "West Town",
+   "Wheeling Quadrangle",
+   "Witmer's Farm"
+  ],
+  "wide_regions": {
+   "Great Plains": {"country": "North America", "label": "Great Plains", "point": [39.41667, -101.29211], "source": "GeoNames 5445514 (PLN)"},
+   "Plains": {"country": "North America", "label": "Great Plains", "point": [39.41667, -101.29211], "source": "GeoNames 5445514 (PLN)"},
+   "Plains Area": {"country": "North America", "label": "Great Plains", "point": [39.41667, -101.29211], "source": "GeoNames 5445514 (PLN)"},
+   "Eastern Prairie": {"country": "North America", "label": "Great Plains", "point": [39.41667, -101.29211], "source": "GeoNames 5445514 (PLN)"},
+   "Northern Plains": {"country": "North America", "label": "Northern Plains", "point": [39.41667, -101.29211], "source": "GeoNames 5445514 (PLN), Great Plains"},
+   "Southern Plains": {"country": "North America", "label": "Southern Plains", "point": [39.41667, -101.29211], "source": "GeoNames 5445514 (PLN), Great Plains"},
+   "Western Plains": {"country": "North America", "label": "Western Plains", "point": [39.41667, -101.29211], "source": "GeoNames 5445514 (PLN), Great Plains"},
+   "Eastern Plains": {"country": "North America", "label": "Eastern Plains", "point": [39.41667, -101.29211], "source": "GeoNames 5445514 (PLN), Great Plains"},
+   "Central Plains": {"country": "North America", "label": "Central Plains", "point": [39.41667, -101.29211], "source": "GeoNames 5445514 (PLN), Great Plains"},
+   "Great Lakes": {"country": "North America", "label": "Great Lakes", "point": [45.68751, -84.43753], "source": "GeoNames 4994594 (LK)"},
+   "Upper Great Lakes": {"country": "North America", "label": "Great Lakes", "point": [45.68751, -84.43753], "source": "GeoNames 4994594 (LK)"},
+   "Western Great Lakes": {"country": "North America", "label": "Great Lakes", "point": [45.68751, -84.43753], "source": "GeoNames 4994594 (LK)"},
+   "Great Basin": {"country": "United States", "label": "Great Basin", "point": [40.66667, -117.66667], "source": "GeoNames 6350257 (DSRT)"},
+   "Northeast": {"country": "North America", "label": "Northeast", "point": [46.0732, -100.5469], "source": "normalize/country_points.tsv: North America"},
+   "Southeast": {"country": "North America", "label": "Southeast", "point": [46.0732, -100.5469], "source": "normalize/country_points.tsv: North America"},
+   "Greater Southwest": {"country": "North America", "label": "Greater Southwest", "point": [46.0732, -100.5469], "source": "normalize/country_points.tsv: North America"},
+   "Northwest Coast": {"country": "North America", "label": "Northwest Coast", "point": [46.0732, -100.5469], "source": "normalize/country_points.tsv: North America"},
+   "Pacific Coast": {"country": "North America", "label": "Pacific Coast", "point": [46.0732, -100.5469], "source": "normalize/country_points.tsv: North America"},
+   "British America": {"country": "North America", "label": "British America", "point": [46.0732, -100.5469], "source": "normalize/country_points.tsv: North America"},
+   "Northern British America": {"country": "North America", "label": "Northern British America", "point": [46.0732, -100.5469], "source": "normalize/country_points.tsv: North America"},
+   "Plateau": {"country": "North America", "label": "Columbia Plateau", "point": [45.99958, -119.00139], "source": "GeoNames 5790642 (PLN); the Plateau culture area"},
+   "Rocky Mountains": {"country": "North America", "label": "Rocky Mountains", "point": [43.35826, -110.91743], "source": "GeoNames 5836950 (MTS)"},
+   "Lake Superior": {"country": "North America", "label": "Lake Superior", "point": [48.33222, -87.09861], "source": "GeoNames 6048728 (LK)"},
+   "4 Corners Region": {"country": "United States", "label": "Four Corners", "point": [36.99889, -109.0451], "source": "GeoNames 5295205 (PRK)"},
+   "Lower Colorado River": {"country": "North America", "label": "Lower Colorado River", "point": [46.0732, -100.5469], "source": "normalize/country_points.tsv: North America"},
+   "Upper Colorado River": {"country": "United States", "label": "Upper Colorado River", "point": [39.784, -100.446], "source": "exsitu country point"},
+   "Gulf Of California": {"country": "Mexico", "label": "Gulf of California", "point": [26.77504, -110.56641], "source": "GeoNames 4016118 (GULF)"},
+   "West Indies": {"country": "Caribbean", "label": "West Indies", "point": [15, -73], "source": "normalize/country_points.tsv: Caribbean"},
+   "Upper Amazon": {"country": "South America", "label": "Upper Amazon", "point": [-14.6049, -57.6563], "source": "normalize/country_points.tsv: South America"},
+   "Amazon River": {"country": "South America", "label": "Amazon River", "point": [-14.6049, -57.6563], "source": "normalize/country_points.tsv: South America"},
+   "Guiana": {"country": "South America", "label": "The Guianas", "point": [4, -60], "source": "GeoNames 3374940 (Guiana Highlands, UPLD)"},
+   "Guayana": {"country": "South America", "label": "The Guianas", "point": [4, -60], "source": "GeoNames 3374940 (Guiana Highlands, UPLD)"},
+   "Patagonia": {"country": "South America", "label": "Patagonia", "point": [-44, -68], "source": "GeoNames 3841798 (RGN)"}
+  },
+  "read_as": {
+   "Yukon Island": "United States of America,Alaska,Yukon Island",
+   "Yukon Island,Fox Farm": "United States of America,Alaska,Yukon Island,Fox Farm",
+   "Attu Island,Aleutian Islands": "United States of America,Alaska,Aleutian Islands,Attu Island",
+   "Marquette County": "United States of America,Marquette County",
+   "Rosebud Reservation": "United States of America,South Dakota,Rosebud Reservation",
+   "San Nicolas Island,Channel Islands": "United States of America,California,San Nicolas Island",
+   "San Nicolas Island,Channel Islands,Santa Barbara County": "United States of America,California,San Nicolas Island",
+   "Santo Domingo Pueblo": "United States of America,New Mexico,Santo Domingo Pueblo",
+   "Tesuque Pueblo": "United States of America,New Mexico,Tesuque Pueblo",
+   "Fort Hall Reservation (uncertain)": "United States of America,Idaho,Fort Hall Reservation (uncertain)",
+   "Indian Territory": "United States of America,Oklahoma",
+   "Standing Rock Reservation": "United States of America,Standing Rock Reservation",
+   "Third Mesa": "United States of America,Arizona,Third Mesa",
+   "Third Mesa (uncertain)": "United States of America,Arizona,Third Mesa (uncertain)",
+   "Oraibi": "United States of America,Arizona,Oraibi",
+   "Tusayan": "United States of America,Arizona,Tusayan",
+   "Hopi Pueblo": "United States of America,Arizona,Hopi Pueblo",
+   "Tulare County": "United States of America,California,Tulare County",
+   "Mohave County": "United States of America,Arizona,Mohave County",
+   "Mohave,Mohave County": "United States of America,Arizona,Mohave County",
+   "Apache,Fort Apache": "United States of America,Arizona,Fort Apache",
+   "Apache": "United States of America",
+   "Upper Xingu River,Upper Kuluene River": "Brazil,Upper Xingu River,Upper Kuluene River",
+   "Outpost Simoe Lopes,Upper Paranatinga River": "Brazil,Outpost Simoe Lopes,Upper Paranatinga River",
+   "Natchez (uncertain)": "United States of America,Mississippi (uncertain),Natchez (uncertain)",
+   "Bering Sea,Shumagin Islands": "United States of America,Alaska,Shumagin Islands",
+   "Cape Prince of Wales": "United States of America,Alaska,Cape Prince of Wales",
+   "Cook Inlet,Passage Island,Port Graham": "United States of America,Alaska,Port Graham",
+   "Darlington Agency": "United States of America,Oklahoma,Darlington Agency",
+   "Iyatayet": "United States of America,Alaska,Iyatayet",
+   "Unalakleet": "United States of America,Alaska,Unalakleet",
+   "Kuskokwim River": "United States of America,Alaska,Kuskokwim River",
+   "Klamath River Area (uncertain)": "United States of America,California (uncertain),Klamath River Area (uncertain)",
+   "Mesa Verde Region": "United States of America,Colorado,Mesa Verde Region",
+   "New Mexico Territory": "United States of America,New Mexico",
+   "Northern Siberia": "Siberia",
+   "Northern Siberia (uncertain)": "Siberia (uncertain)",
+   "Placer County,American River": "United States of America,California,Placer County,American River",
+   "Northfork Region (uncertain),Sierra Nevada Range": "United States of America,California,Northfork Region (uncertain),Sierra Nevada Range",
+   "Wichapec,Hupa Valley,Humboldt County": "United States of America,California,Humboldt County,Hupa Valley,Wichapec",
+   "Little Colorado Area (uncertain),San Juan Area (uncertain)": "United States of America,Little Colorado Area (uncertain),San Juan Area (uncertain)",
+   "Canadian Maritime Provinces": "Canada,Canadian Maritime Provinces",
+   "Mackenzie Area (uncertain)": "Canada,Mackenzie Area (uncertain)",
+   "Laird-Fraser Region (uncertain)": "Canada,Laird-Fraser Region (uncertain)",
+   "Thompson River": "Canada,British Columbia,Thompson River",
+   "Southhampton Island": "Canada,Southampton Island",
+   "Ohio River Valley": "United States of America,Ohio River Valley",
+   "West Indies,Bath Nevis": "Saint Kitts and Nevis,Bath",
+   "West Indies,Island of Antigua": "Antigua and Barbuda",
+   "Holland (uncertain)": "Netherlands (uncertain)",
+   "Poltava Region": "Ukraine,Poltava Region",
+   "Lower Colorado River,Gila River": "Lower Colorado River",
+   "Graham Agency,Great Plains (uncertain Plain)": "Great Plains (uncertain)",
+   "Upper Amazon,Rio del Darien": "Upper Amazon",
+   "Eastern Plains (uncertain),Northeast (uncertain)": "North America (uncertain)",
+   "South America,Patagonia (uncertain)": "Patagonia (uncertain)",
+   "Amazon River,Orinoco Region": "Amazon River"
+  },
+  "terms": {
+   "Cumaruara": [{"cc": "BR", "region": "BR.16", "label": "Lago Grande do Curuai", "point": [-2.2053, -55.242], "source": "Lago Grande do Curuai (de Vila Franca), GeoNames 3398727 (LK): Palmatary, The Archaeology of the Lower Tapajos Valley (1960), is based on the Penn Museum's own collections from Santarem and Lago Grande"}],
+   "Lago Grande": [{"cc": "BR", "region": "BR.16", "label": "Lago Grande do Curuai", "point": [-2.2053, -55.242], "source": "Lago Grande do Curuai (de Vila Franca), GeoNames 3398727 (LK): Palmatary, The Archaeology of the Lower Tapajos Valley (1960), is based on the Penn Museum's own collections from Santarem and Lago Grande"}],
+   "Doro Ana": [{"cc": "VE", "region": "VE.03", "source": "Apure: the collector's studies place the community on the Capanaparo river, Apure State (eHRAF World Cultures SS19)"}],
+   "Sitio Conte": [
+    {
+     "cc": "PA",
+     "region": "PA.03",
+     "source": "Coclé Province: the records' own credit line names the Coclé expedition; the site has no point in GeoNames"
+    }
+   ],
+   "Isthmus Of Darien": [
+    {
+     "cc": "PA"
+    }
+   ],
+   "Teotihuacan": [
+    {
+     "cc": "MX",
+     "region": "MX.15",
+     "any_region": true,
+     "level": "settlement",
+     "label": "Teotihuacán",
+     "point": [
+      19.6925,
+      -98.8439
+     ],
+     "source": "exsitu's existing point; the source files it under Mexico City"
+    }
+   ],
+   "San Juan Teotihuacan": [
+    {
+     "cc": "MX",
+     "region": "MX.15",
+     "any_region": true,
+     "level": "settlement",
+     "label": "Teotihuacán",
+     "point": [
+      19.6925,
+      -98.8439
+     ],
+     "source": "exsitu's existing point; the source files it under Mexico City"
+    }
+   ],
+   "Teotihuacan (Mexico)": [
+    {
+     "cc": "MX",
+     "region": "MX.15",
+     "any_region": true,
+     "level": "settlement",
+     "label": "Teotihuacán",
+     "point": [
+      19.6925,
+      -98.8439
+     ],
+     "source": "exsitu's existing point; the source files it under Mexico City"
+    }
+   ],
+   "Valley of Mexico": [
+    {
+     "cc": "MX",
+     "wide": true,
+     "label": "Valley of Mexico",
+     "point": [
+      19.6667,
+      -98.8667
+     ],
+     "source": "exsitu's existing region point"
+    }
+   ],
+   "Pachacamac": [
+    {
+     "cc": "PE",
+     "level": "settlement",
+     "label": "Pachacámac",
+     "point": [
+      -12.258,
+      -76.9
+     ],
+     "source": "exsitu's existing point; GeoNames 3933733 is the town of that name"
+    }
+   ],
+   "Marques": [
+    {
+     "cc": "PE",
+     "level": "settlement",
+     "label": "Márquez",
+     "point": [
+      -11.9423,
+      -77.134
+     ],
+     "source": "exsitu's existing point; GeoNames 3935251 (Hacienda Márquez)"
+    }
+   ],
+   "Huaca Paraiso": [
+    {
+     "cc": "PE",
+     "label": "El Paraíso",
+     "point": [
+      -11.9539,
+      -77.1184
+     ],
+     "source": "exsitu's existing point; the records' locus: on the road from Chuquitanta to Marques, near the Chillón"
+    }
+   ],
+   "Paraiso": [
+    {
+     "cc": "PE",
+     "label": "El Paraíso",
+     "point": [
+      -11.9539,
+      -77.1184
+     ],
+     "source": "exsitu's existing point; the records' locus: on the road from Chuquitanta to Marques, near the Chillón"
+    }
+   ],
+   "Ancon": [
+    {
+     "cc": "PE",
+     "level": "settlement",
+     "label": "Ancón",
+     "point": [
+      -11.771,
+      -77.169
+     ],
+     "source": "exsitu's existing point; GeoNames 3947775"
+    }
+   ],
+   "Chira Valley": [
+    {
+     "cc": "PE",
+     "region": "PE.20",
+     "source": "Piura Region: the Chira valley lies in it"
+    }
+   ],
+   "Rio la Chira": [
+    {
+     "cc": "PE",
+     "region": "PE.20",
+     "source": "Piura Region: the Chira valley lies in it"
+    }
+   ],
+   "Rio Curanja": [
+    {
+     "cc": "PE",
+     "region": "PE.25",
+     "source": "Ucayali Region: GeoNames 3697573 (river)"
+    }
+   ],
+   "Tiahuanaco": [
+    {
+     "cc": "BO",
+     "level": "settlement",
+     "label": "Tiwanaku",
+     "point": [
+      -16.553,
+      -68.682
+     ],
+     "source": "exsitu's existing point; GeoNames 3903046 (Tiahuanaco)"
+    }
+   ],
+   "Guajira Peninsula": [
+    {
+     "cc": "CO",
+     "region": "CO.17",
+     "source": "La Guajira Department: the Colombian part of the peninsula"
+    },
+    {
+     "cc": "VE",
+     "region": "VE.23",
+     "source": "Zulia: the Venezuelan part"
+    }
+   ],
+   "Sierra de Perija": [
+    {
+     "cc": "VE",
+     "region": "VE.23",
+     "source": "Zulia: the Venezuelan part"
+    }
+   ],
+   "Chama (Guatemala)": [
+    {
+     "cc": "GT",
+     "region": "GT.01",
+     "source": "the department GeoNames gives for the site"
+    }
+   ],
+   "Chama": [
+    {
+     "cc": "GT",
+     "region": "GT.01",
+     "source": "the department GeoNames gives for the site"
+    }
+   ],
+   "Ratinlixul": [
+    {
+     "cc": "GT",
+     "region": "GT.01",
+     "source": "the department GeoNames gives for the site"
+    }
+   ],
+   "Altar de Sacraficios": [
+    {
+     "cc": "GT",
+     "region": "GT.12",
+     "source": "the department GeoNames gives for the site"
+    }
+   ],
+   "Altar de Sacrificios": [
+    {
+     "cc": "GT",
+     "region": "GT.12",
+     "source": "the department GeoNames gives for the site"
+    }
+   ],
+   "Kaminaljuyu": [
+    {
+     "cc": "GT",
+     "level": "settlement",
+     "region": "GT.07",
+     "label": "Guatemala City",
+     "point": [
+      14.6407,
+      -90.5133
+     ],
+     "source": "exsitu's existing point; GeoNames 3595058 puts the site in the municipality of Guatemala"
+    }
+   ],
+   "Caracol": [
+    {
+     "cc": "BZ",
+     "region": "BZ.02",
+     "source": "Cayo District: GeoNames 3582462 (site)"
+    }
+   ],
+   "Guatemalan Highlands": [
+    {
+     "cc": "GT",
+     "label": "Guatemalan Highlands",
+     "point": [
+      15.0818,
+      -90.8713
+     ],
+     "source": "exsitu's existing region point",
+     "wide": true
+    }
+   ],
+   "Trinidad": [
+    {
+     "cc": "TT",
+     "label": "Trinidad",
+     "point": [
+      10.4436,
+      -61.2613
+     ],
+     "source": "exsitu's existing region point",
+     "rank": 3
+    }
+   ],
+   "Siberia": [
+    {
+     "cc": "RU",
+     "rank": 3,
+     "reach_km": 5000,
+     "label": "Siberia",
+     "point": [
+      60,
+      105
+     ],
+     "source": "exsitu's existing region point"
+    }
+   ],
+   "Coast Of Siberia": [
+    {
+     "cc": "RU",
+     "rank": 3,
+     "reach_km": 5000,
+     "label": "Siberia",
+     "point": [
+      60,
+      105
+     ],
+     "source": "exsitu's existing region point"
+    }
+   ],
+   "Northeast Coast Siberia": [
+    {
+     "cc": "RU",
+     "rank": 3,
+     "reach_km": 5000,
+     "label": "Siberia",
+     "point": [
+      60,
+      105
+     ],
+     "source": "exsitu's existing region point"
+    }
+   ],
+   "Northeastern Siberia": [
+    {
+     "cc": "RU",
+     "rank": 3,
+     "reach_km": 5000,
+     "label": "Siberia",
+     "point": [
+      60,
+      105
+     ],
+     "source": "exsitu's existing region point"
+    }
+   ],
+   "Northeast Siberia": [
+    {
+     "cc": "RU",
+     "rank": 3,
+     "reach_km": 5000,
+     "label": "Siberia",
+     "point": [
+      60,
+      105
+     ],
+     "source": "exsitu's existing region point"
+    }
+   ],
+   "Eastern Siberia": [
+    {
+     "cc": "RU",
+     "rank": 3,
+     "reach_km": 5000,
+     "label": "Siberia",
+     "point": [
+      60,
+      105
+     ],
+     "source": "exsitu's existing region point"
+    }
+   ],
+   "Sakhalin": [
+    {
+     "cc": "RU",
+     "label": "Sakhalin",
+     "point": [
+      50.5,
+      143.0
+     ],
+     "source": "exsitu's existing region point"
+    }
+   ],
+   "Dakotas": [
+    {
+     "cc": "US"
+    }
+   ],
+   "Dakota": [
+    {
+     "cc": "US"
+    }
+   ],
+   "New England": [
+    {
+     "cc": "US"
+    }
+   ],
+   "Victoria Land": [
+    {
+     "cc": "CA",
+     "any_region": true,
+     "rank": 2,
+     "reach_km": 400,
+     "label": "Victoria Island",
+     "point": [
+      70.9194,
+      -111.2096
+     ],
+     "source": "exsitu's existing region point"
+    }
+   ],
+   "Victoria Island": [
+    {
+     "cc": "CA",
+     "any_region": true,
+     "rank": 2,
+     "reach_km": 400,
+     "label": "Victoria Island",
+     "point": [
+      70.9194,
+      -111.2096
+     ],
+     "source": "exsitu's existing region point"
+    }
+   ],
+   "Labrador": [
+    {
+     "cc": "CA",
+     "region": "CA.05",
+     "source": "Labrador is part of the province"
+    }
+   ],
+   "Northeast Labrador": [
+    {
+     "cc": "CA",
+     "region": "CA.05",
+     "source": "Labrador is part of the province"
+    }
+   ],
+   "La Rioja City": [
+    {
+     "cc": "AR",
+     "region": "AR.12",
+     "source": "the city's province; the other place named beside it is not in GeoNames"
+    }
+   ],
+   "Chuitinamit": [
+    {
+     "cc": "GT",
+     "region": "GT.19",
+     "source": "Sololá: both places of that name in GeoNames lie there"
+    }
+   ],
+   "Gairaca": [
+    {
+     "cc": "CO",
+     "region": "CO.38",
+     "source": "Magdalena: GeoNames 3681649 (Ancón Guairaca, bay)"
+    }
+   ],
+   "Pozos Colorados": [
+    {
+     "cc": "CO",
+     "region": "CO.38",
+     "source": "Magdalena: both places of that name in GeoNames lie there"
+    }
+   ],
+   "Cachilaya": [
+    {
+     "cc": "BO",
+     "region": "BO.04",
+     "source": "La Paz Department: both places of that name in GeoNames lie there"
+    }
+   ],
+   "Coban District": [
+    {
+     "cc": "GT",
+     "region": "GT.01",
+     "source": "Alta Verapaz: the department of Cobán"
+    }
+   ],
+   "Angmagssalik District": [
+    {
+     "cc": "GL",
+     "label": "Near Tasiilaq",
+     "point": [
+      65.6145,
+      -37.6368
+     ],
+     "source": "GeoNames 3424607 (PPL), formerly Angmagssalik"
+    }
+   ],
+   "Piedras Negras": [
+    {
+     "cc": "GT",
+     "region": "GT.12",
+     "source": "the Petén site: the records come from the Piedras Negras expedition; the namesakes are elsewhere"
+    }
+   ],
+   "Cahabon District": [
+    {
+     "cc": "GT",
+     "region": "GT.01",
+     "source": "Alta Verapaz: GeoNames 3599265 (Cahabón)"
+    }
+   ],
+   "Bonda": [
+    {
+     "cc": "CO",
+     "region": "CO.38",
+     "source": "the region GeoNames 3688619 gives for the only place of that name"
+    }
+   ],
+   "Bonda (City)": [
+    {
+     "cc": "CO",
+     "region": "CO.38",
+     "source": "the region GeoNames 3688619 gives for the only place of that name"
+    }
+   ],
+   "Taganga": [
+    {
+     "cc": "CO",
+     "region": "CO.38",
+     "source": "the region GeoNames 3667573 gives for the only place of that name"
+    }
+   ],
+   "Aigachi": [
+    {
+     "cc": "BO",
+     "region": "BO.04",
+     "source": "the region GeoNames 3923498 gives for the only place of that name"
+    }
+   ],
+   "Vituncani": [
+    {
+     "cc": "BO",
+     "region": "BO.04",
+     "source": "the region GeoNames 12498075 gives for the only place of that name"
+    }
+   ],
+   "Cuzi": [
+    {
+     "cc": "VE",
+     "region": "VE.23",
+     "source": "the region GeoNames 3644573 gives for the only place of that name"
+    }
+   ],
+   "Colonia Dublan": [
+    {
+     "cc": "MX",
+     "region": "MX.06",
+     "source": "the region GeoNames 4013429 gives for the only place of that name"
+    }
+   ],
+   "Caudivilla": [
+    {
+     "cc": "PE",
+     "region": "PE.15",
+     "source": "Lima Region: one record says Valley of Lima; the only Caudivilla in GeoNames (3945182) is in the region too, but not in that valley"
+    }
+   ],
+   "Bonasila": [
+    {
+     "cc": "US",
+     "region": "US.AK",
+     "level": "settlement",
+     "label": "Bonasila",
+     "point": [
+      62.4239,
+      -160.0525
+     ],
+     "source": "GeoNames alternate name of Paradise (abandoned village)"
+    }
+   ],
+   "Bonasila Beach": [
+    {
+     "cc": "US",
+     "region": "US.AK",
+     "level": "settlement",
+     "label": "Bonasila",
+     "point": [
+      62.4239,
+      -160.0525
+     ],
+     "source": "GeoNames alternate name of Paradise (abandoned village)"
+    }
+   ],
+   "Cape York (greenland)": [
+    {
+     "cc": "GL",
+     "label": "Cape York",
+     "point": [
+      75.91,
+      -66.45
+     ],
+     "source": "GeoNames Kap York"
+    }
+   ],
+   "Cape York": [
+    {
+     "cc": "GL",
+     "label": "Cape York",
+     "point": [
+      75.91,
+      -66.45
+     ],
+     "source": "GeoNames Kap York"
+    }
+   ],
+   "Pueblito": [
+    {
+     "cc": "MX",
+     "region": "MX.10",
+     "source": "too common a name for a town"
+    }
+   ],
+   "Hudson Bay": [
+    {
+     "cc": "CA",
+     "source": "a sea along several provinces"
+    }
+   ],
+   "Chunchos": [
+    {
+     "cc": "PE",
+     "source": "a people, not a place"
+    }
+   ],
+   "Cano Negro": [
+    {
+     "cc": "CO",
+     "source": "several places of that name"
+    }
+   ],
+   "Amazon District": [
+    {
+     "cc": "PE",
+     "source": "not a present-day region"
+    }
+   ],
+   "E Coast Of Hudson Bay": [
+    {
+     "cc": "CA",
+     "region": "CA.10",
+     "any_region": true,
+     "source": "on the Quebec side of the Labrador peninsula"
+    }
+   ],
+   "Povungnituk": [
+    {
+     "cc": "CA",
+     "region": "CA.10",
+     "any_region": true,
+     "source": "on the Quebec side of the Labrador peninsula"
+    }
+   ],
+   "Port Harrison": [
+    {
+     "cc": "CA",
+     "region": "CA.10",
+     "any_region": true,
+     "source": "on the Quebec side of the Labrador peninsula"
+    }
+   ],
+   "Lake Mistassini": [
+    {
+     "cc": "CA",
+     "region": "CA.10",
+     "any_region": true,
+     "source": "on the Quebec side of the Labrador peninsula"
+    }
+   ],
+   "Ungava": [
+    {
+     "cc": "CA",
+     "region": "CA.10",
+     "any_region": true,
+     "source": "on the Quebec side of the Labrador peninsula"
+    }
+   ],
+   "Fort Chino": [
+    {
+     "cc": "CA",
+     "region": "CA.10",
+     "any_region": true,
+     "source": "on the Quebec side of the Labrador peninsula"
+    }
+   ],
+   "St. Augustine River": [
+    {
+     "cc": "CA",
+     "region": "CA.10",
+     "any_region": true,
+     "source": "on the Quebec side of the Labrador peninsula"
+    }
+   ],
+   "7 Islands": [
+    {
+     "cc": "CA",
+     "region": "CA.10",
+     "any_region": true,
+     "source": "on the Quebec side of the Labrador peninsula"
+    }
+   ],
+   "Boise Bay": [
+    {
+     "cc": "CA",
+     "region": "CA.10",
+     "any_region": true,
+     "source": "on the Quebec side of the Labrador peninsula"
+    }
+   ],
+   "Bugavita": [
+    {
+     "cc": "PA",
+     "region": "PA.02",
+     "level": "settlement",
+     "label": "Bugabita",
+     "point": [
+      8.5257,
+      -82.6383
+     ],
+     "source": "GeoNames 3713664 (PPLX)"
+    }
+   ],
+   "Azcapotzalco": [
+    {
+     "cc": "MX",
+     "region": "MX.09",
+     "level": "settlement",
+     "label": "Azcapotzalco",
+     "point": [
+      19.487,
+      -99.1859
+     ],
+     "source": "GeoNames 3532497 (PPL)"
+    }
+   ],
+   "Atzcapotzalco": [
+    {
+     "cc": "MX",
+     "region": "MX.09",
+     "level": "settlement",
+     "label": "Azcapotzalco",
+     "point": [
+      19.487,
+      -99.1859
+     ],
+     "source": "GeoNames 3532497 (PPL)"
+    }
+   ],
+   "Atzacapotzalco": [
+    {
+     "cc": "MX",
+     "region": "MX.09",
+     "level": "settlement",
+     "label": "Azcapotzalco",
+     "point": [
+      19.487,
+      -99.1859
+     ],
+     "source": "GeoNames 3532497 (PPL)"
+    }
+   ],
+   "San Miguel Atzacapotzalco": [
+    {
+     "cc": "MX",
+     "region": "MX.09",
+     "level": "settlement",
+     "label": "Azcapotzalco",
+     "point": [
+      19.487,
+      -99.1859
+     ],
+     "source": "GeoNames 3532497 (PPL)"
+    }
+   ],
+   "San Miguel Azcapotzalco": [
+    {
+     "cc": "MX",
+     "region": "MX.09",
+     "level": "settlement",
+     "label": "Azcapotzalco",
+     "point": [
+      19.487,
+      -99.1859
+     ],
+     "source": "GeoNames 3532497 (PPL)"
+    }
+   ],
+   "Teul": [
+    {
+     "cc": "MX",
+     "region": "MX.32",
+     "level": "settlement",
+     "label": "Teúl de González Ortega",
+     "point": [
+      21.4638,
+      -103.461
+     ],
+     "source": "GeoNames 3981725 (PPLA2)"
+    }
+   ],
+   "Texcoco": [
+    {
+     "cc": "MX",
+     "region": "MX.15",
+     "level": "settlement",
+     "label": "Texcoco de Mora",
+     "point": [
+      19.5119,
+      -98.8829
+     ],
+     "source": "GeoNames 3515715 (PPLA2)"
+    }
+   ],
+   "Tres Zapotes": [
+    {
+     "cc": "MX",
+     "region": "MX.30",
+     "level": "settlement",
+     "label": "Tres Zapotes",
+     "point": [
+      18.4671,
+      -95.4382
+     ],
+     "source": "GeoNames 3515111 (PPL)"
+    }
+   ],
+   "El Zape": [
+    {
+     "cc": "MX",
+     "region": "MX.10",
+     "level": "settlement",
+     "label": "El Zape",
+     "point": [
+      25.7717,
+      -105.788
+     ],
+     "source": "GeoNames 4006901 (PPL)"
+    }
+   ],
+   "Zape": [
+    {
+     "cc": "MX",
+     "region": "MX.10",
+     "level": "settlement",
+     "label": "El Zape",
+     "point": [
+      25.7717,
+      -105.788
+     ],
+     "source": "GeoNames 4006901 (PPL)"
+    }
+   ],
+   "Santa Ana (Zape)": [
+    {
+     "cc": "MX",
+     "region": "MX.10",
+     "level": "settlement",
+     "label": "El Zape",
+     "point": [
+      25.7717,
+      -105.788
+     ],
+     "source": "GeoNames 4006901 (PPL)"
+    }
+   ],
+   "Cholula": [
+    {
+     "cc": "MX",
+     "region": "MX.21",
+     "level": "settlement",
+     "label": "Cholula",
+     "point": [
+      19.0641,
+      -98.3035
+     ],
+     "source": "GeoNames 3530757 (PPL)"
+    }
+   ],
+   "Jonuta": [
+    {
+     "cc": "MX",
+     "region": "MX.27",
+     "level": "settlement",
+     "label": "Jonuta",
+     "point": [
+      18.0898,
+      -92.1381
+     ],
+     "source": "GeoNames 3526453 (PPLA2)"
+    }
+   ],
+   "Jonuta Pyramid": [
+    {
+     "cc": "MX",
+     "region": "MX.27",
+     "level": "settlement",
+     "label": "Jonuta",
+     "point": [
+      18.0898,
+      -92.1381
+     ],
+     "source": "GeoNames 3526453 (PPLA2)"
+    }
+   ],
+   "Mitla": [
+    {
+     "cc": "MX",
+     "region": "MX.20",
+     "level": "settlement",
+     "label": "Mitla",
+     "point": [
+      16.9217,
+      -96.3629
+     ],
+     "source": "GeoNames 3518117 (PPLA2)"
+    }
+   ],
+   "Chimbote": [
+    {
+     "cc": "PE",
+     "region": "PE.02",
+     "level": "settlement",
+     "label": "Chimbote",
+     "point": [
+      -9.0751,
+      -78.5937
+     ],
+     "source": "GeoNames 3698304 (PPLA3); the only town of that name; the others are hamlets in the Amazon"
+    }
+   ],
+   "Viru Valley": [
+    {
+     "cc": "PE",
+     "region": "PE.13",
+     "rank": 3,
+     "label": "Virú Province",
+     "point": [
+      -8.522,
+      -78.6035
+     ],
+     "source": "GeoNames 8349563 (ADM2); the valley lies in the province"
+    }
+   ],
+   "Santiago De Caos": [
+    {
+     "cc": "PE",
+     "region": "PE.13",
+     "level": "settlement",
+     "label": "Santiago de Cao",
+     "point": [
+      -7.9589,
+      -79.2392
+     ],
+     "source": "GeoNames 3692073 (PPL)"
+    }
+   ],
+   "Vicus": [
+    {
+     "cc": "PE",
+     "region": "PE.20",
+     "level": "settlement",
+     "label": "Vícus",
+     "point": [
+      -5.1636,
+      -80.1403
+     ],
+     "source": "GeoNames 3690926 (PPL)"
+    }
+   ],
+   "Nazca": [
+    {
+     "cc": "PE",
+     "region": "PE.11",
+     "level": "settlement",
+     "label": "Nasca",
+     "point": [
+      -14.831,
+      -74.939
+     ],
+     "source": "GeoNames 3934356 (PPLA3)"
+    }
+   ],
+   "Paco Island": [
+    {
+     "cc": "BO",
+     "region": "BO.04",
+     "label": "Isla Paco",
+     "point": [
+      -16.3167,
+      -68.7833
+     ],
+     "source": "GeoNames 3909089 (ISL)"
+    }
+   ],
+   "Tirasca": [
+    {
+     "cc": "BO",
+     "region": "BO.04",
+     "level": "settlement",
+     "label": "Tirasca",
+     "point": [
+      -16.3167,
+      -68.6833
+     ],
+     "source": "GeoNames 3902902 (PPL)"
+    }
+   ],
+   "Gaira": [
+    {
+     "cc": "CO",
+     "region": "CO.38",
+     "level": "settlement",
+     "label": "Gaira",
+     "point": [
+      11.1932,
+      -74.2229
+     ],
+     "source": "GeoNames 3682254 (PPL); the records' Tairona expedition worked at Santa Marta"
+    }
+   ],
+   "Cojoro": [
+    {
+     "cc": "VE",
+     "region": "VE.23",
+     "level": "settlement",
+     "label": "Cojoro",
+     "point": [
+      11.6419,
+      -71.8368
+     ],
+     "source": "GeoNames 3645381 (PPL)"
+    }
+   ],
+   "Santarem": [
+    {
+     "cc": "BR",
+     "region": "BR.16",
+     "level": "settlement",
+     "label": "Santarém",
+     "point": [
+      -2.4431,
+      -54.7083
+     ],
+     "source": "GeoNames 3389353 (PPL); the source's own fuller path is Para State,Santarem"
+    }
+   ],
+   "Marajo Island": [
+    {
+     "cc": "BR",
+     "region": "BR.16",
+     "reach_km": 200,
+     "rank": 2,
+     "label": "Marajó Island",
+     "point": [
+      -0.8487,
+      -49.5152
+     ],
+     "source": "GeoNames 3395453 (ISL)"
+    }
+   ],
+   "Santo Tomas Chichicastenango": [
+    {
+     "cc": "GT",
+     "region": "GT.14",
+     "level": "settlement",
+     "label": "Chichicastenango",
+     "point": [
+      14.9433,
+      -91.1112
+     ],
+     "source": "GeoNames 3598655 (PPLA2)"
+    }
+   ],
+   "Tobago": [
+    {
+     "cc": "TT",
+     "region": "TT.11",
+     "label": "Tobago",
+     "point": [
+      11.25,
+      -60.6667
+     ],
+     "source": "GeoNames 3573607 (ISL)"
+    }
+   ],
+   "Carriacou": [
+    {
+     "cc": "GD",
+     "rank": 2,
+     "label": "Carriacou",
+     "point": [
+      12.4733,
+      -61.4543
+     ],
+     "source": "GeoNames 3580384 (ISL)"
+    }
+   ],
+   "Baracoa": [
+    {
+     "cc": "CU",
+     "region": "CU.10",
+     "level": "settlement",
+     "label": "Baracoa",
+     "point": [
+      20.348,
+      -74.4971
+     ],
+     "source": "GeoNames 3567834 (PPLA2)"
+    }
+   ],
+   "Saint Croix": [
+    {
+     "cc": "VI",
+     "region": "VI.010",
+     "label": "Saint Croix",
+     "point": [
+      17.7275,
+      -64.747
+     ],
+     "source": "GeoNames 4796512 (PPLA)"
+    }
+   ],
+   "Saint Croix (Island)": [
+    {
+     "cc": "VI",
+     "region": "VI.010",
+     "label": "Saint Croix",
+     "point": [
+      17.7275,
+      -64.747
+     ],
+     "source": "GeoNames 4796512 (PPLA)"
+    }
+   ],
+   "St. Croix": [
+    {
+     "cc": "VI",
+     "region": "VI.010",
+     "label": "Saint Croix",
+     "point": [
+      17.7275,
+      -64.747
+     ],
+     "source": "GeoNames 4796512 (PPLA)"
+    }
+   ],
+   "Utkiavik": [
+    {
+     "cc": "US",
+     "region": "US.AK",
+     "level": "settlement",
+     "label": "Utqiagvik",
+     "point": [
+      71.2906,
+      -156.7887
+     ],
+     "source": "GeoNames 5880054 (PPLA2); the old village lies in the town"
+    }
+   ],
+   "Utkiavin": [
+    {
+     "cc": "US",
+     "region": "US.AK",
+     "level": "settlement",
+     "label": "Utqiagvik",
+     "point": [
+      71.2906,
+      -156.7887
+     ],
+     "source": "GeoNames 5880054 (PPLA2); the old village lies in the town"
+    }
+   ],
+   "King Island": [
+    {
+     "cc": "US",
+     "region": "US.AK",
+     "label": "King Island",
+     "point": [
+      64.9709,
+      -168.0658
+     ],
+     "source": "GeoNames 5866322 (ISL)"
+    }
+   ],
+   "Knight Island": [
+    {
+     "cc": "US",
+     "region": "US.AK",
+     "label": "Knight Island",
+     "point": [
+      59.7197,
+      -139.5625
+     ],
+     "source": "GeoNames 5554642 (ISL); the one in Yakutat Bay, named beside it"
+    }
+   ],
+   "Seward Peninsula": [
+    {
+     "cc": "US",
+     "region": "US.AK",
+     "rank": 2,
+     "label": "Seward Peninsula",
+     "point": [
+      65.3333,
+      -164.25
+     ],
+     "source": "GeoNames 5873783 (CAPE)"
+    }
+   ],
+   "Laguna Pueblo": [
+    {
+     "cc": "US",
+     "region": "US.NM",
+     "level": "settlement",
+     "label": "Laguna Pueblo",
+     "point": [
+      35.0367,
+      -107.3828
+     ],
+     "source": "GeoNames 5475044 (PPL)"
+    }
+   ],
+   "Laguna": [
+    {
+     "cc": "US",
+     "region": "US.NM",
+     "level": "settlement",
+     "label": "Laguna Pueblo",
+     "point": [
+      35.0367,
+      -107.3828
+     ],
+     "source": "GeoNames 5475044 (PPL)"
+    }
+   ],
+   "Acoma": [
+    {
+     "cc": "US",
+     "region": "US.NM",
+     "rank": 2,
+     "label": "Acoma Pueblo",
+     "point": [
+      34.7839,
+      -107.6677
+     ],
+     "source": "GeoNames 5454213 (ADMD)"
+    }
+   ],
+   "Acoma Pueblo": [
+    {
+     "cc": "US",
+     "region": "US.NM",
+     "rank": 2,
+     "label": "Acoma Pueblo",
+     "point": [
+      34.7839,
+      -107.6677
+     ],
+     "source": "GeoNames 5454213 (ADMD)"
+    }
+   ],
+   "Isleta": [
+    {
+     "cc": "US",
+     "region": "US.NM",
+     "rank": 2,
+     "label": "Isleta Pueblo",
+     "point": [
+      34.8882,
+      -106.6646
+     ],
+     "source": "GeoNames 5472893 (ADMD)"
+    }
+   ],
+   "Isleta Pueblo": [
+    {
+     "cc": "US",
+     "region": "US.NM",
+     "rank": 2,
+     "label": "Isleta Pueblo",
+     "point": [
+      34.8882,
+      -106.6646
+     ],
+     "source": "GeoNames 5472893 (ADMD)"
+    }
+   ],
+   "San Juan Pueblo": [
+    {
+     "cc": "US",
+     "region": "US.NM",
+     "level": "settlement",
+     "label": "Ohkay Owingeh",
+     "point": [
+      36.0508,
+      -106.069
+     ],
+     "source": "GeoNames 7262027 (PPL)"
+    }
+   ],
+   "Cochiti Pueblo": [
+    {
+     "cc": "US",
+     "region": "US.NM",
+     "level": "settlement",
+     "label": "Cochiti Pueblo",
+     "point": [
+      35.6089,
+      -106.3503
+     ],
+     "source": "GeoNames 5462480 (PPL)"
+    }
+   ],
+   "Navajo Reservation": [
+    {
+     "cc": "US",
+     "any_region": true,
+     "rank": 2,
+     "label": "Navajo Nation",
+     "point": [
+      35.6247,
+      -111.251
+     ],
+     "source": "GeoNames 5306240 (ADMD)"
+    }
+   ],
+   "Navaho Reservation": [
+    {
+     "cc": "US",
+     "any_region": true,
+     "rank": 2,
+     "label": "Navajo Nation",
+     "point": [
+      35.6247,
+      -111.251
+     ],
+     "source": "GeoNames 5306240 (ADMD)"
+    }
+   ],
+   "Navajo Indian Reservation": [
+    {
+     "cc": "US",
+     "any_region": true,
+     "rank": 2,
+     "label": "Navajo Nation",
+     "point": [
+      35.6247,
+      -111.251
+     ],
+     "source": "GeoNames 5306240 (ADMD)"
+    }
+   ],
+   "Navaho Mountain": [
+    {
+     "cc": "US",
+     "any_region": true,
+     "label": "Navajo Mountain",
+     "point": [
+      37.0342,
+      -110.8696
+     ],
+     "source": "GeoNames 5543780 (MT)"
+    }
+   ],
+   "Grassy Cove": [
+    {
+     "cc": "US",
+     "region": "US.TN",
+     "level": "settlement",
+     "label": "Grassy Cove",
+     "point": [
+      35.8406,
+      -84.918
+     ],
+     "source": "GeoNames 4625782 (PPL)"
+    }
+   ],
+   "Key Marco": [
+    {
+     "cc": "US",
+     "region": "US.FL",
+     "level": "settlement",
+     "label": "Marco Island",
+     "point": [
+      25.9412,
+      -81.7184
+     ],
+     "source": "GeoNames 4163388 (PPL); Key Marco is today's Marco Island"
+    }
+   ],
+   "Merrits Island": [
+    {
+     "cc": "US",
+     "region": "US.FL",
+     "level": "settlement",
+     "label": "Merritt Island",
+     "point": [
+      28.359,
+      -80.69
+     ],
+     "source": "GeoNames 4164092 (PPL)"
+    }
+   ],
+   "Hot Springs County": [
+    {
+     "cc": "US",
+     "region": "US.AR",
+     "rank": 3,
+     "label": "Hot Spring County",
+     "point": [
+      34.3176,
+      -92.946
+     ],
+     "source": "GeoNames 4115406 (ADM2)"
+    }
+   ],
+   "Prince George County": [
+    {
+     "cc": "US",
+     "region": "US.MD",
+     "rank": 3,
+     "label": "Prince George's County",
+     "point": [
+      38.8295,
+      -76.8473
+     ],
+     "source": "GeoNames 4366164 (ADM2)"
+    }
+   ],
+   "Chesser's Island": [
+    {
+     "cc": "US",
+     "region": "US.GA",
+     "label": "Chesser Island",
+     "point": [
+      30.7066,
+      -82.1623
+     ],
+     "source": "GeoNames 4187621 (ISL)"
+    }
+   ],
+   "Okefinokee Swamp": [
+    {
+     "cc": "US",
+     "region": "US.GA",
+     "rank": 2,
+     "label": "Okefenokee Swamp",
+     "point": [
+      30.6669,
+      -82.3332
+     ],
+     "source": "GeoNames 4213975 (SWMP)"
+    }
+   ],
+   "Hot Spring County": [
+    {
+     "cc": "US",
+     "region": "US.AR",
+     "rank": 3,
+     "label": "Hot Spring County",
+     "point": [
+      34.3176,
+      -92.946
+     ],
+     "source": "GeoNames 4115406 (ADM2)"
+    }
+   ],
+   "Queen Charlotte Islands": [
+    {
+     "cc": "CA",
+     "region": "CA.02",
+     "rank": 2,
+     "label": "Haida Gwaii",
+     "point": [
+      53.004,
+      -132.0342
+     ],
+     "source": "GeoNames 6115068 (ISLS)"
+    }
+   ],
+   "Lake St. John": [
+    {
+     "cc": "CA",
+     "region": "CA.10",
+     "label": "Lac Saint-Jean",
+     "point": [
+      48.5945,
+      -72.0301
+     ],
+     "source": "GeoNames 6041217 (LK)"
+    }
+   ],
+   "Repulse Bay": [
+    {
+     "cc": "CA",
+     "region": "CA.14",
+     "rank": 2,
+     "label": "Repulse Bay",
+     "point": [
+      66.3342,
+      -85.9992
+     ],
+     "source": "GeoNames 6119527 (BAY)"
+    }
+   ],
+   "Point Pleasant": [
+    {
+     "cc": "US",
+     "region": "US.PA",
+     "level": "settlement",
+     "label": "Point Pleasant",
+     "point": [
+      40.4226,
+      -75.0663
+     ],
+     "source": "GeoNames 5206760 (PPL); Bucks County"
+    }
+   ],
+   "Upper Lake": [
+    {
+     "cc": "US",
+     "region": "US.CA",
+     "level": "settlement",
+     "label": "Upper Lake",
+     "point": [
+      39.1646,
+      -122.9106
+     ],
+     "source": "GeoNames 5405038 (PPL); Lake County"
+    }
+   ],
+   "Ayapel": [
+    {
+     "cc": "CO",
+     "any_region": true,
+     "level": "settlement",
+     "label": "Ayapel",
+     "point": [
+      8.3137,
+      -75.1398
+     ],
+     "source": "GeoNames 3689381 (PPLA2); in Córdoba, a department of its own since 1952; the source files it under Antioquia"
+    }
+   ],
+   "Casas Grandes": [
+    {
+     "cc": "MX",
+     "region": "MX.06",
+     "level": "settlement",
+     "label": "Casas Grandes",
+     "point": [
+      30.3775,
+      -107.952
+     ],
+     "source": "GeoNames 4015076 (PPLA2); the town; the namesakes are hamlets"
+    }
+   ],
+   "Acambaro": [
+    {
+     "cc": "MX",
+     "region": "MX.11",
+     "level": "settlement",
+     "label": "Acámbaro",
+     "point": [
+      20.0325,
+      -100.7243
+     ],
+     "source": "GeoNames 4019827 (PPLA2); the town; the namesakes are hamlets"
+    }
+   ],
+   "Uaxactun": [
+    {
+     "cc": "GT",
+     "region": "GT.12",
+     "level": "settlement",
+     "label": "Uaxactún",
+     "point": [
+      17.3936,
+      -89.6336
+     ],
+     "source": "GeoNames 3588073 (PPL); village and site share the point"
+    }
+   ],
+   "Fury And Hecla Strait": [
+    {
+     "cc": "CA",
+     "region": "CA.14",
+     "label": "Fury and Hecla Strait",
+     "point": [
+      69.9011,
+      -83.9993
+     ],
+     "source": "GeoNames 5958816 (CHN)"
+    }
+   ],
+   "Pueblo Nuevo": [
+    {
+     "cc": "VE",
+     "region": "VE.11",
+     "level": "settlement",
+     "label": "Pueblo Nuevo",
+     "point": [
+      11.9479,
+      -69.9231
+     ],
+     "source": "GeoNames 3629768 (PPLA2); Paraguaná, named beside it"
+    }
+   ],
+   "San Miguel Totonicapan": [
+    {
+     "cc": "GT",
+     "region": "GT.21",
+     "level": "settlement",
+     "label": "Totonicapán",
+     "point": [
+      14.9119,
+      -91.3605
+     ],
+     "source": "GeoNames 3588258 (PPLA)"
+    }
+   ],
+   "Devil's Lake Reservation": [
+    {
+     "cc": "US",
+     "region": "US.ND",
+     "rank": 2,
+     "label": "Spirit Lake Reservation",
+     "point": [
+      47.9105,
+      -98.8838
+     ],
+     "source": "GeoNames 5059250 (ADMD)"
+    }
+   ],
+   "Kachemak Bay": [
+    {
+     "cc": "US",
+     "region": "US.AK",
+     "label": "Kachemak Bay",
+     "point": [
+      59.6478,
+      -151.3234
+     ],
+     "source": "GeoNames 5865569 (BAY)"
+    }
+   ],
+   "Baffin Island": [
+    {
+     "cc": "CA",
+     "region": "CA.14",
+     "reach_km": 900,
+     "rank": 2,
+     "label": "Baffin Island",
+     "point": [
+      69.4386,
+      -74.6472
+     ],
+     "source": "GeoNames 5889292 (ISL)"
+    }
+   ],
+   "Baffin Land": [
+    {
+     "cc": "CA",
+     "region": "CA.14",
+     "reach_km": 900,
+     "rank": 2,
+     "label": "Baffin Island",
+     "point": [
+      69.4386,
+      -74.6472
+     ],
+     "source": "GeoNames 5889292 (ISL)"
+    }
+   ],
+   "Baffinland": [
+    {
+     "cc": "CA",
+     "region": "CA.14",
+     "reach_km": 900,
+     "rank": 2,
+     "label": "Baffin Island",
+     "point": [
+      69.4386,
+      -74.6472
+     ],
+     "source": "GeoNames 5889292 (ISL)"
+    }
+   ],
+   "Vancouver Island": [
+    {
+     "cc": "CA",
+     "region": "CA.02",
+     "reach_km": 260,
+     "rank": 2,
+     "label": "Vancouver Island",
+     "point": [
+      49.6506,
+      -125.4494
+     ],
+     "source": "GeoNames 6173336 (ISL)"
+    }
+   ],
+   "Southampton Island": [
+    {
+     "cc": "CA",
+     "region": "CA.14",
+     "reach_km": 250,
+     "rank": 2,
+     "label": "Southampton Island",
+     "point": [
+      64.4633,
+      -84.5013
+     ],
+     "source": "GeoNames 6151514 (ISL)"
+    }
+   ],
+   "Isla Marajo": [
+    {
+     "cc": "BR",
+     "region": "BR.16",
+     "reach_km": 200,
+     "rank": 2,
+     "label": "Ilha de Marajó",
+     "point": [
+      -0.8487,
+      -49.5152
+     ],
+     "source": "GeoNames 3395453 (ISL)"
+    }
+   ],
+   "Zuni": [
+    {
+     "cc": "US",
+     "region": "US.NM",
+     "level": "settlement",
+     "label": "Zuni Pueblo",
+     "point": [
+      35.0725,
+      -108.8506
+     ],
+     "source": "GeoNames 5499004 (PPL)"
+    }
+   ],
+   "Zuni Pueblo": [
+    {
+     "cc": "US",
+     "region": "US.NM",
+     "level": "settlement",
+     "label": "Zuni Pueblo",
+     "point": [
+      35.0725,
+      -108.8506
+     ],
+     "source": "GeoNames 5499004 (PPL)"
+    }
+   ],
+   "Zuni Reservation": [
+    {
+     "cc": "US",
+     "region": "US.NM",
+     "level": "settlement",
+     "label": "Zuni Pueblo",
+     "point": [
+      35.0725,
+      -108.8506
+     ],
+     "source": "GeoNames 5499004 (PPL)"
+    }
+   ],
+   "Poverty Point": [
+    {
+     "cc": "US",
+     "region": "US.LA",
+     "label": "Poverty Point",
+     "point": [
+      32.6424,
+      -91.4083
+     ],
+     "source": "GeoNames 4337943 (PRK)"
+    }
+   ],
+   "Mesa Verde": [
+    {
+     "cc": "US",
+     "region": "US.CO",
+     "rank": 2,
+     "label": "Mesa Verde National Park",
+     "point": [
+      37.239,
+      -108.4624
+     ],
+     "source": "GeoNames 5430864 (PRK)"
+    }
+   ],
+   "Mesa Verde District": [
+    {
+     "cc": "US",
+     "region": "US.CO",
+     "rank": 2,
+     "label": "Mesa Verde National Park",
+     "point": [
+      37.239,
+      -108.4624
+     ],
+     "source": "GeoNames 5430864 (PRK)"
+    }
+   ],
+   "Mesa Verde National Park": [
+    {
+     "cc": "US",
+     "region": "US.CO",
+     "rank": 2,
+     "label": "Mesa Verde National Park",
+     "point": [
+      37.239,
+      -108.4624
+     ],
+     "source": "GeoNames 5430864 (PRK)"
+    }
+   ],
+   "Benque Viejo": [
+    {
+     "cc": "BZ",
+     "region": "BZ.02",
+     "level": "settlement",
+     "label": "Benque Viejo el Carmen",
+     "point": [
+      17.075,
+      -89.1392
+     ],
+     "source": "GeoNames 3582662 (PPL)"
+    }
+   ],
+   "Palin": [
+    {
+     "cc": "GT",
+     "region": "GT.06",
+     "level": "settlement",
+     "label": "Palín",
+     "point": [
+      14.4036,
+      -90.6966
+     ],
+     "source": "GeoNames 3591833 (PPLA2); the town; the namesake is a hamlet"
+    }
+   ],
+   "Cozumel": [
+    {
+     "cc": "MX",
+     "region": "MX.23",
+     "level": "settlement",
+     "label": "Cozumel",
+     "point": [
+      20.5004,
+      -86.9427
+     ],
+     "source": "GeoNames 3530103 (PPLA2); the town; the namesakes are hamlets"
+    }
+   ],
+   "Baker Lake": [
+    {
+     "cc": "CA",
+     "region": "CA.14",
+     "level": "settlement",
+     "label": "Baker Lake",
+     "point": [
+      64.3201,
+      -96.0212
+     ],
+     "source": "GeoNames 5891871 (PPLL); the records are Inuit; the namesakes are lakes in the south"
+    }
+   ],
+   "Cape Deshnev": [
+    {
+     "cc": "RU",
+     "region": "RU.15",
+     "label": "Cape Dezhnev",
+     "point": [
+      66.0809,
+      -169.6521
+     ],
+     "source": "GeoNames 4031747 (CAPE)"
+    }
+   ],
+   "East Cape": [
+    {
+     "cc": "RU",
+     "region": "RU.15",
+     "label": "Cape Dezhnev",
+     "point": [
+      66.0809,
+      -169.6521
+     ],
+     "source": "GeoNames 4031747 (CAPE)"
+    }
+   ],
+   "Port au Prince": [
+    {
+     "cc": "HT",
+     "region": "HT.11",
+     "level": "settlement",
+     "label": "Port-au-Prince",
+     "point": [
+      18.5435,
+      -72.3388
+     ],
+     "source": "GeoNames 3718426 (PPLC)"
+    }
+   ],
+   "Chulumani": [
+    {
+     "cc": "BO",
+     "region": "BO.04",
+     "level": "settlement",
+     "label": "Chulumani",
+     "point": [
+      -16.4086,
+      -67.5294
+     ],
+     "source": "GeoNames 3920244 (PPL); the town; the namesakes are hamlets"
+    }
+   ],
+   "St. Ann's Parish": [
+    {
+     "cc": "JM",
+     "region": "JM.09",
+     "rank": 3,
+     "label": "Saint Ann Parish",
+     "point": [
+      18.35,
+      -77.2667
+     ],
+     "source": "GeoNames 3488715 (ADM1)"
+    }
+   ],
+   "Yara": [
+    {
+     "cc": "CU",
+     "region": "CU.09",
+     "level": "settlement",
+     "label": "Yara",
+     "point": [
+      20.2742,
+      -76.9523
+     ],
+     "source": "GeoNames 3533753 (PPLA2); the town; the namesakes are hamlets"
+    }
+   ],
+   "Admiralty Island": [
+    {
+     "cc": "US",
+     "region": "US.AK",
+     "rank": 2,
+     "reach_km": 120,
+     "label": "Admiralty Island",
+     "point": [
+      57.6667,
+      -134.3333
+     ],
+     "source": "GeoNames 5844270 (ISL)"
+    }
+   ],
+   "Calixtlahuaca": [
+    {
+     "cc": "MX",
+     "region": "MX.15",
+     "level": "settlement",
+     "label": "Calixtlahuaca",
+     "point": [
+      19.3365,
+      -99.6892
+     ],
+     "source": "GeoNames 3531794 (PPL)"
+    }
+   ],
+   "Hopi Reservation": [
+    {
+     "cc": "US",
+     "region": "US.AZ",
+     "rank": 2,
+     "label": "Hopi Reservation",
+     "point": [
+      35.9121,
+      -110.6159
+     ],
+     "source": "GeoNames 5298531 (ADMD)"
+    }
+   ],
+   "Tampico": [
+    {
+     "cc": "MX",
+     "region": "MX.28",
+     "level": "settlement",
+     "label": "Tampico",
+     "point": [
+      22.2852,
+      -97.8778
+     ],
+     "source": "GeoNames 3516355 (PPLA2); the town; the namesakes are far smaller"
+    }
+   ],
+   "Patzun": [
+    {
+     "cc": "GT",
+     "region": "GT.03",
+     "level": "settlement",
+     "label": "Patzún",
+     "point": [
+      14.6819,
+      -91.014
+     ],
+     "source": "GeoNames 3591512 (PPLA2); the town; the namesakes are far smaller"
+    }
+   ],
+   "Chalco": [
+    {
+     "cc": "MX",
+     "region": "MX.15",
+     "level": "settlement",
+     "label": "Chalco",
+     "point": [
+      19.2617,
+      -98.8978
+     ],
+     "source": "GeoNames 3531200 (PPLA2); the town; the namesakes are far smaller"
+    }
+   ],
+   "Huaura": [
+    {
+     "cc": "PE",
+     "region": "PE.15",
+     "level": "settlement",
+     "label": "Huaura",
+     "point": [
+      -11.07,
+      -77.5994
+     ],
+     "source": "GeoNames 3939023 (PPLA3); the town; the namesakes are far smaller"
+    }
+   ],
+   "Chancay": [
+    {
+     "cc": "PE",
+     "region": "PE.15",
+     "level": "settlement",
+     "label": "Chancay",
+     "point": [
+      -11.5714,
+      -77.2672
+     ],
+     "source": "GeoNames 3944399 (PPLA3); the town; the namesakes are far smaller"
+    }
+   ],
+   "St. Regis": [
+    {
+     "cc": "CA",
+     "region": "CA.10",
+     "level": "settlement",
+     "rank": 2,
+     "label": "Akwesasne",
+     "point": [
+      45.0001,
+      -74.6493
+     ],
+     "source": "GeoNames 5883014 (RESV)"
+    }
+   ]
+  },
+  "texts": {
+   "New Mexico,Keetzeel": {
+    "level": "country",
+    "cc": "US",
+    "label": "United States",
+    "point": [
+     39.784,
+     -100.446
+    ],
+    "source": "exsitu country point",
+    "issue": "the source files it under New Mexico, while Keet Seel and Tsegi Canyon lie in Arizona (GeoNames 5300864, 5318233)"
+   },
+   "New Mexico,Tsegi Canyon,Keetzeel": {
+    "level": "country",
+    "cc": "US",
+    "label": "United States",
+    "point": [
+     39.784,
+     -100.446
+    ],
+    "source": "exsitu country point",
+    "issue": "the source files it under New Mexico, while Keet Seel and Tsegi Canyon lie in Arizona (GeoNames 5300864, 5318233)"
+   },
+   "Guatemala,Quezaltenango,Department of Quezaltenango": {
+    "level": "settlement",
+    "cc": "GT",
+    "region": "GT.13",
+    "label": "Quetzaltenango",
+    "point": [
+     14.8446,
+     -91.5232
+    ],
+    "source": "GeoNames 3590979 (PPLA): city and department are both named"
+   },
+   "Guatemala,Department of Quezaltenango,Quezaltenango": {
+    "level": "settlement",
+    "cc": "GT",
+    "region": "GT.13",
+    "label": "Quetzaltenango",
+    "point": [
+     14.8446,
+     -91.5232
+    ],
+    "source": "GeoNames 3590979 (PPLA): city and department are both named"
+   },
+   "Russia,Kiev": {
+    "level": "settlement",
+    "cc": "UA",
+    "label": "Kyiv",
+    "point": [
+     50.4547,
+     30.5238
+    ],
+    "source": "GeoNames 703448 (PPLC); the source files it under Russia"
+   }
+  },
+  "makers_to_review": [
+   "White Manufacture",
+   "White",
+   "Americana",
+   "American",
+   "Early American",
+   "Historic American",
+   "Anglo",
+   "Confederate",
+   "Cowboy",
+   "Pennsylvania Dutch",
+   "Amish",
+   "Spanish",
+   "Spanish American",
+   "Spanish Colonial",
+   "Colonial",
+   "European",
+   "Hispanic",
+   "Ladino",
+   "Austro-Hungarian",
+   "Tyrolian",
+   "Russian",
+   "Russian Orthodox",
+   "Post Russian",
+   "French",
+   "French Canadian",
+   "Venetian",
+   "English",
+   "British",
+   "Scottish",
+   "Polish",
+   "Finnish",
+   "Finn",
+   "Christian",
+   "Catholicism"
+  ],
+  "european_places": [
+   "Europe",
+   "Northern Europe",
+   "Northern Scandinavia",
+   "Scandinavia",
+   "Austria-Hungary",
+   "Russia",
+   "Central Russia",
+   "Northern Russia",
+   "Southeast Russia",
+   "East Russia",
+   "Finland",
+   "Estonia",
+   "Norway",
+   "Poland",
+   "Spain",
+   "Ukraine",
+   "Tyrol"
+  ],
+  "burial_sites": {
+   "Sitio Conte": "a cemetery: most locus notes name a burial (B 7, B 11, Burial 11)",
+   "Kugusugaruk": "burial mounds at Point Barrow"
+  },
+  "titles_not_used": [
+   "\"Hamilia Sanderson\"",
+   "\"Pablo\"",
+   "Angelito",
+   "Calderon",
+   "Cardona",
+   "Carillo",
+   "Chavez",
+   "Chico",
+   "Chucko",
+   "Jepe",
+   "Moreno",
+   "Cara \"Julian Huinac\" = Face of Julian Huinac",
+   "Cara Calvo \"Diego\"",
+   "Pastor \"Julian Hiuan\"",
+   "Jackson, Interpreter",
+   "Witmer Disc",
+   "Specimens of the stone age of the human race as collected and arranged by Franklin Peale",
+   "Portrait of Navaho Indian: Betsee Clistoie Begay (Yellow Rain's Son)",
+   "Portrait of Navaho Indian: Utenie Hoskinini (Doer of Deeds)",
+   "Portrait of a Navaho Woman:  Hosteen Yashi Bitsoe (Daughter of Little Man)",
+   "Portrait of Navaho Indian: Napahie Bitsoie (Warrior's grandson)",
+   "Portrait of elderly Navaho Woman: Asthon-non-es-caie",
+   "Portrait of Navaho Indian: Hotholie-Elsoie-Begay (Yellow Singer's Son)",
+   "Philadelphia Region when Known as Coaquannock, 'Grove of Tall Pines' and as First Seen by White Men"
+  ],
+  "regions": {
+   "AR.07": {
+    "label": "Buenos Aires",
+    "point": [
+     -34.6132,
+     -58.3772
+    ],
+    "source": "exsitu's existing region point",
+    "names": [
+     "Buenos Aires F.D."
+    ],
+    "level": "settlement"
+   },
+   "AR.01": {
+    "label": "Buenos Aires Province",
+    "point": [
+     -36.0,
+     -60.0
+    ],
+    "source": "GeoNames 3435907 (ADM1)",
+    "names": [
+     "Buenos Aires"
+    ]
+   },
+   "AR.24": {
+    "label": "Tucumán Province",
+    "point": [
+     -27.0,
+     -65.5
+    ],
+    "source": "GeoNames 3833578 (ADM1)",
+    "names": [
+     "Tucuman"
+    ]
+   },
+   "AR.23": {
+    "label": "Tierra del Fuego Province",
+    "point": [
+     -54.5,
+     -67.0
+    ],
+    "source": "GeoNames 3834450 (ADM1)",
+    "names": [
+     "Tierra del Fuego"
+    ]
+   },
+   "AR.22": {
+    "label": "Santiago del Estero Province",
+    "point": [
+     -28.0,
+     -63.5
+    ],
+    "source": "GeoNames 3835868 (ADM1)",
+    "names": [
+     "Santiago del Estero"
+    ]
+   },
+   "AR.21": {
+    "label": "Santa Fe Province",
+    "point": [
+     -31.0,
+     -61.0
+    ],
+    "source": "GeoNames 3836276 (ADM1)",
+    "names": [
+     "Santa Fe"
+    ]
+   },
+   "AR.20": {
+    "label": "Santa Cruz Province",
+    "point": [
+     -49.0,
+     -70.0
+    ],
+    "source": "GeoNames 3836350 (ADM1)",
+    "names": [
+     "Santa Cruz"
+    ]
+   },
+   "AR.18": {
+    "label": "San Juan Province",
+    "point": [
+     -31.0,
+     -69.0
+    ],
+    "source": "GeoNames 3837152 (ADM1)",
+    "names": [
+     "San Juan"
+    ]
+   },
+   "AR.17": {
+    "label": "Salta Province",
+    "point": [
+     -24.7581,
+     -65.4346
+    ],
+    "source": "GeoNames 3838231 (ADM1)",
+    "names": [
+     "Salta"
+    ]
+   },
+   "AR.15": {
+    "label": "Neuquen Province",
+    "point": [
+     -39.0,
+     -70.0
+    ],
+    "source": "GeoNames 3843122 (ADM1)",
+    "names": [
+     "Neuquen"
+    ]
+   },
+   "AR.12": {
+    "label": "La Rioja Province",
+    "point": [
+     -29.5833,
+     -67.0
+    ],
+    "source": "GeoNames 3848949 (ADM1)",
+    "names": [
+     "La Rioja"
+    ]
+   },
+   "AR.05": {
+    "label": "Córdoba Province",
+    "point": [
+     -32.0,
+     -64.0
+    ],
+    "source": "GeoNames 3860255 (ADM1)",
+    "names": [
+     "Cordoba"
+    ]
+   },
+   "AR.03": {
+    "label": "Chaco Province",
+    "point": [
+     -26.3333,
+     -60.5
+    ],
+    "source": "GeoNames 3861887 (ADM1)",
+    "names": [
+     "Chaco"
+    ]
+   },
+   "AR.02": {
+    "label": "Catamarca Province",
+    "point": [
+     -27.0,
+     -67.0
+    ],
+    "source": "GeoNames 3862286 (ADM1)",
+    "names": [
+     "Catamarca"
+    ]
+   },
+   "BO.08": {
+    "label": "Santa Cruz Department",
+    "point": [
+     -17.5,
+     -61.5
+    ],
+    "source": "GeoNames 3904907 (ADM1)",
+    "names": [
+     "Santa Cruz"
+    ]
+   },
+   "BO.07": {
+    "label": "Potosí Department",
+    "point": [
+     -20.6667,
+     -67.0
+    ],
+    "source": "GeoNames 3907580 (ADM1)",
+    "names": [
+     "Potosí"
+    ]
+   },
+   "BO.05": {
+    "label": "Oruro Department",
+    "point": [
+     -18.6667,
+     -67.5
+    ],
+    "source": "GeoNames 3909233 (ADM1)",
+    "names": [
+     "Oruro"
+    ]
+   },
+   "BO.04": {
+    "label": "La Paz Department",
+    "point": [
+     -15.5,
+     -68.0
+    ],
+    "source": "GeoNames 3911924 (ADM1)",
+    "names": [
+     "La Paz"
+    ]
+   },
+   "BO.02": {
+    "label": "Cochabamba Department",
+    "point": [
+     -17.5,
+     -65.6667
+    ],
+    "source": "GeoNames 3919966 (ADM1)",
+    "names": [
+     "Cochabamba"
+    ]
+   },
+   "BO.01": {
+    "label": "Chuquisaca Department",
+    "point": [
+     -20.0,
+     -64.3333
+    ],
+    "source": "GeoNames 3920177 (ADM1)",
+    "names": [
+     "Chuquisaca"
+    ]
+   },
+   "BO.03": {
+    "label": "Beni Department",
+    "point": [
+     -14.0,
+     -65.5
+    ],
+    "source": "GeoNames 3923172 (ADM1)",
+    "names": [
+     "Beni"
+    ]
+   },
+   "BR.30": {
+    "label": "Pernambuco",
+    "point": [
+     -8.34,
+     -37.81
+    ],
+    "source": "exsitu's existing region point"
+   },
+   "BR.16": {
+    "label": "Pará",
+    "point": [
+     -4.0,
+     -53.0
+    ],
+    "source": "GeoNames 3393129 (ADM1)",
+    "names": [
+     "Para State"
+    ]
+   },
+   "BR.03": {
+    "label": "Amapá",
+    "point": [
+     1.0,
+     -52.0
+    ],
+    "source": "GeoNames 3407762 (ADM1)",
+    "names": [
+     "Amapa State"
+    ]
+   },
+   "BR.18": {
+    "label": "Paraná",
+    "point": [
+     -24.5,
+     -51.3333
+    ],
+    "source": "GeoNames 3455077 (ADM1)",
+    "names": [
+     "Parana State"
+    ]
+   },
+   "BR.14": {
+    "label": "Mato Grosso",
+    "point": [
+     -13.0,
+     -56.0
+    ],
+    "source": "GeoNames 3457419 (ADM1)",
+    "names": [
+     "Matto Grosso"
+    ]
+   },
+   "BR.29": {
+    "label": "Goiás",
+    "point": [
+     -15.5807,
+     -49.6362
+    ],
+    "source": "GeoNames 3462372 (ADM1)"
+   },
+   "BR.05": {
+    "label": "Bahia",
+    "point": [
+     -12.52,
+     -41.69
+    ],
+    "source": "exsitu's existing region point"
+   },
+   "BR.04": {
+    "label": "Amazonas",
+    "point": [
+     -3.75,
+     -64.5
+    ],
+    "source": "GeoNames 3665361 (ADM1)"
+   },
+   "BZ.02": {
+    "label": "Cayo",
+    "point": [
+     17.0,
+     -88.9
+    ],
+    "source": "GeoNames 3582429 (ADM1)",
+    "names": [
+     "Caye District",
+     "Cayo District"
+    ]
+   },
+   "BZ.01": {
+    "label": "Belize",
+    "point": [
+     17.55,
+     -88.4167
+    ],
+    "source": "GeoNames 3582676 (ADM1)"
+   },
+   "CA.01": {
+    "label": "Alberta",
+    "point": [
+     52.2833,
+     -117.469
+    ],
+    "source": "GeoNames 5883102 (ADM1)"
+   },
+   "CA.02": {
+    "label": "British Columbia",
+    "point": [
+     53.9998,
+     -125.0032
+    ],
+    "source": "exsitu's existing region point"
+   },
+   "CA.03": {
+    "label": "Manitoba",
+    "point": [
+     55.0002,
+     -97.0005
+    ],
+    "source": "GeoNames 6065171 (ADM1)"
+   },
+   "CA.04": {
+    "label": "New Brunswick",
+    "point": [
+     46.5001,
+     -65.9988
+    ],
+    "source": "GeoNames 6087430 (ADM1)"
+   },
+   "CA.13": {
+    "label": "Northwest Territories",
+    "point": [
+     69.5006,
+     -121.5045
+    ],
+    "source": "GeoNames 6091069 (ADM1)",
+    "names": [
+     "North West Territory",
+     "Northwest Territory"
+    ]
+   },
+   "CA.07": {
+    "label": "Nova Scotia",
+    "point": [
+     45.0001,
+     -62.9986
+    ],
+    "source": "GeoNames 6091530 (ADM1)"
+   },
+   "CA.14": {
+    "label": "Nunavut",
+    "point": [
+     66.0348,
+     -100.0781
+    ],
+    "source": "GeoNames 6091732 (ADM1)"
+   },
+   "CA.08": {
+    "label": "Ontario",
+    "point": [
+     50.0,
+     -85.0
+    ],
+    "source": "exsitu's existing region point"
+   },
+   "CA.10": {
+    "label": "Quebec",
+    "point": [
+     52.0002,
+     -71.9991
+    ],
+    "source": "GeoNames 6115047 (ADM1)"
+   },
+   "CA.11": {
+    "label": "Saskatchewan",
+    "point": [
+     54.0001,
+     -106.001
+    ],
+    "source": "GeoNames 6141242 (ADM1)"
+   },
+   "CA.12": {
+    "label": "Yukon",
+    "point": [
+     62.9996,
+     -135.004
+    ],
+    "source": "GeoNames 6185811 (ADM1)"
+   },
+   "CA.05": {
+    "label": "Newfoundland and Labrador",
+    "point": [
+     52.0,
+     -56.0
+    ],
+    "source": "GeoNames 6354959 (ADM1)",
+    "names": [
+     "Newfoundland"
+    ]
+   },
+   "CL.01": {
+    "label": "Valparaiso Region",
+    "point": [
+     -32.75,
+     -71.3333
+    ],
+    "source": "GeoNames 3868621 (ADM1)",
+    "names": [
+     "Valparaiso"
+    ]
+   },
+   "CL.15": {
+    "label": "Tarapacá Region",
+    "point": [
+     -20.0,
+     -69.3333
+    ],
+    "source": "GeoNames 3870116 (ADM1)",
+    "names": [
+     "Tarapacá"
+    ]
+   },
+   "CL.07": {
+    "label": "Coquimbo Region",
+    "point": [
+     -30.75,
+     -71.0
+    ],
+    "source": "GeoNames 3893623 (ADM1)",
+    "names": [
+     "Coquimbo"
+    ]
+   },
+   "CL.04": {
+    "label": "Araucania Region",
+    "point": [
+     -38.5,
+     -72.0
+    ],
+    "source": "GeoNames 3899463 (ADM1)",
+    "names": [
+     "Araucania",
+     "Cautin",
+     "Gautin"
+    ]
+   },
+   "CL.03": {
+    "label": "Antofagasta Region",
+    "point": [
+     -23.5,
+     -69.0
+    ],
+    "source": "GeoNames 3899537 (ADM1)",
+    "names": [
+     "Antofagasta"
+    ]
+   },
+   "CL.16": {
+    "label": "Arica y Parinacota Region",
+    "point": [
+     -18.5734,
+     -69.4611
+    ],
+    "source": "GeoNames 6693562 (ADM1)",
+    "names": [
+     "Arica y Parinacota"
+    ]
+   },
+   "CL.17": {
+    "label": "Los Ríos Region",
+    "point": [
+     -40.015,
+     -72.5153
+    ],
+    "source": "GeoNames 6693563 (ADM1)",
+    "names": [
+     "Los Ríos"
+    ]
+   },
+   "CO.26": {
+    "label": "Santander Department",
+    "point": [
+     6.8333,
+     -73.4167
+    ],
+    "source": "GeoNames 3668578 (ADM1)",
+    "names": [
+     "Santander"
+    ]
+   },
+   "CO.38": {
+    "label": "Magdalena Department",
+    "point": [
+     10.0,
+     -74.5
+    ],
+    "source": "GeoNames 3675686 (ADM1)",
+    "names": [
+     "Magdalena"
+    ]
+   },
+   "CO.17": {
+    "label": "La Guajira Department",
+    "point": [
+     11.5,
+     -72.5
+    ],
+    "source": "GeoNames 3678847 (ADM1)",
+    "names": [
+     "La Guajira"
+    ]
+   },
+   "CO.33": {
+    "label": "Cundinamarca Department",
+    "point": [
+     5.0,
+     -74.1667
+    ],
+    "source": "GeoNames 3685413 (ADM1)",
+    "names": [
+     "Cundinamarca"
+    ]
+   },
+   "CO.12": {
+    "label": "Córdoba Department",
+    "point": [
+     8.3333,
+     -75.6667
+    ],
+    "source": "GeoNames 3685889 (ADM1)",
+    "names": [
+     "Córdoba"
+    ]
+   },
+   "CO.09": {
+    "label": "Cauca Department",
+    "point": [
+     2.5,
+     -76.8333
+    ],
+    "source": "GeoNames 3687029 (ADM1)",
+    "names": [
+     "Cauca"
+    ]
+   },
+   "CO.08": {
+    "label": "Caquetá Department",
+    "point": [
+     0.75,
+     -74.0
+    ],
+    "source": "GeoNames 3687479 (ADM1)",
+    "names": [
+     "Caquetá"
+    ]
+   },
+   "CO.35": {
+    "label": "Bolívar Department",
+    "point": [
+     8.8833,
+     -74.3167
+    ],
+    "source": "exsitu's existing region point",
+    "names": [
+     "Bolívar"
+    ]
+   },
+   "CO.34": {
+    "label": "Bogotá",
+    "point": [
+     4.6097,
+     -74.0818
+    ],
+    "source": "exsitu's existing region point",
+    "names": [
+     "Bogota D.C."
+    ],
+    "level": "settlement"
+   },
+   "CO.02": {
+    "label": "Antioquia Department",
+    "point": [
+     7.0,
+     -75.5
+    ],
+    "source": "GeoNames 3689815 (ADM1)",
+    "names": [
+     "Antioquia"
+    ]
+   },
+   "CO.01": {
+    "label": "Amazonas Department",
+    "point": [
+     -1.1667,
+     -71.5
+    ],
+    "source": "GeoNames 3689982 (ADM1)",
+    "names": [
+     "Amazonas"
+    ]
+   },
+   "CR.08": {
+    "label": "San José Province",
+    "point": [
+     9.6667,
+     -84.0
+    ],
+    "source": "GeoNames 3621837 (ADM1)",
+    "names": [
+     "San José"
+    ]
+   },
+   "CR.03": {
+    "label": "Guanacaste Province",
+    "point": [
+     10.3788,
+     -85.4338
+    ],
+    "source": "exsitu's existing region point",
+    "names": [
+     "Guanacaste"
+    ]
+   },
+   "CU.15": {
+    "label": "Santiago de Cuba Province",
+    "point": [
+     20.2,
+     -75.9333
+    ],
+    "source": "GeoNames 3536725 (ADM1)",
+    "names": [
+     "Santiago de Cuba"
+    ]
+   },
+   "CU.10": {
+    "label": "Guantánamo Province",
+    "point": [
+     20.2167,
+     -74.8667
+    ],
+    "source": "GeoNames 3557685 (ADM1)",
+    "names": [
+     "Guantánamo"
+    ]
+   },
+   "CU.09": {
+    "label": "Granma Province",
+    "point": [
+     20.2833,
+     -76.8667
+    ],
+    "source": "GeoNames 3558052 (ADM1)",
+    "names": [
+     "Granma"
+    ]
+   },
+   "CU.05": {
+    "label": "Camagüey Province",
+    "point": [
+     21.35,
+     -77.85
+    ],
+    "source": "GeoNames 3566062 (ADM1)",
+    "names": [
+     "Camagüey"
+    ]
+   },
+   "DO.25": {
+    "label": "Santiago",
+    "point": [
+     19.3167,
+     -70.8833
+    ],
+    "source": "GeoNames 3492918 (ADM1)"
+   },
+   "DO.23": {
+    "label": "San Juan",
+    "point": [
+     18.8333,
+     -71.25
+    ],
+    "source": "GeoNames 3493091 (ADM1)"
+   },
+   "DO.33": {
+    "label": "San Cristóbal",
+    "point": [
+     18.55,
+     -70.2
+    ],
+    "source": "GeoNames 3493186 (ADM1)"
+   },
+   "DO.18": {
+    "label": "Puerto Plata",
+    "point": [
+     19.75,
+     -70.75
+    ],
+    "source": "GeoNames 3494267 (ADM1)"
+   },
+   "DO.37": {
+    "label": "Santo Domingo",
+    "point": [
+     18.4719,
+     -69.8923
+    ],
+    "source": "exsitu's existing region point"
+   },
+   "EC.18": {
+    "label": "Pichincha Province",
+    "point": [
+     -0.0833,
+     -78.5
+    ],
+    "source": "GeoNames 3653224 (ADM1)",
+    "names": [
+     "Pichincha"
+    ]
+   },
+   "EC.11": {
+    "label": "Imbabura Province",
+    "point": [
+     0.3763,
+     -78.3237
+    ],
+    "source": "GeoNames 3655635 (ADM1)",
+    "names": [
+     "Imbabura"
+    ]
+   },
+   "EC.09": {
+    "label": "Esmeraldas Province",
+    "point": [
+     0.8333,
+     -79.25
+    ],
+    "source": "GeoNames 3657986 (ADM1)",
+    "names": [
+     "Esmeraldas"
+    ]
+   },
+   "EC.06": {
+    "label": "Chimborazo Province",
+    "point": [
+     -1.9167,
+     -78.75
+    ],
+    "source": "GeoNames 3659237 (ADM1)",
+    "names": [
+     "Chimborazo"
+    ]
+   },
+   "EC.05": {
+    "label": "Carchi Province",
+    "point": [
+     0.9167,
+     -78.1667
+    ],
+    "source": "exsitu's existing region point",
+    "names": [
+     "Carchi"
+    ]
+   },
+   "EC.04": {
+    "label": "Canar Province",
+    "point": [
+     -2.5,
+     -79.0
+    ],
+    "source": "GeoNames 3659849 (ADM1)",
+    "names": [
+     "Canar"
+    ]
+   },
+   "EC.03": {
+    "label": "Bolívar Province",
+    "point": [
+     -1.5833,
+     -79.0833
+    ],
+    "source": "GeoNames 3660130 (ADM1)",
+    "names": [
+     "Bolívar"
+    ]
+   },
+   "EC.02": {
+    "label": "Azuay Province",
+    "point": [
+     -3.0833,
+     -79.3333
+    ],
+    "source": "GeoNames 3660431 (ADM1)",
+    "names": [
+     "Azuay"
+    ]
+   },
+   "EC.22": {
+    "label": "Sucumbíos Province",
+    "point": [
+     0.1,
+     -76.8667
+    ],
+    "source": "GeoNames 3830305 (ADM1)",
+    "names": [
+     "Sucumbíos"
+    ]
+   },
+   "GT.22": {
+    "label": "Zacapa Department",
+    "point": [
+     15.0,
+     -89.5
+    ],
+    "source": "GeoNames 3587586 (ADM1)",
+    "names": [
+     "Zacapa"
+    ]
+   },
+   "GT.21": {
+    "label": "Totonicapán Department",
+    "point": [
+     15.0,
+     -91.3333
+    ],
+    "source": "GeoNames 3588257 (ADM1)",
+    "names": [
+     "Totonicapán"
+    ]
+   },
+   "GT.20": {
+    "label": "Suchitepéquez Department",
+    "point": [
+     14.534,
+     -91.503
+    ],
+    "source": "exsitu's existing region point",
+    "names": [
+     "Suchitepeque",
+     "Suchitepequez"
+    ]
+   },
+   "GT.19": {
+    "label": "Sololá Department",
+    "point": [
+     14.6667,
+     -91.25
+    ],
+    "source": "GeoNames 3588697 (ADM1)",
+    "names": [
+     "Sololá"
+    ]
+   },
+   "GT.18": {
+    "label": "Santa Rosa Department",
+    "point": [
+     14.1667,
+     -90.3
+    ],
+    "source": "GeoNames 3589172 (ADM1)",
+    "names": [
+     "Santa Rosa",
+     "Santa Rosa"
+    ]
+   },
+   "GT.17": {
+    "label": "San Marcos Department",
+    "point": [
+     15.0,
+     -91.9167
+    ],
+    "source": "GeoNames 3589801 (ADM1)",
+    "names": [
+     "San Marcos"
+    ]
+   },
+   "GT.16": {
+    "label": "Sacatepéquez Department",
+    "point": [
+     14.5833,
+     -90.75
+    ],
+    "source": "GeoNames 3590686 (ADM1)",
+    "names": [
+     "Sacatepéquez"
+    ]
+   },
+   "GT.15": {
+    "label": "Retalhuleu Department",
+    "point": [
+     14.3333,
+     -91.8333
+    ],
+    "source": "GeoNames 3590857 (ADM1)",
+    "names": [
+     "Retalhuleu"
+    ]
+   },
+   "GT.14": {
+    "label": "Quiché Department",
+    "point": [
+     15.5,
+     -90.9167
+    ],
+    "source": "GeoNames 3590964 (ADM1)",
+    "names": [
+     "Quiché",
+     "El Quiche"
+    ]
+   },
+   "GT.13": {
+    "label": "Quetzaltenango Department",
+    "point": [
+     14.75,
+     -91.6667
+    ],
+    "source": "GeoNames 3590978 (ADM1)",
+    "names": [
+     "Quetzaltenango",
+     "Quezaltenango"
+    ]
+   },
+   "GT.12": {
+    "label": "Petén Department",
+    "point": [
+     16.8333,
+     -90.0
+    ],
+    "source": "GeoNames 3591410 (ADM1)",
+    "names": [
+     "Petén"
+    ]
+   },
+   "GT.11": {
+    "label": "Jutiapa Department",
+    "point": [
+     14.1667,
+     -89.8333
+    ],
+    "source": "GeoNames 3595067 (ADM1)",
+    "names": [
+     "Jutiapa"
+    ]
+   },
+   "GT.10": {
+    "label": "Jalapa Department",
+    "point": [
+     14.5833,
+     -89.9167
+    ],
+    "source": "GeoNames 3595236 (ADM1)",
+    "names": [
+     "Jalapa"
+    ]
+   },
+   "GT.09": {
+    "label": "Izabal Department",
+    "point": [
+     15.5,
+     -89.0
+    ],
+    "source": "GeoNames 3595259 (ADM1)",
+    "names": [
+     "Izabal",
+     "Izabal"
+    ]
+   },
+   "GT.08": {
+    "label": "Huehuetenango Department",
+    "point": [
+     15.6667,
+     -91.5833
+    ],
+    "source": "GeoNames 3595415 (ADM1)",
+    "names": [
+     "Huehuetenango"
+    ]
+   },
+   "GT.07": {
+    "label": "Guatemala Department",
+    "point": [
+     14.6667,
+     -90.5
+    ],
+    "source": "GeoNames 3595530 (ADM1)",
+    "names": [
+     "Guatemala"
+    ]
+   },
+   "GT.06": {
+    "label": "Escuintla Department",
+    "point": [
+     14.1667,
+     -91.0
+    ],
+    "source": "GeoNames 3595802 (ADM1)",
+    "names": [
+     "Escuintla"
+    ]
+   },
+   "GT.05": {
+    "label": "El Progreso Department",
+    "point": [
+     14.8333,
+     -90.0
+    ],
+    "source": "GeoNames 3596416 (ADM1)",
+    "names": [
+     "El Progreso"
+    ]
+   },
+   "GT.04": {
+    "label": "Chiquimula Department",
+    "point": [
+     14.6667,
+     -89.4167
+    ],
+    "source": "GeoNames 3598464 (ADM1)",
+    "names": [
+     "Chiquimula"
+    ]
+   },
+   "GT.03": {
+    "label": "Chimaltenango Department",
+    "point": [
+     14.6667,
+     -90.9167
+    ],
+    "source": "GeoNames 3598571 (ADM1)",
+    "names": [
+     "Chimaltenango"
+    ]
+   },
+   "GT.02": {
+    "label": "Baja Verapaz Department",
+    "point": [
+     15.0833,
+     -90.3333
+    ],
+    "source": "GeoNames 3599602 (ADM1)",
+    "names": [
+     "Baja Verapaz"
+    ]
+   },
+   "GT.01": {
+    "label": "Alta Verapaz Department",
+    "point": [
+     15.6667,
+     -90.0
+    ],
+    "source": "GeoNames 3599773 (ADM1)",
+    "names": [
+     "Alta Verapaz"
+    ]
+   },
+   "GY.19": {
+    "label": "Upper Takutu-Upper Essequibo",
+    "point": [
+     2.9167,
+     -59.0
+    ],
+    "source": "GeoNames 3375463 (ADM1)",
+    "names": [
+     "Rupununi Savannah"
+    ]
+   },
+   "GY.10": {
+    "label": "Barima-Waini",
+    "point": [
+     7.6667,
+     -59.75
+    ],
+    "source": "GeoNames 3379515 (ADM1)",
+    "names": [
+     "North West District"
+    ]
+   },
+   "HN.16": {
+    "label": "Santa Bárbara Department",
+    "point": [
+     15.0833,
+     -88.3333
+    ],
+    "source": "GeoNames 3601689 (ADM1)",
+    "names": [
+     "Santa Bárbara"
+    ]
+   },
+   "HN.12": {
+    "label": "La Paz Department",
+    "point": [
+     14.0833,
+     -87.9167
+    ],
+    "source": "GeoNames 3607251 (ADM1)",
+    "names": [
+     "La Paz"
+    ]
+   },
+   "HN.11": {
+    "label": "Bay Islands",
+    "point": [
+     16.096,
+     -86.9329
+    ],
+    "source": "GeoNames 3608814 (ADM1)"
+   },
+   "HN.05": {
+    "label": "Copán Department",
+    "point": [
+     14.9167,
+     -88.9167
+    ],
+    "source": "GeoNames 3613229 (ADM1)",
+    "names": [
+     "Copán"
+    ]
+   },
+   "HT.11": {
+    "label": "Ouest",
+    "point": [
+     18.6638,
+     -72.2914
+    ],
+    "source": "GeoNames 3719432 (ADM1)"
+   },
+   "JM.09": {
+    "label": "Saint Ann Parish",
+    "point": [
+     18.35,
+     -77.2667
+    ],
+    "source": "GeoNames 3488715 (ADM1)"
+   },
+   "JM.04": {
+    "label": "Manchester",
+    "point": [
+     18.05,
+     -77.5333
+    ],
+    "source": "GeoNames 3489586 (ADM1)"
+   },
+   "JM.17": {
+    "label": "Kingston",
+    "point": [
+     17.9714,
+     -76.7931
+    ],
+    "source": "exsitu's existing region point"
+   },
+   "MX.31": {
+    "label": "Yucatán",
+    "point": [
+     20.75,
+     -88.8333
+    ],
+    "source": "exsitu's existing region point"
+   },
+   "MX.30": {
+    "label": "Veracruz (State)",
+    "point": [
+     19.4347,
+     -96.3831
+    ],
+    "source": "exsitu's existing region point",
+    "names": [
+     "Veracruz",
+     "Vera Cruz",
+     "Veracruz (Mexico)"
+    ]
+   },
+   "MX.29": {
+    "label": "Tlaxcala (State)",
+    "point": [
+     19.4167,
+     -98.1667
+    ],
+    "source": "GeoNames 3515359 (ADM1)",
+    "names": [
+     "Tlaxcala"
+    ]
+   },
+   "MX.28": {
+    "label": "Tamaulipas",
+    "point": [
+     24.0,
+     -98.75
+    ],
+    "source": "GeoNames 3516391 (ADM1)"
+   },
+   "MX.27": {
+    "label": "Tabasco",
+    "point": [
+     17.9881,
+     -92.9194
+    ],
+    "source": "exsitu's existing region point"
+   },
+   "MX.23": {
+    "label": "Quintana Roo",
+    "point": [
+     19.6667,
+     -88.25
+    ],
+    "source": "GeoNames 3520887 (ADM1)"
+   },
+   "MX.21": {
+    "label": "Puebla (State)",
+    "point": [
+     18.75,
+     -97.9167
+    ],
+    "source": "GeoNames 3521082 (ADM1)",
+    "names": [
+     "Puebla"
+    ]
+   },
+   "MX.20": {
+    "label": "Oaxaca (State)",
+    "point": [
+     17.0,
+     -96.5
+    ],
+    "source": "GeoNames 3522509 (ADM1)",
+    "names": [
+     "Oaxaca"
+    ]
+   },
+   "MX.19": {
+    "label": "Nuevo León",
+    "point": [
+     25.5833,
+     -99.75
+    ],
+    "source": "GeoNames 3522542 (ADM1)"
+   },
+   "MX.17": {
+    "label": "Morelos",
+    "point": [
+     18.75,
+     -99.0667
+    ],
+    "source": "GeoNames 3522961 (ADM1)"
+   },
+   "MX.15": {
+    "label": "State of Mexico",
+    "point": [
+     19.3667,
+     -99.6667
+    ],
+    "source": "GeoNames 3523272 (ADM1)",
+    "names": [
+     "México",
+     "State of Mexico",
+     "Mexico State"
+    ]
+   },
+   "MX.13": {
+    "label": "Hidalgo",
+    "point": [
+     20.5,
+     -99.0
+    ],
+    "source": "GeoNames 3527115 (ADM1)"
+   },
+   "MX.12": {
+    "label": "Guerrero",
+    "point": [
+     17.6131,
+     -99.95
+    ],
+    "source": "exsitu's existing region point"
+   },
+   "MX.09": {
+    "label": "Mexico City",
+    "point": [
+     19.3538,
+     -99.1359
+    ],
+    "source": "exsitu's existing region point",
+    "level": "settlement",
+    "names": [
+     "Distrito Federal"
+    ]
+   },
+   "MX.05": {
+    "label": "Chiapas",
+    "point": [
+     16.5,
+     -92.5
+    ],
+    "source": "exsitu's existing region point"
+   },
+   "MX.04": {
+    "label": "Campeche (State)",
+    "point": [
+     18.8364,
+     -90.4033
+    ],
+    "source": "exsitu's existing region point",
+    "names": [
+     "Campeche"
+    ]
+   },
+   "MX.32": {
+    "label": "Zacatecas (State)",
+    "point": [
+     23.25,
+     -103.0
+    ],
+    "source": "GeoNames 3979840 (ADM1)",
+    "names": [
+     "Zacatecas"
+    ]
+   },
+   "MX.26": {
+    "label": "Sonora",
+    "point": [
+     29.8333,
+     -110.95
+    ],
+    "source": "exsitu's existing region point"
+   },
+   "MX.25": {
+    "label": "Sinaloa",
+    "point": [
+     25.0,
+     -107.5
+    ],
+    "source": "GeoNames 3983035 (ADM1)"
+   },
+   "MX.24": {
+    "label": "San Luis Potosí (State)",
+    "point": [
+     22.5,
+     -100.5
+    ],
+    "source": "GeoNames 3985605 (ADM1)",
+    "names": [
+     "San Luis Potosí"
+    ]
+   },
+   "MX.18": {
+    "label": "Nayarit",
+    "point": [
+     22.0,
+     -105.0
+    ],
+    "source": "exsitu's existing region point"
+   },
+   "MX.16": {
+    "label": "Michoacán",
+    "point": [
+     19.21,
+     -101.91
+    ],
+    "source": "exsitu's existing region point",
+    "names": [
+     "Michoacan"
+    ]
+   },
+   "MX.14": {
+    "label": "Jalisco",
+    "point": [
+     20.6764,
+     -103.3458
+    ],
+    "source": "exsitu's existing region point"
+   },
+   "MX.11": {
+    "label": "Guanajuato (State)",
+    "point": [
+     21.0,
+     -101.0
+    ],
+    "source": "GeoNames 4005267 (ADM1)",
+    "names": [
+     "Guanajuato"
+    ]
+   },
+   "MX.10": {
+    "label": "Durango (State)",
+    "point": [
+     24.8333,
+     -104.8333
+    ],
+    "source": "GeoNames 4011741 (ADM1)",
+    "names": [
+     "Durango"
+    ]
+   },
+   "MX.08": {
+    "label": "Colima (State)",
+    "point": [
+     19.1333,
+     -103.9
+    ],
+    "source": "GeoNames 4013513 (ADM1)",
+    "names": [
+     "Colima"
+    ]
+   },
+   "MX.07": {
+    "label": "Coahuila",
+    "point": [
+     27.3333,
+     -102.0
+    ],
+    "source": "GeoNames 4013674 (ADM1)"
+   },
+   "MX.06": {
+    "label": "Chihuahua (State)",
+    "point": [
+     28.75,
+     -106.25
+    ],
+    "source": "GeoNames 4014336 (ADM1)",
+    "names": [
+     "Chihuahua"
+    ]
+   },
+   "MX.03": {
+    "label": "Baja California Sur",
+    "point": [
+     25.8333,
+     -111.8333
+    ],
+    "source": "GeoNames 4017698 (ADM1)"
+   },
+   "MX.02": {
+    "label": "Baja California",
+    "point": [
+     30.0,
+     -115.0
+    ],
+    "source": "GeoNames 4017700 (ADM1)"
+   },
+   "NI.15": {
+    "label": "Rivas Department",
+    "point": [
+     11.3,
+     -85.75
+    ],
+    "source": "GeoNames 3617051 (ADM1)",
+    "names": [
+     "Rivas"
+    ]
+   },
+   "NI.14": {
+    "label": "Río San Juan Department",
+    "point": [
+     11.3333,
+     -84.5833
+    ],
+    "source": "GeoNames 3617056 (ADM1)",
+    "names": [
+     "Río San Juan"
+    ]
+   },
+   "PA.10": {
+    "label": "Veraguas Province",
+    "point": [
+     8.25,
+     -81.1333
+    ],
+    "source": "GeoNames 3700159 (ADM1)",
+    "names": [
+     "Veraguas"
+    ]
+   },
+   "PA.09": {
+    "label": "Guna Yala",
+    "point": [
+     9.25,
+     -78.25
+    ],
+    "source": "GeoNames 3701537 (ADM1)",
+    "names": [
+     "San Blas Islands",
+     "Comarca de San Blas",
+     "San Blas"
+    ]
+   },
+   "PA.08": {
+    "label": "Panamá Province",
+    "point": [
+     9.0833,
+     -78.9
+    ],
+    "source": "GeoNames 3703433 (ADM1)",
+    "names": [
+     "Panamá"
+    ]
+   },
+   "PA.04": {
+    "label": "Colón Province",
+    "point": [
+     9.1667,
+     -80.0
+    ],
+    "source": "GeoNames 3712073 (ADM1)",
+    "names": [
+     "Colón"
+    ]
+   },
+   "PA.03": {
+    "label": "Coclé Province",
+    "point": [
+     8.5,
+     -80.5
+    ],
+    "source": "exsitu's existing region point",
+    "names": [
+     "Coclé"
+    ]
+   },
+   "PA.02": {
+    "label": "Chiriquí Province",
+    "point": [
+     8.4297,
+     -82.43
+    ],
+    "source": "exsitu's existing region point",
+    "names": [
+     "Chiriquí"
+    ]
+   },
+   "PE.25": {
+    "label": "Ucayali Region",
+    "point": [
+     -9.75,
+     -73.5
+    ],
+    "source": "GeoNames 3691099 (ADM1)",
+    "names": [
+     "Ucayali"
+    ]
+   },
+   "PE.22": {
+    "label": "San Martín Region",
+    "point": [
+     -7.0,
+     -76.8333
+    ],
+    "source": "GeoNames 3692385 (ADM1)",
+    "names": [
+     "San Martín"
+    ]
+   },
+   "PE.20": {
+    "label": "Piura Region",
+    "point": [
+     -5.0,
+     -80.3333
+    ],
+    "source": "GeoNames 3693525 (ADM1)",
+    "names": [
+     "Piura"
+    ]
+   },
+   "PE.14": {
+    "label": "Lambayeque Region",
+    "point": [
+     -6.4333,
+     -79.8667
+    ],
+    "source": "exsitu's existing region point",
+    "names": [
+     "Lambayeque"
+    ]
+   },
+   "PE.13": {
+    "label": "La Libertad Region",
+    "point": [
+     -8.0,
+     -78.5
+    ],
+    "source": "GeoNames 3695781 (ADM1)",
+    "names": [
+     "La Libertad"
+    ]
+   },
+   "PE.06": {
+    "label": "Cajamarca Region",
+    "point": [
+     -6.61,
+     -78.78
+    ],
+    "source": "exsitu's existing region point",
+    "names": [
+     "Cajamarca"
+    ]
+   },
+   "PE.02": {
+    "label": "Ancash Region",
+    "point": [
+     -9.5,
+     -77.75
+    ],
+    "source": "GeoNames 3699674 (ADM1)",
+    "names": [
+     "Ancash"
+    ]
+   },
+   "PE.01": {
+    "label": "Amazonas Region",
+    "point": [
+     -5.0,
+     -78.2333
+    ],
+    "source": "GeoNames 3699699 (ADM1)",
+    "names": [
+     "Amazonas"
+    ]
+   },
+   "PE.23": {
+    "label": "Tacna Region",
+    "point": [
+     -17.6667,
+     -70.3333
+    ],
+    "source": "GeoNames 3928127 (ADM1)",
+    "names": [
+     "Tacna"
+    ]
+   },
+   "PE.21": {
+    "label": "Puno Region",
+    "point": [
+     -15.0,
+     -70.0
+    ],
+    "source": "GeoNames 3931275 (ADM1)",
+    "names": [
+     "Puno"
+    ]
+   },
+   "PE.LMA": {
+    "label": "Lima Province",
+    "point": [
+     -12.0,
+     -76.8333
+    ],
+    "source": "GeoNames 3936451 (ADM1)",
+    "names": [
+     "Lima"
+    ]
+   },
+   "PE.15": {
+    "label": "Lima Region",
+    "point": [
+     -11.85,
+     -76.45
+    ],
+    "source": "GeoNames 3936452 (ADM1)",
+    "names": [
+     "Lima"
+    ]
+   },
+   "PE.11": {
+    "label": "Ica Region",
+    "point": [
+     -14.07,
+     -75.73
+    ],
+    "source": "exsitu's existing region point",
+    "names": [
+     "Ica"
+    ]
+   },
+   "PE.08": {
+    "label": "Cusco Region",
+    "point": [
+     -13.0,
+     -72.25
+    ],
+    "source": "GeoNames 3941583 (ADM1)",
+    "names": [
+     "Cuzco",
+     "Cuzco"
+    ]
+   },
+   "PE.05": {
+    "label": "Ayacucho Region",
+    "point": [
+     -14.0,
+     -74.25
+    ],
+    "source": "GeoNames 3947018 (ADM1)",
+    "names": [
+     "Ayacucho"
+    ]
+   },
+   "PE.04": {
+    "label": "Arequipa Region",
+    "point": [
+     -16.0,
+     -72.25
+    ],
+    "source": "GeoNames 3947319 (ADM1)",
+    "names": [
+     "Arequipa"
+    ]
+   },
+   "PY.17": {
+    "label": "San Pedro Department",
+    "point": [
+     -24.1333,
+     -56.6667
+    ],
+    "source": "GeoNames 3437027 (ADM1)",
+    "names": [
+     "San Pedro"
+    ]
+   },
+   "SR.15": {
+    "label": "Para",
+    "point": [
+     5.4167,
+     -55.3333
+    ],
+    "source": "GeoNames 3383337 (ADM1)"
+   },
+   "SV.13": {
+    "label": "Sonsonate Department",
+    "point": [
+     13.7,
+     -89.7
+    ],
+    "source": "GeoNames 3583101 (ADM1)",
+    "names": [
+     "Sonsonate"
+    ]
+   },
+   "SV.12": {
+    "label": "San Vicente Department",
+    "point": [
+     13.5167,
+     -88.75
+    ],
+    "source": "GeoNames 3583176 (ADM1)",
+    "names": [
+     "San Vicente"
+    ]
+   },
+   "SV.11": {
+    "label": "Santa Ana Department",
+    "point": [
+     14.1,
+     -89.5833
+    ],
+    "source": "GeoNames 3583332 (ADM1)",
+    "names": [
+     "Santa Ana"
+    ]
+   },
+   "SV.10": {
+    "label": "San Salvador Department",
+    "point": [
+     13.7833,
+     -89.1833
+    ],
+    "source": "GeoNames 3583360 (ADM1)",
+    "names": [
+     "San Salvador"
+    ]
+   },
+   "SV.09": {
+    "label": "San Miguel Department",
+    "point": [
+     13.5333,
+     -88.2833
+    ],
+    "source": "GeoNames 3583462 (ADM1)",
+    "names": [
+     "San Miguel"
+    ]
+   },
+   "SV.06": {
+    "label": "La Paz Department",
+    "point": [
+     13.4667,
+     -88.9833
+    ],
+    "source": "GeoNames 3585087 (ADM1)",
+    "names": [
+     "La Paz"
+    ]
+   },
+   "US.AR": {
+    "label": "Arkansas",
+    "point": [
+     34.8,
+     -92.2
+    ],
+    "source": "exsitu's existing region point"
+   },
+   "US.DC": {
+    "label": "District of Columbia",
+    "point": [
+     38.9171,
+     -77.0002
+    ],
+    "source": "GeoNames 4138106 (ADM1)",
+    "names": [
+     "District Of Columbia"
+    ]
+   },
+   "US.DE": {
+    "label": "Delaware",
+    "point": [
+     39.0004,
+     -75.4999
+    ],
+    "source": "GeoNames 4142224 (ADM1)"
+   },
+   "US.FL": {
+    "label": "Florida",
+    "point": [
+     28.1333,
+     -81.6317
+    ],
+    "source": "exsitu's existing region point"
+   },
+   "US.GA": {
+    "label": "Georgia",
+    "point": [
+     32.7504,
+     -83.5002
+    ],
+    "source": "GeoNames 4197000 (ADM1)"
+   },
+   "US.KS": {
+    "label": "Kansas",
+    "point": [
+     38.5,
+     -98.0
+    ],
+    "source": "exsitu's existing region point"
+   },
+   "US.LA": {
+    "label": "Louisiana",
+    "point": [
+     31.0,
+     -92.0
+    ],
+    "source": "exsitu's existing region point"
+   },
+   "US.MD": {
+    "label": "Maryland",
+    "point": [
+     39.0,
+     -76.7
+    ],
+    "source": "exsitu's existing region point"
+   },
+   "US.MO": {
+    "label": "Missouri",
+    "point": [
+     38.5,
+     -92.5
+    ],
+    "source": "exsitu's existing region point"
+   },
+   "US.MS": {
+    "label": "Mississippi",
+    "point": [
+     32.7504,
+     -89.7504
+    ],
+    "source": "GeoNames 4436296 (ADM1)"
+   },
+   "US.NC": {
+    "label": "North Carolina",
+    "point": [
+     35.5007,
+     -80.0003
+    ],
+    "source": "GeoNames 4482348 (ADM1)"
+   },
+   "US.OK": {
+    "label": "Oklahoma",
+    "point": [
+     35.5,
+     -98.0
+    ],
+    "source": "exsitu's existing region point"
+   },
+   "US.SC": {
+    "label": "South Carolina",
+    "point": [
+     34.0,
+     -81.0
+    ],
+    "source": "exsitu's existing region point"
+   },
+   "US.TN": {
+    "label": "Tennessee",
+    "point": [
+     36.0,
+     -86.0
+    ],
+    "source": "exsitu's existing region point"
+   },
+   "US.TX": {
+    "label": "Texas",
+    "point": [
+     31.0,
+     -100.0
+    ],
+    "source": "exsitu's existing region point"
+   },
+   "US.WV": {
+    "label": "West Virginia",
+    "point": [
+     38.5004,
+     -80.5001
+    ],
+    "source": "GeoNames 4826850 (ADM1)"
+   },
+   "US.AL": {
+    "label": "Alabama",
+    "point": [
+     32.7,
+     -86.7
+    ],
+    "source": "exsitu's existing region point"
+   },
+   "US.CT": {
+    "label": "Connecticut",
+    "point": [
+     41.6,
+     -72.7
+    ],
+    "source": "exsitu's existing region point"
+   },
+   "US.IA": {
+    "label": "Iowa",
+    "point": [
+     42.0,
+     -93.0
+    ],
+    "source": "exsitu's existing region point"
+   },
+   "US.IL": {
+    "label": "Illinois",
+    "point": [
+     40.0003,
+     -89.2503
+    ],
+    "source": "exsitu's existing region point"
+   },
+   "US.IN": {
+    "label": "Indiana",
+    "point": [
+     39.9333,
+     -86.2167
+    ],
+    "source": "exsitu's existing region point"
+   },
+   "US.ME": {
+    "label": "Maine",
+    "point": [
+     45.5,
+     -69.0
+    ],
+    "source": "exsitu's existing region point"
+   },
+   "US.MI": {
+    "label": "Michigan",
+    "point": [
+     44.2503,
+     -85.5003
+    ],
+    "source": "exsitu's existing region point"
+   },
+   "US.MN": {
+    "label": "Minnesota",
+    "point": [
+     46.0,
+     -94.0
+    ],
+    "source": "exsitu's existing region point"
+   },
+   "US.NE": {
+    "label": "Nebraska",
+    "point": [
+     41.5003,
+     -99.7507
+    ],
+    "source": "exsitu's existing region point"
+   },
+   "US.NH": {
+    "label": "New Hampshire",
+    "point": [
+     44.0,
+     -71.5
+    ],
+    "source": "exsitu's existing region point"
+   },
+   "US.NJ": {
+    "label": "New Jersey",
+    "point": [
+     40.0,
+     -74.5
+    ],
+    "source": "exsitu's existing region point"
+   },
+   "US.NY": {
+    "label": "New York (State)",
+    "point": [
+     43.0,
+     -75.0
+    ],
+    "source": "exsitu's existing region point",
+    "names": [
+     "New York"
+    ]
+   },
+   "US.OH": {
+    "label": "Ohio",
+    "point": [
+     40.5,
+     -82.5
+    ],
+    "source": "exsitu's existing region point"
+   },
+   "US.RI": {
+    "label": "Rhode Island",
+    "point": [
+     41.7,
+     -71.5
+    ],
+    "source": "exsitu's existing region point"
+   },
+   "US.VT": {
+    "label": "Vermont",
+    "point": [
+     44.0,
+     -72.7
+    ],
+    "source": "exsitu's existing region point"
+   },
+   "US.WI": {
+    "label": "Wisconsin",
+    "point": [
+     44.5,
+     -89.5
+    ],
+    "source": "exsitu's existing region point"
+   },
+   "US.CA": {
+    "label": "California",
+    "point": [
+     37.0,
+     -120.0
+    ],
+    "source": "exsitu's existing region point"
+   },
+   "US.CO": {
+    "label": "Colorado",
+    "point": [
+     39.0,
+     -105.5
+    ],
+    "source": "exsitu's existing region point"
+   },
+   "US.NM": {
+    "label": "New Mexico",
+    "point": [
+     34.0,
+     -106.0
+    ],
+    "source": "exsitu's existing region point"
+   },
+   "US.NV": {
+    "label": "Nevada",
+    "point": [
+     39.0,
+     -117.0
+    ],
+    "source": "exsitu's existing region point"
+   },
+   "US.UT": {
+    "label": "Utah",
+    "point": [
+     39.5,
+     -111.5
+    ],
+    "source": "exsitu's existing region point"
+   },
+   "US.AZ": {
+    "label": "Arizona",
+    "point": [
+     34.2867,
+     -111.6569
+    ],
+    "source": "exsitu's existing region point"
+   },
+   "US.ID": {
+    "label": "Idaho",
+    "point": [
+     44.5002,
+     -114.2512
+    ],
+    "source": "GeoNames 5596512 (ADM1)"
+   },
+   "US.MT": {
+    "label": "Montana",
+    "point": [
+     47.0003,
+     -109.751
+    ],
+    "source": "GeoNames 5667009 (ADM1)"
+   },
+   "US.ND": {
+    "label": "North Dakota",
+    "point": [
+     47.5003,
+     -100.0007
+    ],
+    "source": "GeoNames 5690763 (ADM1)"
+   },
+   "US.OR": {
+    "label": "Oregon",
+    "point": [
+     43.9358,
+     -120.575
+    ],
+    "source": "exsitu's existing region point"
+   },
+   "US.SD": {
+    "label": "South Dakota",
+    "point": [
+     44.5003,
+     -100.2507
+    ],
+    "source": "GeoNames 5769223 (ADM1)"
+   },
+   "US.WA": {
+    "label": "Washington (State)",
+    "point": [
+     47.5,
+     -120.5
+    ],
+    "source": "exsitu's existing region point",
+    "names": [
+     "Washington",
+     "Washington (U. S. State)"
+    ]
+   },
+   "US.WY": {
+    "label": "Wyoming",
+    "point": [
+     43.0,
+     -107.5
+    ],
+    "source": "exsitu's existing region point"
+   },
+   "US.AK": {
+    "label": "Alaska",
+    "point": [
+     64.0,
+     -150.0
+    ],
+    "source": "exsitu's existing region point",
+    "names": []
+   },
+   "US.KY": {
+    "label": "Kentucky",
+    "point": [
+     38.2004,
+     -84.8776
+    ],
+    "source": "GeoNames 6254925 (ADM1)"
+   },
+   "US.MA": {
+    "label": "Massachusetts",
+    "point": [
+     42.3,
+     -71.8
+    ],
+    "source": "exsitu's existing region point"
+   },
+   "US.PA": {
+    "label": "Pennsylvania",
+    "point": [
+     41.0,
+     -77.5
+    ],
+    "source": "exsitu's existing region point"
+   },
+   "US.VA": {
+    "label": "Virginia",
+    "point": [
+     37.5481,
+     -77.4467
+    ],
+    "source": "GeoNames 6254928 (ADM1)"
+   },
+   "UY.16": {
+    "label": "San José",
+    "point": [
+     -34.25,
+     -56.75
+    ],
+    "source": "GeoNames 3440645 (ADM1)"
+   },
+   "UY.07": {
+    "label": "Florida",
+    "point": [
+     -33.8333,
+     -55.9167
+    ],
+    "source": "GeoNames 3442584 (ADM1)"
+   },
+   "VE.23": {
+    "label": "Zulia",
+    "point": [
+     10.0,
+     -72.1667
+    ],
+    "source": "GeoNames 3625035 (ADM1)"
+   },
+   "VE.21": {
+    "label": "Trujillo",
+    "point": [
+     9.4386,
+     -70.5089
+    ],
+    "source": "GeoNames 3625974 (ADM1)"
+   },
+   "VE.20": {
+    "label": "Táchira",
+    "point": [
+     7.8333,
+     -72.0833
+    ],
+    "source": "GeoNames 3626553 (ADM1)"
+   },
+   "VE.14": {
+    "label": "Mérida",
+    "point": [
+     8.5,
+     -71.1667
+    ],
+    "source": "GeoNames 3632306 (ADM1)"
+   },
+   "VE.25": {
+    "label": "Distrito Federal",
+    "point": [
+     10.4764,
+     -66.9833
+    ],
+    "source": "GeoNames 3640847 (ADM1)"
+   },
+   "VE.11": {
+    "label": "Falcón",
+    "point": [
+     11.0,
+     -69.8333
+    ],
+    "source": "GeoNames 3640873 (ADM1)"
+   },
+   "VE.07": {
+    "label": "Carabobo",
+    "point": [
+     10.1667,
+     -68.0833
+    ],
+    "source": "GeoNames 3646751 (ADM1)"
+   },
+   "VE.06": {
+    "label": "Bolívar",
+    "point": [
+     6.3333,
+     -63.5
+    ],
+    "source": "GeoNames 3648106 (ADM1)"
+   },
+   "VE.03": {
+    "label": "Apure",
+    "point": [
+     7.1667,
+     -68.8333
+    ],
+    "source": "GeoNames 3649151 (ADM1)"
+   },
+   "VE.01": {
+    "label": "Amazonas",
+    "point": [
+     3.5,
+     -66.0
+    ],
+    "source": "GeoNames 3649302 (ADM1)"
+   }
+  }
  }
 }

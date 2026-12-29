@@ -22,8 +22,10 @@ etl/
 │   ├── scrape_smithsonian.py    # Smithsonian CC0 images — Cooper Hewitt, Asian Art, African American History and Culture
 │   ├── import_smithsonian.py    # Loads the result of scrape_smithsonian.py into museum_objects
 │   ├── si_points.py             # Smithsonian: county, state and place points from GeoNames allCountries
-│   ├── scrape_penn.py           # Penn Museum resolver — phase 1 CSV and record pages
+│   ├── scrape_penn.py           # Penn Museum resolver — CSV and record pages, by section
 │   ├── scrape_joconde.py        # French museums — artifacts of non-European domains in the Joconde open data
+│   ├── scrape_mqb.py            # Musée du quai Branly mapper — catalogue records, without pictures
+│   ├── import_mqb.py            # Musée du quai Branly: mqb_objects.json → museum_objects (upsert, several places)
 │   ├── scrape_wmw.py            # Weltmuseum Wien resolver — object pages from the sitemap
 │   ├── import_wmw.py            # Weltmuseum Wien: wmw_objects.json → museum_objects (upsert)
 │   ├── scrape_louvre.py         # Musée du Louvre resolver — record JSON from collections.louvre.fr
@@ -274,6 +276,37 @@ are listed in `penn_review.json`, and source titles in `penn_titles_to_review.js
 Records without an image are mapped with an empty image. Images may be shown for non-commercial
 use with the credit "Object [number]. Courtesy of the Penn Museum."
 ([terms](https://www.penn.museum/about/statements-and-policies/terms-and-conditions)).
+
+The American section (165,586 records) has its own cache and files, `penn_american_*`:
+
+```bash
+python sources/scrape_penn.py fetch --sections american --all
+python sources/scrape_penn.py map --sections american --all --write-reports   # → penn_american_objects.json
+python sources/import_penn.py -i data/penn/penn_american_objects.json         # dry run; leaves the other sections alone
+```
+
+Its places come from the `american` table of `place_review_penn.json`, then from exact GeoNames names
+inside the country, state and county the record names. Artifacts the museum attributes to European or
+settler makers are left out and listed in `penn_american_makers_review.json`.
+
+### Musée du quai Branly – Jacques Chirac
+
+The catalogue records behind [collections.quaibranly.fr](https://collections.quaibranly.fr)
+(304,598), kept in `data/mqb/records.jsonl`: number, title, thesaurus place, dates, department.
+The museum asks for its permission before a picture is shown, so **no picture address is stored**;
+an artifact shows as its inventory number and links to the museum's own page.
+
+```bash
+python sources/scrape_mqb.py                 # dry run: counts and the names without a place
+python sources/scrape_mqb.py --write         # → data/mqb/mqb_objects.json
+python -m unittest discover -s tests -p test_scrape_mqb.py
+python sources/import_mqb.py                 # dry run; --apply to write, then after_import.py
+```
+
+French names are read against `joconde_places.json` and `mqb_places.json` (desk review), then as exact
+GeoNames names inside the country and region the record names. A record that names several places is
+shown at each. Left out: origin in Europe, casts, frames and stands, and the prints, paintings and
+other European works about the colonies. `normalize_place_names.py` is not run on these records.
 
 ### French museums (Joconde)
 

@@ -1,11 +1,14 @@
 country	latitude	longitude
 Afghanistan	33.768	66.239
 Africa	7.1881	21.09375
+African Great Lakes	0.66	33.73
 Albania	41	19.99996
 Algeria	28	3
+Amazonia	-2.5	-60
 Americas	19	-96
 Andes	-21.826	-66.698
 Angola	-11.878	17.569
+Antigua and Barbuda	17.05	-61.8
 Antilles	18.2176	-67.8639
 Arabian Peninsula	23	46
 Argentina	-34.9965	-64.96728
@@ -33,6 +36,7 @@ Brunei	4.414	114.565
 Bulgaria	42.607	25.486
 Burkina Faso	12.075	-1.688
 Burundi	-3.426	29.932
+Cabo Verde	16	-24
 Cambodia	12.543	104.814
 Cameroon	4.613	13.154
 Canada	61.0667	-107.9917
@@ -48,6 +52,7 @@ Chile	-31.7613	-71.31877
 China	35.0001	104.9999
 Colombia	4.09992	-72.90881
 Comoros	-11.7277	43.3181
+Congo Basin	0	20
 Cook Islands	-19.997	-157.786
 Costa Rica	10.2736	-84.07391
 Croatia	45.3658	15.65752
@@ -84,6 +89,7 @@ Gandhara	33.756	72.8291
 Georgia	41.6809	44.02878
 Germany	51	10
 Ghana	8.03	-1.08
+Gran Chaco	-23	-60
 Greece	38.995	21.988
 Greenland	77.619	-42.813
 Grenada	12.136	-61.6904
@@ -115,8 +121,10 @@ Kenya	1.442	38.431
 Kiribati	0.344861	173.6642
 Korea	38.6255	127.5513
 Kosovo	42.55	20.83333
+Kurdistan	37	44
 Kuwait	29.273	47.498
 Kyrgyzstan	41	75
+Lake Chad	13.12	14.45
 Laos	20.017	103.378
 Latvia	56.8406	24.75376
 Lebanon	33.875	35.843
@@ -138,6 +146,7 @@ Marshall Islands	7.0826	171.1936
 Martinique	14.6114	-60.96208
 Mauritania	20.254	-9.24
 Mauritius	-20.2759	57.57036
+Mayotte	-12.8333	45.1667
 Mediterranean	35	18
 Melanesia	-7.44962	157.7197
 Mesoamerica	16	-93
@@ -147,6 +156,7 @@ Moldova	47.288	28.567
 Monaco	43.7323	7.427683
 Mongolia	47	104
 Montenegro	42.7756	19.20224
+Montserrat	16.75	-62.2
 Morocco	32	-6
 Mozambique	-19.3022	34.9145
 Mughal Empire	28.66	77.23
@@ -160,6 +170,7 @@ New Zealand	-41.2	174
 Nicaragua	12.3506	-85.7841
 Niger	17.7356	9.323843
 Nigeria	9	8
+Nile	15.6078	32.4922
 Niue	-19.05	-169.917
 North Africa	30.4407	9.681714
 North America	46.0732	-100.5469
@@ -167,6 +178,7 @@ North Korea	40.3737	127.087
 North Macedonia	41.617	21.717
 Northeast Africa	9.5	48
 Northern Europe	57	14
+Northern Mariana Islands	15.214	145.756
 Norway	65	11
 Oceania	-18.3128	138.5156
 Oman	21	57
@@ -176,6 +188,7 @@ Palestine	31.625	35.145
 Panama	8.55956	-81.13084
 Papua New Guinea	-5.682	144.249
 Paraguay	-23.3166	-58.16934
+Patagonia	-44	-68
 Peru	-9.4	-76
 Philippines	12.75	122.731
 Pitcairn Islands	-24.3646	-128.3175
@@ -203,6 +216,7 @@ Samoa Islands	-14	-171
 Saudi Arabia	25.6243	42.35283
 Senegal	14.475	-14.453
 Serbia	44.0243	21.07657
+Seychelles	-4.58333	55.6667
 Sierra Leone	8.64	-11.84
 Singapore	1.35711	103.8195
 Sint Maarten	18.0424	-63.05499
@@ -227,12 +241,14 @@ Suriname	4.1413	-56.07712
 Sweden	65.8592	19.0171
 Switzerland	46.799	8.232
 Syria	34.64	39.049
+São Tomé and Príncipe	1	7
 Taiwan	23.974	120.982
 Tajikistan	38.5833	71.36667
 Tanzania	-6.307	34.854
 Thailand	14.897	100.833
 The Bahamas	24.774	-78
 The Gambia	13.47	-15.49
+The Guianas	4	-56
 Tierra del Fuego	-54	-70
 Timor-Leste	-8.74432	126.0635
 Togo	8.78	1.02
@@ -245,6 +261,7 @@ Turkestan	39.3657	67.95558
 Turkey	39	36
 Turkmenistan	39.376	59.392
 Tuvalu	-7.475	178.006
+Ubangi	4.42	21
 Uganda	1.533	32.217
 Ukraine	49.4872	31.27183
 United Arab Emirates	24.0002	53.9995
@@ -259,6 +276,7 @@ Vietnam	16	108
 Wallis and Futuna	-13.3	-176.2
 West Africa	12	3
 West Asia	29.1667	47.6
+Western Sahara	24.4921	-12.6562
 Yemen	16.347	47.892
 Zambia	-14.519	27.559
 Zimbabwe	-18.455	29.747
