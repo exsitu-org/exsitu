@@ -133,7 +133,7 @@ html[data-fd-theme="dark"]:has(.fd) { background: #0b0b0b; }
 /* Collections table: Licence 20px wider, taken from the columns on its left (the table keeps its width). */
 @media (min-width: 701px) {
   .fd .fd-doc table.fd-collections-table th:nth-child(5), .fd .fd-doc table.fd-collections-table td:nth-child(5) { min-width: 93px; }
-  .fd .fd-doc table.fd-collections-table td:nth-child(4) { min-width: 160px; overflow-wrap: anywhere; }
+  .fd .fd-doc table.fd-collections-table td:nth-child(4) { min-width: 130px; overflow-wrap: anywhere; }
 }
 @media (max-width: 700px) {
   .fd .fd-doc table.stack thead { display: none; }
