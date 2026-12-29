@@ -13,7 +13,7 @@
 
 ---
 
-**Status:** Actively developed. Started as an MA thesis in 2022, now indexing 1,212,000+ artifacts from 238 collections (19 indexed directly, 51 via Europeana, 168 via Joconde), 1,087,000+ of them on the map.
+**Status:** Actively developed. Started as an MA thesis in 2022, now indexing 1,205,000+ artifacts from 238 collections (19 indexed directly, 51 via Europeana, 168 via Joconde), 1,083,000+ of them on the map.
 
 ---
 

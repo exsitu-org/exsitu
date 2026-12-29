@@ -1,6 +1,6 @@
 # exsitu — Collection Roadmap
 
-Current (29 December 2026, from the public API): **1,212,316 artifacts indexed · 1,087,000+ on the map · 238 collections**
+Current (29 December 2026, from the public API): **1,205,055 artifacts indexed · 1,083,000+ on the map · 238 collections**
 
 The others have no located origin in their institution's record yet. 19 collections are indexed directly; the others via Joconde and Europeana.
 

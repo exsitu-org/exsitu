@@ -1,6 +1,6 @@
 # Ein offener Index, der Orte und Sammlungen kartiert.
 
-Mit Ex Situ können Sie suchen, woher Objekte in Museumssammlungen stammen und welche Institution sie heute aufbewahrt. Der Index umfasst **1.212.316 Objekte** aus **238 Institutionen** (29. Dezember 2026).
+Mit Ex Situ können Sie suchen, woher Objekte in Museumssammlungen stammen und welche Institution sie heute aufbewahrt. Der Index umfasst **1.205.055 Objekte** aus **238 Institutionen** (29. Dezember 2026).
 
 {{buttons}}
 
