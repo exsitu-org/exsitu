@@ -120,8 +120,10 @@ const OBJECTS_AT_POINTS = (where) => `id IN (SELECT id FROM museum_object_points
 
 // Results that took long to compute (a whole Smithsonian collection or country in
 // the object grid: half a million rows to read), kept until the data changes.
-const SLOW_RESULT_MS = 300;
-const RESULT_CACHE_MAX = 300;
+// The home feed alone asks for up to three pages of about 300 countries, with and without
+// the image filter.
+const SLOW_RESULT_MS = 100;
+const RESULT_CACHE_MAX = 2000;
 const resultCache = new Map(); // key → { version, value }, oldest first
 
 async function cachedUntilDataChanges(db, key, fn) {
@@ -1445,6 +1447,11 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
       } else if (country) {
         whereClause += ` AND (country_en ILIKE :country OR COALESCE(place_name_normalized, place_name) ILIKE :country)`;
         bindings.country = `%${country}%`;
+        // The same test on the origins' own columns: without it the points of records that
+        // name several places are found by reading every record. On other rows it is a constant.
+        if (source === 'museum_object_points') {
+          whereClause += ` AND (NOT from_origins OR country_en ILIKE :country OR place_name_normalized ILIKE :country OR place_name_normalized IS NULL)`;
+        }
       }
 
       if (site) {

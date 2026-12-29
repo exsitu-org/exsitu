@@ -400,6 +400,8 @@ export default function FeedClient({ country, site, precise, institution, era, m
         const key = JSON.stringify(dates)
         if (pool.current?.key !== key) pool.current = { key, ...(await loadPool(dates)) }
         const { slots, total } = pool.current
+        // The count is known before the first batch arrives.
+        if (gen === generation.current) setTotal(total)
         const pageCount = Math.ceil(slots.length / MIX_COUNTRIES)
         let objects: MuseumObject[] = []
         while (objects.length === 0 && page.current <= pageCount && gen === generation.current) {
@@ -431,6 +433,7 @@ export default function FeedClient({ country, site, precise, institution, era, m
         const il = country && !institution && !precise ? insts.current?.list ?? [] : []
         if (il.length > 1) {
           const total = il.reduce((n, c) => n + c.count, 0)
+          if (gen === generation.current) setTotal(total)
           const rounds = Math.ceil(Math.max(...il.map((c) => c.count)) / MIX_PER_COUNTRY)
           const pageCount = Math.ceil((il.length * rounds) / MIX_COUNTRIES)
           let objects: MuseumObject[] = []
