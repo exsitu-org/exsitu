@@ -12,7 +12,7 @@ const fs = require('fs');
 const path = require('path');
 const { buildEraBuckets } = require('./api/museum-object/services/era-buckets');
 const { PLACE_GROUP_KEY, PLACE_DISPLAY_EXPR, PLACE_VARIANTS_AGG, HISTORICAL_NAMES_AGG } = require('./api/museum-object/services/place-group');
-const { HAS_IMAGE } = require('./api/museum-object/services/has-image');
+const { HAS_IMAGE, IMAGE_USE, IMAGE_USES } = require('./api/museum-object/services/has-image');
 
 // ── Object points: where the map draws each object. One row per object at its own
 // point, except for a record that names several possible origins ("Egypt or Syria"):
@@ -69,15 +69,23 @@ const PRIMARY_COUNT = `COUNT(DISTINCT CASE
           WHEN inventory_number IS NOT NULL AND inventory_number != ''
           THEN inventory_number ELSE id::text END)::integer`;
 
-// The same two counts for the artifacts with an image (the onlyWithImages filter).
-const IMAGE_COUNTS = `COUNT(DISTINCT CASE
-          WHEN NOT (${HAS_IMAGE}) THEN NULL
+// The same two counts for the artifacts with an image, and for each use of the picture
+// (the images filter, services/has-image.js).
+const countOf = (test, prefix) => `COUNT(DISTINCT CASE
+          WHEN NOT (${test}) THEN NULL
           WHEN inventory_number IS NOT NULL AND inventory_number != ''
-          THEN inventory_number ELSE id::text END)::integer AS image_count,
+          THEN inventory_number ELSE id::text END)::integer AS ${prefix}_count,
       COUNT(DISTINCT CASE
-          WHEN NOT is_primary OR NOT (${HAS_IMAGE}) THEN NULL
+          WHEN NOT is_primary OR NOT (${test}) THEN NULL
           WHEN inventory_number IS NOT NULL AND inventory_number != ''
-          THEN inventory_number ELSE id::text END)::integer AS primary_image_count`;
+          THEN inventory_number ELSE id::text END)::integer AS primary_${prefix}_count`;
+// The points with the use worked out once per row, not once per count (OFFSET 0 keeps
+// Postgres from folding it back into each).
+const POINTS_WITH_USE = `(SELECT *, ${IMAGE_USE} AS image_use FROM museum_object_points OFFSET 0) points_with_use`;
+const IMAGE_COUNTS = [
+  countOf("image_use <> 'none'", 'image'),
+  ...IMAGE_USES.map((use) => countOf(`image_use = '${use}'`, use)),
+].join(',\n      ');
 
 // A country's arcs on the world map start at its own centre point: the point most of
 // its country-level records ("No site") share (etl/fix_centre_points.py). An average of
@@ -113,7 +121,7 @@ const MV_COUNTRY_SQL = `
       ${PRIMARY_COUNT} AS primary_count,
       ${IMAGE_COUNTS},
       min(img_url)                                      AS sample_img_url
-  FROM museum_object_points
+  FROM ${POINTS_WITH_USE}
   LEFT JOIN (${COUNTRY_CENTRES_SQL}) centres ON centres.centre_country = country_en
   WHERE
       published_at IS NOT NULL
@@ -154,7 +162,7 @@ const MV_CITY_SQL = `
       max(COALESCE(manual_latitude, latitude))   AS max_lat,
       min(COALESCE(manual_longitude, longitude)) AS min_lon,
       max(COALESCE(manual_longitude, longitude)) AS max_lon
-  FROM museum_object_points
+  FROM ${POINTS_WITH_USE}
   WHERE
       published_at IS NOT NULL
       AND (manual_latitude IS NOT NULL OR latitude IS NOT NULL)
@@ -236,43 +244,44 @@ const MV_DATE_SPAN_SQL = `
 // Rows come from the object points, once per object and country (first_in_country):
 // an object that names Egypt or Syria counts under both. is_primary marks the rows
 // that count each object once in all: an institution's totals sum those only.
-// has_image separates the artifacts with an image, for the onlyWithImages filter.
+// image_use separates what the picture may be used for, for the images filter; has_image
+// is kept for a backend still running the previous version while the views are swapped.
 const MV_TIME_BY_GROUP_SQL = `
   CREATE MATERIALIZED VIEW IF NOT EXISTS public.mv_time_bucket_by_group AS
-  SELECT institution_name, country_en, is_primary, has_image,
+  SELECT institution_name, country_en, is_primary, has_image, image_use,
       COALESCE(institution_name::text, CHR(1)) AS inst_key, COALESCE(country_en::text, CHR(1)) AS country_key,
       ${TIME_SELECTS.join(',\n      ')}
-  FROM (SELECT *, ${HAS_IMAGE} AS has_image FROM museum_object_points) p
+  FROM (SELECT *, ${HAS_IMAGE} AS has_image, ${IMAGE_USE} AS image_use FROM museum_object_points) p
   WHERE published_at IS NOT NULL AND first_in_country
-  GROUP BY institution_name, country_en, is_primary, has_image
+  GROUP BY institution_name, country_en, is_primary, has_image, image_use
   WITH DATA;
 `;
 
 const MV_ACQUISITION_BY_GROUP_SQL = `
   CREATE MATERIALIZED VIEW IF NOT EXISTS public.mv_acquisition_year_by_group AS
-  SELECT institution_name, country_en, is_primary, has_image,
+  SELECT institution_name, country_en, is_primary, has_image, image_use,
       COALESCE(institution_name::text, CHR(1)) AS inst_key, COALESCE(country_en::text, CHR(1)) AS country_key,
       confirmed, year, COALESCE(year, -2147483648) AS year_key, COUNT(*)::integer AS count
   FROM (
-    SELECT institution_name, country_en, is_primary, ${HAS_IMAGE} AS has_image,
+    SELECT institution_name, country_en, is_primary, ${HAS_IMAGE} AS has_image, ${IMAGE_USE} AS image_use,
         acquisition_date_confidence IS NOT DISTINCT FROM 'confirmed' AS confirmed,
         CASE WHEN acquisition_date_confidence = 'confirmed' THEN acquisition_year_earliest END AS year
     FROM museum_object_points
     WHERE published_at IS NOT NULL AND first_in_country
   ) o
-  GROUP BY institution_name, country_en, is_primary, has_image, confirmed, year
+  GROUP BY institution_name, country_en, is_primary, has_image, image_use, confirmed, year
   WITH DATA;
 `;
 
 const MV_DATE_SPAN_BY_GROUP_SQL = `
   CREATE MATERIALIZED VIEW IF NOT EXISTS public.mv_date_span_by_group AS
-  SELECT institution_name, country_en, is_primary, has_image,
+  SELECT institution_name, country_en, is_primary, has_image, image_use,
       COALESCE(institution_name::text, CHR(1)) AS inst_key, COALESCE(country_en::text, CHR(1)) AS country_key,
       object_date_earliest AS earliest, object_date_latest AS latest, COUNT(*)::integer AS count
-  FROM (SELECT *, ${HAS_IMAGE} AS has_image FROM museum_object_points) p
+  FROM (SELECT *, ${HAS_IMAGE} AS has_image, ${IMAGE_USE} AS image_use FROM museum_object_points) p
   WHERE published_at IS NOT NULL AND first_in_country
     AND object_date_earliest IS NOT NULL AND object_date_latest IS NOT NULL
-  GROUP BY institution_name, country_en, is_primary, has_image, object_date_earliest, object_date_latest
+  GROUP BY institution_name, country_en, is_primary, has_image, image_use, object_date_earliest, object_date_latest
   WITH DATA;
 `;
 
@@ -299,13 +308,15 @@ const MV_PLACE_SUGGEST_SQL = `
       ${PLACE_DISPLAY_EXPR}                      AS display_name,
       COUNT(*)::integer                          AS object_count,
       COUNT(*) FILTER (WHERE ${HAS_IMAGE})::integer AS image_count,
+      ${IMAGE_USES.map((use) => `COUNT(*) FILTER (WHERE image_use = '${use}')::integer AS ${use}_count`).join(',\n      ')},
       SUM(COALESCE(manual_latitude, latitude))   AS sum_lat,
       COUNT(COALESCE(manual_latitude, latitude))::integer AS n_lat,
       SUM(COALESCE(manual_longitude, longitude)) AS sum_lon,
       COUNT(COALESCE(manual_longitude, longitude))::integer AS n_lon
   FROM (
     SELECT CASE WHEN from_origins THEN place_name_normalized ELSE place_name END AS place_name,
-           place_name_normalized, city_en, country_en, latitude, longitude, manual_latitude, manual_longitude, img_url
+           place_name_normalized, city_en, country_en, latitude, longitude, manual_latitude, manual_longitude, img_url,
+           ${IMAGE_USE} AS image_use
     FROM museum_object_points
   ) p
   WHERE place_name IS NOT NULL
@@ -322,9 +333,9 @@ const MAP_VIEWS = [
   { name: 'mv_acquisition_year_stats', sql: MV_ACQUISITION_YEAR_SQL, key: 'year' },
   { name: 'mv_date_span_stats', sql: MV_DATE_SPAN_SQL, key: 'earliest, latest' },
   { name: 'mv_place_suggest', sql: MV_PLACE_SUGGEST_SQL, key: 'row_key' },
-  { name: 'mv_time_bucket_by_group', sql: MV_TIME_BY_GROUP_SQL, key: 'inst_key, country_key, is_primary, has_image' },
-  { name: 'mv_acquisition_year_by_group', sql: MV_ACQUISITION_BY_GROUP_SQL, key: 'inst_key, country_key, is_primary, has_image, confirmed, year_key' },
-  { name: 'mv_date_span_by_group', sql: MV_DATE_SPAN_BY_GROUP_SQL, key: 'inst_key, country_key, is_primary, has_image, earliest, latest' },
+  { name: 'mv_time_bucket_by_group', sql: MV_TIME_BY_GROUP_SQL, key: 'inst_key, country_key, is_primary, has_image, image_use' },
+  { name: 'mv_acquisition_year_by_group', sql: MV_ACQUISITION_BY_GROUP_SQL, key: 'inst_key, country_key, is_primary, has_image, image_use, confirmed, year_key' },
+  { name: 'mv_date_span_by_group', sql: MV_DATE_SPAN_BY_GROUP_SQL, key: 'inst_key, country_key, is_primary, has_image, image_use, earliest, latest' },
 ];
 
 /** The view's CREATE statement under another name (scripts/rebuild-map-views.js). */

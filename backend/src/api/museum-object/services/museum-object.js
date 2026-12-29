@@ -6,7 +6,7 @@
 
 const { PLACE_GROUP_EXPR, PLACE_GROUP_KEY, PLACE_DISPLAY_EXPR, PLACE_VARIANTS_AGG, HISTORICAL_NAMES_AGG, SITE_KEY } = require('./place-group');
 const { OTHER_PLACES, NO_COUNTRY, OTHER_PLACES_WHERE } = require('./other-places');
-const { HAS_IMAGE, imageFilter } = require('./has-image');
+const { HAS_IMAGE, IMAGE_USE, IMAGE_USES, imageUses, imageFilter, groupImageFilter, viewCounts } = require('./has-image');
 const { createCoreService } = require('@strapi/strapi').factories;
 const { buildPublicDateFields } = require('./date-display');
 const { placeKey, placesNamed, placesNamedByWord } = require('./place-aliases');
@@ -122,6 +122,7 @@ const OBJECTS_AT_POINTS = (where) => `id IN (SELECT id FROM museum_object_points
 // the object grid: half a million rows to read), kept until the data changes.
 // The home feed alone asks for up to three pages of about 300 countries, with and without
 // the image filter.
+const MIX_IMAGES = 8;
 const SLOW_RESULT_MS = 100;
 const RESULT_CACHE_MAX = 2000;
 const resultCache = new Map(); // key → { version, value }, oldest first
@@ -142,12 +143,6 @@ async function cachedUntilDataChanges(db, key, fn) {
   }
   return value;
 }
-
-// The views' counts to read: of all artifacts, or of those with an image, leaving out
-// the arcs and sites that have none.
-const viewCounts = (filters) => (filters?.onlyWithImages
-  ? { all: 'image_count', primary: 'primary_image_count', clause: 'AND image_count > 0' }
-  : { all: 'object_count', primary: 'primary_count', clause: '' });
 
 const resolverStatsCache = { value: null, version: null, pending: null };
 
@@ -209,6 +204,18 @@ async function hasManualCoords(db) {
 // Saumur"); only a name no museum has is read as part of one ("Louvre").
 const institutionFilter = ` AND (institution_name = :institution OR (institution_name ILIKE :institutionPart
   AND NOT EXISTS (SELECT 1 FROM museum_objects named WHERE named.institution_name = :institution)))`;
+// Whether a name is one of the index's countries, among the records or the places they name.
+async function isCountry(db, name) {
+  const { rows } = await db.raw(`SELECT EXISTS (SELECT 1 FROM museum_objects WHERE country_en::text = :name)
+    OR EXISTS (SELECT 1 FROM museum_object_origins WHERE country_en::text = :name) AS found`, { name });
+  return !!rows[0]?.found;
+}
+
+// Within a country the country's rows are few and quickly read: the museum is checked on them.
+// The added '' keeps Postgres from also collecting all of a big museum's rows in the index first.
+const institutionFilterInCountry = institutionFilter
+  .replace(' AND (institution_name =', " AND (institution_name || '' =")
+  .replace('OR (institution_name ILIKE', "OR (institution_name || '' ILIKE");
 
 module.exports = createCoreService('api::museum-object.museum-object', ({ strapi }) => ({
   /**
@@ -396,7 +403,7 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
 
     let timeRow, acqUndatedCount, acqYearRows;
 
-    const mvReady = !hasFilters && !dated && !filters.onlyWithImages
+    const mvReady = !hasFilters && !dated && !imageUses(filters)
       && await this._materializedViewExists(db, 'mv_time_bucket_stats')
       && await this._materializedViewExists(db, 'mv_acquisition_year_stats');
     // Institution and/or country filters (no city): sums over the views' rows per
@@ -407,11 +414,12 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
     const groupInstitution = this.buildMultiValueFilter('institution_name', filters.institution, 'grp_inst');
     const groupCountry = this.buildMultiValueFilter('country_en', filters.country, 'grp_country');
     const countryCount = Object.keys(groupCountry.bindings).length;
-    const groupedReady = (hasFilters || filters.onlyWithImages) && !dated && !filters.city && !filters.precise && countryCount <= 1
+    const groupedReady = (hasFilters || imageUses(filters)) && !dated && !filters.city && !filters.precise && countryCount <= 1
       && await this._materializedViewExists(db, 'mv_time_bucket_by_group')
       && await this._materializedViewExists(db, 'mv_acquisition_year_by_group')
       && await this._materializedViewExists(db, 'mv_date_span_by_group');
-    const groupWhere = `WHERE TRUE ${groupInstitution.clause} ${groupCountry.clause} ${countryCount === 0 ? 'AND is_primary' : ''} ${filters.onlyWithImages ? 'AND has_image' : ''}`;
+    const groupWhere = `WHERE TRUE ${groupInstitution.clause} ${groupCountry.clause} ${countryCount === 0 ? 'AND is_primary' : ''} `;
+    const groupImages = groupImageFilter(filters);
     const groupBindings = { ...groupInstitution.bindings, ...groupCountry.bindings };
 
     if (mvReady) {
@@ -429,13 +437,13 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
       const timeCols = ['time_undated', 'time_exact_total', ...ERA_BUCKETS.map((b) => `time_${b.id.replace(/-/g, '_')}`)];
       const timeResult = await db.raw(
         `SELECT ${timeCols.map((c) => `COALESCE(SUM(${c}), 0)::bigint AS ${c}`).join(', ')}
-         FROM mv_time_bucket_by_group ${groupWhere}`,
+         FROM mv_time_bucket_by_group ${groupWhere} ${groupImages}`,
         groupBindings
       );
       timeRow = this.getRows(timeResult)[0] || {};
       const [acqUndatedResult, acqYearsResult] = await Promise.all([
-        db.raw(`SELECT COALESCE(SUM(count), 0)::integer AS count FROM mv_acquisition_year_by_group ${groupWhere} AND NOT confirmed`, groupBindings),
-        db.raw(`SELECT year, SUM(count)::integer AS count FROM mv_acquisition_year_by_group ${groupWhere} AND confirmed
+        db.raw(`SELECT COALESCE(SUM(count), 0)::integer AS count FROM mv_acquisition_year_by_group ${groupWhere} ${groupImages} AND NOT confirmed`, groupBindings),
+        db.raw(`SELECT year, SUM(count)::integer AS count FROM mv_acquisition_year_by_group ${groupWhere} ${groupImages} AND confirmed
                 GROUP BY year ORDER BY year`, groupBindings),
       ]);
       acqUndatedCount = parseInt(this.getRows(acqUndatedResult)[0]?.count, 10) || 0;
@@ -554,6 +562,7 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
     const spanCityFilter = this.buildSiteFilter(filters.city, 'span_city');
     const spanCountryFilter = this.buildMultiValueFilter('country_en', filters.country, 'span_country');
     const spanPlaces = this.atPoints(spanCityFilter, spanCountryFilter);
+    const usePlaces = this.atPoints(spanCityFilter, spanCountryFilter, precisePlaceFilter(filters.country, filters.city, filters.precise));
     const spansQuery = `
       SELECT object_date_earliest AS earliest, object_date_latest AS latest, COUNT(*)::integer AS count
       FROM museum_objects
@@ -565,10 +574,10 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
         ${imageFilter(filters)}
       GROUP BY object_date_earliest, object_date_latest
     `;
-    const spansResult = !hasFilters && !dated && !filters.onlyWithImages && await this._materializedViewExists(db, 'mv_date_span_stats')
+    const spansResult = !hasFilters && !dated && !imageUses(filters) && await this._materializedViewExists(db, 'mv_date_span_stats')
       ? await db.raw('SELECT earliest, latest, count FROM mv_date_span_stats')
       : groupedReady
-      ? await db.raw(`SELECT earliest, latest, SUM(count)::integer AS count FROM mv_date_span_by_group ${groupWhere}
+      ? await db.raw(`SELECT earliest, latest, SUM(count)::integer AS count FROM mv_date_span_by_group ${groupWhere} ${groupImages}
                       GROUP BY earliest, latest`, groupBindings)
       : await db.raw(spansQuery, {
         ...spanInstitutionFilter.bindings,
@@ -581,7 +590,29 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
       count: parseInt(r.count, 10) || 0,
     }));
 
+    // What the pictures may be used for, whatever uses are picked (as Time counts every period).
+    const useGroups = !dated && !filters.city && !filters.precise && countryCount <= 1
+      && await this._materializedViewExists(db, 'mv_acquisition_year_by_group');
+    const usesResult = useGroups
+      ? await db.raw(`SELECT image_use, SUM(count)::integer AS count FROM mv_acquisition_year_by_group ${groupWhere} GROUP BY image_use`, groupBindings)
+      : await db.raw(`
+        SELECT ${IMAGE_USE} AS image_use, COUNT(*)::integer AS count
+        FROM museum_objects
+        WHERE published_at IS NOT NULL
+          ${spanInstitutionFilter.clause}
+          ${usePlaces.clause}
+          ${periodFilter.clause}
+          ${acquiredFilter.clause}
+        GROUP BY 1`, {
+        ...spanInstitutionFilter.bindings,
+        ...usePlaces.bindings,
+        ...periodFilter.bindings,
+        ...acquiredFilter.bindings,
+      });
+    const useCounts = new Map(this.getRows(usesResult).map((r) => [r.image_use, parseInt(r.count, 10) || 0]));
+
     return {
+      imageUses: IMAGE_USES.map((id) => ({ id, count: useCounts.get(id) || 0 })),
       objectDateBuckets,
       acquisitionBuckets,
       objectDateExactCount: parseInt(timeRow.time_exact_total, 10) || 0,
@@ -1419,7 +1450,7 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
 
   async _objectsByCountry(country, options = {}) {
     const db = strapi.db.connection;
-    const { site, precise, institution, page = 1, pageSize = 60, onlyWithImages = false, located = false, countOnly = false, unplaced = null, q = null } = options;
+    const { site, precise, institution, page = 1, pageSize = 60, mix = false, located = false, countOnly = false, unplaced = null, q = null } = options;
     const offset = (page - 1) * pageSize;
 
     try {
@@ -1444,6 +1475,11 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
 
       if (country === OTHER_PLACES) {
         whereClause += ` AND ${OTHER_PLACES_WHERE}`;
+      } else if (country && await isCountry(db, country)) {
+        // A country of the index is that country alone: "Mali" is not in "Somalia".
+        whereClause += ` AND country_en::text = :country`;
+        bindings.country = country;
+        if (source === 'museum_object_points') whereClause += ` AND (NOT from_origins OR country_en::text = :country)`;
       } else if (country) {
         whereClause += ` AND (country_en ILIKE :country OR COALESCE(place_name_normalized, place_name) ILIKE :country)`;
         bindings.country = `%${country}%`;
@@ -1467,14 +1503,12 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
       Object.assign(bindings, findspot.bindings);
 
       if (institution) {
-        whereClause += institutionFilter;
+        whereClause += country && country !== OTHER_PLACES ? institutionFilterInCountry : institutionFilter;
         bindings.institution = institution;
         bindings.institutionPart = `%${institution}%`;
       }
 
-      if (onlyWithImages) {
-        whereClause += ` ${imageFilter(options)}`;
-      }
+      whereClause += ` ${imageFilter(options)}`;
 
       // The words typed in Search. Titles are matched, never returned.
       const search = objectSearch(q);
@@ -1521,6 +1555,12 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
       // alone, then fetch columns and the per-row component lookups for just this
       // page. Running those lookups inside the DISTINCT ON evaluated them for every
       // matching row (33k for AIC) and made each page take 1–2 s.
+      // mix: one artifact without an image among every MIX_IMAGES with one, for the feed.
+      const mixed = mix && !search;
+      const turn = search ? 'ROW_NUMBER() OVER (PARTITION BY institution_name, has_image ORDER BY id DESC)'
+        : mixed ? `ROW_NUMBER() OVER (PARTITION BY has_image ORDER BY id DESC) * CASE WHEN has_image THEN 1 ELSE ${MIX_IMAGES} END`
+        : '0';
+      const order = (from) => (mixed ? `${from}turn, ${from}has_image DESC, ` : `${from}has_image DESC, ${from}turn, `);
       const dataQuery = `
         WITH page AS (
           -- total: the deduplicated count, from the same pass (window functions run
@@ -1528,7 +1568,7 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
           -- point_*: the point the filters matched, the record's own or, for a record
           -- that names several places, the named place's (its first one that matched).
           SELECT id, has_image, turn, point_lat, point_lon, COUNT(*) OVER () AS total FROM (
-           SELECT *, ${search ? 'ROW_NUMBER() OVER (PARTITION BY institution_name, has_image ORDER BY id DESC)' : '0'} AS turn FROM (
+           SELECT *, ${turn} AS turn FROM (
             SELECT DISTINCT ON (${DEDUP_KEY}) id, institution_name,
               ${HAS_IMAGE} AS has_image,
               ${latExpr} AS point_lat, ${lonExpr} AS point_lon
@@ -1540,7 +1580,7 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
           -- Objects with an image first, so the grid shows images before the
           -- inventory-number tiles of objects without one. Search results take turns
           -- between the museums, so the newest import does not fill the first page.
-          ORDER BY has_image DESC, turn, id DESC
+          ORDER BY ${order('')}id DESC
           LIMIT :limit OFFSET :offset
         )
         SELECT
@@ -1600,7 +1640,7 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
             COALESCE(geocoding_notes LIKE '%[source-withdrawn]%', false) AS source_withdrawn
         FROM museum_objects m
         JOIN page ON page.id = m.id
-        ORDER BY page.has_image DESC, page.turn, m.id DESC
+        ORDER BY ${order('page.')}m.id DESC
       `;
 
       const dataResult = await db.raw(dataQuery, { ...bindings, limit: pageSize, offset: offset });

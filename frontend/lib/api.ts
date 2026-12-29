@@ -1,3 +1,4 @@
+import type { ImageUse } from "./image-uses"
 import type { MuseumObject, MapBounds, SearchResult, GeospatialResponse, GeospatialBbox, SpatialDocumentResponse } from "../types"
 import { strapiDateFilters, type EraDateFilters } from "./era-buckets"
 
@@ -584,6 +585,8 @@ export interface DateBucket {
 }
 
 export interface DateBucketCounts {
+  /** How many artifacts have a picture for each use (lib/image-uses.ts). */
+  imageUses?: { id: ImageUse; count: number }[]
   objectDateBuckets: DateBucket[]
   acquisitionBuckets: DateBucket[]
   /** Records with a single exact creation year (object_date_precision='exact'). */
@@ -673,7 +676,9 @@ export interface ByCountryDateFilters {
   acqDateStart?: number
   acqDateEnd?: number
   acqUndated?: boolean
-  onlyWithImages?: boolean
+  images?: ImageUse[]
+  /** For the feed: artifacts without an image among the others, not after them. */
+  mix?: boolean
 }
 
 export async function fetchObjectsByCountry(
@@ -689,7 +694,6 @@ export async function fetchObjectsByCountry(
   words?: string,
 ): Promise<{ objects: MuseumObject[]; pagination: { page: number; pageSize: number; pageCount: number; total: number } }> {
   if (!country && !institution && !words) throw new Error("fetchObjectsByCountry: country, institution or words is required")
-  const withImages = onlyWithImages || !!dateFilters?.onlyWithImages
   const params = new URLSearchParams({
     page: page.toString(),
     pageSize: pageSize.toString(),
@@ -700,7 +704,9 @@ export async function fetchObjectsByCountry(
   if (institution) params.append('institution', institution)
   if (unplaced) params.append('unplaced', unplaced)
   if (words) params.append('q', words)
-  if (withImages) params.append('onlyWithImages', 'true')
+  if (onlyWithImages) params.append('onlyWithImages', 'true')
+  if (dateFilters?.images) params.append('images', dateFilters.images.join(','))
+  if (dateFilters?.mix) params.append('mix', 'true')
   if (dateFilters?.undated) {
     params.append('undated', 'true')
   } else {
@@ -716,7 +722,7 @@ export async function fetchObjectsByCountry(
 
   const dateKey = dateFilters?.undated ? 'undated' : `${dateFilters?.dateStart ?? ''}-${dateFilters?.dateEnd ?? ''}`
   const acqDateKey = dateFilters?.acqUndated ? 'undated' : `${dateFilters?.acqDateStart ?? ''}-${dateFilters?.acqDateEnd ?? ''}`
-  const cacheKey = `by-country:${country || ''}:${site || ''}:${precise || ''}:${institution || ''}:page:${page}:size:${pageSize}:images:${withImages}:unplaced:${unplaced || ''}:q:${words || ''}:${dateKey}:${acqDateKey}`
+  const cacheKey = `by-country:${country || ''}:${site || ''}:${precise || ''}:${institution || ''}:page:${page}:size:${pageSize}:images:${onlyWithImages || ''}${dateFilters?.images ?? ''}${dateFilters?.mix ? 'mix' : ''}:unplaced:${unplaced || ''}:q:${words || ''}:${dateKey}:${acqDateKey}`
 
   try {
     const isServer = typeof window === "undefined"

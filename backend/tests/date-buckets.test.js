@@ -35,9 +35,14 @@ test('without a date filter the views still answer', async () => {
   assert.ok(run[0].sql.includes('mv_time_bucket_stats'));
 });
 
-test('only with image: read from the per-group views, or counted live inside a site', async () => {
+test('image uses: read from the per-group views, or counted live inside a site', async () => {
+  const uses = (q) => /AS image_use|SELECT image_use/.test(q.sql); // the counts of the uses themselves
   const all = await queries({ onlyWithImages: true });
-  assert.ok(all.every((q) => /_by_group/.test(q.sql) && /AND is_primary AND has_image/.test(q.sql)));
+  assert.ok(all.every((q) => /_by_group/.test(q.sql) && /AND is_primary/.test(q.sql)));
+  assert.ok(all.filter((q) => !uses(q)).every((q) => /AND image_use IN \('open', 'nc', 'museum'\)/.test(q.sql)));
+  assert.strictEqual(all.filter(uses).length, 1);
   const live = await queries({ country: 'Mali', city: 'Mopti', onlyWithImages: true });
-  assert.ok(live.length > 0 && live.every((q) => /NULLIF\(BTRIM\(img_url\), ''\) IS NOT NULL/.test(q.sql)));
+  assert.ok(live.filter((q) => !uses(q)).every((q) => /AND NULLIF\(BTRIM\(img_url\), ''\) IS NOT NULL/.test(q.sql)));
+  const open = await queries({ country: 'Mali', city: 'Mopti', images: ['open'] });
+  assert.ok(open.filter((q) => !uses(q)).every((q) => /END IN \('open'\)/.test(q.sql)));
 });

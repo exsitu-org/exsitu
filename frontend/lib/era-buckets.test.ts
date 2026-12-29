@@ -48,9 +48,9 @@ describe("strapiDateFilters", () => {
 
 describe("only with image", () => {
   it("is sent with the dates but is not a date", () => {
-    expect(dateParams({ onlyWithImages: true }).toString()).toBe("onlyWithImages=true")
-    expect(dateParams({ onlyWithImages: undefined }).toString()).toBe("")
-    expect(hasDates({ onlyWithImages: true })).toBe(false)
-    expect(hasDates({ onlyWithImages: true, dateStart: 1801 })).toBe(true)
+    expect(dateParams({ images: ["open", "none"] }).get("images")).toBe("open,none")
+    expect(dateParams({ images: undefined }).toString()).toBe("")
+    expect(hasDates({ images: ["open"] })).toBe(false)
+    expect(hasDates({ images: ["open"], dateStart: 1801 })).toBe(true)
   })
 })

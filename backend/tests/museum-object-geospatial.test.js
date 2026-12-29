@@ -222,6 +222,17 @@ test('only with image: the views\' image counts, without the arcs that have none
   }
 });
 
+test('image uses: the counts of the uses picked add up; all four are no filter', () => {
+  const { viewCounts, imageFilter } = require('../src/api/museum-object/services/has-image');
+  assert.deepEqual(viewCounts({ images: ['none', 'open'] }), {
+    all: '(open_count + none_count)', primary: '(primary_open_count + primary_none_count)', clause: 'AND (open_count + none_count) > 0',
+  });
+  assert.equal(imageFilter({ images: ['open', 'nc', 'museum', 'none'] }), '');
+  assert.equal(imageFilter({}), '');
+  assert.match(imageFilter({ images: ['none'] }), /AND NOT \(NULLIF/);
+  assert.doesNotMatch(imageFilter({ images: ['open'] }), /\?/); // a binding to knex
+});
+
 // ── City level (zoom 4–6) ───────────────────────────────────────────────────
 
 test('getClusteredData: missing bbox defaults to the whole world', async () => {
@@ -343,6 +354,18 @@ test('getObjectsByCountry: filters the object points, one row per object, the re
   // The page's label and other columns are the record's; its point is the one that matched.
   assert.match(dataQuery, /FROM museum_objects m\s+JOIN page ON page.id = m.id/);
   assert.match(dataQuery, /page.point_lat as latitude/);
+});
+
+test('getObjectsByCountry: a country of the index is that country alone ("Mali" is not in "Somalia")', async () => {
+  const known = makeDb({ rows: [{ found: true, total: 0 }] });
+  await withDb(makeService(), known)._objectsByCountry('Mali', { page: 1, countOnly: true });
+  const count = known.calls.find((c) => /museum_object_points/.test(c.query));
+  assert.match(count.query, /country_en::text = :country/);
+  assert.equal(count.bindings.country, 'Mali');
+
+  const other = makeDb({ rows: [] });
+  await withDb(makeService(), other)._objectsByCountry('Luxor', { page: 1, countOnly: true });
+  assert.equal(other.calls.find((c) => /museum_object_points/.test(c.query)).bindings.country, '%Luxor%');
 });
 
 test('getObjectsByCountry: a site under "Other places" is looked up in the records, combined names too', async () => {

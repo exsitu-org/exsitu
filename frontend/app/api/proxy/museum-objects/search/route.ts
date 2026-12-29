@@ -1,4 +1,5 @@
 import { type NextRequest, NextResponse } from "next/server"
+import { parseImageUses } from "@/lib/image-uses"
 
 // Object search (inventory number or place text); cached 60s like suggest
 const responseCache: Map<string, { data: any; timestamp: number }> = new Map()
@@ -17,8 +18,8 @@ export async function GET(request: NextRequest) {
   }
 
   const limit = Math.min(parseInt(searchParams.get("limit") || "8"), 20)
-  const onlyWithImages = searchParams.get("onlyWithImages") === "true"
-  const cacheKey = `search:${q.toLowerCase().trim()}:${limit}:${onlyWithImages}`
+  const images = parseImageUses(searchParams.get("images"))?.join(",")
+  const cacheKey = `search:${q.toLowerCase().trim()}:${limit}:${images ?? ""}`
   const cached = responseCache.get(cacheKey)
   if (cached && Date.now() - cached.timestamp < CACHE_DURATION) {
     return NextResponse.json(cached.data, { headers: { "X-Cache": "HIT" } })
@@ -28,7 +29,7 @@ export async function GET(request: NextRequest) {
     const upstream = new URL(`${resolvedUrl}/museum-objects/search`)
     upstream.searchParams.set("q", q.trim())
     upstream.searchParams.set("limit", String(limit))
-    if (onlyWithImages) upstream.searchParams.set("onlyWithImages", "true")
+    if (images) upstream.searchParams.set("images", images)
 
     const res = await fetch(upstream.toString(), { next: { revalidate: 60 } })
     if (!res.ok) return NextResponse.json({ data: [] }, { status: res.status })

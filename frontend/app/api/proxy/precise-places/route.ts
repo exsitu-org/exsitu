@@ -13,7 +13,7 @@ export async function GET(request: NextRequest) {
   const params = new URLSearchParams({ site })
   for (const k of ["country", "institution"]) { const v = sp.get(k); if (v && v.length <= 200) params.set(k, v) }
   // Time and Acquisition year picks (integer years or "true"), and the images filter
-  for (const k of ["dateStart", "dateEnd", "undated", "acqDateStart", "acqDateEnd", "acqUndated", "onlyWithImages"]) {
+  for (const k of ["dateStart", "dateEnd", "undated", "acqDateStart", "acqDateEnd", "acqUndated", "images"]) {
     const v = sp.get(k); if (v && /^(-?\d{1,5}|true)$/.test(v)) params.set(k, v)
   }
   const key = params.toString()
