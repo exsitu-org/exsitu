@@ -5,13 +5,15 @@
 export type Update =
   | { date: string; collection: string; count: number }
   /** Several museums at once: the name is a message of "updatesPage". */
-  | { date: string; group: "frenchMuseums" | "smithsonian"; count: number }
+  | { date: string; group: "frenchMuseums"; count: number }
   | { date: string; change: "mapSearch" | "searchLanguages" | "languages" | "design" }
 
 export const UPDATES: Update[] = [
   { date: "2026-12-29", collection: "Musée du quai Branly – Jacques Chirac", count: 291959 },
   { date: "2026-12-29", change: "mapSearch" },
-  { date: "2026-12-25", group: "smithsonian", count: 7440 },
+  { date: "2026-12-25", collection: "National Museum of Asian Art", count: 3937 },
+  { date: "2026-12-25", collection: "Cooper Hewitt, Smithsonian Design Museum", count: 3415 },
+  { date: "2026-12-25", collection: "National Museum of African American History and Culture", count: 88 },
   { date: "2026-12-24", collection: "Penn Museum", count: 204787 },
   { date: "2026-12-24", group: "frenchMuseums", count: 33039 },
   { date: "2026-12-24", change: "searchLanguages" },
