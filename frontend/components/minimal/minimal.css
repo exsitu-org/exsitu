@@ -113,6 +113,9 @@ html[data-fd-theme="dark"]:has(.fd) { background: #0b0b0b; }
 .fd .fd-doc ul.rows:not(.plain) li { display: grid; grid-template-columns: minmax(7rem, 30%) 1fr; margin: 0; border-bottom: 1px solid var(--fd-grid, #b3b3b3); border-right: 1px solid var(--fd-grid, #b3b3b3); }
 .fd .fd-doc ul.rows:not(.plain) li > * { padding: 8px 10px; }
 .fd .fd-doc ul.rows:not(.plain) li b { border-right: 1px solid var(--fd-grid, #b3b3b3); overflow-wrap: anywhere; }
+.fd .fd-doc ul.rows.fd-updates:not(.plain) li { grid-template-columns: 5.5rem 1fr; }
+.fd .fd-doc ul.rows.fd-updates time { color: var(--fd-g1); border-right: 1px solid var(--fd-grid, #b3b3b3); }
+.fd .fd-doc ul.rows.fd-updates small { display: block; font-size: inherit; color: var(--fd-g1); }
 .fd .fd-doc .lines p { margin: 0 0 10px; }
 .fd .fd-doc .scroll { overflow-x: auto; margin-bottom: 12px; }
 .fd .fd-doc table { width: 100%; border-collapse: collapse; }

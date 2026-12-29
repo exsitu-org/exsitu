@@ -52,6 +52,7 @@ export function MinimalShell({ left, right, children, split, full, count, dock, 
         <NavLink href="/about">{t("about")}</NavLink>
         <NavLink href="/collections">{t("collections")}</NavLink>
         <NavLink href="/methodology">{t("methodology")}</NavLink>
+        <NavLink href="/updates">{t("updates")}</NavLink>
         <NavLink href="/developers">{t("api")}</NavLink>
         <a href={GITHUB} target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="mailto:contact@exsitu.org">{t("contact")}</a>

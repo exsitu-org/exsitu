@@ -41,6 +41,7 @@ export function AboutMenu() {
             <Link href="/about" onClick={close}>{t("about")}</Link>
             <Link href="/methodology" onClick={close}>{t("methodology")}</Link>
             <Link href="/collections" onClick={close}>{t("collections")}</Link>
+            <Link href="/updates" onClick={close}>{t("updates")}</Link>
           </div>
           <div className="fd-about-col">
             <p className="fd-about-h">{t("data")}</p>
