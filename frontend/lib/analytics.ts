@@ -7,6 +7,7 @@ export type AnalyticsEvent =
   | "feed_view"
   | "search_open"
   | "search_pick"
+  | "images_filter"
   | "map_open"
   | "export"
   | "outbound_source_click"

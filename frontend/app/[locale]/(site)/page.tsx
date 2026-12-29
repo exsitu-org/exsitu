@@ -85,6 +85,7 @@ export default async function HomePage({ params, searchParams }: Props) {
       institution={one(p.institution)}
       era={one(p.era)}
       migration={one(p.migration)}
+      allRecords={one(p.images) === "all"}
       search={one(p.search) === "1"}
       level={one(p.level) === "places" || one(p.level) === "sites" || one(p.level) === "spots" ? (one(p.level) as "places" | "sites" | "spots") : undefined}
       searchQuery={one(p.q)?.trim() || undefined}

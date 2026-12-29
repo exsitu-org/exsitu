@@ -673,6 +673,7 @@ export interface ByCountryDateFilters {
   acqDateStart?: number
   acqDateEnd?: number
   acqUndated?: boolean
+  onlyWithImages?: boolean
 }
 
 export async function fetchObjectsByCountry(
@@ -688,6 +689,7 @@ export async function fetchObjectsByCountry(
   words?: string,
 ): Promise<{ objects: MuseumObject[]; pagination: { page: number; pageSize: number; pageCount: number; total: number } }> {
   if (!country && !institution && !words) throw new Error("fetchObjectsByCountry: country, institution or words is required")
+  const withImages = onlyWithImages || !!dateFilters?.onlyWithImages
   const params = new URLSearchParams({
     page: page.toString(),
     pageSize: pageSize.toString(),
@@ -698,7 +700,7 @@ export async function fetchObjectsByCountry(
   if (institution) params.append('institution', institution)
   if (unplaced) params.append('unplaced', unplaced)
   if (words) params.append('q', words)
-  if (onlyWithImages) params.append('onlyWithImages', 'true')
+  if (withImages) params.append('onlyWithImages', 'true')
   if (dateFilters?.undated) {
     params.append('undated', 'true')
   } else {
@@ -714,7 +716,7 @@ export async function fetchObjectsByCountry(
 
   const dateKey = dateFilters?.undated ? 'undated' : `${dateFilters?.dateStart ?? ''}-${dateFilters?.dateEnd ?? ''}`
   const acqDateKey = dateFilters?.acqUndated ? 'undated' : `${dateFilters?.acqDateStart ?? ''}-${dateFilters?.acqDateEnd ?? ''}`
-  const cacheKey = `by-country:${country || ''}:${site || ''}:${precise || ''}:${institution || ''}:page:${page}:size:${pageSize}:images:${onlyWithImages}:unplaced:${unplaced || ''}:q:${words || ''}:${dateKey}:${acqDateKey}`
+  const cacheKey = `by-country:${country || ''}:${site || ''}:${precise || ''}:${institution || ''}:page:${page}:size:${pageSize}:images:${withImages}:unplaced:${unplaced || ''}:q:${words || ''}:${dateKey}:${acqDateKey}`
 
   try {
     const isServer = typeof window === "undefined"

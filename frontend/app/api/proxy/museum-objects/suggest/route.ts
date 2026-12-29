@@ -17,7 +17,8 @@ export async function GET(request: NextRequest) {
   }
 
   const limit = Math.min(parseInt(searchParams.get("limit") || "8"), 20)
-  const cacheKey = `suggest:${q.toLowerCase().trim()}:${limit}`
+  const onlyWithImages = searchParams.get("onlyWithImages") === "true"
+  const cacheKey = `suggest:${q.toLowerCase().trim()}:${limit}:${onlyWithImages}`
   const cached = responseCache.get(cacheKey)
   if (cached && Date.now() - cached.timestamp < CACHE_DURATION) {
     return NextResponse.json(cached.data, { headers: { "X-Cache": "HIT" } })
@@ -27,6 +28,7 @@ export async function GET(request: NextRequest) {
     const upstream = new URL(`${resolvedUrl}/museum-objects/suggest`)
     upstream.searchParams.set("q", q.trim())
     upstream.searchParams.set("limit", String(limit))
+    if (onlyWithImages) upstream.searchParams.set("onlyWithImages", "true")
 
     const res = await fetch(upstream.toString(), { next: { revalidate: 60 } })
     if (!res.ok) return NextResponse.json({ data: [] }, { status: res.status })

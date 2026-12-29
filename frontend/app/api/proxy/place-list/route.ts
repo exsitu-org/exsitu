@@ -14,8 +14,8 @@ export async function GET(request: NextRequest) {
   const params = new URLSearchParams({ level })
   const institution = sp.get("institution")
   if (institution && institution.length <= 200) params.set("institution", institution)
-  // Time and Acquisition year picks: integer years or "true"
-  for (const k of ["dateStart", "dateEnd", "undated", "acqDateStart", "acqDateEnd", "acqUndated"]) {
+  // Time and Acquisition year picks (integer years or "true"), and the images filter
+  for (const k of ["dateStart", "dateEnd", "undated", "acqDateStart", "acqDateEnd", "acqUndated", "onlyWithImages"]) {
     const v = sp.get(k); if (v && /^(-?\d{1,5}|true)$/.test(v)) params.set(k, v)
   }
   const key = params.toString()

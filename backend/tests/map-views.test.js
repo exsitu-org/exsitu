@@ -35,6 +35,6 @@ test('arc and per-country views read the object points; per-object totals the ta
 test('per-group views: once per country, and is_primary in the unique key', () => {
   for (const view of MAP_VIEWS.filter((v) => v.name.endsWith('_by_group'))) {
     assert.match(view.sql, /first_in_country/, view.name);
-    assert.match(view.key, /is_primary/, view.name);
+    assert.match(view.key, /is_primary, has_image/, view.name);
   }
 });

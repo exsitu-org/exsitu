@@ -139,6 +139,7 @@ export default async function ObjectPage({ params }: Props) {
   const rows: [string, ReactNode][] = []
   // The same credit row as in the panel a picture opens.
   if (photo) rows.push([t("imageCredit"), imageCreditLine(a.institution_name ?? "", a.image_rights)])
+  else if (!a.img_url?.trim()) rows.push([t("imageLabel"), t("imageNotOpen")])
   const country = clean(a.country_en)
   const siteName = clean(a.place_name_normalized) ?? clean(a.place_name)
   const ownSite = siteName && country && siteKey(siteName) !== siteKey(country) ? siteName : null

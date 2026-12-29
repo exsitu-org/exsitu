@@ -34,3 +34,10 @@ test('without a date filter the views still answer', async () => {
   const run = await queries({});
   assert.ok(run[0].sql.includes('mv_time_bucket_stats'));
 });
+
+test('only with image: read from the per-group views, or counted live inside a site', async () => {
+  const all = await queries({ onlyWithImages: true });
+  assert.ok(all.every((q) => /_by_group/.test(q.sql) && /AND is_primary AND has_image/.test(q.sql)));
+  const live = await queries({ country: 'Mali', city: 'Mopti', onlyWithImages: true });
+  assert.ok(live.length > 0 && live.every((q) => /NULLIF\(BTRIM\(img_url\), ''\) IS NOT NULL/.test(q.sql)));
+});

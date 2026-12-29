@@ -69,6 +69,7 @@ export function InfoPanel({ object, photo, mapOpen, onClose, onNavigate, onPrev,
   const rows: [string, ReactNode][] = []
   // The credit leads the table so it stands right under the picture, on the first screen.
   if (photo) rows.push([t("imageCredit"), imageCreditLine(a.institution_name ?? "", a.image_rights)])
+  else if (!a.img_url?.trim()) rows.push([t("imageLabel"), t("imageNotOpen")])
   // No country: the name leads to its group under "Other places", or, if it names no place
   // the API groups, to the search for it (a full load, so the panel opens).
   const otherSite = otherPlaceSite(a)

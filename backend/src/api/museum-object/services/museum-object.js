@@ -6,6 +6,7 @@
 
 const { PLACE_GROUP_EXPR, PLACE_GROUP_KEY, PLACE_DISPLAY_EXPR, PLACE_VARIANTS_AGG, HISTORICAL_NAMES_AGG, SITE_KEY } = require('./place-group');
 const { OTHER_PLACES, NO_COUNTRY, OTHER_PLACES_WHERE } = require('./other-places');
+const { HAS_IMAGE, imageFilter } = require('./has-image');
 const { createCoreService } = require('@strapi/strapi').factories;
 const { buildPublicDateFields } = require('./date-display');
 const { placeKey, placesNamed, placesNamedByWord } = require('./place-aliases');
@@ -139,6 +140,12 @@ async function cachedUntilDataChanges(db, key, fn) {
   }
   return value;
 }
+
+// The views' counts to read: of all artifacts, or of those with an image, leaving out
+// the arcs and sites that have none.
+const viewCounts = (filters) => (filters?.onlyWithImages
+  ? { all: 'image_count', primary: 'primary_image_count', clause: 'AND image_count > 0' }
+  : { all: 'object_count', primary: 'primary_count', clause: '' });
 
 const resolverStatsCache = { value: null, version: null, pending: null };
 
@@ -387,7 +394,7 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
 
     let timeRow, acqUndatedCount, acqYearRows;
 
-    const mvReady = !hasFilters && !dated
+    const mvReady = !hasFilters && !dated && !filters.onlyWithImages
       && await this._materializedViewExists(db, 'mv_time_bucket_stats')
       && await this._materializedViewExists(db, 'mv_acquisition_year_stats');
     // Institution and/or country filters (no city): sums over the views' rows per
@@ -398,11 +405,11 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
     const groupInstitution = this.buildMultiValueFilter('institution_name', filters.institution, 'grp_inst');
     const groupCountry = this.buildMultiValueFilter('country_en', filters.country, 'grp_country');
     const countryCount = Object.keys(groupCountry.bindings).length;
-    const groupedReady = hasFilters && !dated && !filters.city && !filters.precise && countryCount <= 1
+    const groupedReady = (hasFilters || filters.onlyWithImages) && !dated && !filters.city && !filters.precise && countryCount <= 1
       && await this._materializedViewExists(db, 'mv_time_bucket_by_group')
       && await this._materializedViewExists(db, 'mv_acquisition_year_by_group')
       && await this._materializedViewExists(db, 'mv_date_span_by_group');
-    const groupWhere = `WHERE TRUE ${groupInstitution.clause} ${groupCountry.clause} ${countryCount === 0 ? 'AND is_primary' : ''}`;
+    const groupWhere = `WHERE TRUE ${groupInstitution.clause} ${groupCountry.clause} ${countryCount === 0 ? 'AND is_primary' : ''} ${filters.onlyWithImages ? 'AND has_image' : ''}`;
     const groupBindings = { ...groupInstitution.bindings, ...groupCountry.bindings };
 
     if (mvReady) {
@@ -460,6 +467,7 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
           ${institutionFilter.clause}
           ${places.clause}
           ${acquiredFilter.clause}
+          ${imageFilter(filters)}
       `;
       const timeResult = await db.raw(timeQuery, {
         ...institutionFilter.bindings,
@@ -486,6 +494,7 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
           ${acqInstitutionFilter.clause}
           ${acqPlaces.clause}
           ${periodFilter.clause}
+          ${imageFilter(filters)}
       `;
       const acqYearsQuery = `
         SELECT acquisition_year_earliest AS year, COUNT(*)::integer AS count
@@ -495,6 +504,7 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
           ${acqInstitutionFilter.clause}
           ${acqPlaces.clause}
           ${periodFilter.clause}
+          ${imageFilter(filters)}
         GROUP BY acquisition_year_earliest
         ORDER BY acquisition_year_earliest
       `;
@@ -550,9 +560,10 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
         ${spanInstitutionFilter.clause}
         ${spanPlaces.clause}
         ${acquiredFilter.clause}
+        ${imageFilter(filters)}
       GROUP BY object_date_earliest, object_date_latest
     `;
-    const spansResult = !hasFilters && !dated && await this._materializedViewExists(db, 'mv_date_span_stats')
+    const spansResult = !hasFilters && !dated && !filters.onlyWithImages && await this._materializedViewExists(db, 'mv_date_span_stats')
       ? await db.raw('SELECT earliest, latest, count FROM mv_date_span_stats')
       : groupedReady
       ? await db.raw(`SELECT earliest, latest, SUM(count)::integer AS count FROM mv_date_span_by_group ${groupWhere}
@@ -606,6 +617,7 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
       WHERE published_at IS NOT NULL
         ${institutionFilter.clause}
         ${places.clause}
+        ${imageFilter(filters)}
     `;
     const result = await db.raw(query, {
       ...institutionFilter.bindings,
@@ -694,13 +706,16 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
       // `filters.city` does).
       if (mvExists && !filters.city && !dateFilter.clause && !acqDateFilter.clause) {
         // ── Fast path: pre-aggregated materialized view ──
+        const viewCount = viewCounts(filters);
         const query = `
-          SELECT *
+          SELECT origin_country, origin_lat, origin_lon, institution_name, inst_lat, inst_lon, sample_img_url,
+            ${viewCount.all} AS object_count, ${viewCount.primary} AS primary_count
           FROM mv_country_institution_stats
           WHERE 1=1
             ${instFilter.clause}
             ${countryFilter.clause}
-          ORDER BY object_count DESC;
+            ${viewCount.clause}
+          ORDER BY ${viewCount.all} DESC;
         `;
         const result = await db.raw(query, { ...instFilter.bindings, ...countryFilter.bindings });
         const rows = this.getRows(result);
@@ -764,6 +779,7 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
             ${fallbackCountryFilter.clause}
             ${fallbackDateFilter.clause}
             ${fallbackAcqDateFilter.clause}
+            ${imageFilter(filters)}
           GROUP BY
             COALESCE(NULLIF(country_en, ''), 'Unknown'),
             institution_name
@@ -834,7 +850,7 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
              (array_agg(img_url ORDER BY id) FILTER (WHERE NULLIF(BTRIM(img_url), '') IS NOT NULL))[1] AS sample_img_url
       FROM museum_object_points
       WHERE published_at IS NOT NULL AND ${OTHER_PLACES_WHERE}
-        ${institutionFilter.clause} ${dateFilter.clause} ${acqDateFilter.clause}
+        ${institutionFilter.clause} ${dateFilter.clause} ${acqDateFilter.clause} ${imageFilter(filters)}
       GROUP BY ${PLACE_GROUP_KEY}, institution_name
       ORDER BY object_count DESC
       LIMIT 5000`, { ...institutionFilter.bindings, ...dateFilter.bindings, ...acqDateFilter.bindings });
@@ -884,7 +900,7 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
       WHERE published_at IS NOT NULL AND NULLIF(country_en::text, '') IS NOT NULL
         AND NULLIF(BTRIM(COALESCE(place_name_normalized, city_en)), '') IS NOT NULL
         AND (${at('latitude')} IS NULL OR ${at('longitude')} IS NULL)
-        ${institutionFilter.clause} ${cityFilter.clause} ${countryFilter.clause} ${dateFilter.clause} ${acqDateFilter.clause}
+        ${institutionFilter.clause} ${cityFilter.clause} ${countryFilter.clause} ${dateFilter.clause} ${acqDateFilter.clause} ${imageFilter(filters)}
       GROUP BY ${PLACE_GROUP_KEY}, country_en, institution_name
       ORDER BY object_count DESC
       LIMIT 5000`, {
@@ -928,18 +944,20 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
       // Migration filter forces the live fallback query below.
       if (mvExists && !dateFilter.clause && !acqDateFilter.clause) {
         // ── Fast path: materialized view with bbox filter on pre-computed coords ──
+        const viewCount = viewCounts(filters);
         const query = `
           SELECT
             origin_city, place_variants, historical_names, country_en, origin_lat, origin_lon,
             institution_name, inst_lat, inst_lon,
-            object_count, primary_count, sample_img_url
+            ${viewCount.all} AS object_count, ${viewCount.primary} AS primary_count, sample_img_url
           FROM mv_city_institution_stats
           WHERE origin_lat BETWEEN :minLat AND :maxLat
             AND origin_lon BETWEEN :minLon AND :maxLon
             ${institutionFilter.clause}
             ${cityFilter.clause}
             ${countryFilter.clause}
-          ORDER BY object_count DESC
+            ${viewCount.clause}
+          ORDER BY ${viewCount.all} DESC
           LIMIT ${limit};
         `;
         const result = await db.raw(query, {
@@ -991,6 +1009,7 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
               ${fbCountryFilter.clause}
               ${fbDateFilter.clause}
               ${fbAcqDateFilter.clause}
+              ${imageFilter(filters)}
           ),
           city_aggregations AS (
             SELECT
@@ -1151,6 +1170,7 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
             ${countryFilter.clause}
             ${dateFilter.clause}
             ${acqDateFilter.clause}
+            ${imageFilter(filters)}
           ORDER BY ${DEDUP_KEY}, origin_ordinal, id
         ) deduped
         ORDER BY object_id, origin_ordinal
@@ -1254,7 +1274,7 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
     // The Time and Migration picks count too, as they do for the sites above it.
     const dateFilter = this.buildDateRangeFilter(dateFilters, 'pp_date');
     const acqDateFilter = this.buildAcquisitionDateRangeFilter(dateFilters, 'pp_acq');
-    where += ` ${dateFilter.clause} ${acqDateFilter.clause}`;
+    where += ` ${dateFilter.clause} ${acqDateFilter.clause} ${imageFilter(dateFilters)}`;
     Object.assign(bindings, dateFilter.bindings, acqDateFilter.bindings);
     const labels = groupLabels(country, site);
     const result = await db.raw(`
@@ -1290,6 +1310,7 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
 
   async _placeList({ level, institution, ...dateFilters }) {
     const spots = level === 'spots';
+    const viewCount = viewCounts(dateFilters);
     const db = strapi.db.connection;
     const hasManual = await hasManualCoords(db);
     const located = ['latitude', 'longitude'].map((c) => `${hasManual ? `COALESCE(manual_${c}, ${c})` : c} IS NOT NULL`).join(' AND ');
@@ -1302,11 +1323,11 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
         const res = await db.raw(`
           SELECT country_en AS country, origin_city AS site, institution_name AS institution,
                  ROUND(origin_lat::numeric, 4)::float AS lat, ROUND(origin_lon::numeric, 4)::float AS lng,
-                 ROUND(inst_lat::numeric, 4)::float AS ilat, ROUND(inst_lon::numeric, 4)::float AS ilng, object_count AS count
+                 ROUND(inst_lat::numeric, 4)::float AS ilat, ROUND(inst_lon::numeric, 4)::float AS ilng, ${viewCount.all} AS count
           FROM mv_city_institution_stats
           WHERE NULLIF(country_en::text, '') IS NOT NULL AND place_key <> country_key
-            AND origin_lat IS NOT NULL AND inst_lat IS NOT NULL ${institution ? 'AND institution_name = :institution' : ''}
-          ORDER BY object_count DESC`, institution ? { institution } : {});
+            AND origin_lat IS NOT NULL AND inst_lat IS NOT NULL ${institution ? 'AND institution_name = :institution' : ''} ${viewCount.clause}
+          ORDER BY ${viewCount.all} DESC`, institution ? { institution } : {});
         return res.rows || [];
       }
       const at = (c) => (hasManual ? `COALESCE(manual_${c}, ${c})` : c);
@@ -1316,7 +1337,7 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
       if (institution) { w += ` AND institution_name = :institution`; bindings.institution = institution; }
       const df = this.buildDateRangeFilter(dateFilters, 'sa_date');
       const af = this.buildAcquisitionDateRangeFilter(dateFilters, 'sa_acq');
-      w += ` ${df.clause} ${af.clause}`;
+      w += ` ${df.clause} ${af.clause} ${imageFilter(dateFilters)}`;
       Object.assign(bindings, df.bindings, af.bindings);
       const res = await db.raw(`
         SELECT country_en AS country, place_name_normalized AS site, ${spotArcs ? 'BTRIM(precise_place) AS spot,' : ''} institution_name AS institution,
@@ -1333,7 +1354,7 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
     if (institution) { where += ` AND institution_name = :institution`; bindings.institution = institution; }
     const dateFilter = this.buildDateRangeFilter(dateFilters, 'pl_date');
     const acqDateFilter = this.buildAcquisitionDateRangeFilter(dateFilters, 'pl_acq');
-    where += ` ${dateFilter.clause} ${acqDateFilter.clause}`;
+    where += ` ${dateFilter.clause} ${acqDateFilter.clause} ${imageFilter(dateFilters)}`;
     Object.assign(bindings, dateFilter.bindings, acqDateFilter.bindings);
     const spot = spots ? ', spot' : '';
     // Without dates the sites are already summed per museum in the map's view.
@@ -1343,12 +1364,13 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
           SELECT country_en AS country, ${SITE_KEY('origin_city')} AS site_key, ${SITE_KEY('country_en')} AS country_key,
                  origin_city AS site, object_count AS n
           FROM (
-            SELECT country_en, origin_city, institution_name, object_count FROM mv_city_institution_stats
+            SELECT country_en, origin_city, institution_name, ${viewCount.all} AS object_count FROM mv_city_institution_stats
+            WHERE TRUE ${viewCount.clause}
             UNION ALL
             SELECT country_en, ${PLACE_DISPLAY_EXPR}, institution_name, COUNT(*)::integer
             FROM museum_object_points
             WHERE published_at IS NOT NULL AND NOT (${located})
-              AND NULLIF(BTRIM(COALESCE(place_name_normalized, city_en)), '') IS NOT NULL
+              AND NULLIF(BTRIM(COALESCE(place_name_normalized, city_en)), '') IS NOT NULL ${imageFilter(dateFilters)}
             GROUP BY 1, 2, 3
           ) all_sites
           WHERE NULLIF(country_en::text, '') IS NOT NULL ${institution ? 'AND institution_name = :institution' : ''}
@@ -1444,7 +1466,7 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
       }
 
       if (onlyWithImages) {
-        whereClause += ` AND NULLIF(BTRIM(COALESCE(img_url, '')), '') IS NOT NULL`;
+        whereClause += ` ${imageFilter(options)}`;
       }
 
       // The words typed in Search. Titles are matched, never returned.
@@ -1501,7 +1523,7 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
           SELECT id, has_image, turn, point_lat, point_lon, COUNT(*) OVER () AS total FROM (
            SELECT *, ${search ? 'ROW_NUMBER() OVER (PARTITION BY institution_name, has_image ORDER BY id DESC)' : '0'} AS turn FROM (
             SELECT DISTINCT ON (${DEDUP_KEY}) id, institution_name,
-              NULLIF(BTRIM(COALESCE(img_url, '')), '') IS NOT NULL AS has_image,
+              ${HAS_IMAGE} AS has_image,
               ${latExpr} AS point_lat, ${lonExpr} AS point_lon
             FROM ${source}
             ${whereClause}
@@ -2343,7 +2365,7 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
    * @param {string} query - min 2 chars
    * @param {number} limit - default 8, max 20
    */
-  async searchObjects(query, limit = 8) {
+  async searchObjects(query, limit = 8, filters = {}) {
     const db = strapi.db.connection;
     const safeLimit = Math.min(Math.max(1, parseInt(limit) || 8), 20);
     const search = objectSearch(query);
@@ -2367,7 +2389,7 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
              END AS match_rank
       FROM museum_objects
       WHERE published_at IS NOT NULL
-        AND ${search.clause}
+        AND ${search.clause} ${imageFilter(filters)}
       ORDER BY match_rank, (img_url IS NULL OR img_url = ''), id
       LIMIT :limit
     `, bindings);
@@ -2404,17 +2426,17 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
    * @param {number} limit - Max results to return (default 8, max 20)
    * @returns {Promise<Array<{place_name: string, country_en: string, city_en: string, latitude: number, longitude: number, object_count: number}>>}
    */
-  async getSuggestions(query, limit = 8) {
+  async getSuggestions(query, limit = 8, filters = {}) {
     // A name in another language: its place first, then what the letters themselves match.
     const named = placesNamed(query).filter(([, site]) => site).slice(0, 4);
     const found = (await Promise.all(named.map(async ([country, site]) =>
-      (await this._suggestions(site, 20)).filter((r) => r.country_en === country && placeKey(r.place_name || '') === placeKey(site))))).flat();
-    const rest = await this._suggestions(query, limit);
+      (await this._suggestions(site, 20, filters)).filter((r) => r.country_en === country && placeKey(r.place_name || '') === placeKey(site))))).flat();
+    const rest = await this._suggestions(query, limit, filters);
     const same = (a, b) => a.country_en === b.country_en && a.place_name === b.place_name;
     return [...found, ...rest].filter((r, i, all) => all.findIndex((x) => same(x, r)) === i).slice(0, Math.min(Math.max(1, parseInt(limit) || 8), 20));
   },
 
-  async _suggestions(query, limit = 8) {
+  async _suggestions(query, limit = 8, filters = {}) {
     const db = strapi.db.connection;
     const safeLimit = Math.min(Math.max(1, parseInt(limit) || 8), 20);
 
@@ -2442,7 +2464,7 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
             MAX(ts_rank(search_vector, to_tsquery('simple', :tsQuery))) AS rank
           FROM museum_objects
           WHERE search_vector @@ to_tsquery('simple', :tsQuery)
-            AND place_name IS NOT NULL
+            AND place_name IS NOT NULL ${imageFilter(filters)}
           GROUP BY ${PLACE_GROUP_KEY}, country_en
           ORDER BY rank DESC, object_count DESC
           LIMIT :limit
@@ -2455,11 +2477,13 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
         // as mode() picks it.
         const result = await db.raw(`
           WITH m AS (
-            SELECT * FROM mv_place_suggest
-            WHERE LOWER(place_name) LIKE :prefix
+            SELECT place_name, city_en, country_en, place_key, display_name, sum_lat, n_lat, sum_lon, n_lon,
+              ${viewCounts(filters).all} AS object_count
+            FROM mv_place_suggest
+            WHERE (LOWER(place_name) LIKE :prefix
                OR LOWER(place_name_normalized) LIKE :prefix
                OR LOWER(country_en) LIKE :prefix
-               OR LOWER(city_en) LIKE :prefix
+               OR LOWER(city_en) LIKE :prefix) ${viewCounts(filters).clause}
           ),
           names AS (
             SELECT DISTINCT ON (place_key, country_en) place_key, country_en, display_name
@@ -2505,7 +2529,7 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
             -- text), and the object search's trigram index (migration 017) can
             -- answer it, so the match needs no scan of every row.
             AND ${OBJECT_SEARCH_TEXT} LIKE :contains
-            AND place_name IS NOT NULL
+            AND place_name IS NOT NULL ${imageFilter(filters)}
           GROUP BY ${PLACE_GROUP_KEY}, country_en
           ORDER BY object_count DESC
           LIMIT :limit

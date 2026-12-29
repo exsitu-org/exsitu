@@ -532,6 +532,12 @@ html[data-fd-theme="dark"]:has(.fd) { background: #0b0b0b; }
 .fd .fd-badge button { color: var(--fd-g1); padding: 0 6px 0 4px; font-size: 14px; line-height: 150%; }
 .fd .fd-badge button:hover { color: var(--fd-fg); }
 .fd .fd-here-count { color: var(--fd-g1); }
+.fd .fd-only { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; cursor: pointer; }
+.fd .fd-only input { width: 13px; height: 13px; margin: 0; accent-color: var(--fd-fg); cursor: pointer; }
+.fd .fd-only-note { color: var(--fd-g1); font-size: 12px; line-height: 150%; margin: 0; }
+.fd .fd-showall { text-decoration: underline; text-underline-offset: 2px; }
+.fd .fd-empty { text-align: center; font-size: 13px; line-height: 165%; padding: 80px 20px; }
+@media (max-width: 899px), (pointer: coarse) { .fd .fd-only { min-height: 36px; } .fd .fd-only input { width: 16px; height: 16px; } }
 @media (max-width: 899px), (pointer: coarse) { .fd .fd-bar .fd-badge button, .fd .fd-badge button { min-height: 30px; min-width: 30px; } }
 
 /* A picked object: its tile is marked, the map shows where it comes from, a line offers the source. */
@@ -886,11 +892,13 @@ html[data-fd-theme="dark"]:has(.fd), html[data-fd-theme="dark"]:has(.fd) body { 
   .fd .fd-searchrow > button { display: none; }
   .fd .fd-panel, .fd .fd-panel.fd-panel-static { padding-inline: 16px; }
   .fd .fd-bar:has(.fd-viewbtn) {
-    display: grid;
-    grid-template-columns: minmax(44px, 1fr) minmax(68px, 1fr) minmax(82px, 1fr) minmax(44px, 1fr) minmax(44px, 1fr);
-    justify-items: center;
+    display: flex;
+    justify-content: space-between;
     gap: 0;
+    padding-inline: 10px 4px;
   }
+  /* Each tab is as wide as its word, so the space between the words is equal in every language. */
+  .fd .fd-bar:has(.fd-viewbtn) .fd-side > a, .fd .fd-bar:has(.fd-viewbtn) .fd-side > button, .fd .fd-bar:has(.fd-viewbtn) .fd-view > button, .fd .fd-bar:has(.fd-viewbtn) .fd-about > button { min-width: 0; padding-inline: clamp(3px, 2.6vw, 11px); }
   /* Page links: each as wide as its word, the space between them equal, the row centred. */
   .fd .fd-panel-pages { display: flex; flex-wrap: nowrap; justify-content: space-between; align-items: center; gap: 0; margin-inline: -16px; padding: 0 16px; }
   .fd .fd-panel-pages a { min-height: 48px; min-width: 44px; justify-content: center; font-size: 13px; padding: 0 2px; }
@@ -1113,10 +1121,10 @@ html[data-fd-theme="dark"]:has(.fd), html[data-fd-theme="dark"]:has(.fd) body { 
 /* Phone: the language choice is in the About sheet; the bottom bar has no room for it. */
 @media (max-width: 899px) { .fd .fd-bar .fd-links .fd-lang { display: none; } }
 
-/* Phone tab bar at the larger text sizes: five equal columns, type grown at most to 1.15×,
+/* Phone tab bar at the larger text sizes: type grown at most to 1.15×,
    so the five tabs stay on screen at every size. */
 @media (max-width: 899px) {
-  .fd[data-a-big] .fd-bar:has(.fd-viewbtn) { grid-template-columns: repeat(5, minmax(0, 1fr)); padding-inline: 4px; }
+  .fd[data-a-big] .fd-bar:has(.fd-viewbtn) { padding-inline: 8px 4px; }
   .fd[data-a-big] .fd-bar .fd-side > a, .fd[data-a-big] .fd-bar .fd-side > button,
   .fd[data-a-big] .fd-bar .fd-view > a, .fd[data-a-big] .fd-bar .fd-view > button,
   .fd[data-a-big] .fd-bar .fd-access > button, .fd[data-a-big] .fd-bar .fd-about > button { min-width: 0; padding: 0 2px; white-space: nowrap; font-size: calc(14px * min(1, 1.15 / var(--fd-a-size, 1))); }
