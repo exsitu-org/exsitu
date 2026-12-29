@@ -313,7 +313,7 @@ function Acc({ id, title, meta, open, onToggle, children }: { id: string; title:
   return (
     <div className={`fd-sec fd-acc fd-acc-${id}${open ? " fd-acc-open" : ""}`}>
       <button type="button" className="fd-head" aria-expanded={open} aria-controls={`fd-acc-${id}`} onClick={() => onToggle(id)}>
-        <span>{title}{meta ? <span className="fd-meta"> {meta}</span> : null}</span><span aria-hidden="true">{open ? "−" : "+"}</span>
+        <span>{title}{meta ? <span className="fd-meta"> {meta}</span> : null}</span><span className="fd-sign" aria-hidden="true">{open ? "−" : "+"}</span>
       </button>
       {open && <div id={`fd-acc-${id}`} className="fd-acc-body">{children}</div>}
     </div>

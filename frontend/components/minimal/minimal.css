@@ -1189,3 +1189,8 @@ html:not(.fd-zoomed) .fd:has(.fd-grid, .fd-groups, .fd-listwrap):not(:has(.fd-in
   @keyframes fd-fade-out-bottom { from { --fd-fade-bottom: 22px; } to { --fd-fade-bottom: 0px; } }
   @keyframes fd-fade-end { from, to { --fd-fade-end: 18px; } }
 }
+
+/* The + − × signs are drawn a little larger than the words beside them; the line height stays. */
+.fd .fd-acc .fd-head .fd-sign, .fd .fd-a-row button.fd-sign, .fd .fd-a-inline .fd-a-row button.fd-sign { font-size: 18px; line-height: 20px; }
+.fd .fd-acc .fd-head { align-items: center; }
+.fd .fd-badge button { font-size: 18px; line-height: 20px; }

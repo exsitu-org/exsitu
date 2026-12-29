@@ -84,8 +84,8 @@ export function Accessibility({ sheet = false }: { sheet?: boolean } = {}) {
     <div className="fd-a-row">
       <span>{label}</span>
       <span>
-        <button type="button" aria-label={t("less", { label })} disabled={list.indexOf(p[key]) <= 0} onClick={() => change({ ...p, [key]: step(list, p[key], -1) })}>−</button>
-        <button type="button" aria-label={t("more", { label })} disabled={list.indexOf(p[key]) >= list.length - 1} onClick={() => change({ ...p, [key]: step(list, p[key], 1) })}>+</button>
+        <button type="button" className="fd-sign" aria-label={t("less", { label })} disabled={list.indexOf(p[key]) <= 0} onClick={() => change({ ...p, [key]: step(list, p[key], -1) })}>−</button>
+        <button type="button" className="fd-sign" aria-label={t("more", { label })} disabled={list.indexOf(p[key]) >= list.length - 1} onClick={() => change({ ...p, [key]: step(list, p[key], 1) })}>+</button>
       </span>
     </div>
   )
