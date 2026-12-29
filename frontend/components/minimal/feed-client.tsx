@@ -398,6 +398,9 @@ export default function FeedClient({ country, site, precise, institution, era, m
   // What every list, count and arc is asked for: the dates, and only artifacts with an image
   // unless the reader asks for all records (?images=all).
   const dates = useMemo(() => ({ ...eraToDateFilters(eraBucket, migrationBucket), images: parseImageUses(images) }), [eraBucket, migrationBucket, images])
+  // The map shows what the feed shows: the place picked, or what the words typed find.
+  const mapScope = useMemo(() => (words ? searchScope(words, country, site, precise) : { country, site, words: undefined }), [words, country, site, precise])
+  const mapFilters = useMemo(() => ({ ...dates, ...(mapScope.words ? { q: mapScope.words } : {}) }), [dates, mapScope.words])
   // Artifacts without an image come among the pictures, not after them.
   const mixed = useMemo(() => ({ ...dates, mix: !dates.images || (dates.images.includes("none") && dates.images.length > 1) || undefined }), [dates])
 
@@ -861,7 +864,7 @@ export default function FeedClient({ country, site, precise, institution, era, m
     if (mapOpen) params.set("map", mapFull ? "full" : "1")
     return params
   }
-  const go = (next: Partial<Record<keyof typeof filters, string | null>>) => {
+  const go = (next: Partial<Record<keyof typeof filters, string | null>>, keepSearch = false) => {
     const v = { ...filters, ...next }
     // Inside a site its own spots are listed.
     if (v.site) v.level = null
@@ -873,7 +876,7 @@ export default function FeedClient({ country, site, precise, institution, era, m
     }
     // A pick from typed search clears the box, so every section shows again.
     // Changing only the display, or whether artifacts without an image count, keeps the search.
-    const display = (words || next.images !== undefined) && Object.keys(next).every((key) => key === "view" || key === "images")
+    const display = keepSearch || (words || next.images !== undefined) && Object.keys(next).every((key) => key === "view" || key === "images")
     if (!display) { leaving.current = !!words; setQ(""); setWords("") }
     const query = feedParams({ ...v, q: display ? words : null }).toString()
     router.push(query ? `/?${query}` : "/")
@@ -898,6 +901,13 @@ export default function FeedClient({ country, site, precise, institution, era, m
   const selectSite = (name: string) => { if (palette) track("search_pick", { kind: "site" }); go({ site: site && siteKey(name) === siteKey(site) ? null : name }) }
   const selectPrecise = (name: string) => go({ precise: name === precise ? null : name })
   const pickSite = (name: string) => { closeOnPhone(); selectSite(name) }
+  // An arc of a search narrows the search to its place; the words stay.
+  const pickMapPlace = (name: string) => (mapScope.words ? go({ place: name, site: null }, true) : pickPlace(name))
+  const pickMapSite = (name: string) => {
+    if (mapScope.words) go({ site: site && siteKey(name) === siteKey(site) ? null : name }, true)
+    else if (words) go({ place: mapScope.country, site: name })
+    else pickSite(name)
+  }
   const pickPrecise = (name: string) => { closeOnPhone(); selectPrecise(name) }
   const pickTab = (tab: LevelChoice) => {
     setBackToCountries(tab === "places" && !!country)
@@ -1019,9 +1029,9 @@ export default function FeedClient({ country, site, precise, institution, era, m
     ...(country ? [{ key: "c", node: <button type="button" onClick={() => go({ site: null })} className={site ? undefined : "on"}>{countryLabel}</button> }] : []),
     ...(site ? [{ key: "s", node: <button type="button" className={precise ? undefined : "on"} onClick={precise ? () => go({ precise: null }) : undefined}>{siteKey(site) === siteKey(country ?? "") ? UNLOCATED : siteLabel}</button> }] : []),
     ...(precise ? [{ key: "p", node: <button type="button" className="on">{precise}</button> }] : []),
-    ...(institution ? [{ key: "i", node: <button type="button" onClick={() => go({ institution: null })} title="Remove">{institution}</button> }] : []),
-    ...(migrationBucket ? [{ key: "m", node: <button type="button" onClick={() => go({ migration: null })} title="Remove">Acquisition year {migrationBucket.label}</button> }] : []),
-    ...(eraBucket ? [{ key: "e", node: <button type="button" onClick={() => go({ era: null })} title="Remove">{eraBucket.label}</button> }] : []),
+    ...(institution ? [{ key: "i", node: <button type="button" onClick={() => go({ institution: null })} title={t("removeNamed", { label: institution })}>{institution}</button> }] : []),
+    ...(migrationBucket ? [{ key: "m", node: <button type="button" onClick={() => go({ migration: null })} title={t("removeNamed", { label: t("acquisitionYearOf", { year: migrationBucket.label }) })}>{t("acquisitionYearOf", { year: migrationBucket.label })}</button> }] : []),
+    ...(eraBucket ? [{ key: "e", node: <button type="button" onClick={() => go({ era: null })} title={t("removeNamed", { label: eraLabel(eraBucket.id, eraBucket.label, tEra) })}>{eraLabel(eraBucket.id, eraBucket.label, tEra)}</button> }] : []),
     ...(words ? [{ key: "q", node: <button type="button" className="on" onClick={clearWords} title={t("removeNamed", { label: words })}>{quoted(words)}</button> }] : []),
   ]
 
@@ -1421,7 +1431,7 @@ export default function FeedClient({ country, site, precise, institution, era, m
       )}
       {mapOpen && (
         <aside className="fd-map" aria-label={tNav("map")}>
-          <SplitMap focus={focus} onViewport={setViewport} institution={institution ?? null} dates={dates} country={country} site={site ?? null} onPick={pickPlace} onPickSite={pickSite} full={mapFull} onFull={() => setMapFull((f) => !f)} onClose={() => { setMapOpen(false); setMapFull(false) }} />
+          <SplitMap focus={focus} onViewport={setViewport} institution={institution ?? null} dates={mapFilters} country={mapScope.country} site={mapScope.site ?? null} onPick={pickMapPlace} onPickSite={pickMapSite} full={mapFull} onFull={() => setMapFull((f) => !f)} onClose={() => { setMapOpen(false); setMapFull(false) }} />
         </aside>
       )}
       {info && (() => {

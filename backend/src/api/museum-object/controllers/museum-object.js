@@ -61,6 +61,12 @@ function parseDateQueryFilters(query) {
   return { filters };
 }
 
+/** { q } for the words typed in Search; nothing when there are too few to search. */
+function parseSearch(query) {
+  const q = typeof query.q === 'string' ? query.q.trim().slice(0, 100) : '';
+  return q.length >= 2 ? { q } : {};
+}
+
 module.exports = createCoreController('api::museum-object.museum-object', ({ strapi }) => ({
   /**
    * GET /api/museum-objects/:id — Strapi's own, plus the public date the lists show
@@ -180,7 +186,7 @@ module.exports = createCoreController('api::museum-object.museum-object', ({ str
       }
       const { filters: dateFilters, error: dateError } = parseDateQueryFilters(ctx.query);
       if (dateError) return ctx.badRequest(dateError);
-      Object.assign(filters, dateFilters);
+      Object.assign(filters, dateFilters, parseSearch(ctx.query));
 
       // Call service method
       const data = await strapi
@@ -260,7 +266,8 @@ module.exports = createCoreController('api::museum-object.museum-object', ({ str
   /**
    * GET /api/museum-objects/place-list?level=sites|spots|site-arcs|spot-arcs&institution=...
    * All sites, or all precise places inside sites, for the Group display; site-arcs and spot-arcs:
-   * one arc per site (or precise place) and museum, for the map at the Sites and Spots levels.
+   * one arc per site (or precise place) and museum, for the map at the Sites and Spots levels;
+   * with q, of the records a search finds.
    */
   async placeList(ctx) {
     try {
@@ -270,7 +277,7 @@ module.exports = createCoreController('api::museum-object.museum-object', ({ str
       const { filters: dateFilters, error: dateError } = parseDateQueryFilters(ctx.query);
       if (dateError) return ctx.badRequest(dateError);
       const data = await strapi.service('api::museum-object.museum-object')
-        .getPlaceList({ level, institution: institution ? String(institution) : null, ...dateFilters });
+        .getPlaceList({ level, institution: institution ? String(institution) : null, ...dateFilters, ...(level.endsWith('-arcs') ? parseSearch(ctx.query) : {}) });
       ctx.send({ data });
     } catch (error) {
       strapi.log.error('placeList endpoint error:', error.message);

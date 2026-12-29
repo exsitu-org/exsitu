@@ -14,9 +14,12 @@ export async function GET(request: NextRequest) {
   const params = new URLSearchParams({ level })
   const institution = sp.get("institution")
   if (institution && institution.length <= 200) params.set("institution", institution)
-  // Time and Acquisition year picks (integer years or "true"), and the images filter
+  // The words typed in Search narrow the map's arcs
+  const q = sp.get("q")?.trim()
+  if (q && level.endsWith("-arcs")) params.set("q", q.slice(0, 100))
+  // Time and Acquisition year picks (integer years or "true"), and the images filter ("open,none")
   for (const k of ["dateStart", "dateEnd", "undated", "acqDateStart", "acqDateEnd", "acqUndated", "images"]) {
-    const v = sp.get(k); if (v && /^(-?\d{1,5}|true)$/.test(v)) params.set(k, v)
+    const v = sp.get(k); if (v && (k === "images" ? /^[a-z,]{1,40}$/ : /^(-?\d{1,5}|true)$/).test(v)) params.set(k, v)
   }
   const key = params.toString()
   const hit = cache.get(key)

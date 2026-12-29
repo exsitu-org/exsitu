@@ -35,8 +35,11 @@ const ICON = { size: 20, strokeWidth: 2, "aria-hidden": true } as const
 const ORIGIN: [number, number, number] = PINK_RGB // pink: where an object comes from
 const MUSEUM: [number, number, number] = BLUE_RGB // blue: the museum, and the arcs in general
 
-// The museum's and the date filters narrow the arcs as they narrow the feed.
-async function loadArcs(institution: string | null, dates: EraDateFilters, country: string | null): Promise<ArcRow[]> {
+// The date filters, and the words of a search (q): dateParams sends both.
+export type MapFilters = EraDateFilters & { q?: string }
+
+// The museum's, the date filters and a search narrow the arcs as they narrow the feed.
+async function loadArcs(institution: string | null, dates: MapFilters, country: string | null): Promise<ArcRow[]> {
   const params = dateParams(dates, new URLSearchParams(country ? { zoom: "4", country } : { zoom: "1" }))
   const res = await fetch(`/api/proxy/geospatial?${params}`)
   const rows: ArcRow[] = res.ok ? (await res.json()).data ?? [] : []
@@ -49,7 +52,7 @@ async function loadArcs(institution: string | null, dates: EraDateFilters, count
 // and museum (from zoom 4), then per precise place and museum (from zoom 9).
 type MapLevel = "places" | "sites" | "spots"
 const levelAt = (zoom: number): MapLevel => (zoom < 4 ? "places" : zoom < 9 ? "sites" : "spots")
-async function loadLevelArcs(level: "sites" | "spots", institution: string | null, dates: EraDateFilters, locale: string): Promise<Arc[]> {
+async function loadLevelArcs(level: "sites" | "spots", institution: string | null, dates: MapFilters, locale: string): Promise<Arc[]> {
   const params = dateParams(dates, new URLSearchParams({ level: level === "spots" ? "spot-arcs" : "site-arcs", ...(institution ? { institution } : {}) }))
   const res = await fetch(`/api/proxy/place-list?${params}`)
   const rows: LevelArcRow[] = res.ok ? (await res.json()).data ?? [] : []
@@ -60,7 +63,7 @@ async function loadLevelArcs(level: "sites" | "spots", institution: string | nul
     })
 }
 
-const loadWorld = async (institution: string | null, dates: EraDateFilters) => worldArcs(await loadArcs(institution, dates, null))
+const loadWorld = async (institution: string | null, dates: MapFilters) => worldArcs(await loadArcs(institution, dates, null))
 
 function worldArcs(rows: ArcRow[]): Arc[] {
   const sum = new Map<string, Arc>()
@@ -73,7 +76,7 @@ function worldArcs(rows: ArcRow[]): Arc[] {
   return [...sum.values()]
 }
 
-export default function SplitMap({ institution, dates, country, site, onPick, onPickSite, full, onFull, onClose, onViewport, focus }: { institution: string | null; dates: EraDateFilters; focus: { lng: number; lat: number; key: number } | null; country: string | null; site: string | null; onViewport: (b: { north: number; south: number; east: number; west: number } | null) => void; onPick: (place: string) => void; onPickSite: (site: string) => void; full: boolean; onFull: () => void; onClose: () => void }) {
+export default function SplitMap({ institution, dates, country, site, onPick, onPickSite, full, onFull, onClose, onViewport, focus }: { institution: string | null; dates: MapFilters; focus: { lng: number; lat: number; key: number } | null; country: string | null; site: string | null; onViewport: (b: { north: number; south: number; east: number; west: number } | null) => void; onPick: (place: string) => void; onPickSite: (site: string) => void; full: boolean; onFull: () => void; onClose: () => void }) {
   const t = useTranslations("map")
   const locale = useLocale()
   const mapLabel = t("title")
@@ -129,9 +132,10 @@ export default function SplitMap({ institution, dates, country, site, onPick, on
     // The live map's look: with nothing chosen every arc is a faint museum-coloured line,
     // alpha by count; a chosen country's arcs get the origin-to-museum gradient, still
     // translucent; the rest step back to a faint context.
+    // The few arcs of a search are as strong as a chosen country's.
     const arcs = siteMode ? siteArcsRef.current : arcsRef.current
     const logMax = Math.log(Math.max(1, ...arcs.map((d) => d.count)) + 1)
-    const [minA, maxA] = !c ? [25, 90] : arcs.length > 150 ? [40, 130] : [70, 190]
+    const [minA, maxA] = !c && !(filterRef.current.dates.q && arcs.length <= 300) ? [25, 90] : arcs.length > 150 ? [40, 130] : [70, 190]
     const alpha = (d: Arc) => Math.round(minA + (maxA - minA) * (Math.log(d.count + 1) / logMax))
     const width = (d: Arc) => {
       const base = Math.max(1.5, Math.min(4, 1.5 + Math.log(d.count + 1) * 0.5))
