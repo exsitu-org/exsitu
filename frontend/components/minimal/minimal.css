@@ -1128,3 +1128,39 @@ html:not(.fd-zoomed) .fd:has(.fd-grid, .fd-groups, .fd-listwrap):not(:has(.fd-in
 @media (max-width: 899px) {
   .fd.fd-nav-away:not(.fd-full) .fd-bar:has(.fd-panel) { transform: none; }
 }
+
+/* Search: where rows are cut off, a soft fade instead of a hard edge (scroll-driven, no JS).
+   A list fades at an edge only while there is more to scroll in that direction. A long
+   name fades out on the right (ellipsis where unsupported); its count stays in place. */
+.fd .fd-sec li > button { display: flex; align-items: baseline; width: 100%; }
+.fd .fd-sec li button span.fd-lbl { flex: 0 1 auto; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: inherit; }
+.fd .fd-sec li button span.fd-cnt { flex: none; margin-inline-start: auto; padding-inline-start: 8px; font-variant-numeric: tabular-nums; }
+@property --fd-fade-top { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --fd-fade-bottom { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --fd-fade-end { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@supports (animation-timeline: scroll()) {
+  .fd .fd-panel .fd-acc-body {
+    --fd-fade: 22px;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 var(--fd-fade-top), #000 calc(100% - var(--fd-fade-bottom)), transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0, #000 var(--fd-fade-top), #000 calc(100% - var(--fd-fade-bottom)), transparent 100%);
+    animation: fd-fade-in-top linear both, fd-fade-out-bottom linear both;
+    animation-timeline: scroll(self), scroll(self);
+    animation-range: 0 var(--fd-fade), calc(100% - var(--fd-fade)) 100%;
+  }
+  /* The sticky Places · Sites · Spots bar already covers the top edge. */
+  .fd .fd-panel .fd-acc-places .fd-acc-body {
+    animation: fd-fade-out-bottom linear both;
+    animation-timeline: scroll(self);
+    animation-range: calc(100% - var(--fd-fade)) 100%;
+  }
+  .fd .fd-sec li button span.fd-lbl {
+    text-overflow: clip;
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - var(--fd-fade-end)), transparent 100%);
+    mask-image: linear-gradient(to right, #000 calc(100% - var(--fd-fade-end)), transparent 100%);
+    animation: fd-fade-end linear both;
+    animation-timeline: scroll(self inline); /* runs only while the name overflows */
+  }
+  @keyframes fd-fade-in-top { from { --fd-fade-top: 0px; } to { --fd-fade-top: 22px; } }
+  @keyframes fd-fade-out-bottom { from { --fd-fade-bottom: 22px; } to { --fd-fade-bottom: 0px; } }
+  @keyframes fd-fade-end { from, to { --fd-fade-end: 18px; } }
+}

@@ -293,7 +293,7 @@ function SectionRows({ rows, active, onPick, childLevel, expandedContent, nested
       {rows.map((r) => (
         <li key={r.name} ref={active === r.name ? activeRow : undefined}>
           <button type="button" className={active === r.name ? "on" : undefined} aria-expanded={expandedContent !== undefined ? active === r.name : undefined} onClick={() => onPick(r.name)}>
-            {r.label ?? r.name} {r.count > 0 && <span>{r.count.toLocaleString(locale)}</span>}
+            <span className="fd-lbl" title={r.label ?? r.name}>{r.label ?? r.name}</span>{r.count > 0 && <> <span className="fd-cnt">{r.count.toLocaleString(locale)}</span></>}
           </button>
           {active === r.name && childLevel && <SectionRows {...childLevel} nested />}
           {active === r.name && expandedContent}
