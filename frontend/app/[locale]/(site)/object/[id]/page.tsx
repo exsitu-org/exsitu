@@ -105,7 +105,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const url = localeUrl(`/object/${id}`, locale)
   const image = objectPreviewImage(id, label, locale)
   return {
-    title,
+    // The tab and search engines name the place too; a shared link shows it under the title already.
+    // A museum's raw list of places ("Sénégal < Afrique ; Turquie < Asie") is no title.
+    title: originText && originText.length <= 80 && !originText.includes("<") ? withSiteName(`${label}, ${originText}`) : title,
     description,
     alternates: { ...localeAlternates(`/object/${id}`, locale), types: { "application/ld+json": siteUrl(`/api/linked-data/objects/${id}`) } },
     robots: isWithdrawn(result.object) ? { index: false } : undefined,
