@@ -41,7 +41,7 @@ const POINTS_VIEW_SQL = `
   SELECT ${POINT_COLUMNS.map((c) => `mo.${c}`).join(', ')},
       mo.latitude, mo.longitude, mo.manual_latitude, mo.manual_longitude,
       mo.country_en, mo.city_en, mo.place_name_normalized, mo.historical_name, mo.precise_place,
-      1::smallint AS origin_ordinal, true AS is_primary, true AS first_in_country, false AS from_origins
+      1::smallint AS origin_ordinal, true AS is_primary, true AS first_in_country, false AS from_origins, mo.maker
   FROM museum_objects mo
   WHERE NOT EXISTS (SELECT 1 FROM museum_object_origins o WHERE o.object_id = mo.id)
   UNION ALL
@@ -51,7 +51,7 @@ const POINTS_VIEW_SQL = `
       o.ordinal, o.ordinal = 1,
       NOT EXISTS (SELECT 1 FROM museum_object_origins e WHERE e.object_id = o.object_id
                   AND e.ordinal < o.ordinal AND e.country_en IS NOT DISTINCT FROM o.country_en),
-      true
+      true, mo.maker
   FROM museum_object_origins o
   JOIN museum_objects mo ON mo.id = o.object_id;
 `;

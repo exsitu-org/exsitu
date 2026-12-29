@@ -25,6 +25,7 @@ import { OTHER_PLACES, otherPlaceSite } from "@/lib/other-places"
 import { siteUrl } from "@/lib/site"
 import { siteKey } from "@/lib/site-key"
 import { arcOf } from "@/lib/record-arc"
+import { MakerLinks } from "@/components/minimal/maker-links"
 import { recordData, scriptJson } from "@/lib/record-data"
 import { slugify } from "@/lib/slug"
 import { isWithdrawn, withdrawnSourceUrl } from "@/lib/withdrawn"
@@ -145,6 +146,8 @@ export default async function ObjectPage({ params }: Props) {
   const ownSite = siteName && country && siteKey(siteName) !== siteKey(country) ? siteName : null
   const splitOrigins: Origin[] = (a as { origins?: Origin[] }).origins ?? []
   rows.push([t("from"), originText && !/^n\/?a$/i.test(originText) ? (!country && splitOrigins.length ? splitOriginLinks(originText, splitOrigins, locale) : originLinks(originText, country, ownSite, locale, otherPlaceSite(a))) : t("notRecorded")])
+  const maker = clean(a.maker)
+  if (maker) rows.push([t("maker"), <MakerLinks key="m" maker={maker} locale={locale} />])
   if (institution) {
     rows.push([
       t("institution"),

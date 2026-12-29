@@ -37,10 +37,13 @@ function normalizeInventoryNumber(value) {
 const OBJECT_SEARCH_TEXT = `lower(coalesce(inventory_number, '') || ' ' || coalesce(place_name, '') || ' ' || coalesce(place_name_normalized, '') || ' ' || coalesce(city_en, '') || ' ' || coalesce(country_en, '') || ' ' || coalesce(historical_name, '') || ' ' || coalesce(precise_place, '') || ' ' || coalesce(institution_name, ''))`;
 // Titles, matched by searchObjects only; src/index.js indexes this expression.
 const OBJECT_TITLE_TEXT = `lower(coalesce(title, ''))`;
+// Makers, in the museum's words; src/index.js indexes this expression too.
+const OBJECT_MAKER_TEXT = `lower(coalesce(maker, ''))`;
 
 /**
  * The search both searchObjects and by-country's `q` run on museum_objects: the
- * inventory number (exact or as a prefix), or every word in the place fields or title.
+ * inventory number (exact or as a prefix), or every word in the place fields, title or maker.
+ * Words in quotation marks are read as one phrase: "Fan Ho" is not a fan from Hoorn.
  * A place may be typed in any language (place-aliases.js).
  * @returns {{ clause: string, placeClause: string, bindings: object } | null} null under 2 characters
  */
@@ -48,6 +51,23 @@ function objectSearch(query) {
   const q = String(query || '').trim().slice(0, 100);
   if (q.length < 2) return null;
   const escapeLike = (s) => s.replace(/[\\%_]/g, (c) => `\\${c}`);
+  const phrase = q.match(/^["“”](.{2,})["“”]$/)?.[1].trim().toLowerCase();
+  if (phrase) {
+    // LIKE finds the rows through the index; the pattern keeps "Fan Ho" from matching "Fan Hong".
+    // A name is written both ways, "David Goldblatt" and "Goldblatt, David": either finds both.
+    const [, last, first] = phrase.match(/^([^,]+), ([^,]+)$/) || [];
+    const split = phrase.lastIndexOf(' ');
+    const turned = last ? `${first} ${last}` : split > 0 && !phrase.includes(',') ? `${phrase.slice(split + 1)}, ${phrase.slice(0, split)}` : null;
+    const bindings = { invExact: normalizeInventoryNumber(phrase), invPrefix: `${escapeLike(phrase)}%` };
+    const forms = [phrase, turned].filter(Boolean).map((form, i) => {
+      bindings[`w${i}`] = `%${escapeLike(form)}%`;
+      bindings[`whole${i}`] = `(^|\\W)${form.replace(/[\\^$.|?*+()[\]{}]/g, '\\$&')}(\\W|$)`;
+      return i;
+    });
+    const has = (text, which) => which.map((i) => `(${text} LIKE :w${i} AND ${text} ~ :whole${i})`).join(' OR ');
+    const placeClause = `(${has(OBJECT_SEARCH_TEXT, [0])})`;
+    return { clause: `(${placeClause} OR ${has(OBJECT_TITLE_TEXT, [0])} OR ${has(OBJECT_MAKER_TEXT, forms)})`, placeClause, bindings };
+  }
   const words = q.toLowerCase().split(/\s+/).filter(Boolean).slice(0, 6);
   const bindings = { invExact: normalizeInventoryNumber(q), invPrefix: `${escapeLike(q.toLowerCase())}%` };
   // The places named, by their label and country ("Kudüs" → Jerusalem in Palestine).
@@ -68,7 +88,7 @@ function objectSearch(query) {
     const inOther = words.length > 1 ? named(placesNamedByWord(w), `a${i}`) : [];
     const place = `(${[`${OBJECT_SEARCH_TEXT} LIKE :w${i}`, ...inOther].join(' OR ')})`;
     placeClauses.push(place);
-    return inTitle ? `(${place} OR ${OBJECT_TITLE_TEXT} LIKE :w${i})` : place;
+    return inTitle ? `(${place} OR ${OBJECT_TITLE_TEXT} LIKE :w${i} OR ${OBJECT_MAKER_TEXT} LIKE :w${i})` : place;
   });
   const whole = named(placesNamed(q), 'q').map((clause) => ` OR ${clause}`).join('');
   return {
@@ -1189,6 +1209,7 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
           origin_person_name,
           historical_name,
           precise_place,
+          maker,
           ${manualSelect}
           FROM museum_object_points
           WHERE published_at IS NOT NULL
@@ -1256,6 +1277,7 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
           origin_person_name: row.origin_person_name || null,
           historical_name: row.historical_name || null,
           precise_place: row.precise_place || null,
+          maker: row.maker || null,
           manual_latitude: row.manual_latitude ? parseFloat(row.manual_latitude) : null,
           manual_longitude: row.manual_longitude ? parseFloat(row.manual_longitude) : null,
           object_links: row.object_link_url ? [{ link_text: row.object_link_url, link_display: row.object_link_display }] : null,
@@ -1604,6 +1626,7 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
             origin_person_name,
             historical_name,
             precise_place,
+            maker,
             (SELECT ti.time_name FROM museum_objects_components moc
              JOIN components_time_name_time_infos ti ON ti.id = moc.component_id
              WHERE moc.entity_id = m.id AND moc.field = 'time'
@@ -1671,6 +1694,7 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
             origin_person_name: row.origin_person_name || null,
             historical_name: row.historical_name || null,
             precise_place: row.precise_place || null,
+            maker: row.maker || null,
             institution_name: row.institution_name,
             institution_place: row.institution_place,
             institution_city_en: row.institution_city_en || null,
@@ -1755,6 +1779,7 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
           origin_person_name,
           historical_name,
           precise_place,
+          maker,
           ${latExpr} as latitude,
           ${lonExpr} as longitude,
           institution_latitude,
@@ -1826,6 +1851,7 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
           origin_person_name: row.origin_person_name || null,
           historical_name: row.historical_name || null,
           precise_place: row.precise_place || null,
+          maker: row.maker || null,
           latitude: row.latitude ? parseFloat(row.latitude) : null,
           longitude: row.longitude ? parseFloat(row.longitude) : null,
           institution_latitude: row.institution_latitude ? parseFloat(row.institution_latitude) : null,
@@ -2405,7 +2431,7 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
    * Matches the inventory number (exact, normalized as in migration 011, or as a
    * prefix) and the record's place fields; every word of the query must appear.
    * Titles are searched but never returned: they are not part of the public API
-   * (strip-object-titles.js). A hit that needed the title is marked `match: 'title'`.
+   * (strip-object-titles.js). A hit that needed the title or maker is marked `match: 'title'`.
    *
    * Unlocated objects are found too: search is how a reader reaches a record
    * that has no point on the map.

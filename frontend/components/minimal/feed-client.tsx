@@ -266,8 +266,11 @@ async function loadPool(dates: Dates): Promise<{ slots: [string, number][]; tota
   return { slots, total: pool.reduce((n, c) => n + c.count, 0) }
 }
 
+const quoted = (words: string) => `“${words.replace(/^["“”]|["“”]$/g, "")}”`
+
 // "Türkei" names one country: its artifacts are shown, not the records that contain the word.
 function countryNamed(words: string) {
+  if (/^["“]/.test(words)) return null // a phrase in quotation marks is searched as written
   const named = findPlaces(words).filter(({ place, rank }) => !place.site && rank <= 1)
   return named.length === 1 ? named[0].place.country : null
 }
@@ -1002,7 +1005,7 @@ export default function FeedClient({ country, site, precise, institution, era, m
   // The current page as badges in the side panel, each one closable.
   const clearWords = () => { setQ(""); setWords("") }
   const badges: { key: string; label: string; remove: () => void }[] = [
-    ...(words ? [{ key: "q", label: `“${words}”`, remove: clearWords }] : []),
+    ...(words ? [{ key: "q", label: quoted(words), remove: clearWords }] : []),
     ...(country ? [{ key: "c", label: countryLabel!, remove: () => go({ place: null, site: null }) }] : []),
     ...(site ? [{ key: "s", label: siteKey(site) === siteKey(country ?? "") ? UNLOCATED : siteLabel!, remove: () => go({ site: null }) }] : []),
     ...(precise ? [{ key: "p", label: precise, remove: () => go({ precise: null }) }] : []),
@@ -1019,7 +1022,7 @@ export default function FeedClient({ country, site, precise, institution, era, m
     ...(institution ? [{ key: "i", node: <button type="button" onClick={() => go({ institution: null })} title="Remove">{institution}</button> }] : []),
     ...(migrationBucket ? [{ key: "m", node: <button type="button" onClick={() => go({ migration: null })} title="Remove">Acquisition year {migrationBucket.label}</button> }] : []),
     ...(eraBucket ? [{ key: "e", node: <button type="button" onClick={() => go({ era: null })} title="Remove">{eraBucket.label}</button> }] : []),
-    ...(words ? [{ key: "q", node: <button type="button" className="on" onClick={clearWords} title={t("removeNamed", { label: words })}>“{words}”</button> }] : []),
+    ...(words ? [{ key: "q", node: <button type="button" className="on" onClick={clearWords} title={t("removeNamed", { label: words })}>{quoted(words)}</button> }] : []),
   ]
 
   // Other pages link here with ?map=1 to land on the map.
