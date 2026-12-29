@@ -17,8 +17,19 @@ export function EntityPage({ kind, title, mapHref, children }: {
   children: ReactNode
 }) {
   const t = useTranslations("entity")
+  const nav = useTranslations("nav")
+  // Search, Map and Feed open the feed with this page's place and collection chosen.
+  const feed = (extra?: string) => {
+    const params = new URLSearchParams(mapHref.split("?")[1])
+    params.delete("map")
+    if (extra) params.set(extra, "1")
+    return params.size ? `/?${params}` : "/"
+  }
   return (
-    <MinimalShell>
+    <MinimalShell
+      left={<Link href={feed("search")}>{nav("search")}</Link>}
+      right={<><Link href={feed("map")}>{nav("map")}</Link><Link href={feed()}>{nav("feed")}</Link></>}
+    >
       {/* The artifact page's frame: pictures large on the left, heading, facts and ways on in the
           column on the right. A phone stacks them. */}
       <main className="fd-rec-page fd-ent">

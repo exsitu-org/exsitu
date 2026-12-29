@@ -1,5 +1,6 @@
 "use client"
 
+import { objectsAcrossPlaces } from "@/lib/arc-total"
 import { IMAGE_USES, imageUse, parseImageUses, type ImageUse } from "@/lib/image-uses"
 import { InfoPanel } from "./info-panel"
 import { inkFor, ratioFor, stripFor } from "./palette"
@@ -225,7 +226,7 @@ const MIX_PER_COUNTRY = 10
 // The country level of the index (the arcs the map draws at zoom 1, ~0.5 MB): fetched once per
 // date filter and shared. Every list and feed must send the same filter, or they disagree.
 type Dates = EraDateFilters
-type WorldArc = { place_name: string; institution_name?: string; object_count: number; sample_img_url: string | null }
+type WorldArc = { place_name: string; institution_name?: string; object_count: number; primary_count?: number; sample_img_url: string | null }
 const worldArcs = new Map<string, Promise<WorldArc[]>>()
 function loadWorld(dates: Dates): Promise<WorldArc[]> {
   const query = dateParams(dates, new URLSearchParams({ zoom: "1" })).toString()
@@ -636,7 +637,7 @@ export default function FeedClient({ country, site, precise, institution, era, m
         if (!active) return
         const ci = new Map<string, number>()
         for (const a of data) {
-          if (a.institution_name) ci.set(a.institution_name, (ci.get(a.institution_name) ?? 0) + a.object_count)
+          if (a.institution_name) ci.set(a.institution_name, (ci.get(a.institution_name) ?? 0) + objectsAcrossPlaces(a))
         }
         setWorldColl([...ci.entries()].map(([name, count]) => ({ name, count })).sort((a, b) => b.count - a.count))
         setWorld(data)
@@ -985,7 +986,7 @@ export default function FeedClient({ country, site, precise, institution, era, m
     for (const a of country ? subArcs : world) {
       if (institution && a.institution_name !== institution) continue
       if (site && "place_name" in a && siteKey(((a as SubArc).place_name_normalized || a.place_name || "").trim()) !== siteKey(site)) continue
-      n += a.object_count
+      n += country ? a.object_count : objectsAcrossPlaces(a)
     }
     return n
   }, [country, site, institution, world, subArcs, localStatus, worldStatus])
