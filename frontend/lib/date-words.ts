@@ -39,10 +39,26 @@ const PERIODS: Record<string, [de: string, tr: string]> = {
   "sasanian": ["Sasanidisch", "Sasani dönemi"],
   "seleucid": ["Seleukidisch", "Seleukos dönemi"],
   "first dynasty of babylon": ["Erste Dynastie von Babylon", "Birinci Babil Hanedanı"],
+  "undated": ["undatiert", "tarihsiz"],
+  "date not determined": ["Datierung unbestimmt", "tarihi belirlenmemiş"],
+  ...Object.fromEntries(["Nara", "Heian", "Kamakura", "Muromachi", "Momoyama", "Edo", "Meiji", "Taishō", "Taisho", "Shōwa", "Showa", "Heisei", "Goryeo", "Joseon", "Kushan", "Ubaid", "Uruk", "Ottoman", "Safavid", "Mughal", "Qajar", "Timurid", "Mamluk", "Abbasid", "Fatimid"]
+    .map((d) => [`${d.toLowerCase()} period`, [`${{ Ottoman: "Osmanische ", Safavid: "Safawidische ", Mughal: "Mogul-", Qajar: "Kadscharen", Timurid: "Timuridische ", Mamluk: "Mamlukische ", Abbasid: "Abbasidische ", Fatimid: "Fatimidische ", Kushan: "Kuschana-" }[d] ?? `${d}-`}${d === "Qajar" ? "zeit" : "Zeit"}`,
+      `${{ Ottoman: "Osmanlı", Safavid: "Safevi", Mughal: "Babür", Qajar: "Kaçar", Timurid: "Timurlu", Mamluk: "Memlük", Abbasid: "Abbasi", Fatimid: "Fatımi" }[d] ?? d} dönemi`] as [string, string]])),
   ...Object.fromEntries(["Han", "Tang", "Song", "Yuan", "Ming", "Qing"].map((d) => [`${d.toLowerCase()} dynasty`, [`${d}-Dynastie`, `${d} Hanedanı`] as [string, string]])),
 }
 
-const ATOM = /^(c\. )?(?:(early|mid|late)[ -]|(?:([1-4])(?:st|nd|rd|th)|(first|second|third|fourth|last)) (quarter|half|third) (?:of )?(?:the )?)?(\d{1,4}(?:\/\d{1,4})?)(st|nd|rd|th|s|\.)?(?: (century|millennium))?(?: (BCE|CE))?$/i
+// What a dating is about, before a comma or colon: "text, ca. 1500; borders, 17th century".
+const PARTS: Record<string, [de: string, tr: string]> = {
+  "text": ["Text", "metin"], "border": ["Rahmen", "bordür"], "borders": ["Rahmen", "bordürler"], "painting": ["Malerei", "resim"],
+  "paintings": ["Malereien", "resimler"], "folio": ["Blatt", "yaprak"], "binding": ["Einband", "cilt"], "calligraphy": ["Kalligrafie", "hat"],
+  "manuscript": ["Handschrift", "yazma"], "illustrations": ["Illustrationen", "resimler"], "illuminations": ["Illuminationen", "tezhip"],
+  "frame": ["Rahmen", "çerçeve"], "mount": ["Fassung", "montür"], "mounts": ["Fassungen", "montürler"], "lid": ["Deckel", "kapak"],
+  "cover": ["Deckel", "kapak"], "design": ["Entwurf", "tasarım"], "designed": ["entworfen", "tasarım"], "made": ["hergestellt", "yapım"],
+  "printed": ["gedruckt", "baskı"], "published": ["veröffentlicht", "yayım"], "cast": ["gegossen", "döküm"], "carved": ["geschnitzt", "oyma"],
+}
+const COUNTRIES: Record<string, [de: string, tr: string]> = { china: ["China", "Çin"], japan: ["Japan", "Japonya"], korea: ["Korea", "Kore"] }
+
+const ATOM = /^(c\. )?(?:(early|mid|late)[ -](?:the )?|(?:([1-4])(?:st|nd|rd|th)|(first|second|third|fourth|last)) (quarter|half|third) (?:of )?(?:the )?)?(\d{1,4}(?:\/\d{1,4})?)(st|nd|rd|th|s|\.)?(?: (century|millennium))?(?: (BCE|CE))?$/i
 
 function atom(s: string): Atom | null {
   const m = ATOM.exec(s)
@@ -123,6 +139,47 @@ function phrase(s: string, lang: Lang, mixed: boolean): string | null {
   const de = lang === "de"
   let m: RegExpExecArray | null
   if ((m = /^(.+?)\s*\(\?\)$/.exec(s))) { const x = again(m[1]); return x && `${x} (?)` }
+  if ((m = /^dated (.+)$/i.exec(s))) {
+    const x = again(m[1])
+    return x && (de ? `datiert ${x}` : `${x} tarihli`)
+  }
+  if ((m = /^([a-z]+)[,:] (.+)$/i.exec(s)) && PARTS[m[1].toLowerCase()]) {
+    const x = again(m[2])
+    return x && `${PARTS[m[1].toLowerCase()][de ? 0 : 1]}: ${x}`
+  }
+  // "1121 AH/AD 1717 (Ottoman)", "late 9th century AH/AD 15th century–10th century AH/AD 16th century"
+  if (/\bAH\b/.test(s)) {
+    if ((m = /^(.+?) \(([A-Za-z]+)\)$/.exec(s))) {
+      const x = again(m[1])
+      const named = PERIODS[m[2].toLowerCase()] ?? PERIODS[`${m[2].toLowerCase()} period`]
+      return x && named ? `${x} (${named[de ? 0 : 1]})` : null
+    }
+    if ((m = /^(.+? AH ?\/ ?(?:AD |A\.D\. )?.+?) ?[-–] ?(.+ AH ?\/ ?.+)$/.exec(s))) {
+      const [a, b] = [again(m[1]), again(m[2])]
+      return a && b && `${a} – ${b}`
+    }
+    if (!(m = /^(?:AH )?(.+?)(?: AH)? ?\/ ?(?:AD |A\.D\. )?(.+?)(?: CE| AD)?$/.exec(s)) || /\bAH\b/.test(m[1] + m[2])) return null
+    const [a, b] = [again(m[1]), again(m[2])]
+    return a && b && (de ? `${a} d. H. / ${b} n. Chr.` : `Hicri ${a} / Miladi ${b}`)
+  }
+  // "1971, printed 2017"
+  if ((m = /^(.+?),? (printed|cast|published|made) (?:in )?((?:c\. )?\d.*)$/i.exec(s))) {
+    const [a, b] = [again(m[1]), again(m[3])]
+    return a && b && `${a}, ${PARTS[m[2].toLowerCase()][de ? 0 : 1]} ${b}`
+  }
+  if ((m = /^\((China|Japan|Korea)\) (.+)$/i.exec(s))) {
+    const x = again(m[2])
+    return x && `(${COUNTRIES[m[1].toLowerCase()][de ? 0 : 1]}) ${x}`
+  }
+  if ((m = /^(\S+) or (earlier|later)$/.exec(s))) {
+    const x = again(m[1])
+    return x && `${x} ${de ? `oder ${m[2] === "earlier" ? "früher" : "später"}` : `veya ${m[2] === "earlier" ? "öncesi" : "sonrası"}`}`
+  }
+  // "early to mid-20th century"
+  if ((m = /^(early|mid|late)[ -](?:to|or)[ -](early|mid|late)[ -](.+)$/i.exec(s))) {
+    const [a, b] = [again(`${m[1]} ${m[3]}`), again(`${m[2]} ${m[3]}`)]
+    return a && b && `${a} – ${b}`
+  }
   if ((m = /^(probably|possibly) (.+)$/i.exec(s))) {
     const x = again(m[2])
     const maybe = m[1].toLowerCase() === "possibly"
@@ -189,24 +246,35 @@ export function translateDating(english: string, lang: Lang): string | null {
 }
 
 const FRENCH_PIECE: Record<string, string> = { quart: "quarter", moitié: "half", tiers: "third" }
+const FRENCH_ORDINAL: [RegExp, string][] = [[/^premi/i, "1st"], [/^(deuxi|second)/i, "2nd"], [/^trois/i, "3rd"], [/^quatr/i, "4th"], [/^derni/i, "last"]]
+const FRENCH_WHEN: Record<string, string> = { début: "early", milieu: "mid", fin: "late" }
 const ordinal = (n: string) => `${n}${{ 1: "st", 2: "nd", 3: "rd" }[Number(n) % 10] && !/1\d$/.test(n) ? { 1: "st", 2: "nd", 3: "rd" }[Number(n) % 10] : "th"}`
 const bce = (y: string) => (y.startsWith("-") ? `${y.slice(1)} BCE` : y)
 
-/** French datings ("2e moitié 20e siècle", "Entre 1800 et 1911", "1990 vers") in English;
- *  null when anything but a plain dating remains. */
+/** French datings ("2e moitié 20e siècle", "Début du 20e siècle", "Années 1970", "1990 vers") in
+ *  English; null when anything but a plain dating remains. */
 export function englishFromFrench(raw: string): string | null {
-  if (!/siècle|\b(?:entre|vers|avant|après|en)\b|\bav\.? ?J/i.test(raw)) return null
-  const parts = raw.split(/\s*;\s*/).filter(Boolean).map((p) => p
+  if (/^(date (indéterminée|non déterminée|inconnue)|à déterminer|non daté)\.?$/i.test(raw)) return "date not determined"
+  if (!/siècle|\b(?:entre|vers|avant|après|en|années|autour|env)\b|\bav\.? ?J/i.test(raw)) return null
+  const parts = raw.replace(/\s+/g, " ").replace(/\s*\.\s*$/, "").split(/\s*;\s*/).filter(Boolean).map((p) => p
+    .replace(/\bav(?:ant|\.)? ?J\.?-?C\b\.?/gi, "BCE")
+    .replace(/\bap(?:rès|r\.|\.)? ?J\.?-?C\b\.?/gi, "CE")
     .replace(/^entre (-?\d{1,4}) et (-?\d{1,4})$/i, (_, a, b) => `between ${bce(a)} and ${bce(b)}`)
     .replace(/^en (\d{1,4})$/i, "$1")
-    .replace(/^(?:vers (\d{1,4})|(\d{1,4}) vers)$/i, (_, a, b) => `c. ${a ?? b}`)
+    .replace(/^(?:(?:vers|autour de|env\.?) (\d{1,4})|(\d{1,4}) (?:vers|env\.?))$/i, (_, a, b) => `c. ${a ?? b}`)
     .replace(/^(?:avant (\d{1,4})|(\d{1,4}) avant)$/i, (_, a, b) => `before ${a ?? b}`)
     .replace(/^(?:après (\d{1,4})|(\d{1,4}) après)$/i, (_, a, b) => `after ${a ?? b}`)
-    .replace(/\bav\.? ?J\.?-?C\.?/gi, "BCE")
-    .replace(/\bap\.? ?J\.?-?C\.?/gi, "CE")
-    .replace(/\b([1-4])(?:ère|er|ème|e) (quart|moitié|tiers) (?:du )?/g, (_, n, p) => `${ordinal(n)} ${FRENCH_PIECE[p]} of the `)
-    .replace(/\b(\d{1,2})(?:er|ème|e)(?= ?[-/]| siècle)/g, (_, n) => ordinal(n))
-    .replace(/ siècle\b/g, " century"))
+    .replace(/^(\d{1,4}(?: BCE| CE)?) à (\d{1,4}(?: BCE| CE)?)$/, "$1 – $2")
+    .replace(/(^|[ (–-])(premi(?:er|ère)|deuxième|seconde?|troisième|quatrième|derni(?:er|ère)) (quart|moitié|tiers) (?:du |des )?/gi, (_, lead, n, p) =>
+      `${lead}${FRENCH_ORDINAL.find(([re]) => re.test(n))![1]} ${FRENCH_PIECE[p.toLowerCase()]} of the `)
+    .replace(/\b([1-4])(?:ère|er|ème|nde|e) (quart|moitié|tiers) (?:du |des )?/g, (_, n, p) => `${ordinal(n)} ${FRENCH_PIECE[p]} of the `)
+    .replace(/(^|[ (–-])(?:au )?(début|milieu|fin) (?:(?:du|des|de l') ?)?(?=\d|années)/gi, (_, lead, w) => `${lead}${FRENCH_WHEN[w.toLowerCase()]} `)
+    .replace(/\b(\d{1,2})(?:er|i?[èe]me|e)(?= ?(?:[-–/]|(?:ou|et|au|à) |$)| siècle)/g, (_, n) => ordinal(n))
+    .replace(/ siècles?(?![a-zà-ÿ])/g, " century")
+    .replace(/(^| )années (\d{3}0)/gi, "$1$2s")
+    .replace(/(century|\ds|BCE|CE) (?:au|à) (?=\d|early|mid|late)/g, "$1 – ")
+    .replace(/ ou /g, " or ")
+    .replace(/ et /g, " and "))
   const s = parts.join("; ")
   return translateDating(s, "de") ? s : null
 }
