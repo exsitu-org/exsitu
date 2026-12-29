@@ -130,11 +130,11 @@ html[data-fd-theme="dark"]:has(.fd) { background: #0b0b0b; }
 .fd .fd-doc .btns a { color: var(--fd-g1); text-decoration: none; }
 .fd .fd-doc .btns a:hover { color: var(--fd-fg); }
 @media (max-width: 899px) { .fd .fd-doc { padding-top: 16px; } }
-/* Collections table: wider than the 620px text column on desktop, so Licence is not squeezed. */
+/* Collections table: same width as the text; Licence gets room from the Institution column. */
 @media (min-width: 901px) {
-  .fd .fd-doc .scroll:has(> table.fd-collections-table) { width: min(980px, calc(100vw - 280px)); position: relative; left: 50%; transform: translateX(-50%); }
-  .fd .fd-doc table.fd-collections-table th:nth-child(5), .fd .fd-doc table.fd-collections-table td:nth-child(5) { min-width: 200px; }
-  .fd .fd-doc table.fd-collections-table td:nth-child(4) { white-space: nowrap; }
+  .fd .fd-doc table.fd-collections-table th:nth-child(5), .fd .fd-doc table.fd-collections-table td:nth-child(5) { min-width: 130px; }
+  .fd .fd-doc table.fd-collections-table td:nth-child(4) { min-width: 160px; overflow-wrap: anywhere; }
+  .fd .fd-doc table.fd-collections-table th, .fd .fd-doc table.fd-collections-table td { padding-left: 8px; padding-right: 8px; }
 }
 @media (max-width: 700px) {
   .fd .fd-doc table.stack thead { display: none; }
