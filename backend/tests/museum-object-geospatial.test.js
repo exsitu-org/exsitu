@@ -211,6 +211,17 @@ test('getCountryStatistics: falls back to the live query when the MV is missing'
   assert.deepEqual(db.calls[0].bindings, { fb_inst_0: 'Antikensammlung' });
 });
 
+test('only with image: the views\' image counts, without the arcs that have none', async () => {
+  for (const [view, run] of [['mv_country_institution_stats', 'getCountryStatistics'], ['mv_city_institution_stats', 'getClusteredData']]) {
+    const db = makeDb({ mviews: [view] });
+    const s = withDb(makeService(), db);
+    await (run === 'getClusteredData' ? s[run](db, 5, undefined, { onlyWithImages: true }) : s[run](db, { onlyWithImages: true }));
+    assert.match(db.calls[0].query, new RegExp(`FROM ${view}`));
+    assert.match(db.calls[0].query, /image_count AS object_count, primary_image_count AS primary_count/);
+    assert.match(db.calls[0].query, /AND image_count > 0/);
+  }
+});
+
 // ── City level (zoom 4–6) ───────────────────────────────────────────────────
 
 test('getClusteredData: missing bbox defaults to the whole world', async () => {

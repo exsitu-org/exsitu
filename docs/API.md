@@ -18,6 +18,7 @@ Filter values are exact strings as stored, e.g. `country=Egypt`, `institution=An
 | `dateStart`, `dateEnd` | Object date range (years, negative = BCE) |
 | `undated=true` | Only objects without an object date |
 | `acqDateStart`, `acqDateEnd`, `acqUndated=true` | Same, for acquisition date |
+| `onlyWithImages=true` | Only artifacts whose record gives a picture; the counts are of those too. The site asks for this unless "Only with image" is switched off (`?images=all`) |
 
 ## Endpoints
 
@@ -35,7 +36,7 @@ Returns `{zoom, bbox, filters, type, data: [...]}`; each item:
 
 ### `GET /museum-objects/by-country`
 Paged object list. Params: `country`, `institution` or `q` (one is required), `site`, `page`, `pageSize`,
-`onlyWithImages=true`, `unplaced=sites|spots` (only records that name no site, or no precise place),
+`unplaced=sites|spots` (only records that name no site, or no precise place),
 date filters. `q` searches like `/museum-objects/search` (inventory number, place, museum, title; at least 2 characters),
 without its limit of 20.
 Returns `{data: [{id, attributes}], meta: {pagination: {page, pageSize, pageCount, total}}}` —

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { ERA_BUCKETS, collapseContiguousBuckets, strapiDateFilters, usableDateSpans } from "./era-buckets"
+import { ERA_BUCKETS, collapseContiguousBuckets, dateParams, hasDates, strapiDateFilters, usableDateSpans } from "./era-buckets"
 
 describe("usableDateSpans", () => {
   const counts = { "ce-9": 4, "ce-10": 4, "ce-11": 4, "ce-12": 7, "ce-13": 2 }
@@ -43,5 +43,14 @@ describe("strapiDateFilters", () => {
 
   it("treats a missing or inferred acquisition year as unknown", () => {
     expect(Object.keys(strapiDateFilters({ acqUndated: true }))).toHaveLength(2)
+  })
+})
+
+describe("only with image", () => {
+  it("is sent with the dates but is not a date", () => {
+    expect(dateParams({ onlyWithImages: true }).toString()).toBe("onlyWithImages=true")
+    expect(dateParams({ onlyWithImages: undefined }).toString()).toBe("")
+    expect(hasDates({ onlyWithImages: true })).toBe(false)
+    expect(hasDates({ onlyWithImages: true, dateStart: 1801 })).toBe(true)
   })
 })
