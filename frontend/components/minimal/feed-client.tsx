@@ -936,6 +936,20 @@ export default function FeedClient({ country, site, precise, institution, era, m
   const grouped = view === "group" && !words && (groupList.length > 0 || !!unlocatedSite)
   const groupsLoading = view === "group" && !words && (level ? levelLoading : site ? !!preciseKey && !precise && !precisePlaces : (country ? localStatus : worldStatus) === "loading")
   const feedOff = grouped || groupsLoading
+  // Group's cards load no feed, and a zoomed map lists only what is in view: there the count
+  // comes from the arcs, as the places and collections beside it do.
+  const arcTotal = useMemo(() => {
+    if ((country ? localStatus : worldStatus) !== "ready") return null
+    let n = 0
+    for (const a of country ? subArcs : world) {
+      if (institution && a.institution_name !== institution) continue
+      if (site && "place_name" in a && siteKey(((a as SubArc).place_name_normalized || a.place_name || "").trim()) !== siteKey(site)) continue
+      n += a.object_count
+    }
+    return n
+  }, [country, site, institution, world, subArcs, localStatus, worldStatus])
+  const shownTotal = feedOff ? arcTotal : total
+  const panelTotal = viewport && !country && !institution && !words ? arcTotal : shownTotal
   useEffect(() => {
     generation.current += 1
     busy.current = false
@@ -1147,9 +1161,9 @@ export default function FeedClient({ country, site, precise, institution, era, m
     const where = [precise, site ? siteDisplay(site, country, "en") : null, country && !(site && country === OTHER_PLACES) ? countryDisplay(country, "en") : null].filter(Boolean).join(", ")
     const label = [where, institution && (where ? `held by ${institution}` : institution)].filter(Boolean).join(", ")
     const params = new URLSearchParams(Object.entries({ place: country, site, precise, institution, era, migration, images: filters.images }).filter(([, v]) => v) as [string, string][])
-    return { label, url: `${SITE_URL}/?${params}`, count: total, collections: collections.map((c) => c.name) }
+    return { label, url: `${SITE_URL}/?${params}`, count: shownTotal, collections: collections.map((c) => c.name) }
   }
-  const capped = total !== null && total > EXPORT_ROW_CAP
+  const capped = shownTotal !== null && shownTotal > EXPORT_ROW_CAP
   const runExport = async (format: "csv" | "json" | "geojson" | "md") => {
     if (exporting.current) return
     if (!canExport) { setExportState(t("pickToExport")); return }
@@ -1229,7 +1243,7 @@ export default function FeedClient({ country, site, precise, institution, era, m
           </div>
           {shareStatus && <span className="fd-note" role="status">{shareStatus}</span>}
           {!canExport && <span className="fd-note">{t("pickToExport")}</span>}
-          {canExport && capped && <span className="fd-note">{t("capped", { total: num(total!), cap: num(EXPORT_ROW_CAP) })}</span>}
+          {canExport && capped && <span className="fd-note">{t("capped", { total: num(shownTotal!), cap: num(EXPORT_ROW_CAP) })}</span>}
           {exportState && <span className="fd-note" role="status">{exportState}</span>}
         </div>
       )}
@@ -1257,7 +1271,7 @@ export default function FeedClient({ country, site, precise, institution, era, m
                 </li>
               ))}
             </ul>
-            <span className="fd-here-count">{total !== null ? t("artifacts", { count: total }) : ""}{!words && collections.length > 0 ? ` · ${t("collectionCount", { count: collections.length })}` : ""}</span>
+            <span className="fd-here-count">{panelTotal !== null ? t("artifacts", { count: panelTotal }) : ""}{!words && collections.length > 0 ? ` · ${t("collectionCount", { count: collections.length })}` : ""}</span>
             <label className="fd-only"><input type="checkbox" checked={!allRecords} onChange={toggleImages} /> {t("onlyWithImage")}</label>
             {allRecords && <p className="fd-only-note">{t("whyNoImage")}</p>}
           </div>
@@ -1333,7 +1347,7 @@ export default function FeedClient({ country, site, precise, institution, era, m
   )
 
   return (
-    <MinimalShell bar={barShares} left={left} right={right} count={total !== null ? t("artifacts", { count: total }) : undefined} split={mapOpen} full={mapOpen && mapFull} dock={(docked || (mapOpen && mapFull && !desktop)) && crumbs.length > 0 ? <nav className="fd-scope fd-scope-dock" aria-label={t("whereYouAre")}>{crumbs.map((c, i) => <span key={c.key}>{i > 0 && <i>/</i>}{c.node}</span>)}</nav> : undefined}>
+    <MinimalShell bar={barShares} left={left} right={right} count={shownTotal !== null ? t("artifacts", { count: shownTotal }) : undefined} split={mapOpen} full={mapOpen && mapFull} dock={(docked || (mapOpen && mapFull && !desktop)) && crumbs.length > 0 ? <nav className="fd-scope fd-scope-dock" aria-label={t("whereYouAre")}>{crumbs.map((c, i) => <span key={c.key}>{i > 0 && <i>/</i>}{c.node}</span>)}</nav> : undefined}>
       <div ref={scopeWrap} className="fd-scopewrap">
         <nav className="fd-scope" aria-label={t("whereYouAre")}>
           {crumbs.map((c, i) => <span key={c.key}>{i > 0 && <i>/</i>}{c.node}</span>)}
