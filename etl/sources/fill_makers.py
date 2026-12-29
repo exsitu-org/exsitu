@@ -5,7 +5,8 @@ fill_makers.py — Who made an artifact, where the museum names somebody.
 Reads the museums' records already fetched for the import; nothing is downloaded. Only roles of
 making count, and only persons: "Kuba artist" or "Dogon blacksmith" is a culture and a trade, not a name.
 Owners, donors, publishers, patrons, sitters and people a record is about are left out,
-and so are "Unidentified", "Style of …", "Formerly attributed to …" and "After …". The museum's own words are kept, "Attributed to" included, written as "Name (details)".
+and so are "Unidentified", "Style of …", "Formerly attributed to …" and "After …". The museum's
+own words are kept, "Attributed to" included, written as "Name (details)".
 
     python3 sources/fill_makers.py --cma cma_pages.jsonl --smithsonian DIR --met MetObjects.csv   # dry run
     python3 sources/fill_makers.py --cma … --smithsonian DIR --apply --backup FILE.json

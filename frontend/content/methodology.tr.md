@@ -36,7 +36,7 @@ Tüm ülke adlarında Birleşmiş Milletler ve Uluslararası Adalet Divanının 
 
 - Kayıtlarda çoğu zaman belirsiz yerler veya geniş bölgeler belirtilir ya da tarih bilgisi bulunmaz. Kaynağın verdiğinden daha kesin bir bilgi sunmayız.
 - Dizin, kayıtların dizine alındığı tarihteki hâlini yansıtır. Kurumun güncel kaydı farklı olabilir.
-- Yapımcıları, koleksiyoncuları, bağışçıları, başlıkları, açıklamaları ve bize ait kategorileri dışarıda bırakırız. Kaynak bağlantısı kurumun kaydına götürür.
+- Koleksiyoncuları, bağışçıları, başlıkları, açıklamaları ve bize ait kategorileri dışarıda bırakırız. Kaynak bağlantısı kurumun kaydına götürür.
 - Görseller kurumun sunucusundan yüklenir ve kurumun belirttiği kaynak bilgisiyle gösterilir. Telif koruması süren eserlerde yalnızca envanter numarası görünür.
 
 ## 6. Düzeltmeler
