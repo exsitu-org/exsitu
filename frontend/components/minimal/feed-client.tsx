@@ -837,7 +837,8 @@ export default function FeedClient({ country, site, precise, institution, era, m
     const v = { ...filters, ...next }
     // Inside a site its own spots are listed.
     if (v.site) v.level = null
-    if (!v.site || (next.precise === undefined && (v.place !== country || v.site !== (site ?? null)))) v.precise = null
+    // A precise place belongs to the museums that hold it: another collection starts again at the site.
+    if (!v.site || (next.precise === undefined && (v.place !== country || v.site !== (site ?? null) || v.institution !== (institution ?? null)))) v.precise = null
     if (v.place !== country || v.site !== (site ?? null) || v.precise !== (precise ?? null) || v.institution !== (institution ?? null)) {
       clearPicked()
       setViewport(null)
