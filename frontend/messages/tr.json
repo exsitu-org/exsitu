@@ -8,6 +8,7 @@
     "about": "Hakkında",
     "collections": "Koleksiyonlar",
     "methodology": "Yöntem",
+    "updates": "Yenilikler",
     "api": "API",
     "project": "Proje",
     "data": "Veri",
@@ -309,6 +310,18 @@
     "licenceImages": "Görseller {terms}",
     "licenceOpenData": "Açık veri",
     "licenceCc0Marked": "Kamu malı olarak işaretlenenler CC0"
+  },
+  "updatesPage": {
+    "title": "Yenilikler | exsitu",
+    "description": "exsitu’ya eklenen koleksiyonlar ve sitedeki büyük değişiklikler.",
+    "heading": "Yenilikler",
+    "artifacts": "{count, plural, one {# eser} other {# eser}}",
+    "frenchMuseums": "Fransa’dan 168 müze",
+    "smithsonian": "Üç Smithsonian müzesi",
+    "mapSearch": "Harita aramayı takip ediyor",
+    "searchLanguages": "Arama, yerleri birçok dilde tanıyor",
+    "languages": "exsitu Almanca ve Türkçe",
+    "design": "Yeni tasarım"
   },
   "developersPage": {
     "title": "API | exsitu",

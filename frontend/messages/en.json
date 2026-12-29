@@ -8,6 +8,7 @@
     "about": "About",
     "collections": "Collections",
     "methodology": "Methodology",
+    "updates": "Updates",
     "api": "API",
     "project": "Project",
     "data": "Data",
@@ -309,6 +310,18 @@
     "licenceImages": "Images {terms}",
     "licenceOpenData": "Open data",
     "licenceCc0Marked": "CC0 where marked public domain"
+  },
+  "updatesPage": {
+    "title": "Updates | exsitu",
+    "description": "Collections added to exsitu, and larger changes to the site.",
+    "heading": "Updates",
+    "artifacts": "{count, plural, one {# artifact} other {# artifacts}}",
+    "frenchMuseums": "168 museums in France",
+    "smithsonian": "Three Smithsonian museums",
+    "mapSearch": "The map follows the search",
+    "searchLanguages": "Search knows places in many languages",
+    "languages": "exsitu in German and Turkish",
+    "design": "New design"
   },
   "developersPage": {
     "title": "API | exsitu",
