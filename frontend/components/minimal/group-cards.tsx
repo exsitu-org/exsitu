@@ -52,12 +52,13 @@ function MosaicImage({ photo, width }: { photo: string; width: number }) {
     setLoaded(false)
     if (retry.current) return
     // SMB can rate-limit either rendition. Try the other size, then let its
-    // server recover before one last attempt at the thumbnail.
-    if (sources.length === 1 || attempt >= 2) {
+    // server recover before one last attempt at the thumbnail. Other museums'
+    // pictures get one more try, for a connection that dropped.
+    if (attempt >= (sources.length === 1 ? 1 : 2)) {
       setUnavailable(true)
       return
     }
-    const delay = attempt === 0 ? 500 : 4500
+    const delay = sources.length === 1 ? 2000 : attempt === 0 ? 500 : 4500
     retry.current = setTimeout(() => {
       retry.current = null
       setAttempt(attempt + 1)
@@ -67,7 +68,7 @@ function MosaicImage({ photo, width }: { photo: string; width: number }) {
   if (unavailable) return null
   return (
     // eslint-disable-next-line @next/next/no-img-element
-    <img src={sources[attempt % sources.length]} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" style={{ visibility: loaded ? "visible" : "hidden" }} onLoad={() => setLoaded(true)} onError={handleError} />
+    <img key={attempt} src={sources[attempt % sources.length]} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" style={{ visibility: loaded ? "visible" : "hidden" }} onLoad={() => setLoaded(true)} onError={handleError} />
   )
 }
 

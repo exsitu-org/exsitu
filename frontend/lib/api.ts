@@ -107,7 +107,10 @@ async function fetchWithRateLimit(
 
     return data
   } catch (error) {
-    if (error instanceof Error && error.message.includes("Rate limit") && retries > 0) {
+    // fetch throws a TypeError when the connection drops, as on a phone that loses its signal or
+    // switches apps. In the browser it is tried again; a build should not wait for a server that is down.
+    const dropped = error instanceof TypeError && typeof window !== "undefined"
+    if ((dropped || (error instanceof Error && error.message.includes("Rate limit"))) && retries > 0) {
       // Retry with exponential backoff for network errors too
       const retryAfter = Math.pow(2, 4 - retries) * 1000
       console.log(`Network error. Retrying after ${retryAfter}ms. Retries left: ${retries - 1}`)
