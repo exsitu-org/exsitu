@@ -313,14 +313,10 @@
   },
   "updatesPage": {
     "title": "Yenilikler | exsitu",
-    "description": "exsitu’ya eklenen koleksiyonlar ve sitedeki büyük değişiklikler.",
+    "description": "exsitu’ya eklenen koleksiyonlar.",
     "heading": "Yenilikler",
     "artifacts": "{count, plural, one {# eser} other {# eser}}",
-    "frenchMuseums": "Fransa’dan 168 müze",
-    "mapSearch": "Harita aramayı takip ediyor",
-    "searchLanguages": "Arama, yerleri birçok dilde tanıyor",
-    "languages": "exsitu Almanca ve Türkçe",
-    "design": "Yeni tasarım"
+    "frenchMuseums": "Fransa’dan 168 müze"
   },
   "developersPage": {
     "title": "API | exsitu",

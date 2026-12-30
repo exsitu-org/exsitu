@@ -313,14 +313,10 @@
   },
   "updatesPage": {
     "title": "Neues | exsitu",
-    "description": "Neu aufgenommene Sammlungen und größere Änderungen an exsitu.",
+    "description": "Neu in exsitu aufgenommene Sammlungen.",
     "heading": "Neues",
     "artifacts": "{count, plural, one {# Objekt} other {# Objekte}}",
-    "frenchMuseums": "168 Museen in Frankreich",
-    "mapSearch": "Die Karte folgt der Suche",
-    "searchLanguages": "Die Suche kennt Orte in vielen Sprachen",
-    "languages": "exsitu auf Deutsch und Türkisch",
-    "design": "Neue Gestaltung"
+    "frenchMuseums": "168 Museen in Frankreich"
   },
   "developersPage": {
     "title": "API | exsitu",

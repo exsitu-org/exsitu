@@ -28,11 +28,11 @@ export default async function UpdatesPage({ params }: Props) {
               <h2>{day(`${month}-01`, { month: "long", year: "numeric" })}</h2>
               <ul className="rows fd-updates">
                 {updates.map((u) => (
-                  <li key={"collection" in u ? u.collection : "group" in u ? u.group : u.change}>
+                  <li key={"collection" in u ? u.collection : u.group}>
                     <time dateTime={u.date}>{day(u.date, { day: "numeric", month: "short" })}</time>
                     <span>
-                      {"collection" in u ? <Link href={`/?institution=${encodeURIComponent(u.collection)}`} prefetch={false}>{u.collection}</Link> : "group" in u ? <Link href="/collections">{t(u.group)}</Link> : t(u.change)}
-                      {"count" in u && <small>{t("artifacts", { count: u.count })}</small>}
+                      {"collection" in u ? <Link href={`/?institution=${encodeURIComponent(u.collection)}`} prefetch={false}>{u.collection}</Link> : <Link href="/collections">{t(u.group)}</Link>}
+                      <small>{t("artifacts", { count: u.count })}</small>
                     </span>
                   </li>
                 ))}

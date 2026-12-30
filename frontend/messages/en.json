@@ -313,14 +313,10 @@
   },
   "updatesPage": {
     "title": "Updates | exsitu",
-    "description": "Collections added to exsitu, and larger changes to the site.",
+    "description": "Collections added to exsitu.",
     "heading": "Updates",
     "artifacts": "{count, plural, one {# artifact} other {# artifacts}}",
-    "frenchMuseums": "168 museums in France",
-    "mapSearch": "The map follows the search",
-    "searchLanguages": "Search knows places in many languages",
-    "languages": "exsitu in German and Turkish",
-    "design": "New design"
+    "frenchMuseums": "168 museums in France"
   },
   "developersPage": {
     "title": "API | exsitu",
