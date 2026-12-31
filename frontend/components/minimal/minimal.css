@@ -919,7 +919,7 @@ html[data-fd-theme="dark"]:has(.fd), html[data-fd-theme="dark"]:has(.fd) body { 
   .fd .fd-bar { z-index: 1010; }
   .fd .fd-bar .fd-access, .fd .fd-panel-pages { display: none; }
   .fd .fd-bar .fd-about { display: flex; }
-  .fd .fd-bar .fd-about > button { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; min-width: 44px; padding: 0 6px; font-size: 14px; color: var(--fd-g1); }
+  .fd .fd-bar .fd-about > button { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; min-width: 44px; padding: 0 6px; font-size: 14px; line-height: 18.62px; color: var(--fd-g1); }
   .fd .fd-bar .fd-about > button.fd-on { color: var(--fd-fg); }
   .fd .fd-about-sheet { position: fixed; left: 0; right: 0; bottom: calc(var(--fd-bar-h, 48px)); max-height: calc(100dvh - var(--fd-bar-h, 48px) - 64px); overflow-y: auto; background: var(--fd-bg); border-top: 1px solid var(--fd-g4); padding: 8px 16px 12px 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; z-index: 1020; text-align: left; }
   .fd .fd-about-col { display: flex; flex-direction: column; padding-bottom: 20px; }
