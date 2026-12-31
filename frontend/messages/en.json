@@ -6,7 +6,7 @@
     "imprintDescription": "Who runs exsitu and how to reach us."
   },
   "nav": {
-    "follow": "Follow",
+    "email": "Email",
     "legal": "Legal",
     "privacy": "Privacy",
     "imprint": "Imprint",
@@ -22,9 +22,7 @@
     "api": "API",
     "project": "Project",
     "data": "Data",
-    "help": "Help",
     "contact": "Contact",
-    "limits": "Limits of the data",
     "language": "Language"
   },
   "access": {

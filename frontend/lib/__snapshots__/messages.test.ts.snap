@@ -6,6 +6,6 @@ exports[`localised editorial content > tracks the reviewed English source 1`] = 
   "../content/imprint.md": "2495531c2c6befeee313df47e79f74c28ee9ea0c0557f9a952d447a23541444d",
   "../content/methodology.md": "536d6a2b03b2e9ce9db4aa3833261ccdce4b7da30445e1bded92cfba2242c7c2",
   "../content/privacy.md": "65d1d793e803b20ac0cb93e8648bcd33e08cd474321c3cc56a0419b709c35df2",
-  "../messages/en.json": "f6b926b99558c2b8e55bd0c0290f66f8960e42f4eee6b6145b127147621027c8",
+  "../messages/en.json": "486d8109805b15d644a6cef87fd999a181782211d325cc4a718a2adf002a7405",
 }
 `;
