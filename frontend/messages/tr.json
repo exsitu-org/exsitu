@@ -412,5 +412,12 @@
     "copied": "Kopyalandı",
     "copy": "Kopyala",
     "download": "İndir"
+  },
+  "sortTable": {
+    "order": "Sıralama",
+    "most": "En çok eser",
+    "name": "A–Z",
+    "more": "Daha fazla göster",
+    "failed": "Kalanı yüklenemedi. Lütfen yeniden deneyin."
   }
 }

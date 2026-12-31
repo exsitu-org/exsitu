@@ -412,5 +412,12 @@
     "copied": "Copied",
     "copy": "Copy",
     "download": "Download"
+  },
+  "sortTable": {
+    "order": "Order",
+    "most": "Most artifacts",
+    "name": "A–Z",
+    "more": "Show more",
+    "failed": "Could not load the rest. Please try again."
   }
 }

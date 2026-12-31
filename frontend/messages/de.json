@@ -412,5 +412,12 @@
     "copied": "Kopiert",
     "copy": "Kopieren",
     "download": "Herunterladen"
+  },
+  "sortTable": {
+    "order": "Reihenfolge",
+    "most": "Meiste Objekte",
+    "name": "A–Z",
+    "more": "Mehr anzeigen",
+    "failed": "Der Rest konnte nicht geladen werden. Bitte versuchen Sie es noch einmal."
   }
 }
