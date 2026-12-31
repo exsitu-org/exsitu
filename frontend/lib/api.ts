@@ -888,10 +888,10 @@ export async function fetchSpatialDocuments(
 }
 
 
-export interface PrecisePlace { name: string; count: number; latitude: number | null; longitude: number | null }
+export interface PrecisePlace { name: string; count: number; pictures?: number; latitude: number | null; longitude: number | null }
 
 export type PlaceLevel = "sites" | "spots"
-export interface ListedPlace { name: string; country: string; site?: string; count: number }
+export interface ListedPlace { name: string; country: string; site?: string; count: number; pictures?: number }
 
 /** Every site, or every precise place with its site: the Group display's Sites and Spots. */
 export async function fetchPlaceList(level: PlaceLevel, institution?: string | null, dateFilters?: ByCountryDateFilters): Promise<ListedPlace[]> {
