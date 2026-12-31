@@ -47,7 +47,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ file: s
     const [places, collections] = await Promise.all([placeGroups(), collectionGroups()])
     urls = [
       { url: siteUrl('/'), changefreq: 'weekly', priority: 1 },
-      ...['/about', '/collections', '/methodology', '/updates', '/developers'].map((path) => ({ url: siteUrl(path), changefreq: 'monthly', priority: 0.6 })),
+      ...['/about', '/collections', '/methodology', '/updates', '/developers', '/privacy'].map((path) => ({ url: siteUrl(path), changefreq: 'monthly', priority: 0.6 })),
       ...places.filter((g) => slugify(g.name)).map((g) => ({ url: siteUrl(`/place/${slugify(g.name)}`), changefreq: 'weekly', priority: 0.7 })),
       ...(await sitePaths(places)).map((path) => ({ url: siteUrl(path), changefreq: 'weekly', priority: 0.6 })),
       ...collections.filter((g) => slugify(g.name)).map((g) => ({ url: siteUrl(`/collection/${slugify(g.name)}`), changefreq: 'weekly', priority: 0.7 })),

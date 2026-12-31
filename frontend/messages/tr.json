@@ -1,5 +1,15 @@
 {
+  "legal": {
+    "privacyTitle": "Gizlilik | exsitu",
+    "privacyDescription": "exsitu’yu ziyaret ettiğinizde verilere ne olur: sunucu kayıtları, ziyaret sayıları, görseller ve haritalar.",
+    "imprintTitle": "Künye | exsitu",
+    "imprintDescription": "exsitu’yu kim yürütüyor ve bize nasıl ulaşılır."
+  },
   "nav": {
+    "follow": "Takip",
+    "legal": "Yasal",
+    "privacy": "Gizlilik",
+    "imprint": "Künye",
     "skip": "Menüye atla",
     "search": "Ara",
     "map": "Harita",

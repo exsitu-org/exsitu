@@ -8,6 +8,8 @@ import { useEffect, useRef, useState } from "react"
 import { Accessibility } from "./access"
 
 const GITHUB = "https://github.com/exsitu-org/exsitu"
+// Plain links only: no embeds or follow buttons, so nothing is sent before a click.
+const FOLLOW = [["Bluesky", "https://bsky.app/profile/exsituorg.bsky.social"], ["Instagram", "https://www.instagram.com/exsituorg/"], ["X", "https://x.com/exsituorg"]]
 
 // Phone: the last tab of the bottom bar. One sheet with every page, grouped by what it is for,
 // and the reader's own display settings. Desktop keeps its link column.
@@ -47,6 +49,9 @@ export function AboutMenu() {
             <p className="fd-about-h">{t("data")}</p>
             <Link href="/developers" onClick={close}>{t("api")}</Link>
             <a href={GITHUB} target="_blank" rel="noopener noreferrer">GitHub</a>
+            <p className="fd-about-h">{t("legal")}</p>
+            <Link href="/privacy" onClick={close}>{t("privacy")}</Link>
+            <Link href="/imprint" onClick={close}>{t("imprint")}</Link>
           </div>
           <div className="fd-about-col">
             <p className="fd-about-h">{t("help")}</p>
@@ -54,6 +59,10 @@ export function AboutMenu() {
             <Link href="/methodology#limits" onClick={close}>{t("limits")}</Link>
             <p className="fd-about-h">{t("language")}</p>
             <LanguageSwitch />
+          </div>
+          <div className="fd-about-col">
+            <p className="fd-about-h">{t("follow")}</p>
+            {FOLLOW.map(([name, url]) => <a key={name} href={url} target="_blank" rel="me noopener noreferrer">{name}</a>)}
           </div>
           <div className="fd-about-col fd-about-wide">
             <button type="button" className="fd-about-h fd-about-toggle" aria-expanded={a11y} aria-controls="fd-about-a11y" onClick={() => setA11y((v) => !v)}>{ta("title")}<ChevronDown size={16} strokeWidth={1.5} aria-hidden="true" /></button>

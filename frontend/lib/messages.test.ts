@@ -25,7 +25,7 @@ describe("translations", () => {
 })
 
 describe("localised editorial content", () => {
-  const files = ["about", "methodology"]
+  const files = ["about", "methodology", "privacy", "imprint"]
   const read = (file: string) => readFileSync(new URL(file, import.meta.url), "utf8")
   const tokens = (body: string) => body.match(/\{\{[^}]+\}\}|\{#[^}]+\}|\]\([^)]*\)/g) ?? []
   for (const page of files) {

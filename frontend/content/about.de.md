@@ -23,3 +23,5 @@ Die Datensätze zu einem Ort sind über viele Datenbanken verteilt, oft unter Na
 ## API
 
 Eine REST-API, ein MCP-Server und Linked Art bieten direkten Zugriff auf Orte, Objekte und Institutionen. Beginnen Sie mit der [API-Dokumentation](/developers).
+
+Folgen: [Bluesky](https://bsky.app/profile/exsituorg.bsky.social) · [Instagram](https://www.instagram.com/exsituorg/) · [X](https://x.com/exsituorg)

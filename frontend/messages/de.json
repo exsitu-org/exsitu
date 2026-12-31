@@ -1,5 +1,15 @@
 {
+  "legal": {
+    "privacyTitle": "Datenschutz | exsitu",
+    "privacyDescription": "Was bei einem Besuch auf exsitu mit Daten geschieht: Server-Protokolle, Besuchszahlen, Bilder und Karten.",
+    "imprintTitle": "Impressum | exsitu",
+    "imprintDescription": "Wer exsitu betreibt und wie Sie uns erreichen."
+  },
   "nav": {
+    "follow": "Folgen",
+    "legal": "Rechtliches",
+    "privacy": "Datenschutz",
+    "imprint": "Impressum",
     "skip": "Zum Menü springen",
     "search": "Suche",
     "map": "Karte",
