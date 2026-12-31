@@ -19,7 +19,7 @@ export function MenuItem({ link, onClick }: { link: MenuLink; onClick?: () => vo
 export function MenuGroups() {
   const t = useTranslations("nav")
   const path = usePathname()
-  const [open, setOpen] = useState(() => MENU.find((g) => g.links.some((l) => l.href === path))?.name ?? null)
+  const [open, setOpen] = useState(() => MENU.find((g) => g.links.some((l) => path === l.href || path.startsWith(`${l.href}/`)))?.name ?? null)
   const toggle = (name: string) => setOpen((o) => (o === name ? null : name))
   return (
     <>

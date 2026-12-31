@@ -40,7 +40,7 @@ export function AboutMenu() {
             <div key={g.name} className="fd-about-col">
               <p className="fd-about-h">{t(g.name)}</p>
               {g.links.map((l) => <MenuItem key={l.href} link={l} onClick={close} />)}
-              {g.name === "legal" && <><p className="fd-about-h">{t("language")}</p><LanguageSwitch /></>}
+              {g.name === "explore" && <><p className="fd-about-h">{t("language")}</p><LanguageSwitch /></>}
             </div>
           ))}
           <div className="fd-about-col fd-about-wide">

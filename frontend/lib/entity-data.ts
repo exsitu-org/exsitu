@@ -50,6 +50,19 @@ export const placeSites = cache(async (place: string, institution?: string) => {
   }
 })
 
+// Every site, or every spot inside a site, with its place: most artifacts first.
+export type PlaceRow = { name: string; country: string | null; site?: string | null; count: number }
+export const placeList = cache(async (level: "sites" | "spots"): Promise<PlaceRow[]> => {
+  try {
+    const res = await fetch(`${API_BASE}/museum-objects/place-list?level=${level}`, { next: { revalidate: 3600 }, signal: AbortSignal.timeout(10000) })
+    if (!res.ok) return []
+    const { data } = await res.json()
+    return Array.isArray(data) ? (data as PlaceRow[]).sort((a, b) => b.count - a.count) : []
+  } catch {
+    return []
+  }
+})
+
 // "Rijksmuseum, Weltmuseum Wien, Victoria and Albert Museum +1", for page descriptions.
 export function firstNames(related: { name: string }[]) {
   const shown = related.slice(0, 3).map((r) => r.name).join(", ")

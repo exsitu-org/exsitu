@@ -3,6 +3,7 @@ import type { Metadata } from "next"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 import { Link } from "@/i18n/navigation"
 import { MinimalShell } from "@/components/minimal/shell"
+import { LATEST } from "@/lib/new-collections"
 import { pageMeta } from "@/lib/page-meta"
 
 export const revalidate = 3600
@@ -148,8 +149,38 @@ export default async function CollectionsPage({ params }: Props) {
   const live = (chunks: ReactNode) => <span className="live">{chunks}</span>
   const b = (chunks: ReactNode) => <b>{chunks}</b>
   const all = data ? [...data.institutions].sort((a, b) => b.totalObjects - a.totalObjects) : []
+  const latest = LATEST.flatMap((name) => all.find((i) => i.name === name) ?? [])
   const viaEuropeana = all.filter((i) => !DIRECT[i.name])
   const direct = all.length - viaEuropeana.length
+  // The latest additions have the same table of their own.
+  const table = (rows: Inst[]) => (
+    <div className="scroll">
+      <table className="table stack fd-collections-table">
+        <thead>
+          <tr><th>{t("institution")}</th><th className="num">{t("artifacts")}</th><th className="num">{t("located")}</th><th>{t("source")}</th><th>{t("licence")}</th></tr>
+        </thead>
+        <tbody>
+          {rows.map((i) => {
+            const licence = DIRECT[i.name]
+            const terms = !licence
+              ? t("asCredited")
+              : "message" in licence
+                ? t(licence.message)
+                : licence.images ? t("licenceImages", { terms: licence.terms }) : licence.terms
+            return (
+              <tr key={i.name}>
+                <td><InstLink name={i.name} />{i.place ? <div className="side">{i.place}</div> : null}</td>
+                <td className="num" data-label={t("artifacts")}>{fmt(i.totalObjects)}</td>
+                <td className="num" data-label={t("located")}>{percent(i.geocodedCount, i.totalObjects, locale)}</td>
+                <td data-label={t("source")}>{SOURCE_SITE[i.name] ? <a href={`https://${SOURCE_SITE[i.name]}`} target="_blank" rel="noopener noreferrer">{SOURCE_SITE[i.name]}</a> : null}</td>
+                <td data-label={t("licence")}>{terms}</td>
+              </tr>
+            )
+          })}
+        </tbody>
+      </table>
+    </div>
+  )
 
   return (
     <MinimalShell title={t("heading")}>
@@ -165,34 +196,17 @@ export default async function CollectionsPage({ params }: Props) {
           <p>{t("direct", { count: direct })}</p>
         </section>
 
+        {latest.length > 0 && (
+          <section>
+            <h2>{t("recentlyAdded")}</h2>
+            {table(latest)}
+          </section>
+        )}
+
         {all.length > 0 && (
           <section>
-            <div className="scroll">
-              <table className="table stack fd-collections-table">
-                <thead>
-                  <tr><th>{t("institution")}</th><th className="num">{t("artifacts")}</th><th className="num">{t("located")}</th><th>{t("source")}</th><th>{t("licence")}</th></tr>
-                </thead>
-                <tbody>
-                  {all.map((i) => {
-                    const licence = DIRECT[i.name]
-                    const terms = !licence
-                      ? t("asCredited")
-                      : "message" in licence
-                        ? t(licence.message)
-                        : licence.images ? t("licenceImages", { terms: licence.terms }) : licence.terms
-                    return (
-                      <tr key={i.name}>
-                        <td><InstLink name={i.name} />{i.place ? <div className="side">{i.place}</div> : null}</td>
-                        <td className="num" data-label={t("artifacts")}>{fmt(i.totalObjects)}</td>
-                        <td className="num" data-label={t("located")}>{percent(i.geocodedCount, i.totalObjects, locale)}</td>
-                        <td data-label={t("source")}>{SOURCE_SITE[i.name] ? <a href={`https://${SOURCE_SITE[i.name]}`} target="_blank" rel="noopener noreferrer">{SOURCE_SITE[i.name]}</a> : null}</td>
-                        <td data-label={t("licence")}>{terms}</td>
-                      </tr>
-                    )
-                  })}
-                </tbody>
-              </table>
-            </div>
+            <h2>{t("allCollections")}</h2>
+            {table(all)}
             <p className="side" style={{ marginTop: 14 }}>
               {t("aggregator")}
               {viaEuropeana.length > 0 && <> {t("aggregatorRule")}</>}

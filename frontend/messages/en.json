@@ -6,8 +6,14 @@
     "imprintDescription": "Who runs exsitu and how to reach us."
   },
   "nav": {
-    "email": "Email",
-    "legal": "Legal",
+    "places": "Places",
+    "explore": "Explore",
+    "aboutExsitu": "About exsitu",
+    "developers": "Developers",
+    "apiDocs": "API documentation",
+    "openSource": "Open source",
+    "getInTouch": "Get in touch",
+    "emailUs": "Email us",
     "privacy": "Privacy",
     "imprint": "Imprint",
     "skip": "Skip to menu",
@@ -18,10 +24,7 @@
     "about": "About",
     "collections": "Collections",
     "methodology": "Methodology",
-    "updates": "Updates",
     "api": "API",
-    "project": "Project",
-    "data": "Data",
     "contact": "Contact",
     "language": "Language"
   },
@@ -299,6 +302,21 @@
       }
     }
   },
+  "placesPage": {
+    "places": "Places",
+    "sites": "Sites",
+    "spots": "Spots",
+    "description": "Where the artifacts come from: places, sites and spots, and the collections that hold them.",
+    "placesCount": "{count, number} places of origin.",
+    "sitesCount": "{count, number} sites: towns, villages and excavation sites.",
+    "spotsCount": "{count, number} spots: precise places inside a site.",
+    "most": "These are the {count} with the most artifacts. Search has all of them.",
+    "noCounts": "The places are not available right now. Please try again in a moment.",
+    "name": "Name",
+    "artifacts": "Artifacts",
+    "heldBy": "Mostly held by",
+    "in": "In"
+  },
   "collectionsPage": {
     "title": "Collections | exsitu",
     "description": "The institutions indexed by Ex Situ, how each data set was obtained, and the licence terms that apply. Counts come from the live index.",
@@ -306,6 +324,8 @@
     "counts": "Ex Situ indexes <live>{total} artifacts</live> from <live>{institutions} institutions</live>. <live>{located}</live> have a located origin. <live>{unlocated}</live> do not.",
     "noCounts": "The counts are not available right now. Please try again in a moment.",
     "direct": "{count, plural, =0 {Some collections are} one {# collection is} other {# collections are}} read directly from the institution. The others come through Europeana. Each record links to the institution’s own page.",
+    "recentlyAdded": "Recently added",
+    "allCollections": "All collections",
     "institution": "Institution",
     "artifacts": "Artifacts",
     "located": "Located",
@@ -318,13 +338,6 @@
     "licenceImages": "Images {terms}",
     "licenceOpenData": "Open data",
     "licenceCc0Marked": "CC0 where marked public domain"
-  },
-  "updatesPage": {
-    "title": "Updates | exsitu",
-    "description": "Collections added to exsitu.",
-    "heading": "Updates",
-    "artifacts": "{count, plural, one {# artifact} other {# artifacts}}",
-    "frenchMuseums": "168 museums in France"
   },
   "developersPage": {
     "title": "API | exsitu",
