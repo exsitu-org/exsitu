@@ -1362,10 +1362,10 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
     Object.assign(bindings, dateFilter.bindings, acqDateFilter.bindings);
     const labels = groupLabels(country, site);
     const result = await db.raw(`
-      SELECT mode() WITHIN GROUP (ORDER BY label) AS name, COUNT(*)::integer AS count,
+      SELECT mode() WITHIN GROUP (ORDER BY label) AS name, COUNT(*)::integer AS count, (COUNT(*) FILTER (WHERE pictured))::integer AS pictures,
              AVG(latitude) AS latitude, AVG(longitude) AS longitude
       FROM (
-        SELECT ${labels.expression} AS label, COALESCE(manual_latitude, latitude) AS latitude,
+        SELECT ${labels.expression} AS label, ${HAS_IMAGE} AS pictured, COALESCE(manual_latitude, latitude) AS latitude,
                COALESCE(manual_longitude, longitude) AS longitude
         FROM museum_object_points WHERE ${where}
       ) named
@@ -1376,6 +1376,7 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
       return {
         name: r.name,
         count: r.count,
+        pictures: r.pictures,
         latitude: reviewed || r.latitude == null ? null : parseFloat(r.latitude),
         longitude: reviewed || r.longitude == null ? null : parseFloat(r.longitude),
       };
@@ -1384,7 +1385,8 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
 
   /**
    * Group's Sites and Spots lists: every site, or every precise place inside a site, with its
-   * country: [{ name, country, count }] and, for a precise place, its site. Largest first.
+   * country: [{ name, country, count, pictures }] and, for a precise place, its site. Largest first.
+   * `pictures` are the artifacts with a picture: Group puts the places that have them first.
    */
   getPlaceList(options) {
     const key = `place-list:${JSON.stringify(options)}`;
@@ -1447,12 +1449,12 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
       const summed = await db.raw(`
         WITH keyed AS (
           SELECT country_en AS country, ${SITE_KEY('origin_city')} AS site_key, ${SITE_KEY('country_en')} AS country_key,
-                 origin_city AS site, object_count AS n
+                 origin_city AS site, object_count AS n, pictures
           FROM (
-            SELECT country_en, origin_city, institution_name, ${viewCount.all} AS object_count FROM mv_city_institution_stats
+            SELECT country_en, origin_city, institution_name, ${viewCount.all} AS object_count, image_count AS pictures FROM mv_city_institution_stats
             WHERE TRUE ${viewCount.clause}
             UNION ALL
-            SELECT country_en, ${PLACE_DISPLAY_EXPR}, institution_name, COUNT(*)::integer
+            SELECT country_en, ${PLACE_DISPLAY_EXPR}, institution_name, COUNT(*)::integer, (COUNT(*) FILTER (WHERE ${HAS_IMAGE}))::integer
             FROM museum_object_points
             WHERE published_at IS NOT NULL AND NOT (${located})
               AND NULLIF(BTRIM(COALESCE(place_name_normalized, city_en)), '') IS NOT NULL ${imageFilter(dateFilters)}
@@ -1460,36 +1462,36 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
           ) all_sites
           WHERE NULLIF(country_en::text, '') IS NOT NULL ${institution ? 'AND institution_name = :institution' : ''}
         )
-        SELECT country, (array_agg(site ORDER BY n DESC, site))[1] AS name, SUM(n)::integer AS count
+        SELECT country, (array_agg(site ORDER BY n DESC, site))[1] AS name, SUM(n)::integer AS count, SUM(pictures)::integer AS pictures
         FROM keyed WHERE site_key <> country_key
         GROUP BY country, site_key ORDER BY count DESC, name LIMIT 20000`, institution ? { institution } : {});
-      return (summed.rows || []).map((r) => ({ name: r.name, country: r.country, count: r.count }));
+      return (summed.rows || []).map((r) => ({ name: r.name, country: r.country, count: r.count, pictures: r.pictures }));
     }
     // The site key is costly to compute: rows are summed by their raw columns first, so it
     // runs once per distinct name. Artifacts known only by their country are not a site.
     const result = await db.raw(`
       WITH named AS (
-        SELECT country_en, place_name_normalized, city_en${spots ? ', BTRIM(precise_place) AS spot' : ''}, COUNT(*)::integer AS n
+        SELECT country_en, place_name_normalized, city_en${spots ? ', BTRIM(precise_place) AS spot' : ''}, COUNT(*)::integer AS n, (COUNT(*) FILTER (WHERE ${HAS_IMAGE}))::integer AS pictures
         FROM museum_object_points WHERE ${where}
         GROUP BY country_en, place_name_normalized, city_en${spot}
       ), keyed AS (
-        SELECT country_en AS country, ${PLACE_GROUP_KEY} AS site_key, ${PLACE_DISPLAY_EXPR} AS site, n${spot}
+        SELECT country_en AS country, ${PLACE_GROUP_KEY} AS site_key, ${PLACE_DISPLAY_EXPR} AS site, n, pictures${spot}
         FROM named WHERE ${PLACE_GROUP_KEY} <> ${SITE_KEY('country_en')}
       )
       SELECT country, (array_agg(site ORDER BY n DESC, site))[1] AS site, ${spots ? '(array_agg(spot ORDER BY n DESC, spot))[1] AS spot,' : ''}
-             SUM(n)::integer AS count
+             SUM(n)::integer AS count, SUM(pictures)::integer AS pictures
       FROM keyed GROUP BY country, site_key${spots ? ', LOWER(spot)' : ''}
       ORDER BY count DESC, site LIMIT ${spots ? 2000 : 20000}`, bindings);
     const rows = result.rows || [];
-    if (!spots) return rows.map((r) => ({ name: r.site, country: r.country, count: r.count }));
+    if (!spots) return rows.map((r) => ({ name: r.site, country: r.country, count: r.count, pictures: r.pictures }));
     // Spellings of one reviewed place are one entry, as in the list inside its site.
     const merged = new Map();
     for (const r of rows) {
       const name = groupName(r.country, r.site, r.spot);
       const key = JSON.stringify([r.country, r.site, name]);
       const entry = merged.get(key);
-      if (entry) entry.count += r.count;
-      else merged.set(key, { name, country: r.country, site: r.site, count: r.count });
+      if (entry) { entry.count += r.count; entry.pictures += r.pictures; }
+      else merged.set(key, { name, country: r.country, site: r.site, count: r.count, pictures: r.pictures });
     }
     return [...merged.values()].sort((a, b) => b.count - a.count);
   },

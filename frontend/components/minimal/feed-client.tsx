@@ -1,5 +1,6 @@
 "use client"
 
+import { picturesFirst } from "@/lib/pictures-first"
 import { objectsAcrossPlaces } from "@/lib/arc-total"
 import { IMAGE_USES, imageUse, parseImageUses, type ImageUse } from "@/lib/image-uses"
 import { InfoPanel } from "./info-panel"
@@ -51,7 +52,7 @@ type Item = RestItem & { sought: boolean; src?: string; late?: boolean }
 const FULL_MIN_WIDTH = 700
 type Row = { name: string; count: number; label?: string }
 // A site (no `site`) or a spot (inside `site`), with its country.
-type LevelGroup = Row & { country: string; site?: string }
+type LevelGroup = Row & { country: string; site?: string; pictures?: number }
 type Hit = { id: number; inventory_number: string | null; institution_name: string | null; place_name: string | null; country_en: string | null; source_link: string | null; object_date: string | null; match?: string; img_url?: string | null }
 type SubArc = { place_name: string; place_name_normalized?: string; institution_name: string; object_count: number; sample_img_url: string | null }
 
@@ -684,14 +685,16 @@ export default function FeedClient({ country, site, precise, institution, era, m
     return other > 0 ? [...rows, { name: OTHER_PLACES, count: other }] : rows
   }, [world, institution, otherArcs])
   const sites = useMemo(() => {
-    const m = new Map<string, { name: string; count: number }>()
+    const m = new Map<string, { name: string; count: number; pictures: number }>()
     for (const a of subArcs) {
       if (institution && a.institution_name !== institution) continue
       const name = (a.place_name_normalized || a.place_name || "").trim()
       const key = siteKey(name)
       if (!key) continue
       const e = m.get(key)
-      if (e) { e.count += a.object_count; if (name.length < e.name.length) e.name = name } else m.set(key, { name, count: a.object_count })
+      // An arc is one museum's artifacts from the site: with a sample picture they count as pictured.
+      const pictures = a.sample_img_url ? a.object_count : 0
+      if (e) { e.count += a.object_count; e.pictures += pictures; if (name.length < e.name.length) e.name = name } else m.set(key, { name, count: a.object_count, pictures })
     }
     const countryKey = country ? siteKey(country) : ""
     const own = (r: Row) => !!countryKey && siteKey(r.name) === countryKey
@@ -961,11 +964,12 @@ export default function FeedClient({ country, site, precise, institution, era, m
   // Group lists countries, then sites, then precise places. The selected precise place shows its objects.
   const unlocatedSite = !level && !site && country ? sites.find((entry) => siteKey(entry.name) === siteKey(country))?.name : undefined
   const groupList = useMemo(() => {
-    if (level) return levelGroups
+    // The places with the most pictures come first, those without any last. The lists in Search stay by count.
+    if (level) return picturesFirst(levelGroups)
     if (!country) return displayPlaces
-    if (!site) return sites.filter((entry) => entry.name !== unlocatedSite)
+    if (!site) return picturesFirst(sites.filter((entry) => entry.name !== unlocatedSite))
     if (precise || !precisePlaces) return []
-    return [...precisePlaces].sort((a, b) => Number(a.count === 1) - Number(b.count === 1))
+    return picturesFirst(precisePlaces).sort((a, b) => Number(a.count === 1) - Number(b.count === 1))
   }, [level, levelGroups, country, site, precise, displayPlaces, sites, precisePlaces, unlocatedSite])
   // The colour bar on the left shows the listed counts as shares: the top eight, the rest as one.
   const barShares = useMemo(() => {
