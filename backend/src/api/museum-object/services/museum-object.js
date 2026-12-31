@@ -1984,7 +1984,8 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
             / NULLIF(COUNT(*), 0) * 100, 1
           ) AS resolved_pct,
           COUNT(DISTINCT country_en COLLATE "C")::integer AS distinct_countries,
-          MIN(img_url) AS sample_img_url
+          MIN(img_url) AS sample_img_url,
+          TO_CHAR(MIN(created_at), 'YYYY-MM-DD') AS added_at
         FROM museum_objects
         WHERE published_at IS NOT NULL
           AND institution_name IS NOT NULL
@@ -2027,6 +2028,8 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
           return {
             name: row.institution_name,
             place: row.institution_place || '',
+            // The day its first record came into the index.
+            addedAt: row.added_at || null,
             latitude: parseFloat(row.institution_latitude) || 0,
             longitude: parseFloat(row.institution_longitude) || 0,
             totalObjects: total,
