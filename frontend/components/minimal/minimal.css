@@ -1232,5 +1232,10 @@ html:not(.fd-zoomed) .fd:has(.fd-grid, .fd-groups, .fd-listwrap):not(:has(.fd-in
 /* Places, Sites, Spots: the one you are on is black. */
 .fd .fd-doc .btns.fd-choice { margin: 0 0 14px; }
 .fd .fd-doc .btns.fd-choice button { color: var(--fd-g1); background: none; border: 0; padding: 0; font: inherit; cursor: pointer; }
-.fd .fd-doc .btns.fd-choice button:hover, .fd .fd-doc .btns.fd-choice a[aria-current], .fd .fd-doc .btns.fd-choice button[aria-pressed="true"] { color: var(--fd-fg); }
+.fd .fd-doc .btns.fd-choice button:hover, .fd .fd-doc .btns.fd-choice a[aria-current], .fd .fd-doc .btns.fd-choice button[aria-pressed="true"], .fd .fd-doc .btns.fd-choice button[aria-current] { color: var(--fd-fg); }
+.fd .fd-doc .fd-pages { flex-wrap: wrap; font-variant-numeric: tabular-nums; }
+.fd .fd-doc .fd-pages button { padding: 6px 2px; }
+.fd .fd-doc .fd-pages span { padding: 6px 0; color: var(--fd-g1); }
+/* A new page starts below the name of the site, which stays at the top. */
+.fd .fd-doc .fd-order { scroll-margin-top: 66px; }
 .fd .fd-doc .btns.fd-choice button:disabled { cursor: progress; }

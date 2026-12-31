@@ -323,8 +323,6 @@
     "counts": "Ex Situ indexes <live>{total} artifacts</live> from <live>{institutions} institutions</live>. <live>{located}</live> have a located origin. <live>{unlocated}</live> do not.",
     "noCounts": "The counts are not available right now. Please try again in a moment.",
     "direct": "{count, plural, =0 {Some collections are} one {# collection is} other {# collections are}} read directly from the institution. The others come through Europeana. Each record links to the institution’s own page.",
-    "recentlyAdded": "Recently added",
-    "allCollections": "All collections",
     "institution": "Institution",
     "artifacts": "Artifacts",
     "located": "Located",
@@ -415,9 +413,13 @@
   },
   "sortTable": {
     "order": "Order",
+    "newest": "Newest",
     "most": "Most artifacts",
     "name": "A–Z",
-    "more": "Show more",
-    "failed": "Could not load the rest. Please try again."
+    "failed": "Could not load the rest. Please try again.",
+    "pages": "Pages",
+    "page": "Page {page}",
+    "previous": "Previous",
+    "next": "Next"
   }
 }

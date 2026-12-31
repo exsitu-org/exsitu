@@ -323,8 +323,6 @@
     "counts": "Ex Situ, <live>{institutions} kurumdan</live> <live>{total} eseri</live> dizinliyor. <live>{located}</live> eserin kökeni haritada gösteriliyor, <live>{unlocated}</live> eserinki gösterilemiyor.",
     "noCounts": "Sayılar şu anda alınamıyor. Lütfen birazdan tekrar deneyin.",
     "direct": "{count, plural, =0 {Bazı koleksiyonların} other {# koleksiyonun}} kayıtlarını doğrudan kurumdan, diğer koleksiyonların kayıtlarını Europeana üzerinden alıyoruz. Her kayıt kurumun kendi sayfasına bağlantı verir.",
-    "recentlyAdded": "Son eklenenler",
-    "allCollections": "Tüm koleksiyonlar",
     "institution": "Kurum",
     "artifacts": "Eser",
     "located": "Konumu belirlenenler",
@@ -415,9 +413,13 @@
   },
   "sortTable": {
     "order": "Sıralama",
+    "newest": "En yeni",
     "most": "En çok eser",
     "name": "A–Z",
-    "more": "Daha fazla göster",
-    "failed": "Kalanı yüklenemedi. Lütfen yeniden deneyin."
+    "failed": "Kalanı yüklenemedi. Lütfen yeniden deneyin.",
+    "pages": "Sayfalar",
+    "page": "Sayfa {page}",
+    "previous": "Önceki",
+    "next": "Sonraki"
   }
 }

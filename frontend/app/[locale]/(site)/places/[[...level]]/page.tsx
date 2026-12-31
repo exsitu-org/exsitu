@@ -19,7 +19,7 @@ const LEVELS = ["places", "sites", "spots"] as const
 type Level = (typeof LEVELS)[number]
 const pathOf = (level: Level) => (level === "places" ? "/places" : `/places/${level}`)
 // Sites run to thousands: the page comes with the ones with the most artifacts, the table reads the rest.
-const SHOWN = 500
+const SHOWN = 100
 
 function levelOf(segments?: string[]): Level | null {
   if (!segments?.length) return "places"

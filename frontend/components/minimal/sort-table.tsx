@@ -1,21 +1,23 @@
 "use client"
-import { useMemo, useState, type ReactNode } from "react"
+import { useMemo, useRef, useState, type ReactNode } from "react"
 import { useLocale, useTranslations } from "next-intl"
 import { Link } from "@/i18n/navigation"
+import { pageNumbers } from "@/lib/page-numbers"
 import { fetchPlaceList, type PlaceLevel } from "@/lib/api"
 
 export type SortRow = { key: string; name: string; count: number; row: ReactNode }
-type Order = "most" | "name"
-// Rows per step: a page of thousands is heavy on a phone.
-const STEP = 500
+type Order = "newest" | "most" | "name"
+// Thousands of rows in one page are heavy on a phone.
+const PAGE = 100
 
-/** A table with two orders, most artifacts (as given) and A–Z. `total` above the rows given means `loadAll` brings the rest. */
-export function SortTable({ className, head, rows, total = rows.length, loadAll }: { className: string; head: ReactNode; rows: SortRow[]; total?: number; loadAll?: () => Promise<SortRow[]> }) {
+/** A table with its orders above it: most artifacts and A–Z, and newest first when the rows are given that way (`newest`). `total` above the rows given means `loadAll` brings the rest. */
+export function SortTable({ className, head, rows, newest = false, total = rows.length, loadAll }: { className: string; head: ReactNode; rows: SortRow[]; newest?: boolean; total?: number; loadAll?: () => Promise<SortRow[]> }) {
   const locale = useLocale()
   const t = useTranslations("sortTable")
-  const [order, setOrder] = useState<Order>("most")
+  const [order, setOrder] = useState<Order>(newest ? "newest" : "most")
   const [all, setAll] = useState(rows.length >= total ? rows : null)
-  const [shown, setShown] = useState(STEP)
+  const [page, setPage] = useState(1)
+  const top = useRef<HTMLDivElement>(null)
   const [busy, setBusy] = useState(false)
   const [failed, setFailed] = useState(false)
 
@@ -28,32 +30,38 @@ export function SortTable({ className, head, rows, total = rows.length, loadAll 
   }
   const sorted = useMemo(() => {
     const list = all ?? rows
-    if (order === "most") return list
+    if (order === "newest" || (order === "most" && !newest)) return list
+    if (order === "most") return [...list].sort((a, b) => b.count - a.count)
     const collator = new Intl.Collator(locale, { numeric: true, ignorePunctuation: true })
     // "´s-Gravenhage" stands under S.
     const plain = (name: string) => name.replace(/^[^\p{L}\p{N}]+/u, "")
     return [...list].sort((a, b) => collator.compare(plain(a.name), plain(b.name)))
-  }, [all, rows, order, locale])
-  const count = all?.length ?? total
+  }, [all, rows, order, newest, locale])
+  const pages = Math.ceil((all?.length ?? total) / PAGE)
+  const goTo = (n: number) => whenLoaded(() => { setPage(n); top.current?.scrollIntoView() })
 
   return (
     <>
-      <div className="btns fd-choice" role="group" aria-label={t("order")}>
-        {(["most", "name"] as const).map((o) => (
-          <button key={o} type="button" aria-pressed={o === order} disabled={busy} onClick={() => whenLoaded(() => { setOrder(o); setShown(STEP) })}>{t(o)}</button>
+      <div ref={top} className="btns fd-choice fd-order" role="group" aria-label={t("order")}>
+        {([...(newest ? ["newest"] : []), "most", "name"] as Order[]).map((o) => (
+          <button key={o} type="button" aria-pressed={o === order} disabled={busy} onClick={() => whenLoaded(() => { setOrder(o); setPage(1) })}>{t(o)}</button>
         ))}
       </div>
       <div className="scroll">
         <table className={`table stack ${className}`}>
           <thead>{head}</thead>
-          <tbody>{sorted.slice(0, shown).map((r) => r.row)}</tbody>
+          <tbody>{sorted.slice((page - 1) * PAGE, page * PAGE).map((r) => r.row)}</tbody>
         </table>
       </div>
       {failed && <p role="status">{t("failed")}</p>}
-      {shown < count && (
-        <div className="btns fd-choice fd-more">
-          <button type="button" disabled={busy} onClick={() => whenLoaded(() => setShown((n) => n + STEP))}>{t("more")}</button>
-        </div>
+      {pages > 1 && (
+        <nav className="btns fd-choice fd-pages" aria-label={t("pages")}>
+          {page > 1 && <button type="button" disabled={busy} onClick={() => goTo(page - 1)}>{t("previous")}</button>}
+          {pageNumbers(page, pages).map((n, i) => n === null
+            ? <span key={`gap${i}`}>…</span>
+            : <button key={n} type="button" disabled={busy} aria-label={t("page", { page: n })} aria-current={n === page ? "page" : undefined} onClick={() => goTo(n)}>{n.toLocaleString(locale)}</button>)}
+          {page < pages && <button type="button" disabled={busy} onClick={() => goTo(page + 1)}>{t("next")}</button>}
+        </nav>
       )}
     </>
   )

@@ -323,8 +323,6 @@
     "counts": "Ex Situ erfasst <live>{total} Objekte</live> aus <live>{institutions} Institutionen</live>. Bei <live>{located}</live> ist die Herkunft verortet, bei <live>{unlocated}</live> nicht.",
     "noCounts": "Die Zahlen sind gerade nicht verfügbar. Bitte versuchen Sie es gleich noch einmal.",
     "direct": "{count, plural, =0 {Einige Sammlungen werden} one {# Sammlung wird} other {# Sammlungen werden}} direkt von der Institution übernommen. Die übrigen kommen über Europeana. Jeder Datensatz verlinkt auf die Seite der Institution.",
-    "recentlyAdded": "Zuletzt hinzugefügt",
-    "allCollections": "Alle Sammlungen",
     "institution": "Institution",
     "artifacts": "Objekte",
     "located": "Verortete Herkunft",
@@ -415,9 +413,13 @@
   },
   "sortTable": {
     "order": "Reihenfolge",
+    "newest": "Neueste",
     "most": "Meiste Objekte",
     "name": "A–Z",
-    "more": "Mehr anzeigen",
-    "failed": "Der Rest konnte nicht geladen werden. Bitte versuchen Sie es noch einmal."
+    "failed": "Der Rest konnte nicht geladen werden. Bitte versuchen Sie es noch einmal.",
+    "pages": "Seiten",
+    "page": "Seite {page}",
+    "previous": "Zurück",
+    "next": "Weiter"
   }
 }

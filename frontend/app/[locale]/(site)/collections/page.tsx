@@ -4,7 +4,6 @@ import { getTranslations, setRequestLocale } from "next-intl/server"
 import { Link } from "@/i18n/navigation"
 import { MinimalShell } from "@/components/minimal/shell"
 import { SortTable } from "@/components/minimal/sort-table"
-import { LATEST } from "@/lib/new-collections"
 import { pageMeta } from "@/lib/page-meta"
 
 export const revalidate = 3600
@@ -19,7 +18,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 const API_BASE = (process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:1337/api").replace("localhost", "127.0.0.1")
 
-type Inst = { name: string; place: string | null; totalObjects: number; geocodedCount: number }
+type Inst = { name: string; place: string | null; totalObjects: number; geocodedCount: number; addedAt?: string | null }
 
 async function loadInstitutions(): Promise<{ totals: { total: number; located: number }; institutions: Inst[] } | null> {
   try {
@@ -149,11 +148,10 @@ export default async function CollectionsPage({ params }: Props) {
   const fmt = (n: number) => n.toLocaleString(locale)
   const live = (chunks: ReactNode) => <span className="live">{chunks}</span>
   const b = (chunks: ReactNode) => <b>{chunks}</b>
-  const all = data ? [...data.institutions].sort((a, b) => b.totalObjects - a.totalObjects) : []
-  const latest = LATEST.flatMap((name) => all.find((i) => i.name === name) ?? [])
+  // Newest first; collections of the same day by size.
+  const all = data ? [...data.institutions].sort((a, b) => (b.addedAt ?? "").localeCompare(a.addedAt ?? "") || b.totalObjects - a.totalObjects) : []
   const viaEuropeana = all.filter((i) => !DIRECT[i.name])
   const direct = all.length - viaEuropeana.length
-  // The latest additions have the same table of their own.
   const head = <tr><th>{t("institution")}</th><th className="num">{t("artifacts")}</th><th className="num">{t("located")}</th><th>{t("source")}</th><th>{t("licence")}</th></tr>
   const row = (i: Inst) => {
     const licence = DIRECT[i.name]
@@ -187,17 +185,9 @@ export default async function CollectionsPage({ params }: Props) {
           <p>{t("direct", { count: direct })}</p>
         </section>
 
-        {latest.length > 0 && (
-          <section>
-            <h2>{t("recentlyAdded")}</h2>
-            <div className="scroll"><table className="table stack fd-collections-table"><thead>{head}</thead><tbody>{latest.map(row)}</tbody></table></div>
-          </section>
-        )}
-
         {all.length > 0 && (
           <section>
-            <h2>{t("allCollections")}</h2>
-            <SortTable className="fd-collections-table" head={head} rows={all.map((i) => ({ key: i.name, name: i.name, count: i.totalObjects, row: row(i) }))} />
+            <SortTable newest className="fd-collections-table" head={head} rows={all.map((i) => ({ key: i.name, name: i.name, count: i.totalObjects, row: row(i) }))} />
             <p className="side" style={{ marginTop: 14 }}>
               {t("aggregator")}
               {viaEuropeana.length > 0 && <> {t("aggregatorRule")}</>}

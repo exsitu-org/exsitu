@@ -53,7 +53,7 @@ Decade-level buckets. Params: `century`, `country`, `institution`, `city`.
 
 ### `GET /museum-objects/resolver-stats`
 Dataset-wide totals and per-museum data quality: `totals {totalObjects, totalGeocoded, totalInstitutions, totalCountries, globalAvgConfidence}`
-and `institutions[] {name, totalObjects, geocodedCount, resolvedPct, avgConfidence, geocodingStatus, reviewStatus, distinctCountries, …}`.
+and `institutions[] {name, addedAt, totalObjects, geocodedCount, resolvedPct, avgConfidence, geocodingStatus, reviewStatus, distinctCountries, …}`.
 Best single call for "how many objects / museums / countries".
 
 ### `GET /museum-objects/resolver-stats/:institution`
