@@ -316,6 +316,22 @@ def joconde(path):
                 yield "joconde", r["Reference"], join(names)
 
 
+def weltmuseum(path):
+    """ The Weltmuseum's artifact pages: photographer, artist and manufacturer. "Unbekannter Meister der Luba"
+    names a people and nobody; Folkwang is the publisher of the prints. """
+    with open(path, encoding="utf-8") as f:
+        for r in map(json.loads, f):
+            names = []
+            for _, name in r.get("makers") or []:
+                if re.match(r"unbekannt|folkwang$", name, re.I):
+                    continue
+                # "Otto Finsch , ? (1839 …)": the museum doubts it.
+                name = re.sub(r"\s*,?\s*\?+(?= \(|$)", " (?)", " ".join(name.split()))
+                names.append(re.sub(r"^Werkstatt ", "Workshop of ", name))
+            if join(names):
+                yield "Weltmuseum Wien", r["url"], join(names)
+
+
 def smithsonian(folder):
     for unit, roles in SMITHSONIAN.items():
         for path in glob.glob(os.path.join(folder, unit, "*.txt")):
@@ -344,6 +360,7 @@ def main():
     p.add_argument("--branly")
     p.add_argument("--rijks")
     p.add_argument("--joconde")
+    p.add_argument("--weltmuseum")
     p.add_argument("--apply", action="store_true")
     p.add_argument("--backup")
     args = p.parse_args()
@@ -351,7 +368,7 @@ def main():
         p.error("--apply needs --backup")
     found = (list(cleveland(args.cma)) if args.cma else []) + (list(smithsonian(args.smithsonian)) if args.smithsonian else [])
     found = list(dict.fromkeys(found + (list(met(args.met)) if args.met else []) + (list(chicago(args.aic)) if args.aic else [])
-                               + [row for read, path in ((louvre, args.louvre), (penn, args.penn), (walters, args.walters), (berlin_search, args.berlin_search), (berlin_digital, args.berlin_digital), (branly, args.branly), (rijks, args.rijks), (joconde, args.joconde)) if path for row in read(path)]))
+                               + [row for read, path in ((louvre, args.louvre), (penn, args.penn), (walters, args.walters), (berlin_search, args.berlin_search), (berlin_digital, args.berlin_digital), (branly, args.branly), (rijks, args.rijks), (joconde, args.joconde), (weltmuseum, args.weltmuseum)) if path for row in read(path)]))
     conn = get_conn()
     try:
         with conn.cursor() as cur:
