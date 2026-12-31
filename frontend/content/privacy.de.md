@@ -28,10 +28,10 @@ Ihre Anzeigeeinstellungen, etwa Schriftgröße und dunkler Modus, und die Entsch
 
 Wenn Sie uns schreiben, bewahren wir Ihre Nachricht und Adresse so lange auf, wie wir sie für die Antwort brauchen. Die E-Mail läuft über unsere E-Mail-Anbieter.
 
-## Rechtsgrundlage und Ihre Rechte
+## Ihre Rechte
 
-Rechtsgrundlage ist unser berechtigtes Interesse, eine sichere, funktionierende Website zu betreiben und ihre Inhalte zu zeigen (Art. 6 Abs. 1 lit. f DSGVO).
+Sie können uns fragen, welche Daten wir über Sie haben, und sie berichtigen, löschen oder einschränken lassen. Sie können ihrer Nutzung auch widersprechen. Schreiben Sie an [contact@exsitu.org](mailto:contact@exsitu.org). Wie überall in der EU haben Sie außerdem das Recht, sich bei einer Datenschutzbehörde zu beschweren.
 
-Sie können Auskunft über Ihre Daten, deren Berichtigung, Löschung oder Einschränkung verlangen und der Verarbeitung widersprechen. Sie können sich auch bei einer Datenschutzbehörde beschweren, zum Beispiel beim [Hessischen Beauftragten für Datenschutz](https://datenschutz.hessen.de).
+Rechtsgrundlage: berechtigtes Interesse am Betrieb der Website (Art. 6 Abs. 1 lit. f DSGVO).
 
 > Zuletzt geändert: 31. Dezember 2026

@@ -28,10 +28,10 @@ Yazı boyutu ve koyu mod gibi görünüm ayarlarınız ile sayılmama tercihiniz
 
 Bize yazarsanız mesajınızı ve adresinizi yanıt için gerektiği sürece saklarız. E-posta, e-posta sağlayıcılarımız üzerinden iletilir.
 
-## Hukuki dayanak ve haklarınız
+## Haklarınız
 
-Hukuki dayanak, güvenli ve çalışan bir site sunma ve içeriğini gösterme yönündeki meşru menfaatimizdir (GDPR madde 6(1)(f)).
+Hakkınızda hangi verileri tuttuğumuzu sorabilir, bunların düzeltilmesini, silinmesini ya da kısıtlanmasını isteyebilirsiniz. Kullanılmalarına itiraz da edebilirsiniz. [contact@exsitu.org](mailto:contact@exsitu.org) adresine yazın. AB’nin her yerinde olduğu gibi, bir veri koruma kurumuna şikâyette bulunma hakkınız da vardır.
 
-Verilerinize erişmeyi, düzeltilmelerini, silinmelerini ya da kısıtlanmalarını isteyebilir ve kullanılmalarına itiraz edebilirsiniz. Bir veri koruma kurumuna da şikâyette bulunabilirsiniz; örneğin [Hessen Veri Koruma Kurumu](https://datenschutz.hessen.de).
+Hukuki dayanak: siteyi işletmedeki meşru menfaat (GDPR madde 6(1)(f)).
 
 > Son değişiklik: 31 Aralık 2026
