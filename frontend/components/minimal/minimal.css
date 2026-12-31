@@ -1228,3 +1228,7 @@ html:not(.fd-zoomed) .fd:has(.fd-grid, .fd-groups, .fd-listwrap):not(:has(.fd-in
   .fd.fd-split:not(.fd-full) .fd-links .fd-menu-groups button.fd-on, .fd.fd-split:not(.fd-full) .fd-links .fd-access > button.fd-on, .fd.fd-split:not(.fd-full) .fd-links .fd-a-row button.on { color: var(--fd-fg); }
   .fd.fd-split:not(.fd-full) .fd-links .fd-a-row button:disabled { color: var(--fd-g4); }
 }
+
+/* Places, Sites, Spots: the one you are on is black. */
+.fd .fd-doc .btns.fd-levels { margin: 0 0 14px; }
+.fd .fd-doc .btns.fd-levels a[aria-current] { color: var(--fd-fg); }

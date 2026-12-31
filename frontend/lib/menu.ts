@@ -4,24 +4,24 @@
 export type MenuLink = { href: string; name?: string; label?: string; me?: boolean }
 
 export const MENU: { name: string; links: MenuLink[] }[] = [
-  { name: "project", links: [
-    { href: "/about", name: "about" },
-    { href: "/methodology", name: "methodology" },
+  { name: "explore", links: [
+    { href: "/places", name: "places" },
     { href: "/collections", name: "collections" },
-    { href: "/updates", name: "updates" },
   ] },
-  { name: "data", links: [
-    { href: "/developers", name: "api" },
-    { href: "https://github.com/exsitu-org/exsitu", label: "GitHub" },
+  { name: "about", links: [
+    { href: "/about", name: "aboutExsitu" },
+    { href: "/methodology", name: "methodology" },
+    { href: "/privacy", name: "privacy" },
+    { href: "/imprint", name: "imprint" },
   ] },
-  { name: "contact", links: [
-    { href: "mailto:contact@exsitu.org", name: "email" },
+  { name: "developers", links: [
+    { href: "/developers", name: "apiDocs" },
+    { href: "https://github.com/exsitu-org/exsitu", name: "openSource" },
+  ] },
+  { name: "getInTouch", links: [
+    { href: "mailto:contact@exsitu.org", name: "emailUs" },
     { href: "https://bsky.app/profile/exsituorg.bsky.social", label: "Bluesky", me: true },
     { href: "https://www.instagram.com/exsituorg/", label: "Instagram", me: true },
     { href: "https://x.com/exsituorg", label: "X", me: true },
-  ] },
-  { name: "legal", links: [
-    { href: "/privacy", name: "privacy" },
-    { href: "/imprint", name: "imprint" },
   ] },
 ]

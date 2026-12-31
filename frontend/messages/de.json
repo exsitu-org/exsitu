@@ -6,8 +6,14 @@
     "imprintDescription": "Wer exsitu betreibt und wie Sie uns erreichen."
   },
   "nav": {
-    "email": "E-Mail",
-    "legal": "Rechtliches",
+    "places": "Orte",
+    "explore": "Erkunden",
+    "aboutExsitu": "Über exsitu",
+    "developers": "Entwicklung",
+    "apiDocs": "API-Dokumentation",
+    "openSource": "Open Source",
+    "getInTouch": "Kontakt",
+    "emailUs": "E-Mail schreiben",
     "privacy": "Datenschutz",
     "imprint": "Impressum",
     "skip": "Zum Menü springen",
@@ -18,10 +24,7 @@
     "about": "Info",
     "collections": "Sammlungen",
     "methodology": "Methodik",
-    "updates": "Neues",
     "api": "API",
-    "project": "Projekt",
-    "data": "Daten",
     "contact": "Kontakt",
     "language": "Sprache"
   },
@@ -299,6 +302,21 @@
       }
     }
   },
+  "placesPage": {
+    "places": "Orte",
+    "sites": "Stätten",
+    "spots": "Einzelorte",
+    "description": "Woher die Objekte stammen: Orte, Stätten und Einzelorte, und welche Sammlungen sie aufbewahren.",
+    "placesCount": "{count, number} Herkunftsorte.",
+    "sitesCount": "{count, number} Stätten: Städte, Dörfer und Ausgrabungsorte.",
+    "spotsCount": "{count, number} Einzelorte: genaue Orte innerhalb einer Stätte.",
+    "most": "Hier stehen die {count} mit den meisten Objekten. In der Suche finden Sie alle.",
+    "noCounts": "Die Orte sind gerade nicht verfügbar. Bitte versuchen Sie es gleich noch einmal.",
+    "name": "Name",
+    "artifacts": "Objekte",
+    "heldBy": "Größtenteils in",
+    "in": "In"
+  },
   "collectionsPage": {
     "title": "Sammlungen | exsitu",
     "description": "Die von Ex Situ erfassten Institutionen, ihre Datenquellen und die geltenden Lizenzbedingungen. Die Zahlen stammen aus dem aktuellen Index.",
@@ -306,6 +324,8 @@
     "counts": "Ex Situ erfasst <live>{total} Objekte</live> aus <live>{institutions} Institutionen</live>. Bei <live>{located}</live> ist die Herkunft verortet, bei <live>{unlocated}</live> nicht.",
     "noCounts": "Die Zahlen sind gerade nicht verfügbar. Bitte versuchen Sie es gleich noch einmal.",
     "direct": "{count, plural, =0 {Einige Sammlungen werden} one {# Sammlung wird} other {# Sammlungen werden}} direkt von der Institution übernommen. Die übrigen kommen über Europeana. Jeder Datensatz verlinkt auf die Seite der Institution.",
+    "recentlyAdded": "Zuletzt hinzugefügt",
+    "allCollections": "Alle Sammlungen",
     "institution": "Institution",
     "artifacts": "Objekte",
     "located": "Verortete Herkunft",
@@ -318,13 +338,6 @@
     "licenceImages": "Bilder {terms}",
     "licenceOpenData": "Offene Daten",
     "licenceCc0Marked": "CC0 bei Kennzeichnung als gemeinfrei"
-  },
-  "updatesPage": {
-    "title": "Neues | exsitu",
-    "description": "Neu in exsitu aufgenommene Sammlungen.",
-    "heading": "Neues",
-    "artifacts": "{count, plural, one {# Objekt} other {# Objekte}}",
-    "frenchMuseums": "168 Museen in Frankreich"
   },
   "developersPage": {
     "title": "API | exsitu",

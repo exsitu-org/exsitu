@@ -6,8 +6,14 @@
     "imprintDescription": "exsitu’yu kim yürütüyor ve bize nasıl ulaşılır."
   },
   "nav": {
-    "email": "E-posta",
-    "legal": "Yasal",
+    "places": "Yerler",
+    "explore": "Keşfet",
+    "aboutExsitu": "exsitu hakkında",
+    "developers": "Geliştiriciler",
+    "apiDocs": "API belgeleri",
+    "openSource": "Açık kaynak",
+    "getInTouch": "Bize ulaşın",
+    "emailUs": "E-posta yazın",
     "privacy": "Gizlilik",
     "imprint": "Künye",
     "skip": "Menüye atla",
@@ -18,10 +24,7 @@
     "about": "Hakkında",
     "collections": "Koleksiyonlar",
     "methodology": "Yöntem",
-    "updates": "Yenilikler",
     "api": "API",
-    "project": "Proje",
-    "data": "Veri",
     "contact": "İletişim",
     "language": "Dil"
   },
@@ -299,6 +302,21 @@
       }
     }
   },
+  "placesPage": {
+    "places": "Yerler",
+    "sites": "Alanlar",
+    "spots": "Konumlar",
+    "description": "Eserlerin geldiği yerler, alanlar ve konumlar, ve onları elinde bulunduran koleksiyonlar.",
+    "placesCount": "{count, number} köken yeri.",
+    "sitesCount": "{count, number} alan: şehirler, köyler ve kazı alanları.",
+    "spotsCount": "{count, number} konum: bir alanın içindeki kesin yerler.",
+    "most": "Burada en çok eseri olan {count} tanesi var. Hepsi aramada.",
+    "noCounts": "Yerler şu anda gösterilemiyor. Lütfen biraz sonra yeniden deneyin.",
+    "name": "Ad",
+    "artifacts": "Eser",
+    "heldBy": "Çoğunun bulunduğu yer",
+    "in": "Bulunduğu yer"
+  },
   "collectionsPage": {
     "title": "Koleksiyonlar | exsitu",
     "description": "Ex Situ’nun dizinlediği kurumlar, veri kümelerinin nasıl edinildiği ve geçerli lisans koşulları. Sayılar güncel dizinden alınır.",
@@ -306,6 +324,8 @@
     "counts": "Ex Situ, <live>{institutions} kurumdan</live> <live>{total} eseri</live> dizinliyor. <live>{located}</live> eserin kökeni haritada gösteriliyor, <live>{unlocated}</live> eserinki gösterilemiyor.",
     "noCounts": "Sayılar şu anda alınamıyor. Lütfen birazdan tekrar deneyin.",
     "direct": "{count, plural, =0 {Bazı koleksiyonların} other {# koleksiyonun}} kayıtlarını doğrudan kurumdan, diğer koleksiyonların kayıtlarını Europeana üzerinden alıyoruz. Her kayıt kurumun kendi sayfasına bağlantı verir.",
+    "recentlyAdded": "Son eklenenler",
+    "allCollections": "Tüm koleksiyonlar",
     "institution": "Kurum",
     "artifacts": "Eser",
     "located": "Konumu belirlenenler",
@@ -318,13 +338,6 @@
     "licenceImages": "Görseller {terms}",
     "licenceOpenData": "Açık veri",
     "licenceCc0Marked": "Kamu malı olarak işaretlenenler CC0"
-  },
-  "updatesPage": {
-    "title": "Yenilikler | exsitu",
-    "description": "exsitu’ya eklenen koleksiyonlar.",
-    "heading": "Yenilikler",
-    "artifacts": "{count, plural, one {# eser} other {# eser}}",
-    "frenchMuseums": "Fransa’dan 168 müze"
   },
   "developersPage": {
     "title": "API | exsitu",
