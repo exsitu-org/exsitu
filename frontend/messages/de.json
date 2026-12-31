@@ -322,7 +322,7 @@
     "heading": "Sammlungen",
     "counts": "Ex Situ erfasst <live>{total} Objekte</live> aus <live>{institutions} Institutionen</live>. Bei <live>{located}</live> ist die Herkunft verortet, bei <live>{unlocated}</live> nicht.",
     "noCounts": "Die Zahlen sind gerade nicht verfügbar. Bitte versuchen Sie es gleich noch einmal.",
-    "direct": "{count, plural, =0 {Einige Sammlungen werden} one {# Sammlung wird} other {# Sammlungen werden}} direkt von der Institution übernommen. Die übrigen kommen über Europeana. Jeder Datensatz verlinkt auf die Seite der Institution.",
+    "links": "Jeder Eintrag verlinkt auf seine Quelle.",
     "institution": "Institution",
     "artifacts": "Objekte",
     "located": "Verortete Herkunft",

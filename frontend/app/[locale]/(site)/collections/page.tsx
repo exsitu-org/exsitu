@@ -151,7 +151,6 @@ export default async function CollectionsPage({ params }: Props) {
   // Newest first; collections of the same day by size.
   const all = data ? [...data.institutions].sort((a, b) => (b.addedAt ?? "").localeCompare(a.addedAt ?? "") || b.totalObjects - a.totalObjects) : []
   const viaEuropeana = all.filter((i) => !DIRECT[i.name])
-  const direct = all.length - viaEuropeana.length
   const head = <tr><th>{t("institution")}</th><th className="num">{t("artifacts")}</th><th className="num">{t("located")}</th><th>{t("source")}</th><th>{t("licence")}</th></tr>
   const row = (i: Inst) => {
     const licence = DIRECT[i.name]
@@ -182,7 +181,7 @@ export default async function CollectionsPage({ params }: Props) {
           ) : (
             <p>{t("noCounts")}</p>
           )}
-          <p>{t("direct", { count: direct })}</p>
+          <p>{t("links")}</p>
         </section>
 
         {all.length > 0 && (
