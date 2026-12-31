@@ -800,12 +800,6 @@ html[data-fd-theme="dark"]:has(.fd), html[data-fd-theme="dark"]:has(.fd) body { 
 .fd .fd-viewbtn, .fd .fd-viewmenu { display: none; }
 .fd .fd-panel-pages { display: none; }
 
-/* Desktop: the Accessibility panel opens beside its link (bottom left), not across the page. */
-@media (min-width: 900px) {
-  .fd .fd-access { position: relative; align-items: flex-start; }
-  .fd .fd-a-panel { position: absolute; left: calc(100% + 16px); right: auto; top: auto; bottom: 0; }
-}
-
 /* Phone: one row, evenly spaced, like a tab bar. Search · Map · display · Export · Aa.
    Page links sit at the foot of the Search panel. Every target is at least 44px high. */
 @media (max-width: 899px) {
@@ -928,8 +922,8 @@ html[data-fd-theme="dark"]:has(.fd), html[data-fd-theme="dark"]:has(.fd) body { 
   .fd .fd-bar .fd-about > button { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; min-width: 44px; padding: 0 6px; font-size: 14px; color: var(--fd-g1); }
   .fd .fd-bar .fd-about > button.fd-on { color: var(--fd-fg); }
   .fd .fd-about-sheet { position: fixed; left: 0; right: 0; bottom: calc(var(--fd-bar-h, 48px)); max-height: calc(100dvh - var(--fd-bar-h, 48px) - 64px); overflow-y: auto; background: var(--fd-bg); border-top: 1px solid var(--fd-g4); padding: 8px 16px 12px 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; z-index: 1020; text-align: left; }
-  .fd .fd-about-col { display: flex; flex-direction: column; padding-bottom: 8px; }
-  .fd .fd-about-wide { grid-column: 1 / -1; }
+  .fd .fd-about-col { display: flex; flex-direction: column; padding-bottom: 20px; }
+  .fd .fd-about-wide { grid-column: 1 / -1; padding-bottom: 0; }
   .fd .fd-about-h { margin: 8px 0 0; font-size: 13px; line-height: 190%; color: var(--fd-g2); }
   .fd .fd-about-toggle { display: flex; align-items: center; min-height: 44px; margin: 0; padding: 0; font-size: 14px; line-height: 1.3; color: var(--fd-fg); text-align: left; background: none; border: 0; }
   .fd .fd-about-toggle[aria-expanded="true"] { color: var(--fd-g1); }
@@ -937,7 +931,10 @@ html[data-fd-theme="dark"]:has(.fd), html[data-fd-theme="dark"]:has(.fd) body { 
   .fd .fd-about-wide { border-top: 1px solid var(--fd-g4); }
   .fd .fd-about-toggle { justify-content: space-between; width: 100%; }
   .fd .fd-about-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
-  .fd .fd-about-col a { display: flex; align-items: center; min-height: 44px; font-size: 14px; color: var(--fd-fg); text-decoration: none; }
+  /* While it is open the links step aside: every setting fits, and the page above shows the change. */
+  .fd .fd-about-a11y .fd-about-col:not(.fd-about-wide) { display: none; }
+  .fd .fd-about-a11y .fd-about-wide { border-top: 0; }
+  .fd .fd-about-col a { display: flex; align-items: center; min-height: 36px; font-size: 14px; color: var(--fd-fg); text-decoration: none; }
   .fd .fd-a-inline .fd-a-row { font-size: 14px; }
   .fd .fd-a-inline .fd-a-row button { font-size: 14px; }
 }
@@ -1199,3 +1196,35 @@ html:not(.fd-zoomed) .fd:has(.fd-grid, .fd-groups, .fd-listwrap):not(:has(.fd-in
 .fd .fd-acc .fd-head .fd-sign, .fd .fd-a-row button.fd-sign, .fd .fd-a-inline .fd-a-row button.fd-sign { font-size: 18px; line-height: 20px; }
 .fd .fd-acc .fd-head { align-items: center; }
 .fd .fd-badge button { font-size: 18px; line-height: 20px; }
+
+/* Desktop: the link groups open in place in the column. The phone has them in the About sheet. */
+.fd .fd-menu-groups, .fd .fd-menu-groups > div { display: flex; flex-direction: column; align-items: flex-start; }
+.fd .fd-menu-groups button { font-size: 14px; line-height: 18.62px; color: var(--fd-g2); background: none; border: 0; padding: 0; text-align: left; cursor: pointer; }
+.fd .fd-menu-groups button:hover, .fd .fd-menu-groups button.fd-on { color: var(--fd-fg); }
+.fd .fd-menu-list { display: flex; flex-direction: column; padding-left: 12px; }
+.fd .fd-menu-list[hidden] { display: none; }
+.fd .fd-menu-list a[href^="http"]:not(:hover) { color: var(--fd-g2); }
+/* The settings open the same way, under their own name. */
+@media (min-width: 900px) {
+  .fd .fd-access { position: static; display: flex; flex-direction: column; align-items: flex-start; }
+  .fd .fd-a-panel { position: static; width: 212px; padding: 0 0 0 12px; background: transparent; }
+  .fd .fd-a-panel[hidden] { display: none; }
+  .fd .fd-a-panel .fd-a-row { font-size: 14px; line-height: 18.62px; color: var(--fd-g2); }
+  .fd .fd-a-panel .fd-a-row button { font-size: 14px; line-height: 18.62px; padding: 0 0 0 10px; }
+}
+/* Over the full map, which is always dark. */
+@media (min-width: 900px) {
+  .fd.fd-full .fd-a-panel .fd-a-row { color: #ddd; }
+  .fd.fd-full .fd-a-panel .fd-a-row button { color: #aaa; }
+  .fd.fd-full .fd-a-panel .fd-a-row button.on, .fd.fd-full .fd-a-panel .fd-a-row button:hover:not(:disabled) { color: #fff; }
+  .fd.fd-full .fd-a-panel .fd-a-row button:disabled { color: #666; }
+  .fd.fd-full .fd-menu-groups button, .fd.fd-full .fd-menu-list a[href^="http"]:not(:hover) { color: #ddd; }
+  .fd.fd-full .fd-menu-groups button:hover, .fd.fd-full .fd-menu-groups button.fd-on, .fd.fd-full .fd-links .fd-lang a.fd-on { color: #fff; }
+}
+@media (max-width: 899px) { .fd .fd-menu-groups { display: none; } }
+/* Beside the half map the pictures come close: the open settings keep a ground of their own. */
+@media (min-width: 900px) {
+  .fd.fd-split:not(.fd-full) .fd-a-panel { background: var(--fd-bg); width: 220px; padding-right: 8px; }
+  .fd.fd-split:not(.fd-full) .fd-links .fd-menu-groups button.fd-on, .fd.fd-split:not(.fd-full) .fd-links .fd-access > button.fd-on, .fd.fd-split:not(.fd-full) .fd-links .fd-a-row button.on { color: var(--fd-fg); }
+  .fd.fd-split:not(.fd-full) .fd-links .fd-a-row button:disabled { color: var(--fd-g4); }
+}

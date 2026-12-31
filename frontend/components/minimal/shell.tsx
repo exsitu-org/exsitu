@@ -4,8 +4,7 @@ import { LanguageSwitch } from "./language-switch"
 import type { ReactNode } from "react"
 import { LogoLower } from "./logo"
 import { STRIP } from "./palette"
-import { Accessibility } from "./access"
-import { NavLink } from "./nav-link"
+import { MenuGroups } from "./menu-links"
 import { AboutMenu } from "./about-menu"
 import { TrackOutbound } from "./track-outbound"
 import { NavAway } from "./nav-away"
@@ -15,8 +14,6 @@ import "./minimal.css"
 
 // The colour bar along the left edge (taken from the reference strip).
 const COLOURS = STRIP
-
-const GITHUB = "https://github.com/exsitu-org/exsitu"
 
 // The one frame of every minimal page: the logo centred, small grey links in the
 // margins, a fixed link column bottom left. Classes are fd- prefixed on purpose.
@@ -49,16 +46,7 @@ export function MinimalShell({ left, right, children, split, full, count, dock, 
       <div className="fd-view">{right ?? <><Link href="/?map=1">{t("map")}</Link><Link href="/">{t("feed")}</Link></>}</div>
       <nav className="fd-links" aria-label={t("pages")}>
         <LanguageSwitch />
-        <NavLink href="/about">{t("about")}</NavLink>
-        <NavLink href="/collections">{t("collections")}</NavLink>
-        <NavLink href="/methodology">{t("methodology")}</NavLink>
-        <NavLink href="/updates">{t("updates")}</NavLink>
-        <NavLink href="/developers">{t("api")}</NavLink>
-        <a href={GITHUB} target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="mailto:contact@exsitu.org">{t("contact")}</a>
-        <NavLink href="/privacy">{t("privacy")}</NavLink>
-        <NavLink href="/imprint">{t("imprint")}</NavLink>
-        <Accessibility />
+        <MenuGroups />
       </nav>
       <AboutMenu />
       </div>

@@ -6,7 +6,7 @@
     "imprintDescription": "Wer exsitu betreibt und wie Sie uns erreichen."
   },
   "nav": {
-    "follow": "Folgen",
+    "email": "E-Mail",
     "legal": "Rechtliches",
     "privacy": "Datenschutz",
     "imprint": "Impressum",
@@ -22,9 +22,7 @@
     "api": "API",
     "project": "Projekt",
     "data": "Daten",
-    "help": "Hilfe",
     "contact": "Kontakt",
-    "limits": "Grenzen der Daten",
     "language": "Sprache"
   },
   "access": {

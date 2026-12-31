@@ -6,7 +6,7 @@
     "imprintDescription": "exsitu’yu kim yürütüyor ve bize nasıl ulaşılır."
   },
   "nav": {
-    "follow": "Takip",
+    "email": "E-posta",
     "legal": "Yasal",
     "privacy": "Gizlilik",
     "imprint": "Künye",
@@ -22,9 +22,7 @@
     "api": "API",
     "project": "Proje",
     "data": "Veri",
-    "help": "Yardım",
     "contact": "İletişim",
-    "limits": "Verinin sınırları",
     "language": "Dil"
   },
   "access": {

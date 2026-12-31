@@ -34,9 +34,10 @@ function apply(p: Prefs) {
   el.style.setProperty("--a-ls", p.ls ? `${p.ls}em` : "")
 }
 
-export function Accessibility({ sheet = false }: { sheet?: boolean } = {}) {
+// The settings, in the phone's About sheet (`sheet`) or in place in the desktop's link column,
+// where the menu says whether they are open.
+export function Accessibility({ sheet = false, open = false, onToggle }: { sheet?: boolean; open?: boolean; onToggle?: () => void } = {}) {
   const t = useTranslations("access")
-  const [open, setOpen] = useState(false)
   const [p, setP] = useState<Prefs>(DEFAULTS)
   const ref = useRef<HTMLDivElement>(null)
   // The phone's bottom bar wraps when the type is enlarged; the map panel sits above it.
@@ -64,15 +65,6 @@ export function Accessibility({ sheet = false }: { sheet?: boolean } = {}) {
     mq.addEventListener("change", on)
     return () => mq.removeEventListener("change", on)
   }, [p])
-  useEffect(() => {
-    if (!open) return
-    const key = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false) }
-    const away = (e: MouseEvent) => { if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false) }
-    window.addEventListener("keydown", key)
-    window.addEventListener("mousedown", away)
-    return () => { window.removeEventListener("keydown", key); window.removeEventListener("mousedown", away) }
-  }, [open])
-
   const change = (next: Prefs) => {
     for (const k of Object.keys(next) as (keyof Prefs)[]) if (next[k] !== p[k]) track("access_change", { setting: k, value: String(next[k]) })
     setP(next)
@@ -118,14 +110,10 @@ export function Accessibility({ sheet = false }: { sheet?: boolean } = {}) {
 
   return (
     <div ref={ref} className="fd-access">
-      <button type="button" className={open ? "fd-link fd-on" : "fd-link"} aria-expanded={open} aria-label={t("title")} onClick={() => setOpen((o) => !o)}>
+      <button type="button" className={open ? "fd-link fd-on" : "fd-link"} aria-expanded={open} aria-label={t("title")} aria-controls="fd-menu-access" onClick={onToggle}>
         <span className="fd-long">{t("title")}</span><span className="fd-short">Aa</span>
       </button>
-      {open && (
-        <div className="fd-a-panel" role="dialog" aria-label={t("title")}>
-          {controls}
-        </div>
-      )}
+      <div id="fd-menu-access" className="fd-a-panel" hidden={!open}>{controls}</div>
     </div>
   )
 }
