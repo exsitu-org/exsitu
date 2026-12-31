@@ -150,6 +150,7 @@ html[data-fd-theme="dark"]:has(.fd) { background: #0b0b0b; }
   .fd .fd-doc .scroll:has(> table.stack) { overflow: visible; }
   .fd .fd-doc ul.rows:not(.plain) li { grid-template-columns: 1fr; }
   .fd .fd-doc ul.rows:not(.plain) li b { border-right: 0; border-bottom: 1px solid var(--fd-grid, #b3b3b3); }
+  .fd .fd-doc table.stack td[data-label]:empty { display: none; }
   .fd .fd-doc table.stack td[data-label]::before { content: attr(data-label) ": "; color: var(--fd-g1); }
 }
 

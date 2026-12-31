@@ -1964,6 +1964,46 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
     return resolverStatsCache.value;
   },
 
+  /**
+   * Per museum: the site most of its records link to, and its most used image credits
+   * as the records state them (up to four, most used first). Extra to the totals: if
+   * this fails, they are returned without it.
+   */
+  async _countSources() {
+    const db = strapi.db.connection;
+    try {
+      const [sites, credits] = await Promise.all([
+        db.raw(`
+          SELECT DISTINCT ON (institution_name) institution_name,
+            SUBSTRING(source_link FROM '^https{0,1}://([^/]+)') AS site
+          FROM museum_objects
+          WHERE published_at IS NOT NULL AND institution_name IS NOT NULL
+          GROUP BY 1, 2
+          ORDER BY institution_name, COUNT(*) DESC;
+        `),
+        db.raw(`
+          SELECT institution_name, JSON_AGG(credit ORDER BY place) AS credits
+          FROM (
+            SELECT institution_name, TRIM(image_rights) AS credit,
+              ROW_NUMBER() OVER (PARTITION BY institution_name ORDER BY COUNT(*) DESC, TRIM(image_rights)) AS place
+            FROM museum_objects
+            WHERE published_at IS NOT NULL AND institution_name IS NOT NULL AND TRIM(image_rights) <> ''
+            GROUP BY 1, 2
+          ) counted
+          WHERE place <= 4
+          GROUP BY 1;
+        `),
+      ]);
+      return {
+        sites: new Map(this.getRows(sites).map((r) => [r.institution_name, r.site])),
+        credits: new Map(this.getRows(credits).map((r) => [r.institution_name, r.credits])),
+      };
+    } catch (error) {
+      strapi.log.error('Error in _countSources:', error);
+      return { sites: new Map(), credits: new Map() };
+    }
+  },
+
   async _countResolverStats() {
     const db = strapi.db.connection;
     // A point of its own, or the points of the places it names ("Egypt or Syria").
@@ -2005,6 +2045,7 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
         WHERE published_at IS NOT NULL;
       `;
       const [result, totalsResult] = await Promise.all([db.raw(query), db.raw(totalsQuery)]);
+      const sources = await this._countSources();
       const rows = this.getRows(result);
       const totals = this.getRows(totalsResult)[0] || {};
 
@@ -2030,6 +2071,8 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
             place: row.institution_place || '',
             // The day its first record came into the index.
             addedAt: row.added_at || null,
+            sourceSite: sources.sites.get(row.institution_name) || null,
+            imageCredits: sources.credits.get(row.institution_name) || [],
             latitude: parseFloat(row.institution_latitude) || 0,
             longitude: parseFloat(row.institution_longitude) || 0,
             totalObjects: total,
