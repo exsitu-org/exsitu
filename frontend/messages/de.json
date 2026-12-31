@@ -310,7 +310,6 @@
     "placesCount": "{count, number} Herkunftsorte.",
     "sitesCount": "{count, number} Stätten: Städte, Dörfer und Ausgrabungsorte.",
     "spotsCount": "{count, number} Einzelorte: genaue Orte innerhalb einer Stätte.",
-    "most": "Hier stehen die {count} mit den meisten Objekten. In der Suche finden Sie alle.",
     "noCounts": "Die Orte sind gerade nicht verfügbar. Bitte versuchen Sie es gleich noch einmal.",
     "name": "Name",
     "artifacts": "Objekte",

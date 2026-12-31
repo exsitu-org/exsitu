@@ -310,7 +310,6 @@
     "placesCount": "{count, number} köken yeri.",
     "sitesCount": "{count, number} alan: şehirler, köyler ve kazı alanları.",
     "spotsCount": "{count, number} konum: bir alanın içindeki kesin yerler.",
-    "most": "Burada en çok eseri olan {count} tanesi var. Hepsi aramada.",
     "noCounts": "Yerler şu anda gösterilemiyor. Lütfen biraz sonra yeniden deneyin.",
     "name": "Ad",
     "artifacts": "Eser",

@@ -310,7 +310,6 @@
     "placesCount": "{count, number} places of origin.",
     "sitesCount": "{count, number} sites: towns, villages and excavation sites.",
     "spotsCount": "{count, number} spots: precise places inside a site.",
-    "most": "These are the {count} with the most artifacts. Search has all of them.",
     "noCounts": "The places are not available right now. Please try again in a moment.",
     "name": "Name",
     "artifacts": "Artifacts",

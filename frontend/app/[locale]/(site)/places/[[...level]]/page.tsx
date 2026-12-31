@@ -77,7 +77,7 @@ export default async function PlacesPage({ params }: Props) {
           <nav className="btns fd-levels" aria-label={t("places")}>
             {LEVELS.map((l) => <Link key={l} href={pathOf(l)} aria-current={l === level ? "page" : undefined}>{t(l)}</Link>)}
           </nav>
-          <p>{rows.length === 0 ? t("noCounts") : <>{t(`${level}Count`, { count: total })}{rows.length < total && <> {t("most", { count: rows.length })}</>}</>}</p>
+          <p>{rows.length === 0 ? t("noCounts") : t(`${level}Count`, { count: total })}</p>
         </section>
         {rows.length > 0 && (
           <section className="end">
