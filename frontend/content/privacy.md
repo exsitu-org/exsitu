@@ -28,10 +28,10 @@ Your display settings, such as text size and dark mode, and the choice not to be
 
 If you write to us, we keep your message and address for as long as we need them to answer. The mail passes through our email providers.
 
-## Legal basis and your rights
+## Your rights
 
-The legal basis is our legitimate interest in running a safe, working site and showing its content (Art. 6(1)(f) GDPR).
+You can ask us what data we hold about you, and have it corrected, deleted or restricted. You can also object to its use. Write to [contact@exsitu.org](mailto:contact@exsitu.org). As everywhere in the EU, you also have the right to complain to a data protection authority.
 
-You can ask for access to your data, its correction, deletion or restriction, and you can object to its use. You can also complain to a data protection authority, for example the [Hessian Commissioner for Data Protection](https://datenschutz.hessen.de).
+Legal basis: legitimate interest in running the site (Art. 6(1)(f) GDPR).
 
 > Last changed: 31 December 2026
