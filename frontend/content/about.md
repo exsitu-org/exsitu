@@ -23,3 +23,5 @@ The records for one place are spread over many databases, often under names a co
 ## API
 
 A REST API, an MCP server and Linked Art give direct access to places, artifacts and institutions. Start with the [API documentation](/developers).
+
+Follow: [Bluesky](https://bsky.app/profile/exsituorg.bsky.social) · [Instagram](https://www.instagram.com/exsituorg/) · [X](https://x.com/exsituorg)

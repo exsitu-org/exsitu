@@ -23,3 +23,5 @@ Bir yere ait kayıtlar, çoğu zaman koleksiyoncuların ya da sömürge yönetim
 ## API
 
 REST API, MCP sunucusu ve Linked Art, yerlere, eserlere ve kurumlara doğrudan erişim sağlar. [API belgeleriyle](/developers) başlayın.
+
+Takip: [Bluesky](https://bsky.app/profile/exsituorg.bsky.social) · [Instagram](https://www.instagram.com/exsituorg/) · [X](https://x.com/exsituorg)

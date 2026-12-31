@@ -56,6 +56,8 @@ export function MinimalShell({ left, right, children, split, full, count, dock, 
         <NavLink href="/developers">{t("api")}</NavLink>
         <a href={GITHUB} target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="mailto:contact@exsitu.org">{t("contact")}</a>
+        <NavLink href="/privacy">{t("privacy")}</NavLink>
+        <NavLink href="/imprint">{t("imprint")}</NavLink>
         <Accessibility />
       </nav>
       <AboutMenu />

@@ -1,5 +1,15 @@
 {
+  "legal": {
+    "privacyTitle": "Privacy | exsitu",
+    "privacyDescription": "What happens to data when you visit exsitu: server logs, visitor numbers, images and maps.",
+    "imprintTitle": "Imprint | exsitu",
+    "imprintDescription": "Who runs exsitu and how to reach us."
+  },
   "nav": {
+    "follow": "Follow",
+    "legal": "Legal",
+    "privacy": "Privacy",
+    "imprint": "Imprint",
     "skip": "Skip to menu",
     "search": "Search",
     "map": "Map",
