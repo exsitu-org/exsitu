@@ -11,8 +11,8 @@ export async function GET(request: NextRequest) {
   const country = searchParams.get("country")
   const institution = searchParams.get("institution")
   const words = searchParams.get("q")?.trim() ?? ""
-  // Group on a year or period alone asks for the artifacts below its cards.
-  const belowCards = searchParams.has("unplaced") && ["dateStart", "dateEnd", "acqDateStart", "acqDateEnd"].some((k) => searchParams.has(k))
+  // Group on a year, a period or undated alone asks for the artifacts below its cards.
+  const belowCards = searchParams.has("unplaced") && ["dateStart", "dateEnd", "undated", "acqDateStart", "acqDateEnd", "acqUndated"].some((k) => searchParams.has(k))
   if (!country && !institution && words.length < 2 && !belowCards) {
     return NextResponse.json({ error: "country, institution or q parameter is required" }, { status: 400 })
   }
