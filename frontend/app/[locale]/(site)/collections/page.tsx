@@ -5,6 +5,7 @@ import { Link } from "@/i18n/navigation"
 import { MinimalShell } from "@/components/minimal/shell"
 import { SortTable } from "@/components/minimal/sort-table"
 import { collectionCredit } from "@/lib/collection-credit"
+import { VHMML_COLLECTIONS } from "@/lib/vhmml-collections"
 import { pageMeta } from "@/lib/page-meta"
 
 export const revalidate = 3600
@@ -95,8 +96,9 @@ export default async function CollectionsPage({ params }: Props) {
   const viaEuropeana = all.filter((i) => !DIRECT[i.name])
   const head = <tr><th>{t("institution")}</th><th className="num">{t("artifacts")}</th><th className="num">{t("located")}</th><th>{t("source")}</th><th>{t("licence")}</th></tr>
   const row = (i: Inst) => {
-    const licence = DIRECT[i.name]
-    const site = SOURCE_SITE[i.name] ?? i.sourceSite
+    const vhmml = VHMML_COLLECTIONS.has(i.name)
+    const licence = DIRECT[i.name] ?? (vhmml ? { terms: "HMML, CC BY 4.0" } : undefined)
+    const site = SOURCE_SITE[i.name] ?? (vhmml ? "www.vhmml.org" : i.sourceSite)
     const terms = !licence
       ? collectionCredit(i.imageCredits)
       : "message" in licence

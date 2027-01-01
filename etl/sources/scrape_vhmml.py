@@ -29,7 +29,7 @@ import csv
 import html
 import json
 import re
-from collections import Counter
+from collections import Counter, defaultdict
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -107,6 +107,23 @@ def maker(record):
     return "; ".join(people) or None
 
 
+def hmml_number(record):
+    """HMML's own number, for a manuscript whose library gives no shelf mark: "HMML PCA 00001"."""
+    number = text(record.get("hmmlProjectNumber"))
+    return (number if number.startswith("HMML") else f"HMML {number}") if number else None
+
+
+def split_shared_marks(rows):
+    """One shelf mark for manuscripts of different places ("Arca Frag.", a box of fragments): HMML's number tells them
+    apart. Records of one mark, place and date are parts of one manuscript and stay as they are. rows: [(record, raw)]"""
+    places = defaultdict(set)
+    for r, _ in rows:
+        places[r["institution_name"], r["inventory_number"]].add((r["country_en"], r["object_date"]))
+    for r, raw in rows:
+        if r["inventory_number"] and len(places[r["institution_name"], r["inventory_number"]]) > 1 and text(raw.get("hmmlProjectNumber")):
+            r["inventory_number"] += f" ({hmml_number(raw)})"
+
+
 def map_record(record, library, origin, table, page):
     country, town, region, doubt, written = origin
     place = table["places"].get(f"{country}|{town}") if town else table["regions"].get(f"{country}|{region}")
@@ -125,7 +142,7 @@ def map_record(record, library, origin, table, page):
         "institution_country_en": library["country"],
         "institution_latitude": library["latitude"],
         "institution_longitude": library["longitude"],
-        "inventory_number": text(record.get("shelfMark")) or None,
+        "inventory_number": text(record.get("shelfMark")) or hmml_number(record),
         "place_name": ", ".join(p for p in (town, region, written) if p) + mark,
         "place_name_normalized": (place["label"] if place else country) + mark,
         "city_en": place["label"] + mark if place else None,
@@ -189,6 +206,7 @@ def main():
     for record, library, origin in scope[:args.limit]:
         page = next((u for u in own_pages(record, library) if used[u] == 1), None)
         records.append(map_record(record, library, origin, table, page))
+    split_shared_marks([(mapped, record) for mapped, (record, _, _) in zip(records, scope)])
     links = [r["source_link"] for r in records]
     assert len(links) == len(set(links)), "duplicate source_link"
 

@@ -49,6 +49,17 @@ class Mapping(unittest.TestCase):
             self.assertTrue(place["point"])
             self.assertTrue(-60 < place["latitude"] < 75 and -180 <= place["longitude"] <= 180)
 
+    def test_hmml_number_without_shelf_mark(self):
+        self.assertEqual(v.hmml_number({"hmmlProjectNumber": "PCA 00001"}), "HMML PCA 00001")
+        self.assertEqual(v.hmml_number({"hmmlProjectNumber": "HMML 00548"}), "HMML 00548")
+        self.assertIsNone(v.hmml_number({}))
+
+    def test_one_mark_for_fragments_of_different_places(self):
+        row = lambda mark, country: {"institution_name": "L", "inventory_number": mark, "country_en": country, "object_date": None}
+        rows = [(row("Frag.", "Egypt"), {"hmmlProjectNumber": "HMML 1"}), (row("Frag.", "Armenia"), {"hmmlProjectNumber": "HMML 2"}),
+                (row("Cod. 1", "Egypt"), {"hmmlProjectNumber": "HMML 3"}), (row("Cod. 1", "Egypt"), {"hmmlProjectNumber": "HMML 4"})]
+        v.split_shared_marks(rows)
+        self.assertEqual([r["inventory_number"] for r, _ in rows], ["Frag. (HMML 1)", "Frag. (HMML 2)", "Cod. 1", "Cod. 1"])
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,3 +1,4 @@
+import { sourceHost } from "@/lib/source-host"
 import { eraOf } from "@/lib/era-buckets"
 import { Suspense, type ReactNode } from "react"
 import type { Metadata } from "next"
@@ -39,7 +40,7 @@ const clean = (v?: string | null) => (v && v.trim() !== "" ? v.trim() : null)
 
 // The link text in a record can carry a title; the host says where it leads.
 function hostOf(url: string) {
-  try { return new URL(url).hostname } catch { return url }
+  try { return sourceHost(url) } catch { return url }
 }
 
 function facts(o: MuseumObject, locale: string) {
