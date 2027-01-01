@@ -958,6 +958,8 @@ html[data-fd-theme="dark"]:has(.fd), html[data-fd-theme="dark"]:has(.fd) body { 
 /* No box behind the logo and breadcrumb: a faint fade of the page colour from the top keeps them
    readable over pictures. Light over the full map is always a dark fade. */
 .fd .fd-top header::before { content: ""; position: absolute; inset: 0 0 -14px; z-index: -1; pointer-events: none; background: linear-gradient(to bottom, color-mix(in srgb, var(--fd-bg) var(--fd-fade, 18%), transparent), color-mix(in srgb, var(--fd-bg) calc(var(--fd-fade, 18%) / 2), transparent) 55%, transparent); }
+/* On text pages the lines that scroll under the name have to be gone before they reach it. */
+.fd:has(.fd-doc):not(.fd-full) .fd-top header::before { background: linear-gradient(to bottom, var(--fd-bg) 78%, transparent); }
 .fd.fd-full .fd-top header::before { background: linear-gradient(to bottom, rgba(0, 0, 0, .2), transparent); }
 .fd.fd-nav-away:not(.fd-full) .fd-top header:has(.fd-dock)::before { bottom: 8px; }
 /* Over pictures the grey of the breadcrumb is lost, so the docked one takes the text colour. */

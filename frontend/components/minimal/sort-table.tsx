@@ -10,11 +10,11 @@ type Order = "newest" | "most" | "name"
 // Thousands of rows in one page are heavy on a phone.
 const PAGE = 100
 
-/** A table with its orders above it: most artifacts and A–Z, and newest first when the rows are given that way (`newest`). `total` above the rows given means `loadAll` brings the rest. */
+/** A table with its orders above it: most artifacts first, A–Z, and newest first when the rows are given that way (`newest`). `total` above the rows given means `loadAll` brings the rest. */
 export function SortTable({ className, head, rows, newest = false, total = rows.length, loadAll }: { className: string; head: ReactNode; rows: SortRow[]; newest?: boolean; total?: number; loadAll?: () => Promise<SortRow[]> }) {
   const locale = useLocale()
   const t = useTranslations("sortTable")
-  const [order, setOrder] = useState<Order>(newest ? "newest" : "most")
+  const [order, setOrder] = useState<Order>("most")
   const [all, setAll] = useState(rows.length >= total ? rows : null)
   const [page, setPage] = useState(1)
   const top = useRef<HTMLDivElement>(null)
@@ -43,7 +43,7 @@ export function SortTable({ className, head, rows, newest = false, total = rows.
   return (
     <>
       <div ref={top} className="btns fd-choice fd-order" role="group" aria-label={t("order")}>
-        {([...(newest ? ["newest"] : []), "most", "name"] as Order[]).map((o) => (
+        {(["most", ...(newest ? ["newest"] : []), "name"] as Order[]).map((o) => (
           <button key={o} type="button" aria-pressed={o === order} disabled={busy} onClick={() => whenLoaded(() => { setOrder(o); setPage(1) })}>{t(o)}</button>
         ))}
       </div>
