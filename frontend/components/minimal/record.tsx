@@ -27,14 +27,14 @@ function ways({ country, site, institution, year }: Connections, t: ReturnType<t
 // The arc between two names, drawn with the same line icons as the other arrows.
 
 
-// Shares (or copies) the artifact's own address; `shared` says when it was copied.
-export function useShare(id: string | number, title: string) {
+// Shares (or copies) a page's address; `shared` says when it was copied.
+export function useShareLink(path: string, title: string) {
   const t = useTranslations("record")
   const locale = useLocale()
   const [shared, setShared] = useState("")
-  useEffect(() => { setShared("") }, [id])
+  useEffect(() => { setShared("") }, [path])
   const share = async () => {
-    const url = `${window.location.origin}${getPathname({ href: `/object/${id}`, locale })}`
+    const url = `${window.location.origin}${getPathname({ href: path, locale })}`
     try {
       if (navigator.share) await navigator.share({ title, url })
       else { await navigator.clipboard.writeText(url); setShared(t("linkCopied")) }
@@ -42,6 +42,8 @@ export function useShare(id: string | number, title: string) {
   }
   return { share, shared }
 }
+
+export const useShare = (id: string | number, title: string) => useShareLink(`/object/${id}`, title)
 
 // One record, the same in the panel a picture opens and on the artifact's own page: the
 // picture, then its heading, facts, actions, the ways on and its arc. Phones stack them.
@@ -92,7 +94,7 @@ export function RecordBody({ id, title, heading: Heading = "h2", from, instituti
       </table>
       {/* The panel has Share in its bar; the artifact's own page has no bar, so it is here. */}
       {actions && <div className="fd-info-actions">
-        <button type="button" onClick={share}>{t("share")}</button>
+        <button type="button" className="fd-info-share" onClick={share}>{t("share")}</button>
         {actions}
         <span role="status" className="fd-muted">{shared}</span>
       </div>}

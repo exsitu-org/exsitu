@@ -5,6 +5,9 @@ import { useTranslations } from "next-intl"
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react"
 import { Link, useRouter } from "@/i18n/navigation"
 import { fetchWalkPage, readWalk, saveWalk, stepsFrom, withPage, type ArtifactWalk } from "@/lib/artifact-walk"
+import type { CitableArtifact } from "@/lib/cite"
+import { CiteButton } from "./cite-button"
+import { useShare } from "./record"
 import { zoomed } from "./zoom-reset"
 
 /** The pictures of a place or collection page: opening one keeps the list for the artifact's page. */
@@ -17,10 +20,12 @@ const useBeforePaint = typeof window === "undefined" ? useEffect : useLayoutEffe
 // The button last pressed keeps the keyboard focus on the page it opens.
 let pressed: "previous" | "next" | null = null
 
-/** Back to the list, and its previous and next artifact. Nothing when the page was not opened from a list. */
-export function WalkNav({ id }: { id: string }) {
+/** Back to the list, and its previous and next artifact; on a phone the bottom bar, with Share and
+    Cite, as in the panel a picture in the feed opens. Nothing when the page was not opened from a list. */
+export function WalkNav({ id, artifact }: { id: string; artifact?: CitableArtifact }) {
   const t = useTranslations("record")
   const router = useRouter()
+  const { share, shared } = useShare(id, artifact?.inventory_number ?? t("artifact"))
   const nav = useRef<HTMLElement>(null)
   const [walk, setWalk] = useState<ArtifactWalk | null>(null)
   useBeforePaint(() => setWalk(readWalk()), [id])
@@ -90,6 +95,10 @@ export function WalkNav({ id }: { id: string }) {
     <nav ref={nav} className="fd-rec-walk" aria-label={t("record")}>
       <Link href={steps.back} replace><ArrowLeft size={16} strokeWidth={1.5} aria-hidden="true" />{t("back")}</Link>
       <span>{step("previous", previous)}{step("next", next)}</span>
+      {artifact && <span className="fd-rec-walk-more">
+        <button type="button" onClick={share} aria-live="polite">{shared || t("share")}</button>
+        <CiteButton artifact={artifact} />
+      </span>}
     </nav>
   )
 }

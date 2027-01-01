@@ -182,17 +182,18 @@ export default async function ObjectPage({ params }: Props) {
     latitude: a.manual_latitude ?? a.latitude, longitude: a.manual_longitude ?? a.longitude, date: displayObjectDate(a.object_date) || null,
   })
 
+  const citable = { id, inventory_number: a.inventory_number, institution_name: a.institution_name, place_name: a.place_name, source_link: sourceUrl }
   const image = photo ? <img src={resolveImageSrc(photo.url, LARGE_WIDTH)} alt={label} decoding="async" /> : null
   return (
     <MinimalShell>
       {data && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: scriptJson(data) }} />}
       <main className="fd-rec-page">
-        <Suspense><RecordBackLink id={id} /></Suspense>
+        <Suspense><RecordBackLink id={id} artifact={citable} /></Suspense>
         <div className="fd-info-sheet fd-rec">
           <RecordBody id={id} links={{ country, site: ownSite, institution, year: a.acquisition_year }} title={label} heading="h1" source={sourceUrl} image={image} rows={rows}
             from={originText && !/^n\/?a$/i.test(originText) ? originText : t("placeNotRecorded")} institution={institution} arc={arcOf(a)}
             actions={<>
-              <CiteButton artifact={{ id, inventory_number: a.inventory_number, institution_name: a.institution_name, place_name: a.place_name, source_link: sourceUrl }} />
+              <CiteButton artifact={citable} />
               <Link href={objectFeedUrl(o)}>{t("openOnMap")}</Link>
               <a href={artifactCorrectionUrl({ id, ...a_ })}>{t("feedback")}</a>
             </>} />
