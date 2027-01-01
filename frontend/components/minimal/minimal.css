@@ -490,6 +490,8 @@ html[data-fd-theme="dark"]:has(.fd) { background: #0b0b0b; }
 .fd .fd-ent-grid .fd-ent-noimg { position: relative; box-sizing: border-box; padding: 8px; font-size: 13px; text-align: center; overflow-wrap: anywhere; }
 /* While a picture is on its way it lies over its card, unseen, and takes no room from the number. */
 .fd .fd-ent-grid .fd-ent-noimg img { position: absolute; inset: 0; }
+/* Coming back from an artifact: its picture stands clear of the logo. */
+.fd .fd-ent-grid a { scroll-margin-top: 30vh; }
 .fd .fd-ent-pagination { display: flex; gap: 20px; margin: 0; }
 .fd .fd-ent-pagination a { text-decoration: underline; text-underline-offset: 2px; }
 @media (min-width: 900px) {
@@ -1033,6 +1035,19 @@ html[data-fd-theme="dark"]:has(.fd), html[data-fd-theme="dark"]:has(.fd) body { 
 .fd .fd-info-bar button:disabled { color: var(--fd-g4); cursor: default; }
 .fd .fd-info-bar .fd-info-close, .fd .fd-info-bar .fd-info-share { color: var(--fd-fg); }
 .fd .fd-rec-back { display: inline-flex; align-items: center; gap: 5px; min-height: 44px; margin-bottom: 8px; }
+/* An artifact opened from a list: back to it, and its neighbours. Always in the same place, so
+   Next can be pressed again and again. */
+.fd .fd-rec-walk { display: flex; justify-content: space-between; margin: -6px 8px -4px; font-size: 14px; color: var(--fd-g1); }
+.fd .fd-rec-walk > span { display: flex; }
+.fd .fd-rec-walk a, .fd .fd-rec-walk span > span { display: inline-flex; align-items: center; gap: 5px; min-height: 44px; padding: 0 8px; }
+.fd .fd-rec-walk a:hover { color: var(--fd-fg); }
+.fd .fd-rec-walk [aria-disabled] { color: var(--fd-g4); }
+@media (min-width: 900px) {
+  .fd .fd-rec-page:has(.fd-rec-walk) { display: flex; flex-direction: column; }
+  .fd .fd-rec-page:has(.fd-rec-walk) .fd-info-sheet.fd-rec { flex: 1; height: auto; min-height: 476px; }
+  .fd .fd-rec-walk { box-sizing: border-box; width: calc(100% + 16px); max-width: 1416px; margin: 0 -8px 4px; align-self: center; }
+  .fd .fd-rec-walk a, .fd .fd-rec-walk span > span { min-height: 32px; }
+}
 /* Phone: the words keep their own widths, so the gaps between them are equal and the last one
    ends at the margin; the padding keeps each easy to hit. */
 @media (max-width: 899px) {

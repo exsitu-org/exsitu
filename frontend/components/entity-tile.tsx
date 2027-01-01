@@ -17,7 +17,7 @@ export function EntityTile({ id, label, src }: { id: string | number; label: str
   const background = stripFor(label)
   const loaded = state === "loaded"
   return (
-    <Link href={`/object/${id}`} aria-label={label} prefetch={false} className={loaded ? undefined : "fd-ent-noimg"} style={loaded ? undefined : { background, color: inkFor(background) }}>
+    <Link id={`artifact-${id}`} href={`/object/${id}`} aria-label={label} prefetch={false} className={loaded ? undefined : "fd-ent-noimg"} style={loaded ? undefined : { background, color: inkFor(background) }}>
       {!loaded && <span>{label}</span>}
       {src && state !== "failed" && (
         // eslint-disable-next-line @next/next/no-img-element
