@@ -75,6 +75,11 @@ module.exports = createCoreController('api::museum-object.museum-object', ({ str
    * empty, 1351–1334 BCE in object_date_earliest/latest/display).
    */
   async findOne(ctx) {
+    // Strapi's findOne also returns unpublished records: a record taken off the site is not found.
+    const id = /^\d{1,9}$/.test(String(ctx.params.id)) ? Number(ctx.params.id) : null;
+    const live = id !== null && (await strapi.db.connection.raw(
+      'SELECT 1 FROM museum_objects WHERE id = ? AND published_at IS NOT NULL', [id])).rows.length > 0;
+    if (!live) return ctx.notFound();
     const response = await super.findOne(ctx);
     const attrs = response && response.data && response.data.attributes;
     if (attrs) {
@@ -96,6 +101,7 @@ module.exports = createCoreController('api::museum-object.museum-object', ({ str
    * object_date_earliest/latest were set (1974.294.2: 1500–1560).
    */
   async find(ctx) {
+    ctx.query = { ...ctx.query, publicationState: 'live' }; // never ?publicationState=preview
     const response = await super.find(ctx);
     for (const item of (response && response.data) || []) {
       const attrs = item && item.attributes;

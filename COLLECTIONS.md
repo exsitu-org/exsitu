@@ -30,7 +30,7 @@ This document tracks indexed collections, planned integrations, and contribution
 | 16 | National Museum of Asian Art | Washington, D.C. | 3,937 | Smithsonian Open Access (CC0) | ✅ Live |
 | 17 | Cooper Hewitt, Smithsonian Design Museum | New York | 3,415 | Smithsonian Open Access (CC0) | ✅ Live |
 | 18 | National Museum of African American History and Culture | Washington, D.C. | 88 | Smithsonian Open Access (CC0) | ✅ Live |
-| 19 | Musée du quai Branly – Jacques Chirac | Paris | 291,959 | Catalogue records, without images | ✅ Live |
+| 19 | Musée du quai Branly – Jacques Chirac | Paris | – | Catalogue records, without images | Not shown since 1 January 2027, until the museum's permission is settled |
 
 Weltmuseum Wien (October 2026): the origin is the object page's "Geography", the place of production;
 objects it places in Europe are left out (458, with the Canary Islands and Ceuta). 45,705 records are
