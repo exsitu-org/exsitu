@@ -228,6 +228,9 @@
     },
     "maker": {
       "type": "text"
+    },
+    "source_read_at": {
+      "type": "date"
     }
   }
 }

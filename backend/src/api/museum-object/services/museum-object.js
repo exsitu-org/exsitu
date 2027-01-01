@@ -1658,6 +1658,7 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
             historical_name,
             precise_place,
             maker,
+            to_char(source_read_at, 'YYYY-MM-DD') AS source_read_at,
             (SELECT ti.time_name FROM museum_objects_components moc
              JOIN components_time_name_time_infos ti ON ti.id = moc.component_id
              WHERE moc.entity_id = m.id AND moc.field = 'time'
@@ -1726,6 +1727,7 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
             historical_name: row.historical_name || null,
             precise_place: row.precise_place || null,
             maker: row.maker || null,
+            source_read_at: row.source_read_at || null,
             institution_name: row.institution_name,
             institution_place: row.institution_place,
             institution_city_en: row.institution_city_en || null,
@@ -1811,6 +1813,7 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
           historical_name,
           precise_place,
           maker,
+          to_char(source_read_at, 'YYYY-MM-DD') AS source_read_at,
           ${latExpr} as latitude,
           ${lonExpr} as longitude,
           institution_latitude,
@@ -1883,6 +1886,7 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
           historical_name: row.historical_name || null,
           precise_place: row.precise_place || null,
           maker: row.maker || null,
+          source_read_at: row.source_read_at || null,
           latitude: row.latitude ? parseFloat(row.latitude) : null,
           longitude: row.longitude ? parseFloat(row.longitude) : null,
           institution_latitude: row.institution_latitude ? parseFloat(row.institution_latitude) : null,

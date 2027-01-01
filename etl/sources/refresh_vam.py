@@ -214,6 +214,8 @@ def main():
                        WHERE id = %s AND source_link = %s AND review_status IS DISTINCT FROM 'verified'""",
                     (f"[vam-refresh] unpublished {time.strftime('%Y-%m-%d')}: the V&A has removed this record",
                      row["id"], row["source_link"]))
+    read = [row["id"] for row in rows if records.get(row["number"])]
+    cur.execute("UPDATE museum_objects SET source_read_at = CURRENT_DATE WHERE id = ANY(%s)", (read,))
     conn.commit()
     if updates or gone:
         cur.execute("SELECT refresh_geospatial_views()")
