@@ -1,4 +1,5 @@
 "use client"
+import { sourceHost } from "@/lib/source-host"
 import { eraOf } from "@/lib/era-buckets"
 
 import { useLocale, useTranslations } from "next-intl"
@@ -84,7 +85,7 @@ export function InfoPanel({ object, photo, mapOpen, onClose, onNavigate, onPrev,
   if (a.inventory_number) rows.push([t("inventoryNumber"), link(`/object/${object.id}`, a.inventory_number)])
   if (date) rows.push([t("date"), era ? link(feed({ era: era.id }, mapOpen), date) : date])
   if (a.acquisition_year) rows.push([t("acquisitionYear"), link(feed({ migration: `year-${a.acquisition_year}` }, mapOpen), a.acquisition_year)])
-  if (source) rows.push([t("source"), <a key="s" href={source} target="_blank" rel="noopener noreferrer">{new URL(source, "https://exsitu.org").hostname}</a>])
+  if (source) rows.push([t("source"), <a key="s" href={source} target="_blank" rel="noopener noreferrer">{sourceHost(source)}</a>])
 
   return (
     <div ref={box} className="fd-info" role="dialog" aria-modal="true" aria-label={a.inventory_number ?? t("artifact")} tabIndex={-1} onClick={(e) => { if (e.target === e.currentTarget) onClose() }}
