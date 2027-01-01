@@ -224,7 +224,8 @@ export function SwipePanel({ items, id, mapOpen, onShow, onNearEnd, onClose, onN
           onScroll={(e) => { if (stage === 1 && e.currentTarget.scrollTop > 4) show(2) }}
           onTouchStart={(e) => { pull.current = e.touches.length === 1 && e.currentTarget.scrollTop <= 0 && !zoomed() && !(e.target as HTMLElement).closest(".fd-rec-map") ? e.touches[0].clientY : null }}
           onTouchEnd={(e) => { if (pull.current !== null && e.changedTouches[0].clientY - pull.current > 80) show(stage === 2 ? 1 : 0); pull.current = null }}>
-          {(open || filled === item.object.id) && <RecordBody bare id={item.object.id} onNavigate={onNavigate} title={title} image={null} {...record} />}
+          {/* The credit, the first row, already stands over the table. */}
+          {(open || filled === item.object.id) && <RecordBody bare id={item.object.id} onNavigate={onNavigate} title={title} image={null} {...record} rows={item.photo ? record.rows.slice(1) : record.rows} />}
         </div>
       </div>
       <nav className="fd-info-bar" inert={clear && !open} aria-label={t("record")}>
