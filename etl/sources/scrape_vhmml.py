@@ -8,7 +8,7 @@ allow it. Images on vHMML are not reusable, so records carry no picture (invento
 
 A record is kept when a part of it has a country of origin outside the regions above and its library lies
 inside them. Left out: a bookseller's stock, private libraries, microfilm copies (vhmml_places.json,
-"left_out"), printed books, and manuscripts that are not "In situ" (missing, sold).
+"left_out"), copies that European visitors made for themselves ("left_out_makers"), printed books, and manuscripts that are not "In situ" (missing, sold).
 
 source_link: the library's own page of the manuscript where vHMML names one that belongs to this
 manuscript alone; otherwise vHMML's persistent address (w3id.org).
@@ -107,9 +107,11 @@ def maker(record):
     return "; ".join(people) or None
 
 
-def map_record(record, library, origin, places, page):
+def map_record(record, library, origin, table, page):
     country, town, region, doubt, written = origin
-    place = places.get(f"{country}|{town}") if town else None
+    place = table["places"].get(f"{country}|{town}") if town else table["regions"].get(f"{country}|{region}")
+    if place and "country" in place:
+        country, place = place["country"], None
     mark = "?" if doubt else ""
     shown, start, end = dates(record)
     return {
@@ -132,6 +134,7 @@ def map_record(record, library, origin, places, page):
         "longitude": place["longitude"] if place else None,
         "historical_name": (place or {}).get("historical_name") or None,
         "geocoder_source": "desk review" if place else None,
+        "geocoding_status": "ok",
         "geocoding_notes": f"{NOTE_TAG} origin and date: vHMML {record['PURL']} (HMML, CC BY 4.0)"
                            + (f"; point: {place['point']}" if place else "; country only")
                            + ("; vHMML marks the origin as uncertain" if doubt else ""),
@@ -164,6 +167,8 @@ def main():
             why["printed, or manuscript and print bound together"] += 1
         elif record.get("currentStatus") != "In situ":
             why[f"status {record.get('currentStatus')}"] += 1
+        elif any(m in table["left_out_makers"] for m in (maker(record) or "").split("; ")):
+            why["copied by a European visitor"] += 1
         elif library not in libraries:
             why[f"library not in vhmml_places.json: {library}"] += 1
         elif len({o[0] for o in found}) > 1:
@@ -183,7 +188,7 @@ def main():
     records = []
     for record, library, origin in scope[:args.limit]:
         page = next((u for u in own_pages(record, library) if used[u] == 1), None)
-        records.append(map_record(record, library, origin, places, page))
+        records.append(map_record(record, library, origin, table, page))
     links = [r["source_link"] for r in records]
     assert len(links) == len(set(links)), "duplicate source_link"
 

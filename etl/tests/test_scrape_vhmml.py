@@ -17,7 +17,7 @@ def record(**part):
 
 class Mapping(unittest.TestCase):
     def mapped(self, r, page=None):
-        return v.map_record(r, LIBRARY, v.origins(r)[0], TABLE["places"], page)
+        return v.map_record(r, LIBRARY, v.origins(r)[0], TABLE, page)
 
     def test_town_keeps_its_former_name_and_raw_words(self):
         out = self.mapped(record(countryOfOrigin="Turkey", cityOfOrigin="Constantinople"))
@@ -27,6 +27,10 @@ class Mapping(unittest.TestCase):
     def test_uncertain_and_unplaced_stay_uncertain_and_at_the_country(self):
         out = self.mapped(record(countryOfOrigin="Serbia", cityOfOrigin="Karlovac", countryOfOriginUncertain=True))
         self.assertEqual((out["place_name"], out["place_name_normalized"], out["latitude"]), ("Karlovac, Serbia?", "Serbia?", None))
+
+    def test_kashmir_is_kashmir(self):
+        out = self.mapped(record(countryOfOrigin="India", regionOfOrigin="Kashmir"))
+        self.assertEqual((out["country_en"], out["place_name_normalized"]), ("Kashmir", "Kashmir"))
 
     def test_western_or_garbled_origin_is_not_in_scope(self):
         for country in ("France", "Flanders", "190", ""):

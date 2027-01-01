@@ -1,5 +1,5 @@
 {
- "_note": "Desk review 2027-01-01, not verified. places: town as vHMML writes it → label and point. A town that is missing here had no certain match and stays at its country. libraries: the library as vHMML names it → name, point, and the addresses that are its own pages. Not used as own pages, because they did not open on 2027-01-01: orient-digital.staatsbibliothek-berlin.de/receive (moved to qalamos.net, which answered 503) and idb.ub.uni-tuebingen.de / doi.org/10.20345 (no answer). Try again before the import.",
+ "_note": "Desk review 2027-01-01, not verified. places: town as vHMML writes it → label and point. A town that is missing here had no certain match and stays at its country. regions: a region named without a town (Kashmir is recorded as Kashmir). libraries: the library as vHMML names it → name, point, and the addresses that are its own pages. Not used as own pages, because they did not open on 2027-01-01: orient-digital.staatsbibliothek-berlin.de/receive (moved to qalamos.net, which answered 503) and idb.ub.uni-tuebingen.de / doi.org/10.20345 (no answer). Try again before the import.",
  "left_out": {
   "Bernard Quaritch (Firm)": "a bookseller's stock",
   "Donald Davies Microfilm Collection": "microfilm copies, not the artifacts",
@@ -672,14 +672,14 @@
    "historical_name": ""
   },
   "Egypt|Wadi al-Natrun": {
-   "label": "Wadi al-Natrun",
+   "label": "Wadi el-Natrun",
    "latitude": 30.43785,
    "longitude": 30.19499,
    "point": "GeoNames 351277",
    "historical_name": ""
   },
   "Egypt|Wādī al-Naṭrūn": {
-   "label": "Wadi al-Natrun",
+   "label": "Wadi el-Natrun",
    "latitude": 30.43785,
    "longitude": 30.19499,
    "point": "GeoNames 351277",
@@ -1865,6 +1865,25 @@
    "label": "Sa'dah",
    "latitude": 16.94021,
    "longitude": 43.76393,
+   "point": "the index",
+   "historical_name": ""
+  }
+ },
+ "left_out_makers": {
+  "Huszár, Valentin von, 1788-approximately 1850": "a European visitor's own copy (user's decision, 2027-01-01)",
+  "Gentius, George, 1618-1687": "a European visitor's own copy (user's decision, 2027-01-01)",
+  "Le Grand, Étienne Antoine, approximately 1712-1784": "a European visitor's own copy (user's decision, 2027-01-01)",
+  "Dombay, Franz Lorenz von, 1758-1810": "a European visitor's own copy (user's decision, 2027-01-01)",
+  "Kremer, Alfred von, 1828-1889": "a European visitor's own copy (user's decision, 2027-01-01)"
+ },
+ "regions": {
+  "India|Kashmir": {
+   "country": "Kashmir"
+  },
+  "India|Maharashtra": {
+   "label": "Maharashtra",
+   "latitude": 19.5,
+   "longitude": 76.0,
    "point": "the index",
    "historical_name": ""
   }
