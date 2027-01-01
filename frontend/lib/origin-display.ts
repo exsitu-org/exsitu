@@ -4,13 +4,17 @@ type Names = readonly string[]
 const countries: Record<string, Names | undefined> = names.countries
 const cities: Record<string, Record<string, Names | undefined> | undefined> = names.cities
 
+// One French name each; German and Turkish stand side by side in the lists above.
+const frenchCountries: Record<string, string | undefined> = names.french.countries
+const frenchCities: Record<string, Record<string, string | undefined> | undefined> = names.french.cities
+
 const key = (value: string, locale: string) => value.trim().normalize("NFC").toLocaleLowerCase(locale)
 export const loosePlaceKey = (value: string, locale = "en") => key(value, locale)
   .normalize("NFKD").replace(/\p{M}/gu, "").replace(/ı/g, "i").replace(/ß/g, "ss")
   .replace(/[\p{Pd}\s]+/gu, " ")
 
-function display(name: string, labels: Names | undefined, locale: string): string {
-  return (locale === "de" ? labels?.[0] : locale === "tr" ? labels?.[1] : undefined) ?? name
+function display(name: string, labels: Names | undefined, locale: string, french?: string): string {
+  return (locale === "de" ? labels?.[0] : locale === "tr" ? labels?.[1] : locale === "fr" ? french : undefined) ?? name
 }
 
 // Countries whose English name on the site differs from the stored one (UN usage). Filters, slugs,
@@ -25,11 +29,11 @@ export const storedCountryName = (name: string) =>
 /** "Turkey or Syria" → "Türkiye or Syria". */
 const currentNames = (text: string) => text.replace(ENGLISH_NAMES, (name) => english[name] ?? name)
 
-export const countryDisplay = (name: string, locale: string) => display(english[name] ?? name, countries[name], locale)
+export const countryDisplay = (name: string, locale: string) => display(english[name] ?? name, countries[name], locale, frenchCountries[name])
 
 export function siteDisplay(name: string, country: string | null | undefined, locale: string): string {
   if (country && name === country) return countryDisplay(country, locale)
-  return display(currentNames(name), country ? cities[country]?.[name] : undefined, locale)
+  return display(currentNames(name), country ? cities[country]?.[name] : undefined, locale, country ? frenchCities[country]?.[name] : undefined)
 }
 
 /** Entries for the custom country-label layer. The source properties stay canonical. */
@@ -41,14 +45,14 @@ export function localizedCountryLabels(locale: string): [string, string][] {
 }
 
 type Place = { country: string; site?: string }
-const aliases = (name: string, labels?: Names): [string, string][] => labels
-  ? [[name, "en"], [labels[0], "de"], [labels[1], "tr"], ...labels.slice(2).map((value): [string, string] => [value, "de"])]
+const aliases = (name: string, labels?: Names, french?: string): [string, string][] => labels
+  ? [[name, "en"], [labels[0], "de"], [labels[1], "tr"], ...(french ? [[french, "fr"] as [string, string]] : []), ...labels.slice(2).map((value): [string, string] => [value, "de"])]
   : [[name, "en"]]
 const places = [
-  ...Object.entries(countries).map(([country, labels]) => ({ place: { country }, names: aliases(country, labels) })),
+  ...Object.entries(countries).map(([country, labels]) => ({ place: { country }, names: [...aliases(country, labels, frenchCountries[country]), ...(country === "Turkey" ? [["Turquie", "fr"] as [string, string]] : [])] })),
   ...Object.entries(cities).flatMap(([country, sites]) => Object.entries(sites ?? {}).map(([site, labels]) => ({
     place: { country, site },
-    names: [...aliases(site, labels), ...aliases(site, labels).map(([value, lang]): [string, string] => [`${value}, ${countryDisplay(country, lang)}`, lang])],
+    names: [...aliases(site, labels, frenchCities[country]?.[site]), ...aliases(site, labels, frenchCities[country]?.[site]).map(([value, lang]): [string, string] => [`${value}, ${countryDisplay(country, lang)}`, lang])],
   }))),
 ]
 

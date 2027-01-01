@@ -1044,7 +1044,7 @@ html[data-fd-theme="dark"]:has(.fd), html[data-fd-theme="dark"]:has(.fd) body { 
 @media (max-width: 899px) {
   .fd .fd-rec-walk { position: fixed; left: 0; right: 0; bottom: 0; z-index: 1011; justify-content: space-between; padding: 0 8px env(safe-area-inset-bottom) 14px; background: var(--fd-bg2); }
   .fd .fd-rec-walk > span { display: contents; }
-  .fd .fd-rec-walk a, .fd .fd-rec-walk button, .fd .fd-rec-walk [aria-disabled] { min-height: 48px; font-size: 14px; }
+  .fd .fd-rec-walk a, .fd .fd-rec-walk button, .fd .fd-rec-walk [aria-disabled] { min-height: 48px; padding: 0 clamp(3px, 2vw, 8px); font-size: 14px; }
   .fd .fd-rec-walk > a, .fd .fd-rec-walk button { color: var(--fd-fg); }
   .fd .fd-rec-walk svg { display: none; }
   .fd:has(.fd-rec-walk) .fd-bar, .fd-rec-page:has(.fd-rec-walk) .fd-info-actions .fd-info-share { display: none; }
@@ -1061,7 +1061,7 @@ html[data-fd-theme="dark"]:has(.fd), html[data-fd-theme="dark"]:has(.fd) body { 
    ends at the margin; the padding keeps each easy to hit. */
 @media (max-width: 899px) {
   .fd .fd-info-bar { padding-left: 14px; padding-right: 8px; }
-  .fd .fd-info-bar button { min-width: 0; padding: 0 8px; white-space: nowrap; }
+  .fd .fd-info-bar button { min-width: 0; padding: 0 clamp(3px, 2vw, 8px); white-space: nowrap; }
 }
 /* Room for the phone's bottom bar; on desktop the sheet keeps its own 24px. */
 @media (max-width: 899px) { .fd .fd-info .fd-info-sheet.fd-rec { padding-bottom: calc(72px + env(safe-area-inset-bottom)); } }

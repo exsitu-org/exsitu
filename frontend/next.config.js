@@ -130,7 +130,7 @@ const nextConfig = {
       },
       // The list of new collections is part of /collections now.
       { source: "/updates", destination: "/collections", permanent: false },
-      { source: "/:locale(de|tr)/updates", destination: "/:locale/collections", permanent: false },
+      { source: "/:locale(de|fr|tr)/updates", destination: "/:locale/collections", permanent: false },
       {
         source: "/research",
         destination: "/",

@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server"
 
+import { hasLocale } from "next-intl"
 import { readFile } from "node:fs/promises"
 import path from "node:path"
 import { ImageResponse } from "next/og"
@@ -11,6 +12,7 @@ import { fetchArcTotals, findGroup, groupByPlace } from "@/lib/arc-index"
 import { fetchObject } from "@/lib/entity-data"
 import { mayBeOpen, openImageCredit } from "@/lib/image-rights"
 import { displayImage, LARGE_WIDTH, resolveImageSrc, THUMB_WIDTH } from "@/lib/image-src"
+import { routing } from "@/i18n/routing"
 import { mapTitle } from "@/lib/map-title"
 import { mixForPreview } from "@/lib/preview-mix"
 import { fetchAllowedImage, isAllowedImageUrl } from "@/lib/remote-image-url"
@@ -196,7 +198,7 @@ async function render(objects: Obj[], title: string, width: number, creditLabel:
 
 export async function GET(request: NextRequest) {
   const requestedLocale = request.nextUrl.searchParams.get("locale")
-  const locale = requestedLocale === "de" || requestedLocale === "tr" ? requestedLocale : "en"
+  const locale = hasLocale(routing.locales, requestedLocale) ? requestedLocale : "en"
   const objectId = request.nextUrl.searchParams.get("object")
   const q: Record<string, string> = {}
   for (const key of PARAMS) {

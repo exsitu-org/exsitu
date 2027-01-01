@@ -28,11 +28,12 @@ export const revalidate = 3600
 
 const API_BASE = (process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:1337/api").replace("localhost", "127.0.0.1")
 
-// The count sentence in about.md (and about.de.md, about.tr.md) is filled from the live index,
+// The count sentence in about.md (and about.de.md, about.fr.md, about.tr.md) is filled from the live index,
 // so it never goes stale. If the API is down, or a sentence is reworded, the written numbers stay.
 const COUNTS: Record<string, { match: RegExp; dates: string; write: (artifacts: string, institutions: number, date: string) => string }> = {
   en: { match: /\*\*[\d,]+ artifacts\*\* from \*\*\d+ institutions\*\* \([^)]*\)/, dates: "en-GB", write: (a, i, d) => `**${a} artifacts** from **${i} institutions** (${d})` },
   de: { match: /\*\*[\d.]+ Objekte\*\* aus \*\*\d+ Institutionen\*\* \([^)]*\)/, dates: "de-DE", write: (a, i, d) => `**${a} Objekte** aus **${i} Institutionen** (${d})` },
+  fr: { match: /\*\*[\d\s]+ artefacts\*\* de \*\*\d+ institutions\*\* \([^)]*\)/, dates: "fr-FR", write: (a, i, d) => `**${a} artefacts** de **${i} institutions** (${d.replace(/^1 /, "1er ")})` },
   tr: { match: /\*\*\d+ kurumdan\*\* \*\*[\d.]+ eser\*\* var \([^)]*\)/, dates: "tr-TR", write: (a, i, d) => `**${i} kurumdan** **${a} eser** var (${d})` },
 }
 
