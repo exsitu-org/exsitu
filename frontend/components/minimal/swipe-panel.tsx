@@ -3,11 +3,13 @@
 import { ArrowRight, ArrowUpRight } from "lucide-react"
 import { useTranslations } from "next-intl"
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react"
+import { Link } from "@/i18n/navigation"
 import { imageCreditLine } from "@/lib/image-rights"
 import { LARGE_WIDTH, resolveImageSrc } from "@/lib/image-src"
 import { sourceHost } from "@/lib/source-host"
 import { CiteButton } from "./cite-button"
 import { useDialog, useRecord } from "./info-panel"
+import { LogoLower } from "./logo"
 import { inkFor, stripFor } from "./palette"
 import { RecordBody, useShare } from "./record"
 import { normalSize, zoomed } from "./zoom-reset"
@@ -19,16 +21,16 @@ const NEAR = 2 // pictures kept ready on each side of the one shown
 const AHEAD = 12 // artifacts left before the next batch is asked for
 const SETTLE_MS = 150
 const DRAG_PX = 6
-const PICTURE = 0.42 // of the screen, for the picture above its record (as in minimal.css)
-const REST = 64 // px of the picture left above a record that has the screen
+const PICTURE = 0.48 // of the screen, for the logo and the picture above the record (--fd-split in minimal.css)
+const REST = 52 // px of the logo, which stays above a record that has the screen (--fd-rest)
 
 /** The drawer: closed, the record under the picture, the record alone. */
 type Stage = 0 | 1 | 2
 
 // What a picture in the feed opens on a phone: the picture with its record under it. A tap on the
-// picture gives it the screen: one picture at a time, in the feed's order, a swipe up for the next,
-// with its name, place and credit on it; one more tap clears those and the bar away. The record
-// comes back pulled up from there, and reading on gives it the screen.
+// picture gives it the screen, with nothing on it: one picture at a time, in the feed's order, a swipe
+// up for the next. One more tap brings its name, place and credit and the bar. The record comes back
+// pulled up from there, and reading on gives it the screen. The logo stays above the record.
 export function SwipePanel({ items, id, mapOpen, onShow, onNearEnd, onClose, onNavigate }: {
   items: SwipeItem[]
   id: MuseumObject["id"]
@@ -209,7 +211,8 @@ export function SwipePanel({ items, id, mapOpen, onShow, onNearEnd, onClose, onN
           )
         })}
       </div>
-      {open && <div className="fd-swipe-shade" aria-hidden="true" {...handles} onClick={() => show(0)} />}
+      {open && <div className="fd-swipe-shade" aria-hidden="true" {...handles} onClick={() => { setClear(true); show(0) }} />}
+      <div className="fd-swipe-logo" inert={!open}><Link href="/" replace onNavigate={onNavigate} className="fd-info-logo" aria-label="exsitu"><LogoLower /></Link></div>
       <div ref={sheet} className="fd-swipe-sheet fd-rec">
         <div ref={head} className="fd-swipe-head" {...handles}
           onClick={(e) => { if (!(e.target as HTMLElement).closest("a")) show(open ? 0 : 1) }}>

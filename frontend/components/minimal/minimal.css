@@ -1271,15 +1271,18 @@ html:not(.fd-zoomed) .fd:has(.fd-grid, .fd-groups, .fd-listwrap):not(:has(.fd-in
 
 /* Phone: one picture a screen (swipe-panel.tsx), whole and on black in both themes. The words
    stand on it in white over a shade; the record under them is a sheet in the theme's colours. */
-.fd .fd-swipe { --fd-head: 110px; --fd-foot: calc(49px + env(safe-area-inset-bottom)); --fd-open: calc(100dvh - var(--fd-head) - var(--fd-foot) - 64px); --fd-pulled: 0; overflow: hidden; background: #000; }
+.fd .fd-swipe { --fd-head: 110px; --fd-foot: calc(49px + env(safe-area-inset-bottom)); --fd-open: calc(100dvh - var(--fd-head) - var(--fd-foot) - var(--fd-rest)); --fd-rest: 52px; --fd-split: 48dvh; --fd-pulled: 0; overflow: hidden; background: #000; }
 .fd .fd-swipe:focus, .fd .fd-swipe-pages:focus { outline: none; }
 .fd .fd-swipe-pages { position: absolute; inset: 0; overflow-y: auto; overscroll-behavior: contain; scroll-snap-type: y mandatory; scrollbar-width: none; }
 .fd .fd-swipe-pages::-webkit-scrollbar { display: none; }
 .fd .fd-swipe-page { box-sizing: border-box; display: flex; align-items: flex-start; justify-content: center; height: 100%; padding-left: 6px; overflow: hidden; scroll-snap-align: start; scroll-snap-stop: always; }
-/* The whole screen, or the upper 42% of it once the record is pulled up under it. */
-.fd .fd-swipe-page > * { height: calc(100% - var(--fd-pulled) * (100% - 42dvh)); transition: height .28s cubic-bezier(.2, .8, .2, 1); }
+/* The whole screen, or its upper part, under the logo, once the record is pulled up. */
+.fd .fd-swipe-page > * { height: calc(100% - var(--fd-pulled) * (100% - var(--fd-split) + var(--fd-rest))); margin-top: calc(var(--fd-pulled) * var(--fd-rest)); transition: height .28s cubic-bezier(.2, .8, .2, 1), margin-top .28s cubic-bezier(.2, .8, .2, 1); }
 .fd .fd-swipe-open { --fd-pulled: 1; }
-.fd .fd-swipe-dragged .fd-swipe-page > * { transition: none; }
+.fd .fd-swipe-dragged .fd-swipe-page > *, .fd .fd-swipe-dragged .fd-swipe-logo { transition: none; }
+/* The logo keeps its place from the feed, on the page's ground, and leaves with the record. */
+.fd .fd-swipe-logo { position: absolute; top: 0; left: 0; right: 0; z-index: 1; box-sizing: border-box; height: calc(var(--fd-rest) + 1px); padding-top: 10px; background: var(--fd-bg); opacity: var(--fd-pulled); transition: opacity .2s; }
+.fd .fd-swipe:not(.fd-swipe-open) .fd-swipe-logo { pointer-events: none; }
 .fd .fd-swipe-page img { width: 100%; object-fit: contain; }
 .fd .fd-swipe-page span { box-sizing: border-box; display: flex; align-items: center; padding: 16px; font-size: 20px; line-height: 135%; text-align: center; overflow-wrap: anywhere; }
 /* One finger moves a zoomed picture, not the list. */
@@ -1287,7 +1290,7 @@ html.fd-zoomed .fd .fd-swipe-pages, .fd .fd-swipe-open .fd-swipe-pages { overflo
 .fd .fd-swipe-shade { position: absolute; inset: 0; touch-action: none; transition: background-color .2s; }
 .fd .fd-swipe-full .fd-swipe-shade { background: rgba(0, 0, 0, .5); }
 .fd .fd-swipe-sheet { position: absolute; left: 0; right: 0; bottom: calc(var(--fd-foot) - var(--fd-open)); transition: transform .28s cubic-bezier(.2, .8, .2, 1), opacity .2s; }
-.fd .fd-swipe-open .fd-swipe-sheet { transform: translateY(calc(42dvh - 64px - var(--fd-open))); }
+.fd .fd-swipe-open .fd-swipe-sheet { transform: translateY(calc(var(--fd-split) - var(--fd-rest) - var(--fd-open))); }
 .fd .fd-swipe-full .fd-swipe-sheet { transform: translateY(calc(-1 * var(--fd-open))); }
 .fd .fd-swipe-clear .fd-swipe-sheet, .fd .fd-swipe-clear .fd-info-bar { opacity: 0; pointer-events: none; }
 .fd .fd-swipe-head { position: relative; box-sizing: border-box; padding: 0 16px 4px 22px; color: #fff; touch-action: none; user-select: none; -webkit-user-select: none; cursor: pointer; transition: color .2s, background-color .2s; }
