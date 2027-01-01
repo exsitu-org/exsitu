@@ -231,6 +231,19 @@ test('store: only desk-review matches with a Q-id and a stated method', () => {
   assert.match(store._note, /not verified/i);
 });
 
+test('store: sites are held, and no two sites of a country share a key with different items', () => {
+  assert.ok(Object.keys(store.sites).length > 100);
+  for (const [country, bySite] of Object.entries(store.sites)) {
+    const seen = new Map();
+    for (const [site, e] of Object.entries(bySite)) {
+      const k = wd.siteKey(site);
+      assert.ok(!seen.has(k) || seen.get(k) === e.qid, `${country}: ${site}`);
+      seen.set(k, e.qid);
+    }
+  }
+  assert.equal(wd.forSite('Iraq', 'Khorsabad').qid, 'Q253208');
+});
+
 test('wikidata lookups: case-insensitive, site spellings share one key', () => {
   const sites = wd.index({ sites: { Iraq: { Assur: { qid: 'Q1' } } }, countries: { Egypt: { qid: 'Q79' } }, institutions: { Rijksmuseum: { qid: 'Q2' } } });
   assert.equal(sites.sites.get(`iraq\u0000${wd.siteKey('Assur?')}`).qid, 'Q1');
