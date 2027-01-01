@@ -193,8 +193,26 @@ def parse_page(page: str) -> dict:
             strong = re.findall(r"<strong>(.*?)</strong>", m.group(1), re.S)
             out[key] = "; ".join(_clean(s) for s in strong if _clean(s)) or None
     imgs = re.findall(r'property="og:image" content="(%s/pics/[^"]+)"' % re.escape(BASE), page)
-    out["image"] = html.unescape(imgs[0]) if imgs else None
+    # the museum's "no image" drawing is not a picture of the artifact
+    out["image"] = html.unescape(imgs[0]) if imgs and "Platzhalter" not in imgs[0] else None
     return out
+
+
+def read_page(url: str, retries: int = 3) -> dict:
+    """One cache record. Every object page has a title: in October 2026 the site sent 35 pages without
+    one, or any other field, with HTTP 200. Such a page is read again; if it stays empty it is kept with
+    status 0, so a later run tries it once more instead of importing an empty record."""
+    for attempt in range(retries):
+        status, page = get(url)
+        rec = {"url": url, "status": status, "fetched": time.strftime("%Y-%m-%d")}
+        if status != 200:
+            return rec
+        fields = parse_page(page)
+        if fields["title"]:
+            return {**rec, **fields}
+        if attempt < retries - 1:
+            pause(5 * (attempt + 1))
+    return {**rec, "status": 0, "error": "page without a title"}
 
 
 def cmd_fetch(args) -> None:
@@ -203,7 +221,7 @@ def cmd_fetch(args) -> None:
     if os.path.exists(args.cache):
         for line in open(args.cache, encoding="utf-8"):
             r = json.loads(line)
-            if r.get("status") == 200:
+            if r.get("status") == 200 and r.get("title"):
                 done.add(r["url"])
     todo = [u for u in urls if u not in done]
     if args.limit:
@@ -211,10 +229,7 @@ def cmd_fetch(args) -> None:
     print(f"{len(urls)} urls, {len(done)} cached, fetching {len(todo)}", flush=True)
     with open(args.cache, "a", encoding="utf-8") as out:
         for i, url in enumerate(todo, 1):
-            status, page = get(url)
-            rec = {"url": url, "status": status, "fetched": time.strftime("%Y-%m-%d")}
-            if status == 200:
-                rec.update(parse_page(page))
+            rec = read_page(url)
             out.write(json.dumps(rec, ensure_ascii=False) + "\n")
             out.flush()
             if i % 500 == 0:
@@ -435,7 +450,7 @@ def cmd_map(args) -> None:
     stats, unresolved = collections.Counter(), collections.Counter()
     kept, flagged, today = [], [], time.strftime("%Y-%m-%d")
     for url, d in rows.items():
-        if d.get("status") != 200:
+        if d.get("status") != 200 or not d.get("title"):  # an empty page is no record
             stats[f"fetch HTTP {d.get('status')}"] += 1
             continue
         o = choose_origin(d.get("thesaurus"), places)
