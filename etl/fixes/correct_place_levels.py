@@ -7,7 +7,8 @@ towns, named places drawn on the middle of their country, named places without a
 and buildings the museum names that were not recorded as spots. The corrections are in
 place_levels.tsv, one line per label, each written by hand and with the source of its point:
 
-  fix      wrong place or country; replaces label, country and point
+  fix      wrong place or country; replaces label, country and point. Without a point it only renames:
+           one place under two names, or a province the museum names shown as the town (2027-01-01)
   move     a landmark that belongs to a town: the town becomes the site, the landmark the
            spot; the record keeps its own point
   place    a named place without a country, or drawn on its country's middle, gets its country
@@ -49,7 +50,7 @@ from collections import Counter, defaultdict
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from audit.audit_places import get_conn  # noqa: E402
 
-TAG = '[place-levels] 2026-12-24 desk review'
+TAG = '[place-levels] desk review'
 TABLE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'place_levels.tsv')
 TEXT_TAG = '[place-levels] place_name from the museum\'s current record; was: '
 FIELDS = ['place_name', 'place_name_normalized', 'city_en', 'country_en', 'precise_place', 'historical_name',
