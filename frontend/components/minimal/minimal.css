@@ -1278,7 +1278,7 @@ html:not(.fd-zoomed) .fd:has(.fd-grid, .fd-groups, .fd-listwrap):not(:has(.fd-in
 html:has(.fd .fd-swipe), html:has(.fd .fd-swipe) body, .fd:has(.fd-swipe) { background: #000; }
 .fd .fd-edge { position: fixed; top: 0; left: 0; right: 0; z-index: 1; height: 6px; background: var(--fd-bg); }
 .fd .fd-edge-end { top: auto; bottom: 0; }
-.fd .fd-swipe .fd-edge { background: #000; }
+.fd .fd-swipe .fd-edge { z-index: 11; background: #000; } /* over the bar, which has no colour here */
 .fd .fd-swipe-pages { position: absolute; inset: 0; overflow-y: auto; overscroll-behavior: contain; scroll-snap-type: y mandatory; scrollbar-width: none; }
 .fd .fd-swipe-pages::-webkit-scrollbar { display: none; }
 .fd .fd-swipe-page { box-sizing: border-box; display: flex; align-items: center; justify-content: center; height: 100%; padding-left: 6px; overflow: hidden; scroll-snap-align: start; scroll-snap-stop: always; }
@@ -1287,7 +1287,7 @@ html:has(.fd .fd-swipe), html:has(.fd .fd-swipe) body, .fd:has(.fd-swipe) { back
 /* One finger moves a zoomed picture, not the list. */
 html.fd-zoomed .fd .fd-swipe-pages { overflow-y: hidden; }
 /* The shade reaches above the words, so its edge is never seen. Swipes pass through the words. */
-.fd .fd-swipe-words { position: absolute; left: 0; right: 0; bottom: 0; box-sizing: border-box; padding: 72px 16px calc(16px + env(safe-area-inset-bottom)) 22px; color: #fff; background: linear-gradient(transparent, rgba(0, 0, 0, .55) 50%, rgba(0, 0, 0, .8)); pointer-events: none; }
+.fd .fd-swipe-words { position: absolute; left: 0; right: 0; bottom: 0; box-sizing: border-box; padding: 72px 16px calc(52px + env(safe-area-inset-bottom)) 22px; color: #fff; background: linear-gradient(transparent, rgba(0, 0, 0, .55) 50%, rgba(0, 0, 0, .8)); pointer-events: none; transition: opacity .2s; }
 .fd .fd-swipe-line { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
 .fd .fd-swipe-line h2 { flex: 1 1 auto; min-width: 0; margin: 0; font-size: 18px; line-height: 135%; font-weight: 700; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .fd .fd-swipe-line a { flex: 0 1 auto; min-width: 0; max-width: 55%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; margin: -10px 0; padding: 10px 0; font-size: 13px; pointer-events: auto; }
@@ -1296,5 +1296,8 @@ html.fd-zoomed .fd .fd-swipe-pages { overflow-y: hidden; }
 .fd .fd-swipe-from { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin: 2px 0 0; font-size: 14px; line-height: 150%; }
 .fd .fd-swipe-to { white-space: nowrap; }
 .fd .fd-swipe-credit { margin: 2px 0 0; font-size: 12px; line-height: 150%; opacity: .75; overflow-wrap: anywhere; }
-.fd .fd-swipe-close { position: absolute; top: 12px; right: 16px; padding: 8px 12px; background: #000; color: #fff; }
-.fd .fd-swipe-close:not(:focus-visible) { opacity: 0; pointer-events: none; }
+.fd .fd-swipe .fd-info-bar { background: transparent; transition: opacity .2s; }
+.fd .fd-swipe .fd-info-bar button { color: #fff; }
+.fd .fd-swipe .fd-info-bar button:disabled { opacity: .45; }
+.fd .fd-swipe-clear .fd-swipe-words, .fd .fd-swipe-clear .fd-info-bar { opacity: 0; pointer-events: none; }
+.fd .fd-swipe-clear .fd-swipe-line a { pointer-events: none; }
