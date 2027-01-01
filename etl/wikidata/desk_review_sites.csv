@@ -799,3 +799,75 @@ sample,key,qid,decision,note
 3,country=United States&site=Danvers,Q1066487,correct,
 3,country=United States&site=Carson City,Q40881,correct,
 3,country=Mexico&site=San Miguel Aguacomulican,Q20231790,correct,
+by-hand,country=Chile&site=San Gregorio,Q187816,correct,chosen among the candidates
+by-hand,country=Tunisia&site=Carthage,Q6343,correct,chosen among the candidates
+by-hand,country=Egypt&site=Faiyum,Q30656,correct,chosen among the candidates
+by-hand,country=Bolivia&site=Tiahuanaco,Q61750,correct,chosen among the candidates
+by-hand,country=Iran&site=Chogha Zanbil,Q4523,correct,chosen among the candidates
+by-hand,country=Papua New Guinea&site=East Sepik,Q690880,correct,chosen among the candidates
+by-hand,country=Peru&site=Nasca,Q1711521,correct,chosen among the candidates
+by-hand,country=Papua New Guinea&site=New Ireland,Q215089,correct,chosen among the candidates
+by-hand,country=Ecuador&site=Esmeraldas,Q335526,correct,chosen among the candidates
+by-hand,country=Bolivia&site=La Paz,Q1491,correct,chosen among the candidates
+by-hand,"country=United States&site=Gloucester County, New Jersey",Q502463,correct,chosen among the candidates
+by-hand,country=Italy&site=Vulci,Q931172,correct,chosen among the candidates
+by-hand,country=Chile&site=Rapa Nui,Q14452,correct,chosen among the candidates
+by-hand,country=Paraguay&site=Gran Chaco,Q14217414,correct,chosen among the candidates
+by-hand,country=Colombia&site=Sierra Nevada de Santa Marta,Q26728,correct,chosen among the candidates
+by-hand,country=Iraq&site=Drehem,Q3411130,correct,chosen among the candidates
+by-hand,country=Peru&site=Luya,Q268277,correct,chosen among the candidates
+by-hand,country=United States&site=Laguna Pueblo,Q30258195,correct,chosen among the candidates
+by-hand,country=Egypt&site=Upper Egypt,Q203751,correct,chosen among the candidates
+by-hand,country=Mali&site=Bamako,Q3703,correct,chosen among the candidates
+by-hand,country=New Caledonia&site=Farino,Q9713,correct,chosen among the candidates
+by-hand,country=New Caledonia&site=Houaïlou,Q9716,correct,chosen among the candidates
+by-hand,country=New Caledonia&site=Touho,Q9756,correct,chosen among the candidates
+by-hand,country=Indonesia&site=Cenderawasih Bay,Q1053381,correct,chosen among the candidates
+by-hand,country=Greece&site=Thebes,Q5760,correct,chosen among the candidates
+by-hand,country=Namibia&site=Etosha Pan,Q280231,correct,chosen among the candidates
+by-hand,country=Ecuador&site=Pichincha,Q272586,correct,chosen among the candidates
+by-hand,country=Netherlands&site=Amsterdam,Q727,correct,chosen among the candidates
+by-hand,country=Bolivia&site=Oruro,Q35246,correct,chosen among the candidates
+by-hand,country=Gabon&site=Okondja,Q4332646,correct,chosen among the candidates
+by-hand,country=French Polynesia&site=Hiva Oa,Q937908,correct,chosen among the candidates
+by-hand,country=Greece&site=Samothrace,Q203175,correct,chosen among the candidates
+by-hand,country=Greece&site=Eretria,Q320367,correct,chosen among the candidates
+by-hand,country=Indonesia&site=Sumba,Q206368,correct,chosen among the candidates
+by-hand,country=Egypt&site=Heliopolis,Q191687,correct,chosen among the candidates
+by-hand,country=Egypt&site=Assiut,Q29962,correct,chosen among the candidates
+by-hand,country=Algeria&site=Tamanghasset,Q205792,correct,chosen among the candidates
+by-hand,country=Papua New Guinea&site=Maprik,Q3711139,correct,chosen among the candidates
+by-hand,country=Panama&site=Chiriquí,Q739651,correct,chosen among the candidates
+by-hand,country=United States&site=Cochiti Pueblo,Q1105155,correct,chosen among the candidates
+by-hand,country=China&site=Kuqa,Q1023116,correct,chosen among the candidates
+by-hand,country=France&site=Saint-Denis,Q160506,correct,chosen among the candidates
+by-hand,country=Italy&site=Sicily,Q1460,correct,chosen among the candidates
+by-hand,country=Italy&site=Lombardy,Q1210,correct,chosen among the candidates
+by-hand,country=Indonesia&site=Sumbawa,Q186367,correct,chosen among the candidates
+by-hand,country=Northern Mariana Islands&site=Saipan,Q51679,correct,chosen among the candidates
+by-hand,country=United States&site=Klamath Reservation,Q124246493,correct,chosen among the candidates
+by-hand,country=Japan&site=Nara,Q169134,correct,chosen among the candidates
+by-hand,country=Guatemala&site=Quiché,Q669802,correct,chosen among the candidates
+by-hand,country=Iraq&site=Tell Asmar,Q375685,correct,chosen among the candidates
+by-hand,country=Martinique&site=Saint-Pierre,Q589980,correct,chosen among the candidates
+by-hand,country=North America&site=Great Lakes,Q7347,correct,chosen among the candidates
+by-hand,country=Malaysia&site=Malay Peninsula,Q18758,correct,chosen among the candidates
+by-hand,country=Madagascar&site=Antoetra,Q2853428,correct,chosen among the candidates
+by-hand,country=Puerto Rico&site=Luquillo,Q1984618,correct,chosen among the candidates
+by-hand,"country=United States&site=Lake County, California",Q156361,correct,chosen among the candidates
+by-hand,country=Canada&site=Fury and Hecla Strait,Q691945,correct,chosen among the candidates
+by-hand,country=Ukraine&site=Feodosia,Q158491,correct,chosen among the candidates
+by-hand,country=Peru&site=Loreto,Q200938,correct,chosen among the candidates
+by-hand,country=Myanmar&site=Shan,Q456847,correct,chosen among the candidates
+by-hand,country=Guatemala&site=Almolonga,Q284830,correct,chosen among the candidates
+by-hand,country=Madagascar&site=Betioky,Q831450,correct,chosen among the candidates
+by-hand,country=India&site=Kumbakonam,Q913399,correct,chosen among the candidates
+by-hand,country=Egypt&site=Merimde Beni Salama,Q1262502,correct,chosen among the candidates
+by-hand,country=Indonesia&site=East Nusa Tenggara,Q5061,correct,chosen among the candidates
+by-hand,country=Colombia&site=Bogotá,Q2841,correct,chosen among the candidates
+by-hand,country=Chile&site=Natales,Q51043,correct,chosen among the candidates
+by-hand,country=Spain&site=Granada,Q8810,correct,chosen among the candidates
+by-hand,country=United States&site=Turkey Point,Q34726041,wrong,a namesake far off
+by-hand,country=Kenya&site=Kitui District,Q122955305,wrong,a namesake far off
+by-hand,country=Panama&site=Herrera,Q21042817,wrong,a namesake far off
+by-hand,country=India&site=Nalanda,Q77633,wrong,the district; the site is meant

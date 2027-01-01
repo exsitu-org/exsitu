@@ -153,7 +153,7 @@ entry names its method and confidence (`accepted`, `accepted-desk-review`, `owne
 any geographic class, not necessarily a state: "Central Asia" or "Polynesia" are matched to a region item, not to a
 country. A place or institution without an entry carries no identifier.
 
-The store holds 8,996 of 14,256 sites (January 2027), which cover 83% of the records that name a site. The method of a site entry says
+The store holds 9,238 of 14,256 sites (January 2027), which cover 89% of the records that name a site. The method of a site entry says
 how it was matched: by the name of its GeoNames entry (`geonames-name`), by its Wikidata label (`wikidata-label`), or by one of the general rules
 of `match_wikidata_sites_phase_c.py` (`rules:…`). In a desk review of a random sample of 200, 1 was wrong and 5 were unsure
 (0.5%, 95% interval 0.1% to 2.8%; 3.0% with the unsure ones); these six were taken out. Ambiguous sites are left without an

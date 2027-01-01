@@ -21,7 +21,12 @@ Accepted in addition, always with a place type, the 25 km / area limit of phase 
   type-word       its label equals the exsitu name but for a type word (Majiayao / Majiayao Site); a river never stands for a region
   alias           the exsitu name is an alias of the item (Tiahuanaco / Tiwanaku); only where the country can be compared
                   and no further off than a town may be
-Country gate: the item's country, or, for a dependent territory with its own ISO code, the state Wikidata gives that
+A site's own name counts before its historical names: Cairo is Cairo, though Fustat and Heliopolis are filed under it.
+A large region (LARGE: a first-level division, historical or cultural region, island group, mountain range, plain) whose English
+label is the site's own name may lie up to REGION_KM from the exsitu point: two centre points of Mesopotamia or Patagonia are
+easily that far apart. A hill, ward or canyon may not. Where the country cannot be compared, a first-level division may not either.
+A pair chosen by hand (desk_review_sites.csv, sample "by-hand", decision "correct") is taken as it is.
+Country gate: the item's country (by ISO code, or the item the store holds for that country), or, for a dependent territory with its own ISO code, the state Wikidata gives that
 territory (Tahiti: French Polynesia, France). Contested places (phase A's list) are left out of that second way.
 Everything else stays "review" or "none".
 
@@ -29,6 +34,7 @@ Writes etl/reports/wikidata_match_places_phase_c.csv (every site, with its final
 """
 import argparse
 import csv
+import json
 import math
 import re
 import sys
@@ -57,6 +63,11 @@ WATER_WORDS = r"\b(river|rio|lake|lac|lago|laguna|lagoon|fleuve|riviere|oued|wad
 TOWN_KM = 10.0       # a town this far from the exsitu point is often the namesake of a region (Idlib, Bouira)
 RIVAL_KM, FAR_KM = 1.0, 2.0
 PARK_WORDS = r"\b(park|reserve|reservation|refuge|sanctuary|monument)\b"
+REGION_KM = 300.0
+FIRST_LEVEL, REGION_ITSELF = "Q10864048", "Q82794"
+LARGE = {FIRST_LEVEL: "first-level administrative division", "Q1620908": "historical region", "Q3502482": "cultural region",
+         "Q3024240": "historical country", "Q28171280": "ancient civilization", "Q1402592": "island group",
+         "Q46831": "mountain range", "Q34763": "peninsula", "Q160091": "plain"}
 SITE_KM = 5.0
 TOWN_LIKE = {"Q15284": "municipality", "Q3257686": "locality"}      # with Q486972: what a region's name must not land on
 DUPLICATE = "Q17362920"     # Wikimedia duplicated page
@@ -128,12 +139,12 @@ def details(http, qids):
         vals = " ".join(f"wd:{q}" for q in batch)
         rows = http.sparql(f"""SELECT * WHERE {{ VALUES ?i {{ {vals} }} {{ ?i rdfs:label ?l FILTER(LANG(?l) IN ("en","mul")) }}
   UNION {{ ?i schema:description ?d FILTER(LANG(?d)="en") }} UNION {{ ?i wdt:P1566 ?g }} UNION {{ ?i wdt:P625 ?c }}
-  UNION {{ ?i wdt:P17/wdt:P297 ?iso }} UNION {{ ?i wdt:P31 ?t . OPTIONAL {{ ?t rdfs:label ?tl FILTER(LANG(?tl)="en") }} }}
+  UNION {{ ?i wdt:P17/wdt:P297 ?iso }} UNION {{ ?i wdt:P17 ?p17 }} UNION {{ ?i wdt:P31 ?t . OPTIONAL {{ ?t rdfs:label ?tl FILTER(LANG(?tl)="en") }} }}
   UNION {{ ?i p:P2046/psn:P2046/wikibase:quantityAmount ?a }} }}""")
         if rows is None:
             sys.exit("detail query failed: " + "; ".join(http.errors))
         for q in batch:
-            D[q] = dict(en="", mul="", desc="", types={}, iso=set(), gn=set(), coord=[], area=0.0)
+            D[q] = dict(en="", mul="", desc="", types={}, iso=set(), p17=set(), gn=set(), coord=[], area=0.0)
         for b in rows:
             d = D[mw.qid_of(b["i"]["value"])]
             if "l" in b:
@@ -148,6 +159,8 @@ def details(http, qids):
                     d["coord"].append(p)
             if "iso" in b:
                 d["iso"].add(b["iso"]["value"])
+            if "p17" in b:
+                d["p17"].add(mw.qid_of(b["p17"]["value"]))
             if "a" in b:
                 d["area"] = max(d["area"], float(b["a"]["value"]))
             if "t" in b:
@@ -230,7 +243,9 @@ def main():
         return ""
 
     with open(Path(__file__).with_name("desk_review_sites.csv"), encoding="utf-8") as fh:
-        rejected = {(r["key"], r["qid"]) for r in csv.DictReader(fh) if r["decision"] != "correct"}
+        desk = list(csv.DictReader(fh))
+    rejected = {(r["key"], r["qid"]) for r in desk if r["decision"] != "correct"}
+    chosen = {r["key"]: r["qid"] for r in desk if r["sample"] == "by-hand" and r["decision"] == "correct"}
     words = museum_words(mw.db_connect())
 
     def names_of(r):
@@ -329,11 +344,13 @@ def main():
                         hit[k][q].add(f"{via}@{b['n']['xml:lang']}")
     for k in todo:
         cands[k] |= set(hit[k])
-    D.update(details(http, {q for k in todo for q in cands[k]} - set(D)))
+    D.update(details(http, ({q for k in todo for q in cands[k]} | set(chosen.values())) - set(D)))
     allt = {t for d in D.values() for t in d["types"]}
-    cls = closure(http, allt, {**NOT_A_PLACE, **PROTECTED, **PLACE_ANYWAY, **NOT_BY_ALIAS, **WATER, **TOWN_LIKE})
+    cls = closure(http, allt, {**NOT_A_PLACE, **PROTECTED, **PLACE_ANYWAY, **NOT_BY_ALIAS, **WATER, **TOWN_LIKE, **LARGE})
     geo = pa.geo_classes(http, allt)
     sov = sovereigns(http, {v for v in isomap.values()})
+    store = json.loads((Path(mw.__file__).resolve().parents[2] / "backend/src/api/linked-data/lib/wikidata-ids.json").read_text(encoding="utf-8"))
+    country_qid = {c: e["qid"] for c, e in store["countries"].items()}
     contested = {isomap[mw.fold(c)] for c in pa.CONTESTED if mw.fold(c) in isomap}
 
     rows = []
@@ -347,6 +364,9 @@ def main():
             return dict(base, qid=q, wikidata_label=d["en"] or d["mul"] or r["wikidata_label"], wikidata_description=d["desc"],
                         wikidata_types="|".join(sorted(t for t in d["types"].values() if t)), wikidata_lat=la, wikidata_lon=lo,
                         distance_km=round(km, 1) if km is not None else "", geonames_id=next(iter(d["gn"])) if len(d["gn"]) == 1 else "", **kw)
+        if k in chosen:
+            rows.append(fill(chosen[k], method="by hand", confidence="accepted", reason="chosen by hand (desk review)", other_candidates=""))
+            continue
         if r["confidence"] == "accepted" and k not in withdrawn:
             x = fill(r["qid"])
             x["geonames_id"] = r["geonames_id"] or x["geonames_id"]
@@ -366,9 +386,13 @@ def main():
                 continue
             km = km_of(q, r)
             lim = max(mw.SITE_RADIUS_KM, 0.6 * math.sqrt(d["area"] / math.pi) / 1000) if d["area"] else mw.SITE_RADIUS_KM
-            if km > lim:
+            own = mw.fold(r["site_or_name"])
+            ks = set().union(*kinds(q, cls))
+            region = own in {mw.fold(d["en"]), mw.fold(d["mul"])} and not ks & {"Q486972", "Q839954", "Q23442", *TOWN_LIKE, *WATER} \
+                and bool(ks & (set(LARGE) if iso else set(LARGE) - {FIRST_LEVEL}) or REGION_ITSELF in d["types"] and (iso or FIRST_LEVEL not in ks))
+            if km > (max(lim, REGION_KM) if region else lim):
                 continue
-            okc = not iso or iso in d["iso"] or bool(iso not in contested and sov.get(iso, set()) & d["iso"])
+            okc = not iso or iso in d["iso"] or country_qid.get(r["country"]) in d["p17"] or bool(iso not in contested and sov.get(iso, set()) & d["iso"])
             if not okc:
                 near_any.append(q)
                 continue
@@ -389,6 +413,10 @@ def main():
                     continue
                 elif any(v.startswith("alias@") for v in via) or q in re.findall(r"Q\d+", r["qid"]) and "alias match only" in r["reason"]:
                     tiers["alias"].append(q)
+        own = mw.fold(r["site_or_name"])
+        mine = [q for q in tiers["label"] if own in {mw.fold(D[q]["en"]), mw.fold(D[q]["mul"])}]
+        if mine and k not in dig:
+            tiers["label"] = mine
         for t in ("label", "label-language"):      # of two namesakes the one on the point, if the others are off it
             on = [q for q in tiers[t] if km_of(q, r) <= RIVAL_KM]
             if k not in dig and len(tiers[t]) > 1 and len(on) == 1 and all(km_of(q, r) >= FAR_KM for q in tiers[t] if q != on[0]):
