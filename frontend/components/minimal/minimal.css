@@ -487,7 +487,9 @@ html[data-fd-theme="dark"]:has(.fd) { background: #0b0b0b; }
 /* Each picture whole, in a square: nothing is cropped. */
 .fd .fd-ent-grid a { display: flex; align-items: center; justify-content: center; aspect-ratio: 1; min-width: 0; min-height: 0; overflow: hidden; }
 .fd .fd-ent-grid img { display: block; width: 100%; height: 100%; object-fit: contain; }
-.fd .fd-ent-grid .fd-ent-noimg { box-sizing: border-box; padding: 8px; font-size: 13px; text-align: center; overflow-wrap: anywhere; }
+.fd .fd-ent-grid .fd-ent-noimg { position: relative; box-sizing: border-box; padding: 8px; font-size: 13px; text-align: center; overflow-wrap: anywhere; }
+/* While a picture is on its way it lies over its card, unseen, and takes no room from the number. */
+.fd .fd-ent-grid .fd-ent-noimg img { position: absolute; inset: 0; }
 .fd .fd-ent-pagination { display: flex; gap: 20px; margin: 0; }
 .fd .fd-ent-pagination a { text-decoration: underline; text-underline-offset: 2px; }
 @media (min-width: 900px) {
