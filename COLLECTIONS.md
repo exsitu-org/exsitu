@@ -1,8 +1,10 @@
 # exsitu — Collection Roadmap
 
-Current (29 December 2026, from the public API): **1,205,055 artifacts indexed · 1,083,000+ on the map · 238 collections**
+Current (1 January 2027): **916,165 artifacts indexed · 806,145 on the map · 276 collections**
 
-The others have no located origin in their institution's record yet. 19 collections are indexed directly; the others via Joconde and Europeana.
+The others have no located origin in their institution's record yet. 18 collections are indexed directly,
+168 via Joconde, 51 via Europeana and 39 via vHMML. The total fell in January 2027 because the 291,959 records of the Musée du
+quai Branly are not shown at present.
 
 This document tracks indexed collections, planned integrations, and contribution priorities.
 
@@ -13,7 +15,7 @@ This document tracks indexed collections, planned integrations, and contribution
 | # | Institution | Location | Artifacts | Method | Status |
 |---|-------------|----------|---------|--------|--------|
 | 1 | Ethnologisches Museum | Berlin | 99,365 | SMB API, search.smb.museum | ✅ Live |
-| 2 | Victoria and Albert Museum | London | 21,497 | REST API | ✅ Live |
+| 2 | Victoria and Albert Museum | London | 21,492 | REST API | ✅ Live |
 | 3 | The Metropolitan Museum of Art | New York | 27,759 | REST API (CC0) | ✅ Live |
 | 4 | Ägyptisches Museum und Papyrussammlung | Berlin | 6,328 | SMB API, museum-digital | ✅ Live |
 | 5 | Museum für Islamische Kunst | Berlin | 12,409 | SMB API, museum-digital | ✅ Live |
@@ -43,8 +45,8 @@ Korea, "Afrika südlich der Sahara"), no geography, or no point for the country 
 ## Via Joconde — live since December 2026
 
 Joconde is the French Ministry of Culture's catalogue of the museums of France (Licence Ouverte 2.0). Each
-record is attributed to its holding museum and links to its page on POP. Indexed are 33,039 artifacts of 168
-museums whose origin lies outside Europe. Louvre deposits already indexed from the Louvre are left out.
+record is attributed to its holding museum and links to its page on POP. The catalogue has about 1.08 million records;
+indexed are the 33,039 artifacts of 168 museums whose origin lies outside Europe. Louvre deposits already indexed from the Louvre are left out.
 Resolver: `etl/sources/scrape_joconde.py`, import: `etl/sources/import_joconde.py`.
 
 ---
@@ -53,8 +55,9 @@ Resolver: `etl/sources/scrape_joconde.py`, import: `etl/sources/import_joconde.p
 
 vHMML is the manuscript catalogue of the Hill Museum & Manuscript Library (HMML, CC BY 4.0). Indexed are 3,069
 manuscripts from outside Western Europe in 39 European and North American libraries, each attributed to its holding
-library and linked to that library's own page where vHMML gives a working one, otherwise to its vHMML page. Records
-carry no pictures: vHMML's images may not be reused. Resolver: `etl/sources/scrape_vhmml.py`, import:
+library and linked to that library's own page where vHMML gives a working one, otherwise to its vHMML page. vHMML's
+images may not be reused, so most records have no picture; 193 show the library's own (170 Österreichische
+Nationalbibliothek, 23 Bayerische Staatsbibliothek, `etl/sources/vhmml_library_images.py`). Resolver: `etl/sources/scrape_vhmml.py`, import:
 `etl/sources/import_vhmml.py`.
 
 ---
@@ -68,12 +71,12 @@ Europe, that can be mapped (origin point and museum location known) and whose im
 (`etl/sources/check_europeana_images.py`), excluding SMB, V&A, Met and AIC (indexed directly), natural-history
 providers, and objects held in their country of origin. Each image is credited with its own licence.
 
-84,041 objects from 51 institutions (the Rijksmuseum, first reached this way, is now indexed directly):
+75,191 artifacts from 51 institutions (the Rijksmuseum, first reached this way, is now indexed directly):
 
 | # | Institution | Location | Artifacts |
 |---|-------------|----------|-----------|
 | 1 | Museum of Ethnography | Stockholm, Sweden | 29,514 |
-| 2 | The Museum of Mediterranean and Near Eastern Antiquities | Stockholm, Sweden | 19,559 |
+| 2 | The Museum of Mediterranean and Near Eastern Antiquities | Stockholm, Sweden | 10,709 |
 | 3 | Museum of Far Eastern Antiquities | Stockholm, Sweden | 16,389 |
 | 4 | Museum of World Culture | Göteborg, Sweden | 7,984 |
 | 5 | Dresden State Art Collections. Porcelain collection | Dresden, Germany | 7,918 |
@@ -146,7 +149,6 @@ Easy to integrate. API key required where noted.
 | 9 | Smithsonian NMNH | Washington | ~500k filtered | REST API, key needed | Single key covers 19 Smithsonian museums |
 | 10 | Smithsonian NMAI | Washington | ~800k | Same API | Native American collections |
 | 15 | Harvard Art Museums | Cambridge | ~250k filtered | REST API, key needed | — |
-| 16 | Cooper Hewitt | New York | ~50k | REST API (CC0) | — |
 
 ---
 
