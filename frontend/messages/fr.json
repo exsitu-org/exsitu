@@ -157,6 +157,7 @@
     "close": "Fermer",
     "previous": "Précédent",
     "next": "Suivant",
+    "fullScreen": "{title} en plein écran",
     "artifact": "Artefact",
     "artifactNumber": "Artefact {id}",
     "imageCredit": "Crédit image",

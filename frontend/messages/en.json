@@ -157,6 +157,7 @@
     "close": "Close",
     "previous": "Previous",
     "next": "Next",
+    "fullScreen": "{title}, full screen",
     "artifact": "Artifact",
     "artifactNumber": "Artifact {id}",
     "imageCredit": "Image credit",

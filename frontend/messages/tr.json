@@ -157,6 +157,7 @@
     "close": "Kapat",
     "previous": "Önceki",
     "next": "Sonraki",
+    "fullScreen": "{title}, tam ekran",
     "artifact": "Eser",
     "artifactNumber": "Eser {id}",
     "imageCredit": "Görsel kaynağı",

@@ -157,6 +157,7 @@
     "close": "Schließen",
     "previous": "Zurück",
     "next": "Weiter",
+    "fullScreen": "{title} im Vollbild",
     "artifact": "Objekt",
     "artifactNumber": "Objekt {id}",
     "imageCredit": "Bildnachweis",

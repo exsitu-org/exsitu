@@ -986,7 +986,7 @@ html[data-fd-theme="dark"]:has(.fd), html[data-fd-theme="dark"]:has(.fd) body { 
 .fd .fd-info { position: fixed; inset: 0; z-index: 1100; overflow-y: auto; overscroll-behavior: contain; background: rgba(0, 0, 0, .5); }
 .fd .fd-info-sheet { box-sizing: border-box; width: min(720px, 100%); min-height: 100%; margin: 0 auto; padding: 10px 16px 32px; background: var(--fd-bg); }
 .fd .fd-info-image { display: flex; justify-content: center; margin: 0 0 16px; }
-.fd .fd-info-image > a { display: flex; justify-content: center; width: 100%; text-decoration: none; }
+.fd .fd-info-image > a, .fd .fd-info-image > button { display: flex; justify-content: center; width: 100%; text-decoration: none; }
 .fd .fd-info-swatch { display: flex; align-items: center; justify-content: center; box-sizing: border-box; width: 100%; height: 48svh; padding: 16px; font-size: 14px; text-align: center; overflow-wrap: anywhere; }
 /* Capped so the picture and the first rows of its record (credit first) share one screen. */
 .fd .fd-info-image img { max-width: 100%; max-height: 48svh; width: auto; height: auto; }
@@ -1078,7 +1078,7 @@ html[data-fd-theme="dark"]:has(.fd), html[data-fd-theme="dark"]:has(.fd) body { 
 .fd .fd-rec .fd-facts th { width: 1%; white-space: nowrap; padding-right: 24px; }
 .fd .fd-rec .fd-facts td { text-align: right; text-wrap: balance; overflow-wrap: break-word; }
 .fd .fd-info-head p, .fd .fd-info-links a { text-wrap: balance; }
-.fd .fd-rec .fd-arrow { display: inline; vertical-align: -2px; }
+.fd .fd-rec .fd-arrow, .fd .fd-swipe-to .fd-arrow { display: inline; vertical-align: -2px; }
 .fd .fd-info-links h3, .fd .fd-rec-mapsection h3 { margin: 0 0 8px; font-size: 14px; line-height: 150%; font-weight: 400; color: var(--fd-fg); }
 .fd .fd-rec-mapsection { margin-top: 20px; }
 .fd .fd-rec-map { position: relative; height: 280px; margin: 0; background: #111; }
@@ -1269,53 +1269,35 @@ html:not(.fd-zoomed) .fd:has(.fd-grid, .fd-groups, .fd-listwrap):not(:has(.fd-in
 .fd .fd-doc .fd-order { scroll-margin-top: 66px; }
 .fd .fd-doc .btns.fd-choice button:disabled { cursor: progress; }
 
-/* Phone: one picture a screen (swipe-panel.tsx), whole and on black in both themes. The words
-   stand on it in white over a shade; the record under them is a sheet in the theme's colours. */
-.fd .fd-swipe { --fd-head: 110px; --fd-foot: calc(49px + env(safe-area-inset-bottom)); --fd-open: calc(100dvh - var(--fd-head) - var(--fd-foot) - var(--fd-rest)); --fd-rest: 52px; --fd-split: 48dvh; --fd-pulled: 0; overflow: hidden; background: #000; }
+/* Phone: one picture a screen (swipe-panel.tsx), whole and on black in both themes, with its
+   words in white over a shade. */
+.fd .fd-swipe { overflow: hidden; background: #000; }
 .fd .fd-swipe:focus, .fd .fd-swipe-pages:focus { outline: none; }
+/* Safari colours its own bars like the page behind and what stands at its edges (.fd-edge), and keeps
+   the last colour it saw: black with the picture, the page's own again with the record. */
+html:has(.fd .fd-swipe), html:has(.fd .fd-swipe) body, .fd:has(.fd-swipe) { background: #000; }
+.fd .fd-edge { position: fixed; top: 0; left: 0; right: 0; z-index: 1; height: 6px; background: var(--fd-bg); }
+.fd .fd-edge-end { top: auto; bottom: 0; }
+.fd .fd-swipe .fd-edge { z-index: 11; background: #000; } /* over the bar, which has no colour here */
 .fd .fd-swipe-pages { position: absolute; inset: 0; overflow-y: auto; overscroll-behavior: contain; scroll-snap-type: y mandatory; scrollbar-width: none; }
 .fd .fd-swipe-pages::-webkit-scrollbar { display: none; }
-.fd .fd-swipe-page { box-sizing: border-box; display: flex; align-items: flex-start; justify-content: center; height: 100%; padding-left: 6px; overflow: hidden; scroll-snap-align: start; scroll-snap-stop: always; }
-/* The whole screen, or its upper part, under the logo, once the record is pulled up. */
-.fd .fd-swipe-page > * { height: calc(100% - var(--fd-pulled) * (100% - var(--fd-split) + var(--fd-rest))); margin-top: calc(var(--fd-pulled) * var(--fd-rest)); transition: height .28s cubic-bezier(.2, .8, .2, 1), margin-top .28s cubic-bezier(.2, .8, .2, 1); }
-.fd .fd-swipe-open { --fd-pulled: 1; }
-.fd .fd-swipe-dragged .fd-swipe-page > *, .fd .fd-swipe-dragged .fd-swipe-logo { transition: none; }
-/* The logo keeps its place from the feed, on the page's ground, and leaves with the record. */
-.fd .fd-swipe-logo { position: absolute; top: 0; left: 0; right: 0; z-index: 1; box-sizing: border-box; height: calc(var(--fd-rest) + 1px); padding-top: 10px; background: var(--fd-bg); opacity: var(--fd-pulled); transition: opacity .2s; }
-.fd .fd-swipe:not(.fd-swipe-open) .fd-swipe-logo { pointer-events: none; }
-.fd .fd-swipe-page img { width: 100%; object-fit: contain; }
-.fd .fd-swipe-page span { box-sizing: border-box; display: flex; align-items: center; padding: 16px; font-size: 20px; line-height: 135%; text-align: center; overflow-wrap: anywhere; }
+.fd .fd-swipe-page { box-sizing: border-box; display: flex; align-items: center; justify-content: center; height: 100%; padding-left: 6px; overflow: hidden; scroll-snap-align: start; scroll-snap-stop: always; }
+.fd .fd-swipe-page img { width: 100%; height: 100%; object-fit: contain; }
+.fd .fd-swipe-page span { padding: 16px; font-size: 20px; line-height: 135%; text-align: center; overflow-wrap: anywhere; }
 /* One finger moves a zoomed picture, not the list. */
-html.fd-zoomed .fd .fd-swipe-pages, .fd .fd-swipe-open .fd-swipe-pages { overflow-y: hidden; }
-.fd .fd-swipe-shade { position: absolute; inset: 0; touch-action: none; transition: background-color .2s; }
-.fd .fd-swipe-full .fd-swipe-shade { background: rgba(0, 0, 0, .5); }
-.fd .fd-swipe-sheet { position: absolute; left: 0; right: 0; bottom: calc(var(--fd-foot) - var(--fd-open)); transition: transform .28s cubic-bezier(.2, .8, .2, 1), opacity .2s; }
-.fd .fd-swipe-open .fd-swipe-sheet { transform: translateY(calc(var(--fd-split) - var(--fd-rest) - var(--fd-open))); }
-.fd .fd-swipe-full .fd-swipe-sheet { transform: translateY(calc(-1 * var(--fd-open))); }
-.fd .fd-swipe-clear .fd-swipe-sheet, .fd .fd-swipe-clear .fd-info-bar { opacity: 0; pointer-events: none; }
-.fd .fd-swipe-head { position: relative; box-sizing: border-box; padding: 0 16px 4px 22px; color: #fff; touch-action: none; user-select: none; -webkit-user-select: none; cursor: pointer; transition: color .2s, background-color .2s; }
-/* The shade reaches above the words, so its edge is never seen. */
-.fd .fd-swipe-head::before { content: ""; position: absolute; inset: -72px 0 calc(-1 * var(--fd-foot)); z-index: -1; background: linear-gradient(transparent, rgba(0, 0, 0, .55) 50%, rgba(0, 0, 0, .8)); pointer-events: none; transition: opacity .2s; }
-.fd .fd-swipe-sheet { z-index: 1; }
-.fd .fd-swipe-open .fd-swipe-head { color: var(--fd-fg); background-color: var(--fd-bg); }
-.fd .fd-swipe-open .fd-swipe-head::before { opacity: 0; }
-.fd .fd-swipe-handle { display: flex; align-items: center; justify-content: center; width: 100%; height: 20px; }
-.fd .fd-swipe-handle i { width: 36px; height: 3px; background: currentColor; opacity: .5; }
+html.fd-zoomed .fd .fd-swipe-pages { overflow-y: hidden; }
+/* The shade reaches above the words, so its edge is never seen. Swipes pass through the words. */
+.fd .fd-swipe-words { position: absolute; left: 0; right: 0; bottom: 0; box-sizing: border-box; padding: 72px 16px calc(52px + env(safe-area-inset-bottom)) 22px; color: #fff; background: linear-gradient(transparent, rgba(0, 0, 0, .55) 50%, rgba(0, 0, 0, .8)); pointer-events: none; transition: opacity .2s; }
 .fd .fd-swipe-line { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
 .fd .fd-swipe-line h2 { flex: 1 1 auto; min-width: 0; margin: 0; font-size: 18px; line-height: 135%; font-weight: 700; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-.fd .fd-swipe-line a { flex: 0 1 auto; min-width: 0; max-width: 55%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; margin: -10px 0; padding: 10px 0; font-size: 13px; }
-.fd .fd-swipe:not(.fd-swipe-open) .fd-swipe-line a[href] { color: #fff !important; }
-.fd .fd-swipe-open .fd-swipe-line a { color: var(--fd-link); }
+.fd .fd-swipe-line a { flex: 0 1 auto; min-width: 0; max-width: 55%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; margin: -10px 0; padding: 10px 0; font-size: 13px; pointer-events: auto; }
+.fd .fd-swipe-line a[href] { color: #fff !important; }
 .fd .fd-swipe-line a svg { display: inline; vertical-align: -2px; margin-left: 2px; }
 .fd .fd-swipe-from { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin: 2px 0 0; font-size: 14px; line-height: 150%; }
 .fd .fd-swipe-to { white-space: nowrap; }
 .fd .fd-swipe-credit { margin: 2px 0 0; font-size: 12px; line-height: 150%; opacity: .75; overflow-wrap: anywhere; }
-/* It overlaps the words above by a pixel: in between, the black behind showed as a line. */
-.fd .fd-swipe-body { position: relative; box-sizing: border-box; height: calc(var(--fd-open) + 1px); margin-top: -1px; padding: 5px 16px 24px 22px; overflow-y: auto; overscroll-behavior: contain; background: var(--fd-bg); visibility: hidden; transition: visibility 0s .28s; }
-.fd .fd-swipe-up .fd-swipe-body { visibility: visible; transition: none; }
-/* The bar stands on the picture too, and takes its own ground back under the record. */
-.fd .fd-swipe .fd-info-bar { background: var(--fd-bg); border-top: 1px solid var(--fd-g4); transition: background-color .2s, border-color .2s, opacity .2s; }
-.fd .fd-swipe:not(.fd-swipe-up) .fd-info-bar { background: transparent; border-color: transparent; }
-.fd .fd-swipe:not(.fd-swipe-up) .fd-info-bar button { color: #fff; }
-.fd .fd-swipe:not(.fd-swipe-up) .fd-info-bar button:disabled { opacity: .45; }
-@media (prefers-reduced-motion: reduce) { .fd .fd-swipe-sheet, .fd .fd-swipe-page > * { transition: none; } }
+.fd .fd-swipe .fd-info-bar { background: transparent; transition: opacity .2s; }
+.fd .fd-swipe .fd-info-bar button { color: #fff; }
+.fd .fd-swipe .fd-info-bar button:disabled { opacity: .45; }
+.fd .fd-swipe-clear .fd-swipe-words, .fd .fd-swipe-clear .fd-info-bar { opacity: 0; pointer-events: none; }
+.fd .fd-swipe-clear .fd-swipe-line a { pointer-events: none; }

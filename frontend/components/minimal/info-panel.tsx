@@ -89,13 +89,15 @@ export function useRecord({ object, photo, mapOpen, onNavigate }: { object: Muse
 }
 
 // What a picture in the feed opens: the picture, then its record as a ruled table. Every value
-// leads to its own view, like a wiki; the picture and the source link lead to the museum.
-export function InfoPanel({ object, photo, mapOpen, onClose, onNavigate, onPrev, onNext }: { object: MuseumObject; photo: string | null; mapOpen: boolean; onClose: () => void; onNavigate: () => void; onPrev?: () => void; onNext?: () => void }) {
+// leads to its own view, like a wiki; the source link leads to the museum, and so does the picture,
+// except on phones, where it opens on the whole screen (swipe-panel.tsx).
+export function InfoPanel({ object, photo, mapOpen, onClose, onNavigate, onPrev, onNext, onPicture, onNearEnd }: { object: MuseumObject; photo: string | null; mapOpen: boolean; onClose: () => void; onNavigate: () => void; onPrev?: () => void; onNext?: () => void; onPicture?: () => void; onNearEnd?: () => void }) {
   const t = useTranslations("record")
   const box = useRef<HTMLDivElement>(null)
   const touch = useRef<[number, number] | null>(null)
   useEffect(() => { box.current?.scrollTo(0, 0) }, [object.id])
   useDialog(box, { onClose, onPrev, onNext })
+  useEffect(() => { onNearEnd?.() }, [object.id, onNearEnd])
 
   const a = object.attributes
   const { share, shared } = useShare(object.id, a.inventory_number ?? t("artifact"))
@@ -115,6 +117,7 @@ export function InfoPanel({ object, photo, mapOpen, onClose, onNavigate, onPrev,
         // and in a zoomed picture it moves the picture.
         if (Math.abs(dx) > 60 && Math.abs(dx) > 1.5 * Math.abs(dy)) (dx < 0 ? onNext : onPrev)?.()
       }}>
+      {onPicture && <i className="fd-edge" aria-hidden="true" />}
       <div className="fd-info-sheet fd-rec">
         <Link href="/" replace onNavigate={onNavigate} className="fd-info-logo" aria-label="exsitu"><LogoLower /></Link>
         <nav className="fd-info-bar" aria-label={t("record")}>
@@ -124,7 +127,7 @@ export function InfoPanel({ object, photo, mapOpen, onClose, onNavigate, onPrev,
           <button type="button" className="fd-info-share" onClick={share} aria-live="polite">{shared || t("share")}</button>
           <CiteButton key={object.id} artifact={{ id: object.id, inventory_number: a.inventory_number, institution_name: a.institution_name, place_name: a.place_name, source_link: a.source_link }} />
         </nav>
-        <RecordBody id={object.id} onNavigate={onNavigate} title={a.inventory_number ?? t("artifact")} image={image} {...record} />
+        <RecordBody id={object.id} onNavigate={onNavigate} title={a.inventory_number ?? t("artifact")} image={image} onPicture={onPicture} {...record} />
       </div>
     </div>
   )
