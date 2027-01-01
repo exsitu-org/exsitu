@@ -179,7 +179,7 @@ export function SwipePanel({ items, id, mapOpen, onShow, onNearEnd, onClose, onN
             <h2>{title}</h2>
             {source && <a href={source} target="_blank" rel="noopener noreferrer">{sourceHost(source)}<ArrowUpRight size={14} strokeWidth={1.5} aria-hidden="true" /></a>}
           </div>
-          <p className="fd-swipe-from">{record.from}{a.institution_name && <> <ArrowRight className="fd-arrow" size={14} strokeWidth={1.5} role="img" aria-label={t("to")} /> {a.institution_name}</>}</p>
+          <p className="fd-swipe-from">{record.from}{a.institution_name && <> <ArrowRight className="fd-arrow" size={14} strokeWidth={1.5} role="img" aria-label={t("to")} />{"\u00a0"}{a.institution_name}</>}</p>
           <p className="fd-swipe-credit">{item.photo ? imageCreditLine(a.institution_name ?? "", a.image_rights) : ""}</p>
         </div>
         <div ref={body} className="fd-swipe-body" inert={!open}
