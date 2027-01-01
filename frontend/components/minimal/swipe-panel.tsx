@@ -25,10 +25,10 @@ const REST = 64 // px of the picture left above a record that has the screen
 /** The drawer: closed, the record under the picture, the record alone. */
 type Stage = 0 | 1 | 2
 
-// What a picture in the feed opens on a phone: one picture a screen, in the feed's order. A swipe
-// up brings the next one. Its name, place and credit stand on the picture and a tap on it clears
-// and the bar away. Pulled up, they bring the record, with the picture smaller above it; reading on
-// gives the record the screen.
+// What a picture in the feed opens on a phone: the picture with its record under it. A tap on the
+// picture gives it the screen: one picture at a time, in the feed's order, a swipe up for the next,
+// with its name, place and credit on it; one more tap clears those and the bar away. The record
+// comes back pulled up from there, and reading on gives it the screen.
 export function SwipePanel({ items, id, mapOpen, onShow, onNearEnd, onClose, onNavigate }: {
   items: SwipeItem[]
   id: MuseumObject["id"]
@@ -45,11 +45,11 @@ export function SwipePanel({ items, id, mapOpen, onShow, onNearEnd, onClose, onN
   const head = useRef<HTMLDivElement>(null)
   const body = useRef<HTMLDivElement>(null)
   const [shownId, setShownId] = useState(id)
-  const [stage, setStage] = useState<Stage>(0)
+  const [stage, setStage] = useState<Stage>(1)
   const open = stage > 0
   const [dragging, setDragging] = useState(false)
   const [clear, setClear] = useState(false) // only the picture, no words on it
-  const [filled, setFilled] = useState<MuseumObject["id"] | null>(null) // whose record the drawer holds
+  const [filled, setFilled] = useState<MuseumObject["id"] | null>(id) // whose record the drawer holds
   const [failed, setFailed] = useState<Set<MuseumObject["id"]>>(new Set())
   const at = Math.max(0, items.findIndex((it) => it.object.id === shownId))
   const item = items[at]
@@ -124,7 +124,7 @@ export function SwipePanel({ items, id, mapOpen, onShow, onNearEnd, onClose, onN
   })
 
   // The drawer follows the finger by its closed part, and opens or closes by the way it was going.
-  const drag = useRef<{ y: number; time: number; moved: boolean } | null>(null)
+  const drag = useRef<{ x: number; y: number; time: number; moved: boolean } | null>(null)
   const dragged = useRef(false)
   // How far up the sheet stands at each stage.
   const stops = () => {
@@ -133,14 +133,14 @@ export function SwipePanel({ items, id, mapOpen, onShow, onNearEnd, onClose, onN
   }
   const onPointerDown = (e: React.PointerEvent) => {
     dragged.current = false
-    drag.current = e.isPrimary && !zoomed() ? { y: e.clientY, time: e.timeStamp, moved: false } : null
+    drag.current = e.isPrimary && !zoomed() ? { x: e.clientX, y: e.clientY, time: e.timeStamp, moved: false } : null
   }
   const onPointerMove = (e: React.PointerEvent) => {
     const from = drag.current
     if (!from || !sheet.current) return
     const dy = e.clientY - from.y
     if (!from.moved) {
-      if (Math.abs(dy) < DRAG_PX) return
+      if (Math.abs(dy) < DRAG_PX || Math.abs(dy) < Math.abs(e.clientX - from.x)) return
       from.moved = dragged.current = true
       setFilled(item.object.id)
       setDragging(true)
@@ -174,13 +174,24 @@ export function SwipePanel({ items, id, mapOpen, onShow, onNearEnd, onClose, onN
     onPointerCancel: (e: React.PointerEvent) => release(e, true),
     onClickCapture: (e: React.MouseEvent) => { if (dragged.current) { dragged.current = false; e.preventDefault(); e.stopPropagation() } },
   }
+  // With the record open, a clear sideways swipe steps through the pictures.
+  const side = useRef<[number, number] | null>(null)
   // A record pulled down from its top goes back a stage.
   const pull = useRef<number | null>(null)
 
   const source = record.source
   const [museum, ...rest] = (a.institution_name ?? "").split(" ") // the arrow never ends a line without the name
   return (
-    <div ref={box} className={`fd-info fd-swipe${open ? " fd-swipe-open" : clear ? " fd-swipe-clear" : ""}${stage === 2 ? " fd-swipe-full" : ""}${open || dragging ? " fd-swipe-up" : ""}${dragging ? " fd-swipe-dragged" : ""}`} role="dialog" aria-modal="true" aria-label={title} tabIndex={-1}>
+    <div ref={box} className={`fd-info fd-swipe${open ? " fd-swipe-open" : clear ? " fd-swipe-clear" : ""}${stage === 2 ? " fd-swipe-full" : ""}${open || dragging ? " fd-swipe-up" : ""}${dragging ? " fd-swipe-dragged" : ""}`} role="dialog" aria-modal="true" aria-label={title} tabIndex={-1}
+      onTouchStart={(e) => { side.current = open && e.touches.length === 1 && !zoomed() && !(e.target as HTMLElement).closest(".fd-rec-map, .fd-cite") ? [e.touches[0].clientX, e.touches[0].clientY] : null }}
+      onTouchEnd={(e) => {
+        const from = side.current
+        side.current = null
+        if (!from) return
+        const dx = e.changedTouches[0].clientX - from[0]
+        const dy = e.changedTouches[0].clientY - from[1]
+        if (Math.abs(dx) > 60 && Math.abs(dx) > 1.5 * Math.abs(dy)) go(dx < 0 ? 1 : -1)
+      }}>
       <div ref={pages} className="fd-swipe-pages" onScroll={onScroll} onClick={() => setClear((c) => !c)} tabIndex={-1}>
         {items.map((it, i) => {
           const number = it.object.attributes.inventory_number || String(it.object.id)
