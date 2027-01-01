@@ -81,7 +81,7 @@ place	Greece	Camiros			Greece	Kameiros		36.3369	27.9214	the index
 place	Greece	Cnossos			Greece	Knossos		35.29799	25.16304	GeoNames 259627	
 place	Greece	Délos			Greece	Delos		37.3933	25.2711	the index	
 place	Greece	Delphes			Greece	Delphi		38.4833	22.5	the index	
-place	Greece	Dodona, Zeus-Heiligtum			Greece	Dodona	Sanctuary of Zeus	39.5465	20.7884	the index	
+place	Greece	Dodona, Zeus-Heiligtum			Greece	Dodoni	Sanctuary of Zeus	39.5465	20.7884	the index	
 place	Greece	Épidaure Liméra			Greece	Epidaurus Limera		36.68766	23.05582	GeoNames 256795	
 place	Greece	Gortyne			Greece	Gortyn		35.06179	24.94785	GeoNames 261975	
 place	Greece	Ios			Greece	Ios		36.72293	25.2817	GeoNames 261772	
@@ -308,7 +308,7 @@ place	Iran	Nevahend			Iran	Nahavand		34.19088	48.37446	GeoNames 122915
 place	Iran	Tchogha Zanbil			Iran	Chogha Zanbil		32.009	48.5216	the index	
 place	Iran	possibly Shiraz			Iran	Shiraz?		29.6103	52.5311	the index	
 place	Iran	probably Farahan			Iran	Farahan?		34.6	49.6333	the index	
-place	Iran	probably Nishapur			Iran	Nishapur?		36.2133	58.7958	the index	
+place	Iran	probably Nishapur			Iran	Neyshabur?		36.2133	58.7958	the index	
 place	Iran	probably Tabriz			Iran	Tabriz?		38.0739	46.2979	the index	
 place	Uzbekistan	Aq Saray			Uzbekistan	Shahrisabz	Aq Saray Palace	39.0578	66.8342	the index	
 place	Uzbekistan	Registan			Uzbekistan	Samarkand	Registan	39.655	66.9757	the index	
@@ -325,7 +325,7 @@ place	Azerbaijan	Shirvan			Azerbaijan	Shirvan		40.5	48.25	GeoNames
 place	Ukraine	Crimea			Ukraine	Crimea		45.0	34.0	GeoNames 703884	
 place	Ukraine	Kerch			Ukraine	Kerch		45.3568	36.4754	the index	
 place	Saudi Arabia	Teima			Saudi Arabia	Tayma		27.62609	38.5476	Wikidata Q27365	
-place	Saudi Arabia	Hufuf			Saudi Arabia	Hufuf		25.36467	49.58764	GeoNames 109571	
+place	Saudi Arabia	Hufuf			Saudi Arabia	Hofuf		25.36467	49.58764	GeoNames 109571	
 place	Yemen	Timna			Yemen	Timna (Yemen)		15.00167	45.81583	Wikidata Q1533048	
 place	Afghanistan	Bamiyan			Afghanistan	Bamiyan		34.82156	67.82734	GeoNames 1147242	
 place	Afghanistan	Bamiyan, Shahr-i-Ghulgula			Afghanistan	Bamiyan	Shahr-e Gholghola	34.82156	67.82734	GeoNames 1147242	
@@ -340,7 +340,7 @@ place	India	Tanjore			India	Thanjavur		10.659	79.2014	the index
 place	India	Delhi			India	Delhi		28.6667	77.2167	the index	
 place	India	Andhra Pradesh			India	Andhra Pradesh		15.8333	79.75	the index	
 place	India	Khurja			India	Khurja		28.2533	77.8539	the index	
-place	India	Mysore			India	Mysore		12.29791	76.63925	GeoNames 1262321	
+place	India	Mysore			India	Mysuru		12.29791	76.63925	GeoNames 1262321	Mysore
 place	India	Purnea			India	Purnea		25.77895	87.47422	GeoNames 1259166	
 place	India	Rajasthan			India	Rajasthan		26.5833	73.8333	the index	
 place	India	Deccan			India	Deccan		17.36	78.43	the index	
@@ -349,7 +349,7 @@ country	Sri Lanka	Ceylan			Sri Lanka	Sri Lanka
 place	Sri Lanka	Kingdom of Kandy			Sri Lanka	Kandy		7.2906	80.6336	the index	
 place	Egypt	Aboukir			Egypt	Abu Qir		31.311	30.0612	the index	
 place	Egypt	Qena			Egypt	Qena		26.1422	32.6697	the index	
-place	Egypt	Oxyrhynchos			Egypt	Oxyrhynchus		28.53611	30.65556	Wikidata Q622640	
+place	Egypt	Oxyrhynchos			Egypt	El Bahnasa		28.53611	30.65556	Wikidata Q622640	Oxyrhynchus
 place	Egypt	Saqqarah			Egypt	Saqqara		29.85	31.2167	the index	
 place	Egypt	Ramesseum			Egypt	Luxor	Ramesseum	25.7184	32.6581	the index	
 place	Egypt	Alexandrie Hadra			Egypt	Alexandria	Hadra	31.2018	29.9158	the index	
@@ -362,7 +362,7 @@ place	Egypt	Maadi			Egypt	Cairo	Maadi	30.0626	31.2497	the index
 place	Egypt	Fayyoum , Madinat al-Faris			Egypt	Faiyum	Medinet el-Fayum	29.3633	30.7458	the index	
 place	Egypt	Abou Khommos			Egypt	Abu Hummus		31.09311	30.31418	GeoNames 362552	
 place	Egypt	Adaïma			Egypt	Adaima		25.23653	32.59615	GeoNames 361641	
-place	Egypt	Cheikh Ibada			Egypt	Antinoöpolis		27.80501	30.87426	GeoNames 359989	
+place	Egypt	Cheikh Ibada			Egypt	El Sheikh Ibada		27.80501	30.87426	GeoNames 359989	Antinoöpolis
 place	Egypt	Hermopolis Parva			Egypt	Damanhur		31.0341	30.4682	the index	
 place	Egypt	Karanis			Egypt	Karanis		29.51973	30.90194	GeoNames 353851	
 place	Egypt	Minieh			Egypt	Minya		28.09193	30.75813	GeoNames 360686	
@@ -1323,7 +1323,7 @@ place		Egypte			Egypt	Egypt		26.254	29.2675	the country's middle
 place		Sembelaouin			Egypt	El-Senbellawein		30.88	31.46	GeoNames	
 place		Abyad			Syria	Tell Abyad		36.696	38.954	GeoNames	
 place		Afis			Syria	Tell Afis		35.9069	36.8042	the index	
-place		Apamée			Syria	Apamea		35.4146	36.3972	the index	
+place		Apamée			Syria	Qalaat al-Madiq		35.4146	36.3972	the index	Apamea
 place		Aréthuse			Syria	Ar-Rastan		34.93	36.73	GeoNames	Arethusa
 place		Baghouz secteur Z mamelon II			Syria	Baghouz		34.461	40.949	the index	
 place		Baghouz secteur Z mamelon IIbis			Syria	Baghouz		34.461	40.949	the index	
@@ -1348,13 +1348,13 @@ place		Hebran			Syria	Hibran		32.6058	36.6406	the index
 place		Syrie du nord-ouest			Syria	Northwestern Syria		34.64	39.049	the country's middle	
 place		Haute-Syrie			Syria	Northern Syria		36.2797	37.1777	the index	
 place		Balikh			Syria	Balikh River		34.64	39.049	the country's middle	
-place		Adloun			Lebanon	Adloun		33.406	35.2746	the index	
+place		Adloun			Lebanon	Aadloûn		33.406	35.2746	the index	
 place		Aïn Baal			Lebanon	Ain Baal		33.233	35.27	GeoNames	
 place		Amschit			Lebanon	Amsheet		33.875	35.843	the country's middle	
 place		Bekaa			Lebanon	Beqaa Valley		34.0089	36.1453	the index	
 place		Beyrouth Choueifat			Lebanon	Choueifat		33.8086	35.5178	the index	
 place		Beyrouth nouvel hôpital des Lazaristes			Lebanon	Beirut		33.8933	35.5016	the index	
-place		Deir el Qamar			Lebanon	Deir al-Qamar		33.6978	35.5636	the index	
+place		Deir el Qamar			Lebanon	Deir el-Qamar		33.6978	35.5636	the index	
 place		Djezzine			Lebanon	Jezzine		33.5417	35.5844	the index	
 place		Doueir			Lebanon	Douair		33.875	35.843	the country's middle	
 place		Edde			Lebanon	Edde		34.2339	35.6933	the index	
@@ -1413,7 +1413,7 @@ place		Tell es Sawwan			Iraq	Tell es-Sawwan		33.2232	43.6793	the country's middl
 place		Tello tell de la maison des fruits			Iraq	Tello	Tell K	31.5653	46.1896	the index	
 place		Tello tell des tablettes			Iraq	Tello	Tell of the Tablets	31.5653	46.1896	the index	
 place		Umm el Aghareb			Iraq	Umm al-Aqarib		33.2232	43.6793	the country's middle	
-place		Uruk archives de l'Eanna			Iraq	Uruk	Eanna	31.3167	45.65	the index	
+place		Uruk archives de l'Eanna			Iraq	Warka	Eanna	31.3167	45.65	the index	Uruk
 place		Wasit			Iraq	Wasit		32.6945	45.6848	the index	
 place		Diyala			Iraq	Diyala		34.0	45.0	the index	
 place		Amlash			Iran	Amlash		37.0966	50.1871	the index	
@@ -1444,7 +1444,7 @@ place		Anatolie orientale			Turkey	Eastern Anatolia		40.0	42.0	the index
 place		Anatolie méridionale			Turkey	Southern Anatolia		37.2855	32.7251	the index	
 place		Anatolia			Turkey	Anatolia		39.0	32.0	the index	
 place		Asia Minor, West Coast			Turkey	Western Anatolia		39.8696	27.2025	the index	
-place		Assos			Turkey	Assos		39.4934	26.3332	the index	
+place		Assos			Turkey	Behramkale		39.4934	26.3332	the index	Assos
 place		Bogazköy Büyükalle			Turkey	Boğazkale	Büyükkale	40.0199	34.6155	the index	Hattusa
 place		Caryandes			Turkey	Caryanda		39.0	36.0	the country's middle	
 place		Cios			Turkey	Gemlik		40.4309	29.1597	the index	Kios
@@ -2064,3 +2064,244 @@ place		Black Sea Coast			Black Sea	Black Sea		43.41	34.3	region_points.py
 place		Ubangi			Ubangi	Ubangi		4.42	21.0	region_points.py	
 place		Congo		(?<!Gabon - )Congo	Congo Basin	Congo Basin		0.0	20.0	region_points.py	
 place		Murghab			Murghab River	Murghab River		37.56	61.88	region_points.py	
+fix	Peru	Nasca			Peru	Nazca				desk review 2027-01-01: one place under two names	
+fix	Bolivia	Tiahuanaco			Bolivia	Tiwanaku				desk review 2027-01-01: one place under two names	
+fix	Brazil	Marajó Island			Brazil	Marajó				desk review 2027-01-01: one place under two names	
+fix	Chile	Easter Island			Chile	Rapa Nui				desk review 2027-01-01: one place under two names	Easter Island
+fix	Peru	Ucayali			Peru	Ucayali Region				desk review 2027-01-01: one place under two names	
+fix	Egypt	Sheikh Ibada			Egypt	El Sheikh Ibada				desk review 2027-01-01: one place under two names	
+fix	Egypt	Assiut			Egypt	Asyut				desk review 2027-01-01: one place under two names	
+fix	Chad	Ouaddai			Chad	Wadai				desk review 2027-01-01: one place under two names	
+fix	Syria	Doura-Europos			Syria	Dura-Europos				desk review 2027-01-01: one place under two names	
+fix	Indonesia	Sulawesi Selatan			Indonesia	South Sulawesi				desk review 2027-01-01: one place under two names	
+fix	Colombia	La Guajira Department			Colombia	La Guajira				desk review 2027-01-01: one place under two names	
+fix	Indonesia	Jawa Barat			Indonesia	West Java				desk review 2027-01-01: one place under two names	
+fix	Iran	Ray			Iran	Rey				desk review 2027-01-01: one place under two names	
+fix	Guatemala	Quiché			Guatemala	Quiché Department				desk review 2027-01-01: one place under two names	
+fix	Indonesia	Jawa Tengah			Indonesia	Central Java				desk review 2027-01-01: one place under two names	
+fix	Mexico	Cholula de Rivadavia			Mexico	Cholula				desk review 2027-01-01: one place under two names	
+fix	Guinea-Bissau	Bijagós Archipelago			Guinea-Bissau	Bijagós Islands				desk review 2027-01-01: one place under two names	
+fix	Iran	Rayy			Iran	Rey				desk review 2027-01-01: one place under two names	
+fix	French Polynesia	Nuku Hiva			French Polynesia	Nuku Hiva Island				desk review 2027-01-01: one place under two names	
+fix	Canada	Cape Dorset			Canada	Kinngait				desk review 2027-01-01: one place under two names	Cape Dorset
+fix	Colombia	Magdalena			Colombia	Magdalena Department				desk review 2027-01-01: one place under two names	
+fix	Iran	Nishapur			Iran	Neyshabur				desk review 2027-01-01: one place under two names	
+fix	Equatorial Guinea	Isla de Bioko			Equatorial Guinea	Bioko				desk review 2027-01-01: one place under two names	
+fix	Algeria	Hoggar			Algeria	Ahaggar				desk review 2027-01-01: one place under two names	
+fix	Panama	Veraguas Province			Panama	Veraguas				desk review 2027-01-01: one place under two names	
+fix	Greece	Dodona			Greece	Dodoni				desk review 2027-01-01: one place under two names	
+fix	United States	Santa Fe, New Mexico			United States	Santa Fe				desk review 2027-01-01: one place under two names	
+fix	Indonesia	Aru			Indonesia	Aru Islands				desk review 2027-01-01: one place under two names	
+fix	Vanuatu	Malekula			Vanuatu	Malakula				desk review 2027-01-01: one place under two names	
+fix	India	Northern India			India	North India				desk review 2027-01-01: one place under two names	
+fix	Indonesia	Solo			Indonesia	Surakarta				desk review 2027-01-01: one place under two names	
+fix	Guatemala	Petén			Guatemala	Petén Department				desk review 2027-01-01: one place under two names	
+fix	Mexico	San Pablo Villa de Mitla			Mexico	Mitla				desk review 2027-01-01: one place under two names	
+fix	China	Turfan			China	Turpan				desk review 2027-01-01: one place under two names	
+fix	Italy	Toscana			Italy	Tuscany				desk review 2027-01-01: one place under two names	
+fix	Papua New Guinea	Buka Island			Papua New Guinea	Buka				desk review 2027-01-01: one place under two names	
+fix	Solomon Islands	San Cristobal			Solomon Islands	Makira				desk review 2027-01-01: one place under two names	San Cristobal
+fix	Germany	Köln			Germany	Cologne				desk review 2027-01-01: one place under two names	
+fix	Myanmar	Pagan			Myanmar	Bagan				desk review 2027-01-01: one place under two names	
+fix	Italy	Lombardia			Italy	Lombardy				desk review 2027-01-01: one place under two names	
+fix	Spain	Catalunya			Spain	Catalonia				desk review 2027-01-01: one place under two names	
+fix	United States	Pueblo de Cochiti			United States	Cochiti Pueblo				desk review 2027-01-01: one place under two names	
+fix	New Caledonia	Province des îles Loyauté			New Caledonia	Loyalty Islands				desk review 2027-01-01: one place under two names	
+fix	Nigeria	Ife			Nigeria	Ile-Ife				desk review 2027-01-01: one place under two names	
+fix	Mexico	San Juan Chamula			Mexico	Chamula				desk review 2027-01-01: one place under two names	
+fix	Vanuatu	Vao Island			Vanuatu	Vao				desk review 2027-01-01: one place under two names	
+fix	Indonesia	Sumatera Barat			Indonesia	West Sumatra				desk review 2027-01-01: one place under two names	
+fix	Mexico	Toluca de Lerdo			Mexico	Toluca				desk review 2027-01-01: one place under two names	
+fix	Saudi Arabia	Hufuf			Saudi Arabia	Hofuf				desk review 2027-01-01: one place under two names	
+fix	Indonesia	Jawa Timur			Indonesia	East Java				desk review 2027-01-01: one place under two names	
+fix	Costa Rica	Filadelfia			Costa Rica	Filadelfia de Guanacaste				desk review 2027-01-01: one place under two names	
+fix	China	Canton			China	Guangzhou				desk review 2027-01-01: one place under two names	Canton
+fix	Syria	Hamah			Syria	Hama				desk review 2027-01-01: one place under two names	
+fix	Angola	Mossamedes			Angola	Moçâmedes				desk review 2027-01-01: one place under two names	
+fix	Egypt	Oxyrhynchus			Egypt	El Bahnasa				desk review 2027-01-01: one place under two names	Oxyrhynchus
+fix	Iraq	Tell el-Muqayyar			Iraq	Ur				desk review 2027-01-01: one place under two names	
+fix	United States	Cochiti			United States	Cochiti Pueblo				desk review 2027-01-01: one place under two names	
+fix	Indonesia	Sumatera Selatan			Indonesia	South Sumatra				desk review 2027-01-01: one place under two names	
+fix	Indonesia	Sulawesi Tengah			Indonesia	Central Sulawesi				desk review 2027-01-01: one place under two names	
+fix	Egypt	Antinoe			Egypt	El Sheikh Ibada				desk review 2027-01-01: one place under two names	Antinoöpolis
+fix	Saudi Arabia	Makkah			Saudi Arabia	Mecca				desk review 2027-01-01: one place under two names	
+fix	Libya	Tripolis			Libya	Tripoli				desk review 2027-01-01: one place under two names	
+fix	Papua New Guinea	Lavongai			Papua New Guinea	New Hanover				desk review 2027-01-01: one place under two names	
+fix	Kazakhstan	Turkestan			Kazakhstan	Turkistan				desk review 2027-01-01: one place under two names	
+fix	Bolivia	Beni Department			Bolivia	El Beni				desk review 2027-01-01: one place under two names	
+fix	Guatemala	Baja Verapaz Department			Guatemala	Baja Verapaz				desk review 2027-01-01: one place under two names	
+fix	Yemen	Hadramaut			Yemen	Hadhramaut				desk review 2027-01-01: one place under two names	
+fix	Australia	Oenpelli			Australia	Gunbalanya				desk review 2027-01-01: one place under two names	Oenpelli
+fix	Iraq	Tell es-Senkereh			Iraq	Senkereh				desk review 2027-01-01: one place under two names	
+fix	India	Calcutta			India	Kolkata				desk review 2027-01-01: one place under two names	Calcutta
+fix	Syria	Palmyra			Syria	Tadmur				desk review 2027-01-01: one place under two names	Palmyra
+fix	Indonesia	Papua Barat			Indonesia	West Papua				desk review 2027-01-01: one place under two names	
+fix	Mexico	Cuetzalan			Mexico	Ciudad de Cuetzalan				desk review 2027-01-01: one place under two names	
+fix	Papua New Guinea	West Sepik Province			Papua New Guinea	West Sepik				desk review 2027-01-01: one place under two names	
+fix	Papua New Guinea	Morobe province			Papua New Guinea	Morobe				desk review 2027-01-01: one place under two names	
+fix	Solomon Islands	Stewart Islands			Solomon Islands	Sikaiana				desk review 2027-01-01: one place under two names	Stewart Islands
+fix	Australia	Lagrange Bay			Australia	La Grange Bay				desk review 2027-01-01: one place under two names	
+fix	Indonesia	Kisar (Indonesien)			Indonesia	Kisar				desk review 2027-01-01: one place under two names	
+fix	India	Elephanta Island			India	Elephanta				desk review 2027-01-01: one place under two names	
+fix	Syria	Ougarit			Syria	Ras Shamra				desk review 2027-01-01: one place under two names	Ugarit
+fix	Italy	South Italy			Italy	Southern Italy				desk review 2027-01-01: one place under two names	
+fix	Ethiopia	Gondar			Ethiopia	Gonder				desk review 2027-01-01: one place under two names	
+fix	Egypt	Kom Gieif			Egypt	Naukratis				desk review 2027-01-01: one place under two names	
+fix	Vanuatu	Éfaté			Vanuatu	Éfaté Island				desk review 2027-01-01: one place under two names	
+fix	Guatemala	Departamento de Sololá			Guatemala	Sololá Department				desk review 2027-01-01: one place under two names	
+fix	Mexico	Tlalmanalco de Velázquez			Mexico	Tlalmanalco				desk review 2027-01-01: one place under two names	
+fix	Ecuador	La Tolita			Ecuador	La Tolita Pampa de Oro				desk review 2027-01-01: one place under two names	
+fix	Yemen	Taizz			Yemen	Taiz				desk review 2027-01-01: one place under two names	
+fix	Turkmenistan	Merw			Turkmenistan	Merv				desk review 2027-01-01: one place under two names	
+fix	Afghanistan	Maimana			Afghanistan	Maymana				desk review 2027-01-01: one place under two names	
+fix	Sudan	Al-Ubayyid			Sudan	El Obeid				desk review 2027-01-01: one place under two names	
+fix	Democratic Republic of the Congo	Lac Mai-Ndombe			Democratic Republic of the Congo	Lake Mai-Ndombe				desk review 2027-01-01: one place under two names	
+fix	India	Kulu			India	Kullu				desk review 2027-01-01: one place under two names	
+fix	Myanmar	Mergui			Myanmar	Myeik				desk review 2027-01-01: one place under two names	Mergui
+fix	Egypt	Antinoöpolis			Egypt	El Sheikh Ibada				desk review 2027-01-01: one place under two names	Antinoöpolis
+fix	China	Ordos Plateau			China	Ordos				desk review 2027-01-01: one place under two names	
+fix	Indonesia	Nias Island			Indonesia	Nias				desk review 2027-01-01: one place under two names	
+fix	Colombia	Cauca Department			Colombia	Cauca				desk review 2027-01-01: one place under two names	
+fix	Indonesia	Kalimantan Barat			Indonesia	West Kalimantan				desk review 2027-01-01: one place under two names	
+fix	India	Mysore			India	Mysuru				desk review 2027-01-01: one place under two names	Mysore
+fix	Papua New Guinea	Nissan			Papua New Guinea	Nissan Island				desk review 2027-01-01: one place under two names	
+fix	Colombia	Departamento de Antioquia			Colombia	Antioquia				desk review 2027-01-01: one place under two names	
+fix	Indonesia	Halmahera Island			Indonesia	Halmahera				desk review 2027-01-01: one place under two names	
+fix	India	Amber			India	Amer				desk review 2027-01-01: one place under two names	
+fix	Indonesia	Rote Island			Indonesia	Roti				desk review 2027-01-01: one place under two names	
+fix	Thailand	Northeast Thailand			Thailand	Northeastern Thailand				desk review 2027-01-01: one place under two names	
+fix	Uzbekistan	Xiva			Uzbekistan	Khiva				desk review 2027-01-01: one place under two names	
+fix	Tanzania	Rukwa Lake			Tanzania	Lake Rukwa				desk review 2027-01-01: one place under two names	
+fix	South Africa	Oos-Londen			South Africa	East London				desk review 2027-01-01: one place under two names	
+fix	United States	Deerfield, Massachusetts			United States	Deerfield				desk review 2027-01-01: one place under two names	
+fix	Iran	Lorestan			Iran	Luristan				desk review 2027-01-01: one place under two names	
+fix	Morocco	Rif Mountains			Morocco	Rif				desk review 2027-01-01: one place under two names	
+fix	Egypt	Hermopolis			Egypt	El Ashmunein				desk review 2027-01-01: one place under two names	Hermopolis
+fix	Iraq	Uruk			Iraq	Warka				desk review 2027-01-01: one place under two names	Uruk
+fix	Egypt	Naucratis			Egypt	Naukratis				desk review 2027-01-01: one place under two names	
+fix	China	Shantung			China	Shandong				desk review 2027-01-01: one place under two names	
+fix	Japan	Ezo			Japan	Hokkaido				desk review 2027-01-01: one place under two names	Ezo
+fix	Ecuador	Pichincha Province			Ecuador	Pichincha				desk review 2027-01-01: one place under two names	
+fix	Mexico	San Andrés Larráinzar			Mexico	Larráinzar				desk review 2027-01-01: one place under two names	
+fix	Egypt	Bur Said			Egypt	Port Said				desk review 2027-01-01: one place under two names	
+fix	Papua New Guinea	Carteret Islands			Papua New Guinea	Kilinailau Atoll				desk review 2027-01-01: one place under two names	
+fix	Yemen	Ta'izz			Yemen	Taiz				desk review 2027-01-01: one place under two names	
+fix	Guatemala	Departamento de Quetzaltenango			Guatemala	Quetzaltenango Department				desk review 2027-01-01: one place under two names	
+fix	Georgia	Gourie			Georgia	Guria				desk review 2027-01-01: one place under two names	
+fix	Indonesia	Maluku Utara			Indonesia	North Maluku				desk review 2027-01-01: one place under two names	
+fix	China	Yarkant County			China	Yarkant				desk review 2027-01-01: one place under two names	
+fix	South Africa	Port Elizabeth			South Africa	Gqeberha				desk review 2027-01-01: one place under two names	Port Elizabeth
+fix	Greece	Santorin			Greece	Santorini				desk review 2027-01-01: one place under two names	
+fix	Iraq	Tell Abu Habbah			Iraq	Sippar				desk review 2027-01-01: one place under two names	
+fix	Egypt	Sa el-Hagar			Egypt	Saïs				desk review 2027-01-01: one place under two names	
+fix	Bolivia	Chuquisaca Department			Bolivia	Chuquisaca				desk review 2027-01-01: one place under two names	
+fix	Iran	Kurdistan Province			Iran	Kurdistan				desk review 2027-01-01: one place under two names	
+fix	Palestine	Shechem			Palestine	Nablus				desk review 2027-01-01: one place under two names	Shechem
+fix	Turkey	Assos			Turkey	Behramkale				desk review 2027-01-01: one place under two names	Assos
+fix	Ecuador	Chimborazo Province			Ecuador	Chimborazo				desk review 2027-01-01: one place under two names	
+fix	Iran	Pasargad			Iran	Pasargadae				desk review 2027-01-01: one place under two names	
+fix	Syria	Souran			Syria	Suran				desk review 2027-01-01: one place under two names	
+fix	Costa Rica	Provincia de San José			Costa Rica	San José Province				desk review 2027-01-01: one place under two names	
+fix	United States	Standing Rock Indian Reservation			United States	Standing Rock Reservation				desk review 2027-01-01: one place under two names	
+fix	India	Abu			India	Mount Abu				desk review 2027-01-01: one place under two names	
+fix	Uzbekistan	Qoʻqon			Uzbekistan	Kokand				desk review 2027-01-01: one place under two names	
+fix	Nigeria	Ekiti State			Nigeria	Ekiti				desk review 2027-01-01: one place under two names	
+fix	United States	Kykotsmovi Village			United States	Kykotsmovi				desk review 2027-01-01: one place under two names	
+fix	Japan	Awaji-shima			Japan	Awaji Island				desk review 2027-01-01: one place under two names	
+fix	Colombia	Caquetá Department			Colombia	Caquetá				desk review 2027-01-01: one place under two names	
+fix	Kiribati	Banaba			Kiribati	Banaba Island				desk review 2027-01-01: one place under two names	
+fix	Vanuatu	Vila			Vanuatu	Port-Vila				desk review 2027-01-01: one place under two names	
+fix	Indonesia	Babar Island			Indonesia	Babar				desk review 2027-01-01: one place under two names	
+fix	Lebanon	Deir al-Qamar			Lebanon	Deir el-Qamar				desk review 2027-01-01: one place under two names	
+fix	Syria	Apamea			Syria	Qalaat al-Madiq				desk review 2027-01-01: one place under two names	Apamea
+fix	Jordan	Jarash			Jordan	Jerash				desk review 2027-01-01: one place under two names	
+fix	Lebanon	Adloun			Lebanon	Aadloûn				desk review 2027-01-01: one place under two names	
+fix	New Caledonia	Ouvéa Island			New Caledonia	Ouvéa				desk review 2027-01-01: one place under two names	
+fix	Vietnam	Quảng Nam			Vietnam	Quang Nam				desk review 2027-01-01: one place under two names	
+fix	Ecuador	Esmeraldas	Musée du quai Branly – Jacques Chirac	^(?:Esmeraldas \(département\)) <[^;]*$	Ecuador	Esmeraldas Province				the museum names the province	
+fix	Iran	Isfahan	Musée du quai Branly – Jacques Chirac	^(?:Ispahan \(province\)) <[^;]*$	Iran	Isfahan Province				the museum names the province	
+fix	Mexico	Oaxaca	Musée du quai Branly – Jacques Chirac	^(?:Oaxaca \(état\)) <[^;]*$	Mexico	Oaxaca State				the museum names the province	
+fix	Mexico	Puebla	Musée du quai Branly – Jacques Chirac	^(?:Puebla \(état\)) <[^;]*$	Mexico	Puebla State				the museum names the province	
+fix	Iran	Yazd	Musée du quai Branly – Jacques Chirac	^(?:Yazd \(province\)) <[^;]*$	Iran	Yazd Province				the museum names the province	
+fix	Laos	Luang Prabang	Musée du quai Branly – Jacques Chirac	^(?:Louang Prabang \(province\)) <[^;]*$	Laos	Luang Prabang Province				the museum names the province	
+fix	Afghanistan	Ghazni	Musée du quai Branly – Jacques Chirac	^(?:Ghazni \(département\)) <[^;]*$	Afghanistan	Ghazni Province				the museum names the province	
+fix	Peru	Lambayeque	Musée du quai Branly – Jacques Chirac	^(?:Lambayeque \(département\)|Lambayeque \(province\)) <[^;]*$	Peru	Lambayeque Region				the museum names the province	
+fix	Mali	Mopti	Musée du quai Branly – Jacques Chirac	^(?:Mopti \(région\)) <[^;]*$	Mali	Mopti Region				the museum names the province	
+fix	Thailand	Chiang Mai	Musée du quai Branly – Jacques Chirac	^(?:Chiang Mai \(province\)) <[^;]*$	Thailand	Chiang Mai Province				the museum names the province	
+fix	Peru	Cajamarca	Musée du quai Branly – Jacques Chirac	^(?:Cajamarca \(département\)) <[^;]*$	Peru	Cajamarca Region				the museum names the province	
+fix	Chile	Arica	Musée du quai Branly – Jacques Chirac	^(?:Arica \(province\)) <[^;]*$	Chile	Arica Province				the museum names the province	
+fix	Morocco	Tiznit	Musée du quai Branly – Jacques Chirac	^(?:Tiznit \(département\)) <[^;]*$	Morocco	Tiznit Province				the museum names the province	
+fix	Iran	Kerman	Musée du quai Branly – Jacques Chirac	^(?:Kirman \(province\)) <[^;]*$	Iran	Kerman Province				the museum names the province	
+fix	Mexico	Chihuahua	Musée du quai Branly – Jacques Chirac	^(?:Chihuahua \(état\)) <[^;]*$	Mexico	Chihuahua State				the museum names the province	
+fix	Peru	Cusco	Musée du quai Branly – Jacques Chirac	^(?:Cuzco \(département\)|Cuzco \(province\)) <[^;]*$	Peru	Cusco Region				the museum names the province	
+fix	United States	Washington	Musée du quai Branly – Jacques Chirac	^(?:Washington \(état\)) <[^;]*$	United States	Washington State				the museum names the province	
+fix	Guatemala	Huehuetenango	Musée du quai Branly – Jacques Chirac	^(?:Huehuetenango \(département\)) <[^;]*$	Guatemala	Huehuetenango Department				the museum names the province	
+fix	Iran	Qazvin	Musée du quai Branly – Jacques Chirac	^(?:Qazvin \(province\)) <[^;]*$	Iran	Qazvin Province				the museum names the province	
+fix	Mexico	Colima	Musée du quai Branly – Jacques Chirac	^(?:Colima \(état\)) <[^;]*$	Mexico	Colima State				the museum names the province	
+fix	Cambodia	Siem Reap	Musée du quai Branly – Jacques Chirac	^(?:Siem Reap \(province\)) <[^;]*$	Cambodia	Siem Reap Province				the museum names the province	
+fix	Niger	Zinder	Musée du quai Branly – Jacques Chirac	^(?:Zinder \(région\)) <[^;]*$	Niger	Zinder Region				the museum names the province	
+fix	Brazil	São Paulo	Musée du quai Branly – Jacques Chirac	^(?:São Paulo \(état\)) <[^;]*$	Brazil	São Paulo State				the museum names the province	
+fix	Iran	Hamadan	Musée du quai Branly – Jacques Chirac	^(?:Hamadan \(province\)) <[^;]*$	Iran	Hamadan Province				the museum names the province	
+fix	Guatemala	Quetzaltenango	Musée du quai Branly – Jacques Chirac	^(?:Quetzaltenango \(département\)) <[^;]*$	Guatemala	Quetzaltenango Department				the museum names the province	
+fix	Thailand	Nakhon Si Thammarat	Musée du quai Branly – Jacques Chirac	^(?:Nakhon Si Thammarat \(province\)) <[^;]*$	Thailand	Nakhon Si Thammarat Province				the museum names the province	
+fix	Mexico	Tlaxcala	Musée du quai Branly – Jacques Chirac	^(?:Tlaxcala \(état\)) <[^;]*$	Mexico	Tlaxcala State				the museum names the province	
+fix	Algeria	Tizi Ouzou	Musée du quai Branly – Jacques Chirac	^(?:Tizi Ouzou \(département\)) <[^;]*$	Algeria	Tizi Ouzou Province				the museum names the province	
+fix	Bolivia	Potosí	Musée du quai Branly – Jacques Chirac	^(?:Potosí \(département\)) <[^;]*$	Bolivia	Potosí Department				the museum names the province	
+fix	Guatemala	Chimaltenango	Musée du quai Branly – Jacques Chirac	^(?:Chimaltenango \(département\)) <[^;]*$	Guatemala	Chimaltenango Department				the museum names the province	
+fix	Argentina	Santiago del Estero	Musée du quai Branly – Jacques Chirac	^(?:Santiago del Estero \(province\)) <[^;]*$	Argentina	Santiago del Estero Province				the museum names the province	
+fix	Mexico	Guanajuato	Musée du quai Branly – Jacques Chirac	^(?:Guanajuato \(état\)) <[^;]*$	Mexico	Guanajuato State				the museum names the province	
+fix	Mali	Ségou	Musée du quai Branly – Jacques Chirac	^(?:Ségou \(région\)) <[^;]*$	Mali	Ségou Region				the museum names the province	
+fix	Brazil	Rio de Janeiro	Musée du quai Branly – Jacques Chirac	^(?:Rio de Janeiro \(état\)) <[^;]*$	Brazil	Rio de Janeiro State				the museum names the province	
+fix	Peru	Recuay	Musée du quai Branly – Jacques Chirac	^(?:Recuay \(province\)) <[^;]*$	Peru	Recuay Province				the museum names the province	
+fix	Peru	Puno	Musée du quai Branly – Jacques Chirac	^(?:Puno \(département\)) <[^;]*$	Peru	Puno Region				the museum names the province	
+fix	Tunisia	Medenine	Musée du quai Branly – Jacques Chirac	^(?:Medenine \(gouvernorat\)) <[^;]*$	Tunisia	Medenine Governorate				the museum names the province	
+fix	Peru	Junín	Musée du quai Branly – Jacques Chirac	^(?:Junín \(département\)) <[^;]*$	Peru	Junín Region				the museum names the province	
+fix	Tunisia	Sousse	Musée du quai Branly – Jacques Chirac	^(?:Sousse \(gouvernorat\)) <[^;]*$	Tunisia	Sousse Governorate				the museum names the province	
+fix	Senegal	Kaolack	Musée du quai Branly – Jacques Chirac	^(?:Kaolack \(région\)) <[^;]*$	Senegal	Kaolack Region				the museum names the province	
+fix	Ecuador	Loja	Musée du quai Branly – Jacques Chirac	^(?:Loja \(département\)) <[^;]*$	Ecuador	Loja Department				the museum names the province	
+fix	Thailand	Ubon Ratchathani	Musée du quai Branly – Jacques Chirac	^(?:Ubon Ratchathani \(province\)) <[^;]*$	Thailand	Ubon Ratchathani Province				the museum names the province	
+fix	Peru	Piura	Musée du quai Branly – Jacques Chirac	^(?:Piura \(département\)) <[^;]*$	Peru	Piura Province				the museum names the province	
+fix	Mali	Gao	Musée du quai Branly – Jacques Chirac	^(?:Gao \(région\)) <[^;]*$	Mali	Gao Region				the museum names the province	
+fix	Côte d'Ivoire	Dimbokro	Musée du quai Branly – Jacques Chirac	^(?:Dimbokro \(département\)) <[^;]*$	Côte d'Ivoire	Dimbokro Department				the museum names the province	
+fix	Niger	Tahoua	Musée du quai Branly – Jacques Chirac	^(?:Tahoua \(région\)) <[^;]*$	Niger	Tahoua Region				the museum names the province	
+fix	Vietnam	Nam Dinh	Musée du quai Branly – Jacques Chirac	^(?:Nam Dinh \(province\)) <[^;]*$	Vietnam	Nam Dinh Province				the museum names the province	
+fix	Peru	Ica	Musée du quai Branly – Jacques Chirac	^(?:Ica \(département\)) <[^;]*$	Peru	Ica Region				the museum names the province	
+fix	Tunisia	Bizerte	Musée du quai Branly – Jacques Chirac	^(?:Bizerte \(gouvernorat\)) <[^;]*$	Tunisia	Bizerte Governorate				the museum names the province	
+fix	Mexico	San Luis Potosí	Musée du quai Branly – Jacques Chirac	^(?:San Luis Potosí \(état\)) <[^;]*$	Mexico	San Luis Potosí State				the museum names the province	
+fix	Iran	Qom	Musée du quai Branly – Jacques Chirac	^(?:Qom \(province\)) <[^;]*$	Iran	Qom Province				the museum names the province	
+fix	Colombia	Boyacá	Musée du quai Branly – Jacques Chirac	^(?:Boyacá \(département\)) <[^;]*$	Colombia	Boyacá Department				the museum names the province	
+fix	Iran	Zanjan	Musée du quai Branly – Jacques Chirac	^(?:Zanjan \(province\)) <[^;]*$	Iran	Zanjan Province				the museum names the province	
+fix	Mali	Kayes	Musée du quai Branly – Jacques Chirac	^(?:Kayes \(région\)) <[^;]*$	Mali	Kayes Region				the museum names the province	
+fix	Peru	Arequipa	Musée du quai Branly – Jacques Chirac	^(?:Arequipa \(département\)) <[^;]*$	Peru	Arequipa Region				the museum names the province	
+fix	Algeria	Oran	Musée du quai Branly – Jacques Chirac	^(?:Oran \(département\)) <[^;]*$	Algeria	Oran Province				the museum names the province	
+fix	Tunisia	Monastir	Musée du quai Branly – Jacques Chirac	^(?:Monastir \(gouvernorat\)) <[^;]*$	Tunisia	Monastir Governorate				the museum names the province	
+fix	Senegal	Thiès	Musée du quai Branly – Jacques Chirac	^(?:Thiès \(région\)) <[^;]*$	Senegal	Thiès Region				the museum names the province	
+fix	Guinea	Macenta	Musée du quai Branly – Jacques Chirac	^(?:Macenta \(département\)) <[^;]*$	Guinea	Macenta Department				the museum names the province	
+fix	Papua New Guinea	Madang	Musée du quai Branly – Jacques Chirac	^(?:Madang \(province\)) <[^;]*$	Papua New Guinea	Madang Province				the museum names the province	
+fix	Mali	Koulikoro	Musée du quai Branly – Jacques Chirac	^(?:Koulikoro \(région\)) <[^;]*$	Mali	Koulikoro Region				the museum names the province	
+fix	Mali	Sikasso	Musée du quai Branly – Jacques Chirac	^(?:Sikasso \(région\)) <[^;]*$	Mali	Sikasso Region				the museum names the province	
+fix	Nigeria	Oyo	Musée du quai Branly – Jacques Chirac	^(?:Oyo \(état\)) <[^;]*$	Nigeria	Oyo State				the museum names the province	
+fix	Democratic Republic of the Congo	Kinshasa	Musée du quai Branly – Jacques Chirac	^(?:Kinshasa \(province\)) <[^;]*$	Democratic Republic of the Congo	Kinshasa Province				the museum names the province	
+fix	Algeria	Biskra	Musée du quai Branly – Jacques Chirac	^(?:Biskra \(département\)) <[^;]*$	Algeria	Biskra Province				the museum names the province	
+fix	Peru	Ayacucho	Musée du quai Branly – Jacques Chirac	^(?:Ayacucho \(département\)) <[^;]*$	Peru	Ayacucho Region				the museum names the province	
+fix	Bolivia	Tarija	Musée du quai Branly – Jacques Chirac	^(?:Tarija \(département\)) <[^;]*$	Bolivia	Tarija Department				the museum names the province	
+fix	Morocco	Meknes	Musée du quai Branly – Jacques Chirac	^(?:Meknès \(département\)) <[^;]*$	Morocco	Meknes Province				the museum names the province	
+fix	Thailand	Lamphun	Musée du quai Branly – Jacques Chirac	^(?:Lamphun \(province\)) <[^;]*$	Thailand	Lamphun Province				the museum names the province	
+fix	Nigeria	Lagos	Musée du quai Branly – Jacques Chirac	^(?:Lagos \(état\)) <[^;]*$	Nigeria	Lagos State				the museum names the province	
+fix	Morocco	Figuig	Musée du quai Branly – Jacques Chirac	^(?:Figuig \(département\)) <[^;]*$	Morocco	Figuig Province				the museum names the province	
+fix	Peru	Pisco	Musée du quai Branly – Jacques Chirac	^(?:Pisco \(province\)) <[^;]*$	Peru	Pisco Province				the museum names the province	
+fix	Chile	Iquique	Musée du quai Branly – Jacques Chirac	^(?:Iquique \(province\)) <[^;]*$	Chile	Iquique Province				the museum names the province	
+fix	Bolivia	Cochabamba	Musée du quai Branly – Jacques Chirac	^(?:Cochabamba \(département\)) <[^;]*$	Bolivia	Cochabamba Department				the museum names the province	
+fix	Argentina	Catamarca	Musée du quai Branly – Jacques Chirac	^(?:Catamarca \(province\)) <[^;]*$	Argentina	Catamarca Province				the museum names the province	
+fix	Thailand	Sukhothai	Musée du quai Branly – Jacques Chirac	^(?:Sukhothai \(province\)) <[^;]*$	Thailand	Sukhothai Province				the museum names the province	
+fix	Argentina	San Juan	Musée du quai Branly – Jacques Chirac	^(?:San Juan \(province\)) <[^;]*$	Argentina	San Juan Province				the museum names the province	
+fix	Thailand	Narathiwat	Musée du quai Branly – Jacques Chirac	^(?:Narathiwat \(province\)) <[^;]*$	Thailand	Narathiwat Province				the museum names the province	
+fix	Algeria	Laghouat	Musée du quai Branly – Jacques Chirac	^(?:Laghouat \(département\)) <[^;]*$	Algeria	Laghouat Province				the museum names the province	
+fix	Peru	Huancayo	Musée du quai Branly – Jacques Chirac	^(?:Huancayo \(province\)) <[^;]*$	Peru	Huancayo Province				the museum names the province	
+fix	Algeria	Ghardaïa	Musée du quai Branly – Jacques Chirac	^(?:Ghardaïa \(département\)) <[^;]*$	Algeria	Ghardaïa Province				the museum names the province	
+fix	Côte d'Ivoire	Ferkessédougou	Musée du quai Branly – Jacques Chirac	^(?:Ferkessedougou \(département\)) <[^;]*$	Côte d'Ivoire	Ferkessédougou Department				the museum names the province	
+fix	Iran	Bushehr	Musée du quai Branly – Jacques Chirac	^(?:Bouchehr \(province\)) <[^;]*$	Iran	Bushehr Province				the museum names the province	
+fix	Guinea-Bissau	Bolama	Musée du quai Branly – Jacques Chirac	^(?:Bolama\-Bijagos \(région\)) <[^;]*$	Guinea-Bissau	Bolama Region				the museum names the province	
+fix	Italy	Vulci	Musée du Louvre		Italy	Vulci		42.41889	11.63167	the Antikensammlung records; Wikidata Q931172	
+fix	Greece	Western Greece	Art Institute of Chicago	^Ancient Greece$	Greece	Greece		38.995	21.988	the museum names only Ancient Greece; country_points.tsv	
+fix	Italy	Vulci	Antikensammlung	^(?:Cucumella, Tomba a cassone|Polledrara, tomba a camera|Vulci\?$|zwischen Coccumella)	Italy	Vulci		42.41889	11.63167	the other Antikensammlung records; Wikidata Q931172	
