@@ -1306,8 +1306,9 @@ html.fd-zoomed .fd .fd-swipe-pages, .fd .fd-swipe-open .fd-swipe-pages { overflo
 .fd .fd-swipe-line a svg { display: inline; vertical-align: -2px; margin-left: 2px; }
 .fd .fd-swipe-from { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin: 2px 0 0; font-size: 14px; line-height: 150%; }
 .fd .fd-swipe-to { white-space: nowrap; }
-.fd .fd-swipe-credit { margin: 2px 0 0; font-size: 12px; line-height: 150%; opacity: .75; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-.fd .fd-swipe-body { box-sizing: border-box; height: var(--fd-open); padding: 4px 16px 24px 22px; overflow-y: auto; overscroll-behavior: contain; background: var(--fd-bg); visibility: hidden; transition: visibility 0s .28s; }
+.fd .fd-swipe-credit { margin: 2px 0 0; font-size: 12px; line-height: 150%; opacity: .75; overflow-wrap: anywhere; }
+/* It overlaps the words above by a pixel: in between, the black behind showed as a line. */
+.fd .fd-swipe-body { position: relative; box-sizing: border-box; height: calc(var(--fd-open) + 1px); margin-top: -1px; padding: 5px 16px 24px 22px; overflow-y: auto; overscroll-behavior: contain; background: var(--fd-bg); visibility: hidden; transition: visibility 0s .28s; }
 .fd .fd-swipe-up .fd-swipe-body { visibility: visible; transition: none; }
 /* The bar stands on the picture too, and takes its own ground back under the record. */
 .fd .fd-swipe .fd-info-bar { background: var(--fd-bg); border-top: 1px solid var(--fd-g4); transition: background-color .2s, border-color .2s, opacity .2s; }
