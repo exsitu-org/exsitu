@@ -44,6 +44,8 @@ export interface MuseumObject {
     precise_place?: string | null
     /** Who made it, in the museum's own words; empty when the museum names nobody */
     maker?: string | null
+    /** The day the record was last read at the institution (YYYY-MM-DD); null where no day was kept. */
+    source_read_at?: string | null
     origin_event_type_en?: string
     origin_is_findspot?: boolean | null
     origin_person_name?: string

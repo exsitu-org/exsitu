@@ -3,7 +3,7 @@ import { countryDisplay, siteDisplay } from "./origin-display"
 // Exports of a filtered set of artifacts (CSV, JSON, Markdown). The columns, the
 // Markdown layout and the "source: exsitu (host)" header follow the map's object
 // feed's Export (components/minimal) so a file looks the same wherever it was made.
-import { SITE_HOST, SITE_URL } from "@/lib/site"
+import { SITE_HOST, SITE_URL } from "./site"
 import type { MuseumObject } from "@/types"
 
 export const EXPORT_ROW_CAP = 5000
@@ -84,7 +84,7 @@ export function buildCsv(all: MuseumObject[]) {
   const headers = [
     "id", "inventory_number", "place_name", "time", "object_date", "acquisition_year",
     "city_en", "country_en", "institution_name", "institution_place", "institution_city_en",
-    "longitude", "latitude", "institution_longitude", "institution_latitude", "source_url", "image_url",
+    "longitude", "latitude", "institution_longitude", "institution_latitude", "source_url", "image_url", "source_read_at",
   ].join(",")
   const esc = (v?: string | null) => `"${(v || "").replace(/"/g, '""')}"`
   const rows = all.map((o) => {
@@ -93,7 +93,7 @@ export function buildCsv(all: MuseumObject[]) {
       o.id, esc(a.inventory_number), esc(a.place_name), esc(artifactDate(o)), esc(a.object_date), a.acquisition_year ?? "",
       esc(a.city_en), esc(a.country_en), esc(a.institution_name), esc(a.institution_place), esc(a.institution_city_en),
       a.longitude ?? "", a.latitude ?? "", a.institution_longitude ?? "", a.institution_latitude ?? "",
-      esc(a.source_link), esc(a.img_url),
+      esc(a.source_link), esc(a.img_url), esc(a.source_read_at),
     ].join(",")
   })
   return [headers, ...rows].join("\n")
@@ -110,7 +110,7 @@ export function buildJson(all: MuseumObject[]) {
         institution_name: a.institution_name, institution_place: a.institution_place, institution_city_en: a.institution_city_en,
         longitude: a.longitude, latitude: a.latitude,
         institution_longitude: a.institution_longitude, institution_latitude: a.institution_latitude,
-        source_url: a.source_link, image_url: a.img_url,
+        source_url: a.source_link, image_url: a.img_url, source_read_at: a.source_read_at || null,
       }
     }),
     null,
@@ -131,7 +131,7 @@ export function buildGeoJson(all: MuseumObject[]) {
       properties: {
         inventory_number: a.inventory_number, place_name: a.place_name, city_en: a.city_en, country_en: a.country_en,
         object_date: a.object_date || null, institution_name: a.institution_name, institution_place: a.institution_place,
-        source_url: a.source_link, linked_art: `${SITE_URL}/api/linked-data/objects/${o.id}`,
+        source_url: a.source_link, source_read_at: a.source_read_at || null, linked_art: `${SITE_URL}/api/linked-data/objects/${o.id}`,
       },
     }]
   })

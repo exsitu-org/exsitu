@@ -9,6 +9,10 @@
 
 The exsitu ETL pipeline imports museum object data from JSON, geocodes origin coordinates, enriches institution locality fields, and keeps PostgreSQL materialized views in sync. All scripts live in `backend/scripts/`.
 
+**Day of reading.** `source_read_at` is the day a record was last read at its institution; it is not the day of import or of a
+correction. It is in the API and the downloads, not on the site. An import or a re-reading sets it: add the source to
+`etl/sources/fill_source_read_at.py` and run it. Empty means no day was kept (Staatliche Museen zu Berlin via museum-digital, The Met).
+
 ---
 
 ## Required Environment Variables
