@@ -4,7 +4,7 @@ import { eraOf } from "@/lib/era-buckets"
 
 import { useLocale, useTranslations } from "next-intl"
 import { Link } from "@/i18n/navigation"
-import { useEffect, useRef, type ReactNode } from "react"
+import { useEffect, useRef, type ReactNode, type RefObject } from "react"
 import { LogoLower } from "./logo"
 import { CiteButton } from "./cite-button"
 import { RecordBody, useShare } from "./record"
@@ -26,16 +26,11 @@ const feed = (params: Record<string, string>, mapOpen: boolean) => `/?${new URLS
 
 // The century a record's earliest year falls in, as the Time filter counts it.
 // Records without structured years give a link only where the text states a year or a century.
-// What a picture in the feed opens: the picture, then its record as a ruled table. Every value
-// leads to its own view, like a wiki; the picture and the source link lead to the museum.
-export function InfoPanel({ object, photo, mapOpen, onClose, onNavigate, onPrev, onNext }: { object: MuseumObject; photo: string | null; mapOpen: boolean; onClose: () => void; onNavigate: () => void; onPrev?: () => void; onNext?: () => void }) {
-  const t = useTranslations("record")
-  const locale = useLocale()
-  const box = useRef<HTMLDivElement>(null)
-  const keys = useRef({ onClose, onPrev, onNext })
-  keys.current = { onClose, onPrev, onNext }
-  const touch = useRef<[number, number] | null>(null)
-  useEffect(() => { box.current?.scrollTo(0, 0) }, [object.id])
+
+// A record over the page: it takes the focus and the keys, and the page behind it stands still.
+export function useDialog(box: RefObject<HTMLDivElement | null>, actions: { onClose: () => void; onPrev?: () => void; onNext?: () => void }) {
+  const keys = useRef(actions)
+  keys.current = actions
   useEffect(() => {
     const before = document.activeElement as HTMLElement | null
     box.current?.focus()
@@ -50,10 +45,14 @@ export function InfoPanel({ object, photo, mapOpen, onClose, onNavigate, onPrev,
     }
     window.addEventListener("keydown", key)
     return () => { window.removeEventListener("keydown", key); document.body.style.overflow = overflow; normalSize(); before?.focus?.() }
-  }, [])
+  }, [box])
+}
 
+// What both panels say about an artifact: where it is from, its facts and where they lead.
+export function useRecord({ object, photo, mapOpen, onNavigate }: { object: MuseumObject; photo: string | null; mapOpen: boolean; onNavigate: () => void }) {
+  const t = useTranslations("record")
+  const locale = useLocale()
   const a = object.attributes
-  const { share, shared } = useShare(object.id, a.inventory_number ?? t("artifact"))
   const source = a.source_link || null
   const country = a.country_en?.trim()
   const origin = originPlaceParts(a, (name) => siteDisplay(name, country, locale))
@@ -66,7 +65,6 @@ export function InfoPanel({ object, photo, mapOpen, onClose, onNavigate, onPrev,
   const date = displayObjectDate(a.object_date, locale)
   const era = eraOf(object, displayObjectDate(a.object_date))
   const link = (href: string, text: ReactNode) => <Link href={href} className="fd-lk" replace onNavigate={onNavigate}>{text}</Link>
-  const image = photo ? <img src={resolveImageSrc(photo, LARGE_WIDTH)} alt={a.inventory_number ?? t("artifact")} decoding="async" referrerPolicy="no-referrer" /> : null
 
   const rows: [string, ReactNode][] = []
   // The credit leads the table so it stands right under the picture, on the first screen.
@@ -86,6 +84,23 @@ export function InfoPanel({ object, photo, mapOpen, onClose, onNavigate, onPrev,
   if (date) rows.push([t("date"), era ? link(feed({ era: era.id }, mapOpen), date) : date])
   if (a.acquisition_year) rows.push([t("acquisitionYear"), link(feed({ migration: `year-${a.acquisition_year}` }, mapOpen), a.acquisition_year)])
   if (source) rows.push([t("source"), <a key="s" href={source} target="_blank" rel="noopener noreferrer">{sourceHost(source)}</a>])
+
+  return { source, rows, from: from || t("placeNotRecorded"), institution: a.institution_name, arc: arcOf(a), links: { country, site: ownSite, institution: a.institution_name, year: a.acquisition_year } }
+}
+
+// What a picture in the feed opens: the picture, then its record as a ruled table. Every value
+// leads to its own view, like a wiki; the picture and the source link lead to the museum.
+export function InfoPanel({ object, photo, mapOpen, onClose, onNavigate, onPrev, onNext }: { object: MuseumObject; photo: string | null; mapOpen: boolean; onClose: () => void; onNavigate: () => void; onPrev?: () => void; onNext?: () => void }) {
+  const t = useTranslations("record")
+  const box = useRef<HTMLDivElement>(null)
+  const touch = useRef<[number, number] | null>(null)
+  useEffect(() => { box.current?.scrollTo(0, 0) }, [object.id])
+  useDialog(box, { onClose, onPrev, onNext })
+
+  const a = object.attributes
+  const { share, shared } = useShare(object.id, a.inventory_number ?? t("artifact"))
+  const record = useRecord({ object, photo, mapOpen, onNavigate })
+  const image = photo ? <img src={resolveImageSrc(photo, LARGE_WIDTH)} alt={a.inventory_number ?? t("artifact")} decoding="async" referrerPolicy="no-referrer" /> : null
 
   return (
     <div ref={box} className="fd-info" role="dialog" aria-modal="true" aria-label={a.inventory_number ?? t("artifact")} tabIndex={-1} onClick={(e) => { if (e.target === e.currentTarget) onClose() }}
@@ -109,8 +124,8 @@ export function InfoPanel({ object, photo, mapOpen, onClose, onNavigate, onPrev,
           <button type="button" className="fd-info-share" onClick={share} aria-live="polite">{shared || t("share")}</button>
           <CiteButton key={object.id} artifact={{ id: object.id, inventory_number: a.inventory_number, institution_name: a.institution_name, place_name: a.place_name, source_link: a.source_link }} />
         </nav>
-        <RecordBody id={object.id} onNavigate={onNavigate} links={{ country, site: ownSite, institution: a.institution_name, year: a.acquisition_year }} title={a.inventory_number ?? t("artifact")} source={source} image={image} rows={rows}
-          from={from || t("placeNotRecorded")} institution={a.institution_name} arc={arcOf(a)} />      </div>
+        <RecordBody id={object.id} onNavigate={onNavigate} title={a.inventory_number ?? t("artifact")} image={image} {...record} />
+      </div>
     </div>
   )
 }

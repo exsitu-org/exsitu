@@ -4,6 +4,7 @@ import { picturesFirst } from "@/lib/pictures-first"
 import { objectsAcrossPlaces } from "@/lib/arc-total"
 import { IMAGE_USES, imageUse, parseImageUses, type ImageUse } from "@/lib/image-uses"
 import { InfoPanel } from "./info-panel"
+import { SwipePanel, type SwipeItem } from "@/components/minimal/swipe-panel"
 import { inkFor, ratioFor, stripFor } from "./palette"
 import { bringForward, loadPicture } from "./image-queue"
 import { turnedImageRatio } from "./grid-image-layout"
@@ -92,7 +93,7 @@ function ListView({ items, sentinel, onInfo }: { items: Item[]; sentinel: React.
         <thead><tr><th>{t("colImage")}</th>{LIST_COLUMNS.map((c) => <th key={c}>{t(LIST_HEADS[c])}</th>)}</tr></thead>
         <tbody>
           {items.map(({ object: o, photo, sought }) => (
-            <tr key={o.id}>
+            <tr key={o.id} data-artifact={o.id}>
               <td className="fd-thumb">
                 {photo && (
                   <a href={o.attributes.source_link ?? undefined} target="_blank" rel="noopener noreferrer" aria-label={o.attributes.inventory_number ?? t("artifact")} onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return; e.preventDefault(); onInfo(o, photo) }}>
@@ -175,9 +176,10 @@ function Tile({ item, broken, onBroken, selected, onSelect, mapOpen, onInfo }: {
   const style = { background: blank ? colour : stripFor(String(item.object.id)), color: blank ? inkFor(colour) : undefined, flexGrow: r, flexBasis: `calc(var(--fd-h) * ${r})`, aspectRatio: String(r), "--fd-nw": nw, "--fd-r": across } as React.CSSProperties
   const cls = `fd-tile${blank ? " fd-blank" : ""}${selected ? " fd-picked" : ""}${across && !blank ? " fd-turned" : ""}`
   // An artifact looked up by its number has its own page here.
-  if (blank && item.sought) return <a className={cls} style={style} href={`/object/${item.object.id}`} title={label}>{inner}</a>
+  if (blank && item.sought) return <a data-artifact={item.object.id} className={cls} style={style} href={`/object/${item.object.id}`} title={label}>{inner}</a>
   return a.source_link ? (
     <a
+      data-artifact={item.object.id}
       className={cls}
       style={style}
       href={a.source_link}
@@ -196,9 +198,9 @@ function Tile({ item, broken, onBroken, selected, onSelect, mapOpen, onInfo }: {
       }}
     >{inner}</a>
   ) : mapOpen && objectPosition(item.object) ? (
-    <button type="button" className={cls} style={style} onClick={() => onSelect(item.object, photo)} aria-label={label}>{inner}</button>
+    <button type="button" data-artifact={item.object.id} className={cls} style={style} onClick={() => onSelect(item.object, photo)} aria-label={label}>{inner}</button>
   ) : (
-    <div className={cls} style={style} title={label}>{inner}</div>
+    <div data-artifact={item.object.id} className={cls} style={style} title={label}>{inner}</div>
   )
 }
 
@@ -1017,6 +1019,8 @@ export default function FeedClient({ country, site, precise, institution, era, m
     io.observe(el)
     return () => io.disconnect()
   }, [load, done, items.length, view, feedOff])
+  // The phone's picture view asks for the next batch before the last picture is reached.
+  const loadAhead = useCallback(() => { if (!done && !feedOff) load() }, [load, done, feedOff])
   // The current page as badges in the side panel, each one closable.
   const clearWords = () => { setQ(""); setWords("") }
   const badges: { key: string; label: string; remove: () => void }[] = [
@@ -1074,6 +1078,7 @@ export default function FeedClient({ country, site, precise, institution, era, m
   }, [items, gridCols])
   const [info, setInfo] = useState<OpenRecord | null>(null)
   const lastRecord = useRef<OpenRecord | null>(null)
+  const openedFrom = useRef<MuseumObject["id"] | null>(null)
   const underCards = useRef<{ object: MuseumObject; photo: string | null }[]>([]) // Group: the artifacts shown below the cards
   const openInfo = useCallback((object: MuseumObject, photo: string | null) => {
     const record = { object, photo }
@@ -1081,7 +1086,10 @@ export default function FeedClient({ country, site, precise, institution, era, m
     const state = { ...window.history.state, exsituRecord: href }
     // Keep the filtered feed underneath the record in browser history.
     if (window.history.state?.exsituRecord) window.history.replaceState(state, "", href)
-    else window.history.pushState(state, "", href)
+    else {
+      window.history.pushState(state, "", href)
+      openedFrom.current = object.id
+    }
     lastRecord.current = record
     setInfo(record)
   }, [locale])
@@ -1096,6 +1104,12 @@ export default function FeedClient({ country, site, precise, institution, era, m
         return
       }
       setInfo(target ? record : null)
+      // Phone: swiped on to another picture, the feed comes back at that one.
+      if (!target && record && record.object.id !== openedFrom.current && !window.matchMedia("(min-width: 900px)").matches) {
+        const tile = () => document.querySelector(`[data-artifact="${record.object.id}"]`)?.scrollIntoView({ block: "center", behavior: "instant" })
+        // After the browser has put its own, older scroll position back.
+        requestAnimationFrame(() => requestAnimationFrame(tile))
+      }
     }
     window.addEventListener("popstate", restoreRecord)
     return () => window.removeEventListener("popstate", restoreRecord)
@@ -1441,7 +1455,12 @@ export default function FeedClient({ country, site, precise, institution, era, m
       )}
       {info && (() => {
         // Left and right step through what the feed holds, in its order.
-        const sequence = grouped ? underCards.current : items
+        const sequence: SwipeItem[] = grouped ? underCards.current : items
+        if (!desktop) {
+          const listed = sequence.some((it) => it.object.id === info.object.id)
+          return <SwipePanel items={listed ? sequence : [info]} id={info.object.id} mapOpen={mapOpen} onNearEnd={loadAhead} onClose={() => window.history.back()} onNavigate={() => setInfo(null)}
+            onShow={(it) => { if (mapOpen) pickObject(it.object); openInfo(it.object, it.photo) }} />
+        }
         const at = sequence.findIndex((it) => it.object.id === info.object.id)
         const step = (to: number) => (at >= 0 && sequence[to] ? () => { if (mapOpen) pickObject(sequence[to].object); openInfo(sequence[to].object, sequence[to].photo) } : undefined)
         return <InfoPanel object={info.object} photo={info.photo} mapOpen={mapOpen} onClose={() => window.history.back()} onNavigate={() => setInfo(null)} onPrev={step(at - 1)} onNext={step(at + 1)} />
