@@ -2612,7 +2612,7 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
             COUNT(*)                                   AS object_count,
             MAX(ts_rank(search_vector, to_tsquery('simple', :tsQuery))) AS rank
           FROM museum_objects
-          WHERE search_vector @@ to_tsquery('simple', :tsQuery)
+          WHERE published_at IS NOT NULL AND search_vector @@ to_tsquery('simple', :tsQuery)
             AND place_name IS NOT NULL ${imageFilter(filters)}
           GROUP BY ${PLACE_GROUP_KEY}, country_en
           ORDER BY rank DESC, object_count DESC
@@ -2668,7 +2668,7 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
             AVG(COALESCE(manual_longitude, longitude)) AS longitude,
             COUNT(*)                                   AS object_count
           FROM museum_objects
-          WHERE (
+          WHERE published_at IS NOT NULL AND (
             place_name ILIKE :pattern
             OR place_name_normalized ILIKE :pattern
             OR country_en ILIKE :pattern
