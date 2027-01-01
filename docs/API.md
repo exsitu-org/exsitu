@@ -37,7 +37,7 @@ Returns `{zoom, bbox, filters, type, data: [...]}`; each item:
 
 ### `GET /museum-objects/by-country`
 Paged object list. Params: `country`, `institution` or `q` (one is required), `site`, `page`, `pageSize`,
-`unplaced=sites|spots` (only records that name no site, or no precise place; with a year or period it needs none of the three),
+`unplaced=sites|spots` (only records that name no site, or no precise place; with a year, a period or `undated` it needs none of the three),
 date filters. `q` searches like `/museum-objects/search` (inventory number, place, museum, title; at least 2 characters),
 without its limit of 20.
 Returns `{data: [{id, attributes}], meta: {pagination: {page, pageSize, pageCount, total}}}` —

@@ -59,3 +59,9 @@ test('a year alone lists what is below the cards from every museum', async () =>
   assert.doesNotMatch(query, /:institution|:country/);
   assert.equal(bindings.oc_acq_start, 1955);
 });
+
+test('undated alone lists what is below the cards too', async () => {
+  const { query } = await countQuery({ unplaced: 'spots', undated: true });
+  assert.match(query, /object_date_precision = 'unknown'/);
+  assert.doesNotMatch(query, /:institution|:country/);
+});

@@ -322,10 +322,9 @@ module.exports = createCoreController('api::museum-object.museum-object', ({ str
       const { filters: dateFilters, error: dateError } = parseDateQueryFilters(ctx.query);
       if (dateError) return ctx.badRequest(dateError);
 
-      // Group on a year or period alone: the artifacts below its cards, from everywhere.
-      // Undated alone is most of the index, with cards enough of its own.
+      // Group on a year, a period or undated alone: the artifacts below its cards, from everywhere.
       const belowCards = ['sites', 'spots'].includes(unplaced)
-        && ['dateStart', 'dateEnd', 'acqDateStart', 'acqDateEnd'].some((k) => dateFilters[k] !== undefined);
+        && ['dateStart', 'dateEnd', 'undated', 'acqDateStart', 'acqDateEnd', 'acqUndated'].some((k) => dateFilters[k] !== undefined);
       if (!country && !institution && q.length < 2 && !belowCards) {
         return ctx.badRequest('country, institution or q (at least 2 characters) is required');
       }
