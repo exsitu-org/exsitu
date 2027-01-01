@@ -146,12 +146,18 @@ The Linked Places GeoJSON (`/linked-data/places`, `/linked-data/collections`) ad
 institution features: `{"type": "closeMatch", "identifier": "wd:Q…"}` (and `gn:<id>`). Move references stay
 `id`/`type`/`_label` only.
 
-The matches are desk review: made by the scripts `etl/wikidata/match_wikidata.py` and `etl/wikidata/match_wikidata_phase_a.py`
+The matches are desk review: made by the scripts `etl/wikidata/match_wikidata*.py`
 (exact label or alias equality, country and coordinate checks, no fuzzy matching) and written by
 `etl/wikidata/export_wikidata_ids.py`. They are not verified by the institutions or by the Wikidata community. Every store
 entry names its method and confidence (`accepted`, `accepted-desk-review`, `owner-decided-desk-review`). A top-level place (`country`) is a place of
 any geographic class, not necessarily a state: "Central Asia" or "Polynesia" are matched to a region item, not to a
-country. A place or institution without an entry carries no identifier. Sites are not in the store yet.
+country. A place or institution without an entry carries no identifier.
+
+The store holds 9,299 of 14,256 sites (January 2027), which cover 90% of the records that name a site. The method of a site entry says
+how it was matched: by the name of its GeoNames entry (`geonames-name`), by its Wikidata label (`wikidata-label`), or by one of the general rules
+of `match_wikidata_sites_phase_c.py` (`rules:…`). In a desk review of a random sample of 200, 1 was wrong and 5 were unsure
+(0.5%, 95% interval 0.1% to 2.8%; 3.0% with the unsure ones); these six were taken out. Ambiguous sites are left without an
+identifier rather than guessed. Where Wikidata files a place under another country, exsitu's country stays as it is.
 
 Point precision values: `country` (country centre point, a country or a region the source files as one; not a site), `named_place`, `precise_place`, `cultural_area`, `archaeological_micro_location`, `none`.
 Rows with `review_status = rejected` or `origin_type = invalid` have no point; a

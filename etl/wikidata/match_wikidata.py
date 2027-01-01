@@ -67,7 +67,7 @@ REPORTS = ETL / "reports"
 CACHE = REPORTS / "wikidata_cache"
 PLACE_GROUP_JS = ROOT / "backend" / "src" / "api" / "museum-object" / "services" / "place-group.js"
 
-USER_AGENT = "ExSitu-matching-pilot/0.1 (+https://exsitu.org)"
+USER_AGENT = "museum-index/1.0"
 SITE_RADIUS_KM = 25.0      # site: Wikidata/GeoNames point vs Ex Situ point
 INST_RADIUS_KM = 5.0       # institution: Wikidata coordinate vs stored institution point
 MIN_INTERVAL_S = 1.0       # per host
@@ -141,6 +141,13 @@ class Http:
             try:
                 with urllib.request.urlopen(req, timeout=90) as r:
                     body = json.loads(r.read().decode("utf-8"))
+                if isinstance(body, dict) and "error" in body:   # the API answers 200 with an error ("search is too busy")
+                    if attempt < 3:
+                        self.retries += 1
+                        time.sleep(20 * (attempt + 1))
+                        continue
+                    self.errors.append(f"API error {body['error'].get('code')}: {url[:160]}")
+                    return None                                  # never cached
                 path.write_text(json.dumps(body, ensure_ascii=False))
                 self.fetched += 1
                 return body
