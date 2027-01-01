@@ -15,6 +15,7 @@ import { imageCreditLine } from "@/lib/image-rights"
 import { LARGE_WIDTH, resolveImageSrc } from "@/lib/image-src"
 import { displayObjectDate } from "@/lib/object-date"
 import { countryDisplay, siteDisplay } from "@/lib/origin-display"
+import { museumCityParams } from "@/lib/museum-cities"
 import { siteKey } from "@/lib/site-key"
 import { originPlaceParts } from "@/lib/place-label"
 import { MakerLinks } from "@/components/minimal/maker-links"
@@ -79,7 +80,9 @@ export function useRecord({ object, photo, mapOpen, onNavigate }: { object: Muse
     {country && link(feed({ place: country }, mapOpen), countryLabel)}
   </> : t("notRecorded")])
   if (a.maker) rows.push([t("maker"), <MakerLinks key="m" maker={a.maker} locale={locale} />])
-  if (a.institution_name) rows.push([t("institution"), link(feed({ institution: a.institution_name }, mapOpen), a.institution_name)])
+  const city = a.institution_city_en?.trim()
+  const cityPlace = city && museumCityParams(city)
+  if (a.institution_name) rows.push([t("institution"), <>{link(feed({ institution: a.institution_name }, mapOpen), a.institution_name)}{city && <>, <span style={{ whiteSpace: "nowrap" }}>{cityPlace ? link(feed(cityPlace, mapOpen), city) : city}</span></>}</>])
   if (a.inventory_number) rows.push([t("inventoryNumber"), link(`/object/${object.id}`, a.inventory_number)])
   if (date) rows.push([t("date"), era ? link(feed({ era: era.id }, mapOpen), date) : date])
   if (a.acquisition_year) rows.push([t("acquisitionYear"), link(feed({ migration: `year-${a.acquisition_year}` }, mapOpen), a.acquisition_year)])

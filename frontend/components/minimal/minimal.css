@@ -1105,6 +1105,11 @@ html[data-fd-theme="dark"]:has(.fd), html[data-fd-theme="dark"]:has(.fd) body { 
 .fd .fd-info-url:hover, .fd .fd-info-url:hover span { text-decoration: underline; text-underline-offset: 2px; }
 .fd .fd-rec .fd-facts a:not([href^="http"]) { text-decoration: underline; text-underline-offset: 2px; }
 .fd .fd-rec-page { width: 100%; box-sizing: border-box; padding: 0 16px 32px 22px; color: var(--fd-fg); }
+/* Phone: the artifact's own page has the margins of the panel a picture opens, which are its sheet's. */
+@media (max-width: 899px) {
+  .fd .fd-rec-page:not(.fd-ent) { padding-left: 0; padding-right: 0; }
+  .fd .fd-rec-page:not(.fd-ent) > .fd-rec-back { margin-left: 16px; }
+}
 /* Desktop: a card. The museum's address and the picture on the left; arrows, heading, facts
    and actions in a column on the right. */
 @media (min-width: 900px) {
