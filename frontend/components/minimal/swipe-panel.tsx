@@ -19,10 +19,16 @@ const NEAR = 2 // pictures kept ready on each side of the one shown
 const AHEAD = 12 // artifacts left before the next batch is asked for
 const SETTLE_MS = 150
 const DRAG_PX = 6
+const PICTURE = 0.42 // of the screen, for the picture above its record (as in minimal.css)
+const REST = 64 // px of the picture left above a record that has the screen
+
+/** The drawer: closed, the record under the picture, the record alone. */
+type Stage = 0 | 1 | 2
 
 // What a picture in the feed opens on a phone: one picture a screen, in the feed's order. A swipe
 // up brings the next one. Its name, place and credit stand on the picture and a tap on it clears
-// and the bar away; the record is in a drawer, pulled up from there.
+// and the bar away. Pulled up, they bring the record, with the picture smaller above it; reading on
+// gives the record the screen.
 export function SwipePanel({ items, id, mapOpen, onShow, onNearEnd, onClose, onNavigate }: {
   items: SwipeItem[]
   id: MuseumObject["id"]
@@ -39,7 +45,8 @@ export function SwipePanel({ items, id, mapOpen, onShow, onNearEnd, onClose, onN
   const head = useRef<HTMLDivElement>(null)
   const body = useRef<HTMLDivElement>(null)
   const [shownId, setShownId] = useState(id)
-  const [open, setOpen] = useState(false)
+  const [stage, setStage] = useState<Stage>(0)
+  const open = stage > 0
   const [dragging, setDragging] = useState(false)
   const [clear, setClear] = useState(false) // only the picture, no words on it
   const [filled, setFilled] = useState<MuseumObject["id"] | null>(null) // whose record the drawer holds
@@ -103,11 +110,15 @@ export function SwipePanel({ items, id, mapOpen, onShow, onNearEnd, onClose, onN
   }
   useEffect(() => { if (at >= items.length - AHEAD) onNearEnd() }, [at, items.length, onNearEnd])
 
-  const show = (up: boolean) => { if (up) setFilled(item.object.id); setOpen(up) }
+  const show = (to: Stage) => {
+    if (to) setFilled(item.object.id)
+    if (to < 2) body.current?.scrollTo(0, 0)
+    setStage(to)
+  }
   useEffect(() => { body.current?.scrollTo(0, 0) }, [item.object.id])
   const close = () => { tell(); onClose() }
   useDialog(box, {
-    onClose: () => (open ? show(false) : close()),
+    onClose: () => (open ? show(0) : close()),
     onPrev: () => go(-1),
     onNext: () => go(1),
   })
@@ -115,7 +126,11 @@ export function SwipePanel({ items, id, mapOpen, onShow, onNearEnd, onClose, onN
   // The drawer follows the finger by its closed part, and opens or closes by the way it was going.
   const drag = useRef<{ y: number; time: number; moved: boolean } | null>(null)
   const dragged = useRef(false)
-  const travel = () => body.current?.offsetHeight ?? 0
+  // How far up the sheet stands at each stage.
+  const stops = () => {
+    const full = body.current?.offsetHeight ?? 0
+    return [0, Math.max(0, full - (window.innerHeight * PICTURE - REST)), full]
+  }
   const onPointerDown = (e: React.PointerEvent) => {
     dragged.current = false
     drag.current = e.isPrimary && !zoomed() ? { y: e.clientY, time: e.timeStamp, moved: false } : null
@@ -130,9 +145,11 @@ export function SwipePanel({ items, id, mapOpen, onShow, onNearEnd, onClose, onN
       setFilled(item.object.id)
       setDragging(true)
     }
-    const y = Math.min(0, Math.max(-travel(), (open ? -travel() : 0) + dy))
+    const at = stops()
+    const up = Math.min(at[2], Math.max(0, at[stage] - dy))
     sheet.current.style.transition = "none"
-    sheet.current.style.transform = `translateY(${y}px)`
+    sheet.current.style.transform = `translateY(${-up}px)`
+    box.current?.style.setProperty("--fd-pulled", String(Math.min(1, up / Math.max(1, at[1]))))
   }
   const release = (e: React.PointerEvent, cancelled = false) => {
     const from = drag.current
@@ -140,20 +157,30 @@ export function SwipePanel({ items, id, mapOpen, onShow, onNearEnd, onClose, onN
     if (!from?.moved || !sheet.current) return
     sheet.current.style.transition = ""
     sheet.current.style.transform = ""
+    box.current?.style.removeProperty("--fd-pulled")
     setDragging(false)
     if (cancelled) return
     const dy = e.clientY - from.y
     const speed = dy / Math.max(1, e.timeStamp - from.time)
-    if (Math.abs(speed) > 0.4) show(speed < 0)
-    else if (Math.abs(dy) > travel() / 3) show(dy < 0)
+    const at = stops()
+    const up = at[stage] - dy
+    if (Math.abs(speed) > 0.4) show(Math.min(2, Math.max(0, stage - Math.sign(speed))) as Stage)
+    else show(up < at[1] / 2 ? 0 : up < (at[1] + at[2]) / 2 ? 1 : 2)
   }
-  // An open record pulled down from its top closes, like any drawer.
+  const handles = {
+    onPointerDown,
+    onPointerMove,
+    onPointerUp: (e: React.PointerEvent) => release(e),
+    onPointerCancel: (e: React.PointerEvent) => release(e, true),
+    onClickCapture: (e: React.MouseEvent) => { if (dragged.current) { dragged.current = false; e.preventDefault(); e.stopPropagation() } },
+  }
+  // A record pulled down from its top goes back a stage.
   const pull = useRef<number | null>(null)
 
   const source = record.source
   const [museum, ...rest] = (a.institution_name ?? "").split(" ") // the arrow never ends a line without the name
   return (
-    <div ref={box} className={`fd-info fd-swipe${open ? " fd-swipe-open" : clear ? " fd-swipe-clear" : ""}${open || dragging ? " fd-swipe-up" : ""}`} role="dialog" aria-modal="true" aria-label={title} tabIndex={-1}>
+    <div ref={box} className={`fd-info fd-swipe${open ? " fd-swipe-open" : clear ? " fd-swipe-clear" : ""}${stage === 2 ? " fd-swipe-full" : ""}${open || dragging ? " fd-swipe-up" : ""}${dragging ? " fd-swipe-dragged" : ""}`} role="dialog" aria-modal="true" aria-label={title} tabIndex={-1}>
       <div ref={pages} className="fd-swipe-pages" onScroll={onScroll} onClick={() => setClear((c) => !c)} tabIndex={-1}>
         {items.map((it, i) => {
           const number = it.object.attributes.inventory_number || String(it.object.id)
@@ -170,11 +197,10 @@ export function SwipePanel({ items, id, mapOpen, onShow, onNearEnd, onClose, onN
           )
         })}
       </div>
-      {open && <div className="fd-swipe-shade" aria-hidden="true" onClick={() => show(false)} />}
+      {open && <div className="fd-swipe-shade" aria-hidden="true" {...handles} onClick={() => show(0)} />}
       <div ref={sheet} className="fd-swipe-sheet fd-rec">
-        <div ref={head} className="fd-swipe-head" onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={(e) => release(e)} onPointerCancel={(e) => release(e, true)}
-          onClickCapture={(e) => { if (dragged.current) { dragged.current = false; e.preventDefault(); e.stopPropagation() } }}
-          onClick={(e) => { if (!(e.target as HTMLElement).closest("a")) show(!open) }}>
+        <div ref={head} className="fd-swipe-head" {...handles}
+          onClick={(e) => { if (!(e.target as HTMLElement).closest("a")) show(open ? 0 : 1) }}>
           <button type="button" className="fd-swipe-handle" aria-expanded={open} aria-label={t("record")}><i /></button>
           <div className="fd-swipe-line">
             <h2>{title}</h2>
@@ -184,8 +210,9 @@ export function SwipePanel({ items, id, mapOpen, onShow, onNearEnd, onClose, onN
           <p className="fd-swipe-credit">{item.photo ? imageCreditLine(a.institution_name ?? "", a.image_rights) : ""}</p>
         </div>
         <div ref={body} className="fd-swipe-body" inert={!open}
+          onScroll={(e) => { if (stage === 1 && e.currentTarget.scrollTop > 4) show(2) }}
           onTouchStart={(e) => { pull.current = e.touches.length === 1 && e.currentTarget.scrollTop <= 0 && !zoomed() && !(e.target as HTMLElement).closest(".fd-rec-map") ? e.touches[0].clientY : null }}
-          onTouchEnd={(e) => { if (pull.current !== null && e.changedTouches[0].clientY - pull.current > 80) show(false); pull.current = null }}>
+          onTouchEnd={(e) => { if (pull.current !== null && e.changedTouches[0].clientY - pull.current > 80) show(stage === 2 ? 1 : 0); pull.current = null }}>
           {(open || filled === item.object.id) && <RecordBody bare id={item.object.id} onNavigate={onNavigate} title={title} image={null} {...record} />}
         </div>
       </div>
