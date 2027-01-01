@@ -11,13 +11,13 @@
     "aboutExsitu": "À propos d’exsitu",
     "developers": "Développeurs",
     "apiDocs": "Documentation de l’API",
-    "openSource": "Code source ouvert",
+    "openSource": "Open source",
     "getInTouch": "Nous contacter",
     "emailUs": "Nous écrire",
     "privacy": "Confidentialité",
     "imprint": "Mentions légales",
     "skip": "Aller au menu",
-    "search": "Chercher",
+    "search": "Rechercher",
     "map": "Carte",
     "feed": "Fil",
     "pages": "Pages",
@@ -32,7 +32,7 @@
     "title": "Accessibilité",
     "size": "Taille",
     "lineHeight": "Interligne",
-    "letterSpacing": "Espacement des lettres",
+    "letterSpacing": "Interlettrage",
     "less": "{label} : réduire",
     "more": "{label} : augmenter",
     "mode": "Mode",
@@ -40,8 +40,8 @@
     "light": "Clair",
     "dark": "Sombre",
     "typeface": "Police",
-    "sans": "Sans empattement",
-    "serif": "Avec empattement",
+    "sans": "Sans serif",
+    "serif": "Serif",
     "reset": "Réinitialiser"
   },
   "era": {
@@ -62,7 +62,7 @@
     "link": "Lien",
     "download": "Télécharger en {format}",
     "linkCopied": "Lien copié",
-    "shareFailed": "Le lien n’a pas pu être partagé. Copiez-le depuis la barre d’adresse.",
+    "shareFailed": "Impossible de partager le lien. Copiez-le depuis la barre d’adresse.",
     "pickToExport": "Choisissez un lieu ou une collection pour exporter des données.",
     "capped": "L’ensemble compte {total} artefacts ; un export contient les {cap} premiers.",
     "exporting": "Export en cours…",
@@ -71,15 +71,15 @@
     "saved": "{count} enregistrés",
     "exportFailed": "Échec de l’export",
     "close": "Fermer",
-    "searchPlaceholder": "Chercher",
-    "searchLabel": "Chercher des lieux, des sites, des collections",
+    "searchPlaceholder": "Rechercher",
+    "searchLabel": "Rechercher des lieux, des sites, des collections",
     "currentFilters": "Filtres actifs",
     "all": "Tout",
     "removeNamed": "Retirer {label}",
     "remove": "Retirer",
     "artifacts": "{count, plural, one {# artefact} other {# artefacts}}",
     "collectionCount": "{count, plural, one {# collection} other {# collections}}",
-    "loadFailed": "Les filtres n’ont pas pu être chargés. Réessayer",
+    "loadFailed": "Impossible de charger les filtres. Réessayer",
     "noResults": "Aucun résultat pour « {query} ». Essayez un lieu, un musée, un titre ou un numéro d’inventaire.",
     "places": "Lieux",
     "sites": "Sites",
@@ -98,7 +98,7 @@
     "everywhere": "Partout",
     "everywhereLabel": "Partout : retirer les filtres de lieu, de collection et de date",
     "unlocated": "Non localisés",
-    "whereYouAre": "Où vous êtes",
+    "whereYouAre": "Vous êtes ici",
     "loading": "Chargement",
     "loadingGroups": "Chargement des groupes",
     "withoutImage": "Artefacts sans image",
@@ -108,7 +108,7 @@
     "use_museum": "© Musée",
     "use_none": "Image non disponible",
     "showAllUses": "Tout afficher",
-    "whyNoImage": "Non disponible : pas d’image en ligne ou pas d’accès libre.",
+    "whyNoImage": "Non disponible : aucune image en ligne ou en accès libre.",
     "tableLabel": "Tableau de données, défile dans les deux sens",
     "colImage": "Image",
     "colInventory": "Inventaire",
@@ -129,7 +129,7 @@
     "colImageUrl": "URL de l’image",
     "colId": "ID",
     "loadingArtifacts": "Chargement des artefacts…",
-    "retryArtifacts": "Les artefacts n’ont pas pu être chargés. Réessayer",
+    "retryArtifacts": "Impossible de charger les artefacts. Réessayer",
     "moreArtifacts": "Afficher plus d’artefacts"
   },
   "map": {
@@ -151,7 +151,7 @@
     "to": "vers",
     "share": "Partager",
     "linkCopied": "Lien copié",
-    "related": "Liens associés",
+    "related": "Voir aussi",
     "record": "Notice",
     "back": "Retour",
     "close": "Fermer",
@@ -161,7 +161,7 @@
     "artifactNumber": "Artefact {id}",
     "imageCredit": "Crédit image",
     "imageLabel": "Image",
-    "imageNotOpen": "Pas en ligne ou pas en accès libre",
+    "imageNotOpen": "Aucune en ligne ou en accès libre",
     "imageLicence": "Licence de l’image",
     "from": "Origine",
     "notRecorded": "Non renseigné",
@@ -172,11 +172,11 @@
     "inventoryNumber": "Numéro d’inventaire",
     "date": "Date",
     "source": "Source",
-    "sourceRecord": "Notice d’origine",
+    "sourceRecord": "Notice source",
     "louvreStatus": "Statut au catalogue du Louvre",
     "openOnMap": "Voir sur la carte",
     "feedback": "Envoyer un commentaire",
-    "loadFailed": "Cette notice ne peut pas être chargée pour le moment."
+    "loadFailed": "Impossible de charger cette notice pour le moment."
   },
   "entity": {
     "place": "Lieu",
@@ -186,7 +186,7 @@
     "artifacts": "Artefacts",
     "artifactNumber": "Artefact {id}",
     "none": "Aucun artefact sur cette page.",
-    "loadFailed": "Les artefacts ne peuvent pas être chargés pour le moment.",
+    "loadFailed": "Impossible de charger les artefacts pour le moment.",
     "pages": "Pages d’artefacts",
     "previousPage": "Page précédente",
     "nextPage": "Page suivante",
@@ -194,15 +194,15 @@
     "sites": "Sites",
     "collections": "Collections",
     "from": "Origine",
-    "located": "Artefacts dont l’origine est localisée",
+    "located": "Artefacts d’origine localisée",
     "placesOfOrigin": "Lieux d’origine",
-    "siteEverywhere": "Le site dans toutes les collections"
+    "siteEverywhere": "Ce site dans toutes les collections"
   },
   "meta": {
-    "description": "exsitu est un index spatial à code source ouvert : il relie les artefacts culturels, de l’endroit où ils ont été faits ou trouvés, à l’institution qui les conserve aujourd’hui.",
+    "description": "exsitu est un index spatial open source qui cartographie les artefacts culturels, du lieu où ils ont été fabriqués ou trouvés à l’institution qui les conserve aujourd’hui.",
     "explore": "Explorez des artefacts culturels par lieu d’origine et par institution qui les conserve aujourd’hui.",
     "artifacts": "{count, plural, one {# artefact} other {# artefacts}}",
-    "located": "{count, plural, one {# artefact dont l’origine est localisée} other {# artefacts dont l’origine est localisée}}",
+    "located": "{count, plural, one {# artefact d’origine localisée} other {# artefacts d’origine localisée}}",
     "from": "Artefacts · {place}",
     "countFrom": "{count, plural, one {# artefact} other {# artefacts}} · {place}",
     "countFromIn": "{count, plural, one {# artefact} other {# artefacts}} · {place} → {collection}",
@@ -223,7 +223,7 @@
   },
   "methodologyPage": {
     "title": "Méthodologie | exsitu",
-    "description": "Comment exsitu lit les lieux d’origine, les situe sur la carte, indique la précision et l’incertitude, ce qu’il laisse de côté et comment signaler une correction.",
+    "description": "Comment exsitu lit les lieux d’origine, les situe sur la carte, indique leur précision et leur incertitude, ce que l’index laisse de côté et comment signaler une erreur.",
     "source": "Source",
     "field": "Champ lu comme origine",
     "concept": "Notion",
@@ -244,7 +244,7 @@
       },
       "vam": {
         "source": "Victoria and Albert Museum",
-        "field": "Le lieu principal. Si c’est un pays et que la notice nomme exactement un lieu dans ce pays avec la même association, ce lieu."
+        "field": "Le lieu principal. Si c’est un pays et que la notice nomme un seul lieu dans ce pays, avec le même type de lien, ce lieu."
       },
       "rijks": {
         "source": "Rijksmuseum",
@@ -252,7 +252,7 @@
       },
       "wmw": {
         "source": "Weltmuseum Wien",
-        "field": "« Geography » sur la page de l’artefact, le lieu de production. Le dernier niveau est utilisé s’il désigne exactement une ville, une île, un site ou une région de premier ou de deuxième niveau dans ce pays. Sinon, le pays."
+        "field": "« Geography » sur la page de l’artefact : le lieu de production. Le dernier niveau est utilisé s’il désigne une seule ville, île, localité archéologique ou région de premier ou de deuxième niveau dans ce pays. Sinon, le pays."
       },
       "cma": {
         "source": "The Cleveland Museum of Art",
@@ -260,23 +260,23 @@
       },
       "penn": {
         "source": "Penn Museum",
-        "field": "Le champ du nom de lieu, lu à partir du lieu le plus précis. Si ce lieu est introuvable, la région plus large ou le pays."
+        "field": "Le champ du nom de lieu, en partant du lieu le plus précis. Si ce lieu est introuvable, la région plus large ou le pays."
       },
       "mqb": {
         "source": "Musée du quai Branly – Jacques Chirac",
         "field": "Le lieu de la notice du catalogue, le nom le plus précis d’abord. Notices seulement, sans images."
       },
       "smvk": {
-        "source": "Musées nationaux suédois des cultures du monde",
+        "source": "Musées nationaux des cultures du monde (Suède)",
         "field": "Le lieu de découverte sur la page de la notice, sinon le lieu de fabrication, d’origine ou d’utilisation."
       },
       "europeana": {
-        "source": "Autres institutions, par Europeana",
-        "field": "Les champs spatiaux et de couverture du fournisseur. L’enrichissement des lieux par Europeana n’est utilisé que si le fournisseur n’en donne aucun, et ces notices sont signalées."
+        "source": "Autres institutions, via Europeana",
+        "field": "Les champs de lieu et de couverture renseignés par le fournisseur. L’enrichissement des lieux par Europeana n’est utilisé que si le fournisseur n’en indique aucun, et ces notices sont signalées."
       }
     },
     "precision": {
-      "country": "Le point central d’un pays, ou d’une région que la source classe comme un ensemble. Ce n’est pas un site.",
+      "country": "Le point central d’un pays, ou d’une région que la source traite comme un pays. Ce n’est pas un site.",
       "named_place": "Une localité, une ville ou un autre lieu nommé.",
       "precise_place": "Un endroit précis à l’intérieur d’un lieu.",
       "cultural_area": "Une aire culturelle nommée par la source.",
@@ -313,12 +313,12 @@
     "noCounts": "Les lieux ne sont pas disponibles pour le moment. Réessayez dans un instant.",
     "name": "Nom",
     "artifacts": "Artefacts",
-    "heldBy": "Surtout conservés par",
+    "heldBy": "Principalement conservés par",
     "in": "Situé dans"
   },
   "collectionsPage": {
     "title": "Collections | exsitu",
-    "description": "Les institutions indexées par exsitu, la façon dont chaque jeu de données a été obtenu et les licences applicables. Les chiffres viennent de l’index en direct.",
+    "description": "Les institutions indexées par exsitu, la provenance de chaque jeu de données et les licences applicables. Les chiffres viennent de l’index, à jour.",
     "heading": "Collections",
     "counts": "exsitu indexe <live>{total} artefacts</live> de <live>{institutions} institutions</live>. L’origine est localisée pour <live>{located}</live> d’entre eux, et ne l’est pas pour <live>{unlocated}</live>.",
     "noCounts": "Les chiffres ne sont pas disponibles pour le moment. Réessayez dans un instant.",
@@ -328,17 +328,17 @@
     "located": "Localisés",
     "source": "Source",
     "licence": "Licence",
-    "aggregator": "Les chiffres montrent ce qu’exsitu a indexé, et non la totalité des fonds d’une institution. Certaines notices passent par Europeana ou museum-digital ; si vous les réutilisez, citez l’institution de conservation et cette voie. Consultez les conditions sur chaque lien source.",
-    "aggregatorRule": "D’Europeana : les artefacts dont l’origine est hors d’Europe et dont l’image se charge.",
-    "tellUs": "Si votre institution publie des données ouvertes qui ne figurent pas ici, ou si nous indiquons mal vos conditions, <mail>écrivez-nous</mail>.",
+    "aggregator": "Les chiffres indiquent ce qu’exsitu a indexé, et non l’ensemble des collections d’une institution. Certaines notices proviennent d’Europeana ou de museum-digital ; si vous les réutilisez, citez l’institution de conservation et la plateforme. Vérifiez les conditions d’utilisation sur chaque lien source.",
+    "aggregatorRule": "Depuis Europeana : les artefacts dont l’origine est hors d’Europe et dont l’image s’affiche.",
+    "tellUs": "Si votre institution publie des données ouvertes qui ne figurent pas ici, ou si vos conditions d’utilisation sont mal indiquées, <mail>écrivez-nous</mail>.",
     "licenceImages": "Images {terms}",
     "licenceOpenData": "Données ouvertes",
-    "licenceCc0Marked": "CC0 si signalé comme domaine public"
+    "licenceCc0Marked": "CC0 si indiqué « domaine public »"
   },
   "developersPage": {
     "title": "API | exsitu",
     "description": "Points d’accès REST en lecture seule, serveur MCP, Linked Art JSON-LD pour les artefacts et Linked Places GeoJSON pour les lieux et les collections.",
-    "open": "L’index est ouvert à la lecture. Tout ce qui suit est en lecture seule et ne demande aucune clé. Les points d’accès REST sont de simples requêtes GET qui renvoient du JSON.",
+    "open": "L’index est en libre consultation. Tout ce qui suit est en lecture seule et ne demande aucune clé. Les points d’accès REST sont de simples requêtes GET qui renvoient du JSON.",
     "base": "L’URL de base est <b>{api}</b>. L’ancienne adresse exsitu.app répond de la même façon. Les valeurs des filtres sont les chaînes exactes telles qu’enregistrées, par exemple <b>country=Egypt</b>. Les dates sont des années entières, négatives avant notre ère.",
     "params": "La liste complète des paramètres se trouve dans la <ref>référence de l’API</ref> sur GitHub.",
     "arcs": "<b>Arcs sur la carte.</b> Les lieux d’origine et les institutions qui conservent leurs artefacts. Paramètres : zoom, emprise géographique, pays, institution, ville et filtres de date.",
@@ -356,7 +356,7 @@
       "search": "Trouve des artefacts par numéro d’inventaire ou par nom de lieu.",
       "object": "Un artefact, avec le lien vers sa source."
     },
-    "mcpReadOnly": "Les outils ne font que lire. Ils vérifient ce qu’ils reçoivent et n’acceptent jamais d’URL.",
+    "mcpReadOnly": "Les outils sont en lecture seule. Ils vérifient leurs entrées et n’acceptent jamais d’URL.",
     "linkedTitle": "Données liées",
     "linkedIntro": "Chaque adresse a une seule représentation. Il n’y a ni négociation de contenu ni suffixe .json. Les réponses sont mises en cache pendant cinq minutes. Les identifiants partent d’une même adresse de base : les artefacts à <b>{objectUrl}</b>, les collections à <b>{collectionUrl}</b> et les lieux à <b>{placeUrl}</b>. Le numéro d’artefact est propre à exsitu et change quand la base est reconstruite ; citez donc aussi le numéro d’inventaire et l’institution.",
     "linkedArt": "<b>Linked Art, une notice par artefact.</b> Du JSON-LD avec le numéro d’inventaire, l’institution de conservation, son lieu et un lien vers la page de l’institution. Rien d’autre : ni type d’artefact, ni auteurs, ni donateurs, ni dates, ni identifiants Wikidata. La correspondance avec CIDOC-CRM se trouve sur la page <method>Méthodologie</method>.",
@@ -388,7 +388,7 @@
     "lat": "Lat.",
     "lon": "Long.",
     "sample": "Artefacts (extrait, les {sample} premiers sur {total})",
-    "artifacts": "Artefacts (les {total})",
+    "artifacts": "Artefacts (tous : {total})",
     "inventory": "Inventaire",
     "origin": "Origine",
     "date": "Date",
@@ -412,8 +412,8 @@
   },
   "sortTable": {
     "order": "Ordre",
-    "newest": "Plus récentes",
-    "most": "Plus d’artefacts",
+    "newest": "Nouveautés",
+    "most": "Nombre d’artefacts",
     "name": "A–Z",
     "failed": "La suite n’a pas pu être chargée. Veuillez réessayer.",
     "pages": "Pages",

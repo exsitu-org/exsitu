@@ -165,7 +165,7 @@ function phrase(s: string, lang: Lang, mixed: boolean): string | null {
   }
   if ((m = /^([a-z]+)[,:] (.+)$/i.exec(s)) && PARTS[m[1].toLowerCase()]) {
     const x = again(m[2])
-    return x && `${PARTS[m[1].toLowerCase()][AT[lang]]}: ${x}`
+    return x && `${PARTS[m[1].toLowerCase()][AT[lang]]}${fr ? "\u00a0" : ""}: ${x}`
   }
   // "1121 AH/AD 1717 (Ottoman)", "late 9th century AH/AD 15th century–10th century AH/AD 16th century"
   if (/\bAH\b/.test(s)) {
@@ -186,7 +186,7 @@ function phrase(s: string, lang: Lang, mixed: boolean): string | null {
   // "1971, printed 2017"
   if ((m = /^(.+?),? (printed|cast|published|made) (?:in )?((?:c\. )?\d.*)$/i.exec(s))) {
     const [a, b] = [again(m[1]), again(m[3])]
-    return a && b && `${a}, ${PARTS[m[2].toLowerCase()][AT[lang]]} ${b}`
+    return a && b && `${a}, ${PARTS[m[2].toLowerCase()][AT[lang]]} ${fr && /^\d/.test(b) ? "en " : ""}${b}`
   }
   if ((m = /^\((China|Japan|Korea)\) (.+)$/i.exec(s))) {
     const x = again(m[2])
@@ -274,7 +274,7 @@ export function translateDating(english: string, lang: Lang): string | null {
   if (!s) return null
   const mixed = /\bBCE\b/.test(s) && /\bCE\b/.test(s)
   const parts = s.split(/\s*;\s*/).filter(Boolean).map((p) => phrase(p, lang, mixed))
-  return parts.length && parts.every((p) => p !== null) ? [...new Set(parts)].join("; ") : null
+  return parts.length && parts.every((p) => p !== null) ? [...new Set(parts)].join(lang === "fr" ? "\u00a0; " : "; ") : null
 }
 
 const FRENCH_PIECE: Record<string, string> = { quart: "quarter", moitié: "half", tiers: "third" }
