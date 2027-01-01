@@ -6,8 +6,6 @@ import { MinimalShell } from "@/components/minimal/shell"
 import { SortTable } from "@/components/minimal/sort-table"
 import { collectionCredit } from "@/lib/collection-credit"
 import { VHMML_COLLECTIONS } from "@/lib/vhmml-collections"
-import { museumCityParams } from "@/lib/museum-cities"
-import { countryDisplay } from "@/lib/origin-display"
 import { pageMeta } from "@/lib/page-meta"
 
 export const revalidate = 3600
@@ -79,9 +77,6 @@ const SOURCE_SITE: Record<string, string> = {
   "Vorderasiatisches Museum": "search.smb.museum",
 }
 
-// "Vienna, Austria" → "Austria"; a few museums have only their city.
-const countryOf = (place: string | null) => place?.includes(",") ? place.slice(place.lastIndexOf(",") + 1).trim() : place ? museumCityParams(place)?.place : undefined
-
 const percent = (a: number, b: number, locale: string) => (b ? new Intl.NumberFormat(locale, { style: "percent", maximumFractionDigits: 1 }).format(a / b) : "")
 
 function InstLink({ name }: { name: string }) {
@@ -98,7 +93,6 @@ export default async function CollectionsPage({ params }: Props) {
   const b = (chunks: ReactNode) => <b>{chunks}</b>
   // Newest first; collections of the same day by size.
   const all = data ? [...data.institutions].sort((a, b) => (b.addedAt ?? "").localeCompare(a.addedAt ?? "") || b.totalObjects - a.totalObjects) : []
-  const countryName = (i: Inst) => { const country = countryOf(i.place); return country && countryDisplay(country, locale) }
   const viaEuropeana = all.filter((i) => !DIRECT[i.name])
   const head = <tr><th>{t("institution")}</th><th className="num">{t("artifacts")}</th><th className="num">{t("located")}</th><th>{t("source")}</th><th>{t("licence")}</th></tr>
   const row = (i: Inst) => {
@@ -137,7 +131,7 @@ export default async function CollectionsPage({ params }: Props) {
 
         {all.length > 0 && (
           <section>
-            <SortTable newest className="fd-collections-table" head={head} rows={all.map((i) => ({ key: i.name, name: i.name, count: i.totalObjects, row: row(i), country: countryName(i) }))} />
+            <SortTable newest className="fd-collections-table" head={head} rows={all.map((i) => ({ key: i.name, name: i.name, count: i.totalObjects, row: row(i) }))} />
             <p className="side" style={{ marginTop: 14 }}>
               {t("aggregator")}
               {viaEuropeana.length > 0 && <> {t("aggregatorRule")}</>}

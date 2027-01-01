@@ -5,12 +5,12 @@ import { Link } from "@/i18n/navigation"
 import { pageNumbers } from "@/lib/page-numbers"
 import { fetchPlaceList, type PlaceLevel } from "@/lib/api"
 
-export type SortRow = { key: string; name: string; count: number; row: ReactNode; country?: string }
-type Order = "newest" | "most" | "name" | "place"
+export type SortRow = { key: string; name: string; count: number; row: ReactNode }
+type Order = "newest" | "most" | "name"
 // Thousands of rows in one page are heavy on a phone.
 const PAGE = 100
 
-/** A table with its orders above it: most artifacts first, A–Z, newest first when the rows are given that way (`newest`), and by place when they name one. `total` above the rows given means `loadAll` brings the rest. */
+/** A table with its orders above it: most artifacts first, A–Z, and newest first when the rows are given that way (`newest`). `total` above the rows given means `loadAll` brings the rest. */
 export function SortTable({ className, head, rows, newest = false, total = rows.length, loadAll }: { className: string; head: ReactNode; rows: SortRow[]; newest?: boolean; total?: number; loadAll?: () => Promise<SortRow[]> }) {
   const locale = useLocale()
   const t = useTranslations("sortTable")
@@ -31,38 +31,26 @@ export function SortTable({ className, head, rows, newest = false, total = rows.
   const sorted = useMemo(() => {
     const list = all ?? rows
     if (order === "newest" || (order === "most" && !newest)) return list
-    if (order === "most" || order === "place") return [...list].sort((a, b) => b.count - a.count)
+    if (order === "most") return [...list].sort((a, b) => b.count - a.count)
     const collator = new Intl.Collator(locale, { numeric: true, ignorePunctuation: true })
     // "´s-Gravenhage" stands under S.
     const plain = (name: string) => name.replace(/^[^\p{L}\p{N}]+/u, "")
     return [...list].sort((a, b) => collator.compare(plain(a.name), plain(b.name)))
   }, [all, rows, order, newest, locale])
-  // By place: the places with the most rows first; the table shows those of the one chosen.
-  const [place, setPlace] = useState<string | null>(null)
-  const places = useMemo(() => {
-    const counts = new Map<string, number>()
-    for (const r of all ?? rows) if (r.country) counts.set(r.country, (counts.get(r.country) ?? 0) + 1)
-    return [...counts].sort(([a, x], [b, y]) => y - x || a.localeCompare(b, locale))
-  }, [all, rows, locale])
-  const chosen = order === "place" ? place ?? places[0]?.[0] : null
-  const shown = chosen ? sorted.filter((r) => r.country === chosen) : sorted
-  const pages = Math.ceil((chosen ? shown.length : all?.length ?? total) / PAGE)
+  const pages = Math.ceil((all?.length ?? total) / PAGE)
   const goTo = (n: number) => whenLoaded(() => { setPage(n); top.current?.scrollIntoView() })
 
   return (
     <>
       <div ref={top} className="btns fd-choice fd-order" role="group" aria-label={t("order")}>
-        {(["most", ...(newest ? ["newest"] : []), "name", ...(places.length > 1 ? ["place"] : [])] as Order[]).map((o) => (
+        {(["most", ...(newest ? ["newest"] : []), "name"] as Order[]).map((o) => (
           <button key={o} type="button" aria-pressed={o === order} disabled={busy} onClick={() => whenLoaded(() => { setOrder(o); setPage(1) })}>{t(o)}</button>
         ))}
       </div>
-      {chosen && <div className="btns fd-choice fd-pages" role="group" aria-label={t("place")}>
-        {places.map(([name, count]) => <button key={name} type="button" aria-pressed={name === chosen} onClick={() => { setPlace(name); setPage(1) }}>{name} {count.toLocaleString(locale)}</button>)}
-      </div>}
       <div className="scroll">
         <table className={`table stack ${className}`}>
           <thead>{head}</thead>
-          <tbody>{shown.slice((page - 1) * PAGE, page * PAGE).map((r) => r.row)}</tbody>
+          <tbody>{sorted.slice((page - 1) * PAGE, page * PAGE).map((r) => r.row)}</tbody>
         </table>
       </div>
       {failed && <p role="status">{t("failed")}</p>}
