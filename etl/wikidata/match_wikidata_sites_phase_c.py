@@ -19,6 +19,8 @@ Accepted in addition, always with a place type, the 25 km / area limit of phase 
   label           the item's English or language-neutral ("mul") label equals an exsitu name, once non-places are gone
   label-language  its label in another language (LANGS) equals an exsitu name
   type-word       its label equals the exsitu name but for a type word (Majiayao / Majiayao Site); a river never stands for a region
+                  a name that says which kind of area it is ("Oaxaca State") takes an item labelled "Oaxaca" only if the item is
+                  a state, and never one that is labelled as another kind (Trujillo Province / Trujillo district)
   alias           the exsitu name is an alias of the item (Tiahuanaco / Tiwanaku); only where the country can be compared
                   and no further off than a town may be
 A site's own name counts before its historical names: Cairo is Cairo, though Fustat and Heliopolis are filed under it.
@@ -74,6 +76,7 @@ DUPLICATE = "Q17362920"     # Wikimedia duplicated page
 # how museums write a region: "Idlib (département)", "Province de Saratov", "wilaya de Bouira", "Salamis (Insel)"
 REGION = (r"(?:province|provinz|provincie|region|etat|state|bundesstaat|wilaya|gouvernorat|governorate|departement|department|"
           r"oblast|zila|distrikt|district|prefecture|ile|isle|insel|island|eiland)")
+AREA = r"(province|department|region|prefecture|regency|county|district|state|governorate|canton)"
 COLUMNS = ["key", "country", "site_or_name", "ex_situ_lat", "ex_situ_lon", "object_count", "qid", "wikidata_label", "wikidata_description",
            "wikidata_types", "wikidata_lat", "wikidata_lon", "geonames_id", "distance_km", "method", "confidence", "reason",
            "historical_names", "other_candidates", "previous"]
@@ -81,6 +84,24 @@ COLUMNS = ["key", "country", "site_or_name", "ex_situ_lat", "ex_situ_lon", "obje
 
 def bare(s):
     return re.sub(r"\s+", " ", re.sub(TYPE_WORDS, "", mw.fold(re.sub(r"[()]", " ", s or "")))).strip()
+
+
+def area_word(name):
+    """("oaxaca", "state") for "Oaxaca State" or "Oaxaca (State)"; (None, None) for a name without such a word"""
+    m = re.fullmatch(rf"(.+?) {AREA}", re.sub(r"\s+", " ", mw.fold(re.sub(r"[()]", " ", name or ""))).strip())
+    return m.groups() if m else (None, None)
+
+
+def same_area(name, labels, types, first_level=False):
+    """Whether an item can be the kind of area the name says. labels, types: the item's own. For a country's first-level
+    divisions the words are used for one another (Cajamarca Region, Cajamarca Department)."""
+    word = area_word(name)[1]
+    if not word:
+        return True
+    said = {area_word(x)[1] for x in labels} - {None}
+    if said:
+        return word in said or first_level and {word, *said} <= {"region", "department", "state", "governorate"}
+    return any(re.search(rf"\b{word}\b", mw.fold(t)) and "elect" not in mw.fold(t) for t in types)
 
 
 def museum_words(conn):
@@ -289,9 +310,10 @@ def main():
                 at[r["site_or_name"]].append(k)
                 at[r["wikidata_label"]].append(k)
     near = sorted(at)
+    beside = defaultdict(set)   # namesakes close by; asked without the class, which is too much for one query
     for i in range(0, len(near), pb.BATCH):
         vals = " ".join(f'"{pb.esc(n)}"@{l}' for n in near[i:i + pb.BATCH] for l in ("en", "mul"))
-        rows = http.sparql(f"SELECT DISTINCT ?n ?item ?coord WHERE {{ VALUES ?n {{ {vals} }} ?item rdfs:label ?n ; wdt:P625 ?coord ; wdt:P31/wdt:P279* wd:Q839954 . }}")
+        rows = http.sparql(f"SELECT ?n ?item ?coord WHERE {{ VALUES ?n {{ {vals} }} ?item rdfs:label ?n . ?item wdt:P625 ?coord . }}")
         if rows is None:
             sys.exit("archaeological namesake query failed: " + "; ".join(http.errors))
         for b in rows:
@@ -300,9 +322,15 @@ def main():
             for k in at[b["n"]["value"]] if la is not None else []:
                 r = sites[k]
                 if q != r["qid"] and mw.haversine(float(r["ex_situ_lat"]), float(r["ex_situ_lon"]), la, lo) <= SITE_KM:
-                    cands[k].add(q)
-                    withdrawn[k] = f"a modern settlement; an archaeological site of the same name ({q}) is close by"
-                    dig.add(k)
+                    beside[q].add(k)
+    found = details(http, set(beside))
+    digs = closure(http, {t for d in found.values() for t in d["types"]}, {"Q839954": "archaeological site"})
+    for q, d in found.items():
+        if any("Q839954" in digs[t] for t in d["types"]):
+            for k in beside[q]:
+                cands[k].add(q)
+                withdrawn[k] = f"a modern settlement; an archaeological site of the same name ({q}) is close by"
+                dig.add(k)
 
     def same_item_type_word(acc, cl):
         """{key: reason} for the sites to take back: "Durango" and "Durango (State)" on one item."""
@@ -326,6 +354,8 @@ def main():
     for k in todo:
         for n in {sites[k]["site_or_name"], *[h for h in sites[k]["historical_names"].split("; ") if h]}:
             by_name[n].append(k)
+        if area_word(sites[k]["site_or_name"])[1]:      # "Oaxaca State": the item may be labelled "Oaxaca"
+            by_name[re.sub(rf"\s*\(?{AREA}\)?$", "", sites[k]["site_or_name"], flags=re.I)].append(k)
     names = sorted(by_name)
     hit = defaultdict(lambda: defaultdict(set))        # site -> item -> {"label@fr", ...}
     for i in range(0, len(names), pb.BATCH):
@@ -341,7 +371,8 @@ def main():
                 q = mw.qid_of(b["item"]["value"])
                 for k in by_name[b["n"]["value"]]:
                     if mw.haversine(float(sites[k]["ex_situ_lat"]), float(sites[k]["ex_situ_lon"]), la, lo) <= pb.MAX_SEARCH_KM:
-                        hit[k][q].add(f"{via}@{b['n']['xml:lang']}")
+                        own = {mw.fold(sites[k]["site_or_name"]), *map(mw.fold, sites[k]["historical_names"].split("; "))}
+                        hit[k][q].add(f"{via if mw.fold(b['n']['value']) in own else 'stem'}@{b['n']['xml:lang']}")
     for k in todo:
         cands[k] |= set(hit[k])
     D.update(details(http, ({q for k in todo for q in cands[k]} | set(chosen.values())) - set(D)))
@@ -388,7 +419,9 @@ def main():
             lim = max(mw.SITE_RADIUS_KM, 0.6 * math.sqrt(d["area"] / math.pi) / 1000) if d["area"] else mw.SITE_RADIUS_KM
             own = mw.fold(r["site_or_name"])
             ks = set().union(*kinds(q, cls))
-            region = own in {mw.fold(d["en"]), mw.fold(d["mul"])} and not ks & {"Q486972", "Q839954", "Q23442", *TOWN_LIKE, *WATER} \
+            stem = area_word(r["site_or_name"])[0]
+            fits = same_area(r["site_or_name"], (d["en"], d["mul"]), d["types"].values(), FIRST_LEVEL in ks)
+            region = (own in {mw.fold(d["en"]), mw.fold(d["mul"])} or stem and fits and stem in {mw.fold(d["en"]), mw.fold(d["mul"])}) and not ks & {"Q486972", "Q839954", "Q23442", *TOWN_LIKE, *WATER} \
                 and bool(ks & (set(LARGE) if iso else set(LARGE) - {FIRST_LEVEL}) or REGION_ITSELF in d["types"] and (iso or FIRST_LEVEL not in ks))
             if km > (max(lim, REGION_KM) if region else lim):
                 continue
@@ -406,8 +439,10 @@ def main():
                 tiers["label"].append(q)
             elif any(v.startswith("label@") for v in via):
                 tiers["label-language"].append(q)
+            elif stem and fits and stem in {bare(x) for x in lab}:      # Wikidata files states below "organization" as well
+                tiers["type-word"].append(q)
             elif not (ks & set(NOT_BY_ALIAS)):
-                if {bare(x) for x in lab} & ({bare(x) for x in ours} - {""}):
+                if fits and {bare(x) for x in lab} & ({bare(x) for x in ours} - {""}):
                     tiers["type-word"].append(q)
                 elif km > max(TOWN_KM, lim if d["area"] else 0):
                     continue
