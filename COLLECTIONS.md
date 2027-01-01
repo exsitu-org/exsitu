@@ -49,6 +49,16 @@ Resolver: `etl/sources/scrape_joconde.py`, import: `etl/sources/import_joconde.p
 
 ---
 
+## Via vHMML — live since January 2027
+
+vHMML is the manuscript catalogue of the Hill Museum & Manuscript Library (HMML, CC BY 4.0). Indexed are 3,069
+manuscripts from outside Western Europe in 39 European and North American libraries, each attributed to its holding
+library and linked to that library's own page where vHMML gives a working one, otherwise to its vHMML page. Records
+carry no pictures: vHMML's images may not be reused. Resolver: `etl/sources/scrape_vhmml.py`, import:
+`etl/sources/import_vhmml.py`.
+
+---
+
 ## Via Europeana — live since October 2026
 
 Europeana is the access route, not a collection: each record is attributed to its holding institution
