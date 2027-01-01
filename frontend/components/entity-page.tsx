@@ -4,6 +4,7 @@ import { useLocale, useTranslations } from "next-intl"
 import { getTranslations } from "next-intl/server"
 import { Link } from "@/i18n/navigation"
 import { MinimalShell } from "@/components/minimal/shell"
+import { WalkGrid } from "@/components/minimal/artifact-walk"
 import { EntityTile } from "@/components/entity-tile"
 import { fetchEntityArtifacts } from "@/lib/entity-data"
 import { displayImageUrl, LARGE_WIDTH, resolveImageSrc } from "@/lib/image-src"
@@ -68,15 +69,17 @@ export async function EntityArtifactGrid({ view, path, searchParams }: {
     return { id: object.id, label, image }
   }))
 
+  const ordered = [...artifacts.filter(({ image }) => image), ...artifacts.filter(({ image }) => !image)]
+
   return (
     <section className="fd-ent-artifacts" id="artifacts" aria-label={t("artifacts")}>
       {result ? (
         result.objects.length ? (
-          <div className="fd-ent-grid">
-            {[...artifacts.filter(({ image }) => image), ...artifacts.filter(({ image }) => !image)].map(({ id, label, image }) => (
+          <WalkGrid walk={{ path, view, pageCount: result.pageCount, items: ordered.map(({ id }) => ({ id: String(id), page })) }}>
+            {ordered.map(({ id, label, image }) => (
               <EntityTile key={id} id={id} label={label} src={image ? resolveImageSrc(image, LARGE_WIDTH) : null} />
             ))}
-          </div>
+          </WalkGrid>
         ) : <p className="fd-muted">{t("none")}</p>
       ) : <p className="fd-muted">{t("loadFailed")}</p>}
       {(page > 1 || (result && page < result.pageCount)) && (

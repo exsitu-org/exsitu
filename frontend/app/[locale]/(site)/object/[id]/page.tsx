@@ -126,7 +126,7 @@ export default async function ObjectPage({ params }: Props) {
   if (result.status === "error") {
     return (
       <EntityPage kind={t("artifact")} title={t("artifactNumber", { id })} mapHref={objectFeedUrl(null)}>
-        <Suspense><RecordBackLink /></Suspense>
+        <Suspense><RecordBackLink id={id} /></Suspense>
         <p className="fd-muted">{t("loadFailed")}</p>
       </EntityPage>
     )
@@ -187,7 +187,7 @@ export default async function ObjectPage({ params }: Props) {
     <MinimalShell>
       {data && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: scriptJson(data) }} />}
       <main className="fd-rec-page">
-        <Suspense><RecordBackLink /></Suspense>
+        <Suspense><RecordBackLink id={id} /></Suspense>
         <div className="fd-info-sheet fd-rec">
           <RecordBody id={id} links={{ country, site: ownSite, institution, year: a.acquisition_year }} title={label} heading="h1" source={sourceUrl} image={image} rows={rows}
             from={originText && !/^n\/?a$/i.test(originText) ? originText : t("placeNotRecorded")} institution={institution} arc={arcOf(a)}
