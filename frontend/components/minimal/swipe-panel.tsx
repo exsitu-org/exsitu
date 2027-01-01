@@ -98,7 +98,8 @@ export function SwipePanel({ items, id, mapOpen, onShow, onNearEnd, onClose, onN
     window.clearTimeout(settle.current)
     settle.current = window.setTimeout(() => { aim.current = null; tell() }, SETTLE_MS)
   }
-  // Next pressed again before the last step has landed counts from where that step was going.
+  // Next and Previous change the picture at once; only a finger moves it. Pressed again before the
+  // last step has landed, they count from where that step was going.
   const aim = useRef<number | null>(null)
   const go = (by: number) => {
     const el = pages.current
@@ -106,7 +107,7 @@ export function SwipePanel({ items, id, mapOpen, onShow, onNearEnd, onClose, onN
     if (!el || !items[to]) return
     aim.current = to
     normalSize()
-    el.scrollTo({ top: to * el.clientHeight, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" })
+    el.scrollTo({ top: to * el.clientHeight, behavior: "instant" })
   }
   useEffect(() => { if (at >= items.length - AHEAD) onNearEnd() }, [at, items.length, onNearEnd])
 
