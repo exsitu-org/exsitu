@@ -26,6 +26,8 @@ const ALLOWED_IMAGE_DOMAINS = new Set([
   "collections.penn.museum",
   "ids.si.edu",
   "apicollections.parismusees.paris.fr",
+  "api.onb.ac.at",
+  "api.digitale-sammlungen.de",
   // Rijksmuseum IIIF and the Europeana institutions' hosts: fetched by the link-preview
   // grid (app/og), which reads the images server side.
   "iiif.micr.io",
