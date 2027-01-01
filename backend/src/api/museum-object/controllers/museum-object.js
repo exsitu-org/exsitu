@@ -319,15 +319,19 @@ module.exports = createCoreController('api::museum-object.museum-object', ({ str
       const { country, site, precise, institution, page, pageSize, located, countOnly, unplaced } = ctx.query;
       const q = typeof ctx.query.q === 'string' ? ctx.query.q.trim() : '';
 
-      if (!country && !institution && q.length < 2) {
+      const { filters: dateFilters, error: dateError } = parseDateQueryFilters(ctx.query);
+      if (dateError) return ctx.badRequest(dateError);
+
+      // Group on a year or period alone: the artifacts below its cards, from everywhere.
+      // Undated alone is most of the index, with cards enough of its own.
+      const belowCards = ['sites', 'spots'].includes(unplaced)
+        && ['dateStart', 'dateEnd', 'acqDateStart', 'acqDateEnd'].some((k) => dateFilters[k] !== undefined);
+      if (!country && !institution && q.length < 2 && !belowCards) {
         return ctx.badRequest('country, institution or q (at least 2 characters) is required');
       }
 
       const pageNum = parseInt(page) || 1;
       const size = Math.min(parseInt(pageSize) || 60, 200);
-
-      const { filters: dateFilters, error: dateError } = parseDateQueryFilters(ctx.query);
-      if (dateError) return ctx.badRequest(dateError);
 
       const data = await strapi
         .service('api::museum-object.museum-object')

@@ -1609,7 +1609,8 @@ module.exports = createCoreService('api::museum-object.museum-object', ({ strapi
       // matching row (33k for AIC) and made each page take 1–2 s.
       // mix: one artifact without an image among every MIX_IMAGES with one, for the feed.
       const mixed = mix && !search.clause;
-      const turn = search.clause ? 'ROW_NUMBER() OVER (PARTITION BY institution_name, has_image ORDER BY id DESC)'
+      const everywhere = !country && !institution;
+      const turn = search.clause || (everywhere && !mixed) ? 'ROW_NUMBER() OVER (PARTITION BY institution_name, has_image ORDER BY id DESC)'
         : mixed ? `ROW_NUMBER() OVER (PARTITION BY has_image ORDER BY id DESC) * CASE WHEN has_image THEN 1 ELSE ${MIX_IMAGES} END`
         : '0';
       const order = (from) => (mixed ? `${from}turn, ${from}has_image DESC, ` : `${from}has_image DESC, ${from}turn, `);
