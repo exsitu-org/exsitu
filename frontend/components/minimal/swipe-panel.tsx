@@ -151,6 +151,7 @@ export function SwipePanel({ items, id, mapOpen, onShow, onNearEnd, onClose, onN
   const pull = useRef<number | null>(null)
 
   const source = record.source
+  const [museum, ...rest] = (a.institution_name ?? "").split(" ") // the arrow never ends a line without the name
   return (
     <div ref={box} className={`fd-info fd-swipe${open ? " fd-swipe-open" : clear ? " fd-swipe-clear" : ""}${open || dragging ? " fd-swipe-up" : ""}`} role="dialog" aria-modal="true" aria-label={title} tabIndex={-1}>
       <div ref={pages} className="fd-swipe-pages" onScroll={onScroll} onClick={() => setClear((c) => !c)} tabIndex={-1}>
@@ -179,7 +180,7 @@ export function SwipePanel({ items, id, mapOpen, onShow, onNearEnd, onClose, onN
             <h2>{title}</h2>
             {source && <a href={source} target="_blank" rel="noopener noreferrer">{sourceHost(source)}<ArrowUpRight size={14} strokeWidth={1.5} aria-hidden="true" /></a>}
           </div>
-          <p className="fd-swipe-from">{record.from}{a.institution_name && <> <ArrowRight className="fd-arrow" size={14} strokeWidth={1.5} role="img" aria-label={t("to")} />{"\u00a0"}{a.institution_name}</>}</p>
+          <p className="fd-swipe-from">{record.from}{a.institution_name && <> <span className="fd-swipe-to"><ArrowRight className="fd-arrow" size={14} strokeWidth={1.5} role="img" aria-label={t("to")} /> {museum}</span>{rest.map((word) => ` ${word}`)}</>}</p>
           <p className="fd-swipe-credit">{item.photo ? imageCreditLine(a.institution_name ?? "", a.image_rights) : ""}</p>
         </div>
         <div ref={body} className="fd-swipe-body" inert={!open}
