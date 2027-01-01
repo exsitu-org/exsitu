@@ -4,7 +4,7 @@ import { useLocale, useTranslations } from "next-intl"
 import { getTranslations } from "next-intl/server"
 import { Link } from "@/i18n/navigation"
 import { MinimalShell } from "@/components/minimal/shell"
-import { inkFor, stripFor } from "@/components/minimal/palette"
+import { EntityTile } from "@/components/entity-tile"
 import { fetchEntityArtifacts } from "@/lib/entity-data"
 import { displayImageUrl, LARGE_WIDTH, resolveImageSrc } from "@/lib/image-src"
 import { louvreSoughtStatus } from "@/lib/louvre-image-server"
@@ -73,19 +73,9 @@ export async function EntityArtifactGrid({ view, path, searchParams }: {
       {result ? (
         result.objects.length ? (
           <div className="fd-ent-grid">
-            {artifacts.filter(({ image }) => image).map(({ id, label, image }) => (
-              <Link key={id} href={`/object/${id}`} aria-label={label} prefetch={false}>
-                <img src={resolveImageSrc(image!, LARGE_WIDTH)} alt={label} loading="lazy" decoding="async" />
-              </Link>
+            {[...artifacts.filter(({ image }) => image), ...artifacts.filter(({ image }) => !image)].map(({ id, label, image }) => (
+              <EntityTile key={id} id={id} label={label} src={image ? resolveImageSrc(image, LARGE_WIDTH) : null} />
             ))}
-            {artifacts.filter(({ image }) => !image).map(({ id, label }) => {
-              const background = stripFor(label)
-              return (
-                <Link key={id} href={`/object/${id}`} aria-label={label} prefetch={false} className="fd-ent-noimg" style={{ background, color: inkFor(background) }}>
-                  <span>{label}</span>
-                </Link>
-              )
-            })}
           </div>
         ) : <p className="fd-muted">{t("none")}</p>
       ) : <p className="fd-muted">{t("loadFailed")}</p>}
