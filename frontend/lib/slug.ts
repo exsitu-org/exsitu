@@ -34,7 +34,7 @@ export function withOwnSlug<T extends { name: string }>(items: T[]): T[] {
  * Null when the path is not such a page or its slug is already right. Locale prefix is kept.
  */
 export function canonicalSlugPath(pathname: string): string | null {
-  const m = /^(\/(?:de|tr))?\/(place|collection)\/([^/]+)$/.exec(pathname)
+  const m = /^(\/(?:de|fr|tr))?\/(place|collection)\/([^/]+)$/.exec(pathname)
   if (!m) return null
   let name: string
   try { name = decodeURIComponent(m[3]) } catch { return null }

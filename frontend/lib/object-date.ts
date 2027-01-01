@@ -54,11 +54,11 @@ function englishObjectDate(raw: string | null | undefined): string {
   return s.replace(/\s{2,}/g, " ").trim()
 }
 
-// German and Turkish pages translate what they understand whole; any other dating keeps its
+// German, French and Turkish pages translate what they understand whole; any other dating keeps its
 // source wording.
 export function displayObjectDate(raw: string | null | undefined, locale = "en"): string {
   const english = englishFromFrench((raw ?? "").trim()) ?? englishObjectDate(raw)
-  if (locale !== "de" && locale !== "tr") return english
+  if (locale !== "de" && locale !== "fr" && locale !== "tr") return english
   if (/^\d{1,4}(?:[–-]\d{1,4})?$/.test(english)) return english
   return translateDating(english, locale) ?? (raw ?? "").trim()
 }

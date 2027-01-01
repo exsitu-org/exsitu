@@ -5,6 +5,7 @@ import { getTranslations } from "next-intl/server"
 import { Link } from "@/i18n/navigation"
 import { MinimalShell } from "@/components/minimal/shell"
 import { WalkGrid } from "@/components/minimal/artifact-walk"
+import { SharePageButton } from "@/components/minimal/share-button"
 import { EntityTile } from "@/components/entity-tile"
 import { fetchEntityArtifacts } from "@/lib/entity-data"
 import { displayImageUrl, LARGE_WIDTH, resolveImageSrc } from "@/lib/image-src"
@@ -41,6 +42,7 @@ export function EntityPage({ kind, title, mapHref, children }: {
           </div>
           {children}
           <div className="fd-info-actions">
+            <SharePageButton title={title} />
             <Link href={mapHref}>{t("openOnMap")} <ArrowUpRight size={14} strokeWidth={1.5} aria-hidden="true" /></Link>
           </div>
         </div>

@@ -88,4 +88,33 @@ describe("displayObjectDate", () => {
     expect(displayObjectDate("Début du 20e siècle")).toBe("early 20th century")
     expect(displayObjectDate("Dynastie des Shutrukides : Shutruk-Nahhunte I", "tr")).toBe("Dynastie des Shutrukides : Shutruk-Nahhunte I")
   })
+
+  it("says datings in French, and keeps what it does not understand", () => {
+    const cases = [
+      ["5th century BCE", "5e siècle av. J.-C."],
+      ["1st century", "1er siècle"],
+      ["15th–16th century", "15e–16e siècles"],
+      ["Anfang 5. Jh. v. Chr.", "début du 5e siècle av. J.-C."],
+      ["1st quarter of the 6th century BCE; late 5th century BCE", "1er quart du 6e siècle av. J.-C.\u00a0; fin du 5e siècle av. J.-C."],
+      ["2e moitié 20e siècle", "2e moitié du 20e siècle"],
+      ["first half of the 6th century", "1re moitié du 6e siècle"],
+      ["Années 1970", "années 1970"],
+      ["early 1900s", "début des années 1900"],
+      ["ca. 1500", "vers 1500"],
+      ["Entre -1000 et -750", "entre 1000 av. J.-C. et 750 av. J.-C."],
+      ["before 1950", "avant 1950"],
+      ["before ca. 1950", "avant 1950 environ"],
+      ["before the 6th century", "avant le 6e siècle"],
+      ["not after 1897", "au plus tard en 1897"],
+      ["19th Dynasty", "19e dynastie"],
+      ["New Kingdom", "Nouvel Empire"],
+      ["Edo period", "époque d’Edo"],
+      ["dated 905 AH/1500 CE", "daté de 905 de l’hégire / 1500 apr. J.-C."],
+      ["1121 AH/AD 1717 (Ottoman)", "1121 de l’hégire / 1717 apr. J.-C. (période ottomane)"],
+      ["probably 18th century", "probablement 18e siècle"],
+      ["1971, printed 2017", "1971, imprimé en 2017"],
+      ["late New Kingdom", "late New Kingdom"],
+    ]
+    for (const [raw, fr] of cases) expect([raw, displayObjectDate(raw, "fr")]).toEqual([raw, fr])
+  })
 })
