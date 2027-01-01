@@ -1,5 +1,5 @@
 "use client"
-import { Fragment, useMemo, useRef, useState, type ReactNode } from "react"
+import { useMemo, useRef, useState, type ReactNode } from "react"
 import { useLocale, useTranslations } from "next-intl"
 import { Link } from "@/i18n/navigation"
 import { pageNumbers } from "@/lib/page-numbers"
@@ -31,44 +31,38 @@ export function SortTable({ className, head, rows, newest = false, total = rows.
   const sorted = useMemo(() => {
     const list = all ?? rows
     if (order === "newest" || (order === "most" && !newest)) return list
-    if (order === "most") return [...list].sort((a, b) => b.count - a.count)
+    if (order === "most" || order === "place") return [...list].sort((a, b) => b.count - a.count)
     const collator = new Intl.Collator(locale, { numeric: true, ignorePunctuation: true })
     // "´s-Gravenhage" stands under S.
     const plain = (name: string) => name.replace(/^[^\p{L}\p{N}]+/u, "")
     return [...list].sort((a, b) => collator.compare(plain(a.name), plain(b.name)))
   }, [all, rows, order, newest, locale])
-  // By place: the countries with the most rows first, each opening onto its own.
-  const hasPlaces = rows.some((r) => r.country)
-  const [opened, setOpened] = useState<Set<string>>(new Set())
-  const countries = useMemo(() => {
-    const groups = new Map<string, SortRow[]>()
-    for (const r of [...(all ?? rows)].sort((a, b) => b.count - a.count)) if (r.country) groups.set(r.country, [...(groups.get(r.country) ?? []), r])
-    return [...groups].sort(([a, x], [b, y]) => y.length - x.length || a.localeCompare(b, locale))
+  // By place: the places with the most rows first; the table shows those of the one chosen.
+  const [place, setPlace] = useState<string | null>(null)
+  const places = useMemo(() => {
+    const counts = new Map<string, number>()
+    for (const r of all ?? rows) if (r.country) counts.set(r.country, (counts.get(r.country) ?? 0) + 1)
+    return [...counts].sort(([a, x], [b, y]) => y - x || a.localeCompare(b, locale))
   }, [all, rows, locale])
-  const toggle = (name: string) => setOpened((s) => { const next = new Set(s); if (!next.delete(name)) next.add(name); return next })
-  const pages = order === "place" ? 1 : Math.ceil((all?.length ?? total) / PAGE)
+  const chosen = order === "place" ? place ?? places[0]?.[0] : null
+  const shown = chosen ? sorted.filter((r) => r.country === chosen) : sorted
+  const pages = Math.ceil((chosen ? shown.length : all?.length ?? total) / PAGE)
   const goTo = (n: number) => whenLoaded(() => { setPage(n); top.current?.scrollIntoView() })
 
   return (
     <>
       <div ref={top} className="btns fd-choice fd-order" role="group" aria-label={t("order")}>
-        {(["most", ...(newest ? ["newest"] : []), "name", ...(hasPlaces ? ["place"] : [])] as Order[]).map((o) => (
+        {(["most", ...(newest ? ["newest"] : []), "name", ...(places.length > 1 ? ["place"] : [])] as Order[]).map((o) => (
           <button key={o} type="button" aria-pressed={o === order} disabled={busy} onClick={() => whenLoaded(() => { setOrder(o); setPage(1) })}>{t(o)}</button>
         ))}
       </div>
+      {chosen && <div className="btns fd-choice fd-pages" role="group" aria-label={t("place")}>
+        {places.map(([name, count]) => <button key={name} type="button" aria-pressed={name === chosen} onClick={() => { setPlace(name); setPage(1) }}>{name} {count.toLocaleString(locale)}</button>)}
+      </div>}
       <div className="scroll">
         <table className={`table stack ${className}`}>
           <thead>{head}</thead>
-          <tbody>{order === "place"
-            ? countries.map(([name, list]) => (
-              <Fragment key={name}>
-                <tr className="fd-country"><td colSpan={99}>
-                  <button type="button" aria-expanded={opened.has(name)} onClick={() => toggle(name)}><span>{name} <small>{list.length.toLocaleString(locale)}</small></span><span aria-hidden="true">{opened.has(name) ? "−" : "+"}</span></button>
-                </td></tr>
-                {opened.has(name) && list.map((r) => r.row)}
-              </Fragment>
-            ))
-            : sorted.slice((page - 1) * PAGE, page * PAGE).map((r) => r.row)}</tbody>
+          <tbody>{shown.slice((page - 1) * PAGE, page * PAGE).map((r) => r.row)}</tbody>
         </table>
       </div>
       {failed && <p role="status">{t("failed")}</p>}
