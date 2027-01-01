@@ -1,0 +1,1872 @@
+{
+ "_note": "Desk review 2027-01-01, not verified. places: town as vHMML writes it → label and point. A town that is missing here had no certain match and stays at its country. libraries: the library as vHMML names it → name, point, and the addresses that are its own pages. Not used as own pages, because they did not open on 2027-01-01: orient-digital.staatsbibliothek-berlin.de/receive (moved to qalamos.net, which answered 503) and idb.ub.uni-tuebingen.de / doi.org/10.20345 (no answer). Try again before the import.",
+ "left_out": {
+  "Bernard Quaritch (Firm)": "a bookseller's stock",
+  "Donald Davies Microfilm Collection": "microfilm copies, not the artifacts",
+  "Private Library (Eichstätt, Germany)": "a private library",
+  "Private Library (Minneapolis, Minn.)": "a private library"
+ },
+ "libraries": {
+  "Stiftsbibliothek Melk": {
+   "name": "Stiftsbibliothek Melk",
+   "city": "Melk",
+   "country": "Austria",
+   "latitude": 48.22843,
+   "longitude": 15.33123,
+   "point": "Wikidata Q660082",
+   "own_pages": []
+  },
+  "Erzabtei St. Peter. Bibliothek": {
+   "name": "Stiftsbibliothek St. Peter",
+   "city": "Salzburg",
+   "country": "Austria",
+   "latitude": 47.79689,
+   "longitude": 13.04581,
+   "point": "Wikidata Q129689069",
+   "own_pages": []
+  },
+  "Österreichische Nationalbibliothek": {
+   "name": "Österreichische Nationalbibliothek",
+   "city": "Vienna",
+   "country": "Austria",
+   "latitude": 48.20538,
+   "longitude": 16.36528,
+   "point": "Wikidata Q304037",
+   "own_pages": [
+    "data.onb.ac.at/rec",
+    "data.onb.ac.at/dtl",
+    "digital.onb.ac.at"
+   ]
+  },
+  "Universitätsbibliothek Graz": {
+   "name": "Universitätsbibliothek Graz",
+   "city": "Graz",
+   "country": "Austria",
+   "latitude": 47.0781,
+   "longitude": 15.4503,
+   "point": "Wikidata Q604066",
+   "own_pages": [
+    "resolver.obvsg.at"
+   ]
+  },
+  "Montserrat (Abbey). Biblioteca": {
+   "name": "Biblioteca de Montserrat",
+   "city": "Montserrat",
+   "country": "Spain",
+   "latitude": 41.59322,
+   "longitude": 1.83737,
+   "point": "Wikidata Q11680213",
+   "own_pages": []
+  },
+  "Biblioteca Capitular de La Seu d’Urgell": {
+   "name": "Biblioteca Capitular de La Seu d'Urgell",
+   "city": "La Seu d'Urgell",
+   "country": "Spain",
+   "latitude": 42.35877,
+   "longitude": 1.46144,
+   "point": "GeoNames 3109143",
+   "own_pages": []
+  },
+  "Catedral de Toledo. Biblioteca": {
+   "name": "Biblioteca Capitular de Toledo",
+   "city": "Toledo",
+   "country": "Spain",
+   "latitude": 39.85794,
+   "longitude": -4.02393,
+   "point": "Wikidata Q85692455",
+   "own_pages": []
+  },
+  "Historisches Archiv der Stadt Köln": {
+   "name": "Historisches Archiv der Stadt Köln",
+   "city": "Cologne",
+   "country": "Germany",
+   "latitude": 50.92444,
+   "longitude": 6.93748,
+   "point": "Wikidata Q664138",
+   "own_pages": [
+    "historischesarchivkoeln.de/document"
+   ]
+  },
+  "Universitätsbibliothek Rostock": {
+   "name": "Universitätsbibliothek Rostock",
+   "city": "Rostock",
+   "country": "Germany",
+   "latitude": 54.0756,
+   "longitude": 12.1036,
+   "point": "Wikidata Q1504057",
+   "own_pages": [
+    "purl.uni-rostock.de"
+   ]
+  },
+  "Herzogin Anna Amalia Bibliothek": {
+   "name": "Herzogin Anna Amalia Bibliothek",
+   "city": "Weimar",
+   "country": "Germany",
+   "latitude": 50.97861,
+   "longitude": 11.33222,
+   "point": "Wikidata Q50711",
+   "own_pages": [
+    "haab-digital.klassik-stiftung.de"
+   ]
+  },
+  "Kungliga Biblioteket": {
+   "name": "Kungliga biblioteket",
+   "city": "Stockholm",
+   "country": "Sweden",
+   "latitude": 59.33806,
+   "longitude": 18.07215,
+   "point": "Wikidata Q953058",
+   "own_pages": []
+  },
+  "Erzbischöfliche Akademische Bibliothek Paderborn": {
+   "name": "Erzbischöfliche Akademische Bibliothek Paderborn",
+   "city": "Paderborn",
+   "country": "Germany",
+   "latitude": 51.7142,
+   "longitude": 8.75525,
+   "point": "Wikidata Q1363863",
+   "own_pages": []
+  },
+  "Universitätsbibliothek Freiburg im Breisgau": {
+   "name": "Universitätsbibliothek Freiburg im Breisgau",
+   "city": "Freiburg im Breisgau",
+   "country": "Germany",
+   "latitude": 47.99389,
+   "longitude": 7.84528,
+   "point": "Wikidata Q2496308",
+   "own_pages": [
+    "dl.ub.uni-freiburg.de"
+   ]
+  },
+  "Universitätsbibliothek Johann Christian Senckenberg": {
+   "name": "Universitätsbibliothek Johann Christian Senckenberg",
+   "city": "Frankfurt am Main",
+   "country": "Germany",
+   "latitude": 50.1204,
+   "longitude": 8.65311,
+   "point": "Wikidata Q875587",
+   "own_pages": [
+    "nbn-resolving.org"
+   ]
+  },
+  "Biblioteca Nacional (Portugal)": {
+   "name": "Biblioteca Nacional de Portugal",
+   "city": "Lisbon",
+   "country": "Portugal",
+   "latitude": 38.75108,
+   "longitude": -9.15257,
+   "point": "Wikidata Q245966",
+   "own_pages": [
+    "purl.pt"
+   ]
+  },
+  "Biblioteca da Ajuda": {
+   "name": "Biblioteca da Ajuda",
+   "city": "Lisbon",
+   "country": "Portugal",
+   "latitude": 38.70798,
+   "longitude": -9.19776,
+   "point": "Wikidata Q22233101",
+   "own_pages": []
+  },
+  "Museu Calouste Gulbenkian": {
+   "name": "Museu Calouste Gulbenkian",
+   "city": "Lisbon",
+   "country": "Portugal",
+   "latitude": 38.73667,
+   "longitude": -9.15417,
+   "point": "Wikidata Q211262",
+   "own_pages": []
+  },
+  "Ushaw College": {
+   "name": "Ushaw College",
+   "city": "Durham",
+   "country": "United Kingdom",
+   "latitude": 54.78818,
+   "longitude": -1.66116,
+   "point": "Wikidata Q3552548",
+   "own_pages": []
+  },
+  "Palazzo Falson (Mdina, Malta)": {
+   "name": "Palazzo Falson",
+   "city": "Mdina",
+   "country": "Malta",
+   "latitude": 35.887,
+   "longitude": 14.40311,
+   "point": "Wikidata Q22116621",
+   "own_pages": []
+  },
+  "Wignacourt Museum": {
+   "name": "Wignacourt Museum",
+   "city": "Rabat",
+   "country": "Malta",
+   "latitude": 35.88164,
+   "longitude": 14.39886,
+   "point": "Wikidata Q23065412",
+   "own_pages": []
+  },
+  "Srpska pravoslavna crkva. Budimska eparhija. Biblioteka": {
+   "name": "Biblioteka Eparhije budimske",
+   "city": "Szentendre",
+   "country": "Hungary",
+   "latitude": 47.66777,
+   "longitude": 19.07653,
+   "point": "Wikidata Q691599",
+   "own_pages": []
+  },
+  "Bayerische Staatsbibliothek": {
+   "name": "Bayerische Staatsbibliothek",
+   "city": "Munich",
+   "country": "Germany",
+   "latitude": 48.14739,
+   "longitude": 11.58061,
+   "point": "Wikidata Q256507",
+   "own_pages": [
+    "opacplus.bsb-muenchen.de",
+    "daten.digitale-sammlungen.de"
+   ]
+  },
+  "Beinecke Rare Book and Manuscript Library": {
+   "name": "Beinecke Rare Book and Manuscript Library",
+   "city": "New Haven",
+   "country": "United States",
+   "latitude": 41.31161,
+   "longitude": -72.92722,
+   "point": "Wikidata Q814779",
+   "own_pages": [
+    "hdl.handle.net"
+   ]
+  },
+  "Staatsbibliothek zu Berlin--Preussischer Kulturbesitz": {
+   "name": "Staatsbibliothek zu Berlin",
+   "city": "Berlin",
+   "country": "Germany",
+   "latitude": 52.50722,
+   "longitude": 13.37083,
+   "point": "Wikidata Q170109",
+   "own_pages": [
+    "resolver.staatsbibliothek-berlin.de",
+    "stabikat.de"
+   ]
+  },
+  "Biblioteca dell'Accademia nazionale dei Lincei e corsiniana": {
+   "name": "Biblioteca dell'Accademia Nazionale dei Lincei e Corsiniana",
+   "city": "Rome",
+   "country": "Italy",
+   "latitude": 41.89327,
+   "longitude": 12.46658,
+   "point": "Wikidata Q3639657",
+   "own_pages": []
+  },
+  "Istituto centrale per il restauro e la conservazione del patrimonio archivistico e librario": {
+   "name": "Istituto centrale per la patologia degli archivi e del libro",
+   "city": "Rome",
+   "country": "Italy",
+   "latitude": 41.89686,
+   "longitude": 12.49253,
+   "point": "Wikidata Q3803708",
+   "own_pages": []
+  },
+  "Istituto per l'Oriente Carlo Alfonso Nallino": {
+   "name": "Istituto per l'Oriente Carlo Alfonso Nallino",
+   "city": "Rome",
+   "country": "Italy",
+   "latitude": 41.89193,
+   "longitude": 12.51133,
+   "point": "GeoNames 3169070 (the town)",
+   "own_pages": []
+  },
+  "Università degli studi di Roma \"La Sapienza\". Istituto di storia della medicina. Biblioteca": {
+   "name": "Sapienza Università di Roma, Storia della medicina",
+   "city": "Rome",
+   "country": "Italy",
+   "latitude": 41.89193,
+   "longitude": 12.51133,
+   "point": "GeoNames 3169070 (the town)",
+   "own_pages": []
+  },
+  "Universiteitsbibliotheek Leiden": {
+   "name": "Universitaire Bibliotheken Leiden",
+   "city": "Leiden",
+   "country": "Netherlands",
+   "latitude": 52.1575,
+   "longitude": 4.48111,
+   "point": "Wikidata Q638395",
+   "own_pages": [
+    "hdl.handle.net"
+   ]
+  },
+  "Biblioteca nazionale centrale di Roma": {
+   "name": "Biblioteca Nazionale Centrale di Roma",
+   "city": "Rome",
+   "country": "Italy",
+   "latitude": 41.9057,
+   "longitude": 12.50832,
+   "point": "Wikidata Q6382871",
+   "own_pages": []
+  },
+  "Università di Napoli L'Orientale. Biblioteca": {
+   "name": "Università di Napoli L'Orientale",
+   "city": "Naples",
+   "country": "Italy",
+   "latitude": 40.845,
+   "longitude": 14.255,
+   "point": "Wikidata Q1632525",
+   "own_pages": []
+  },
+  "Library of Congress. Rare Book and Special Collections Division": {
+   "name": "Library of Congress",
+   "city": "Washington, D.C.",
+   "country": "United States",
+   "latitude": 38.8887,
+   "longitude": -77.0047,
+   "point": "the town: Washington, D.C.",
+   "own_pages": [
+    "lccn.loc.gov"
+   ]
+  },
+  "Missionary Society of St. Paul": {
+   "name": "Missionary Society of St. Paul",
+   "city": "Rabat",
+   "country": "Malta",
+   "latitude": 35.88164,
+   "longitude": 14.39886,
+   "point": "the town: Wignacourt Museum, Rabat",
+   "own_pages": []
+  },
+  "Hill Museum & Manuscript Library. Rare Book and Manuscript Collection": {
+   "name": "Hill Museum & Manuscript Library",
+   "city": "Collegeville",
+   "country": "United States",
+   "latitude": 45.5815,
+   "longitude": -94.3925,
+   "point": "Wikidata Q5762205",
+   "own_pages": []
+  },
+  "Abbey of Our Lady of Gethsemani": {
+   "name": "Abbey of Our Lady of Gethsemani",
+   "city": "Trappist",
+   "country": "United States",
+   "latitude": 37.66417,
+   "longitude": -85.52944,
+   "point": "Wikidata Q2820305",
+   "own_pages": []
+  },
+  "Arca Artium. Rare Book and Manuscript Collection": {
+   "name": "Hill Museum & Manuscript Library",
+   "city": "Collegeville",
+   "country": "United States",
+   "latitude": 45.5815,
+   "longitude": -94.3925,
+   "point": "Wikidata Q5762205",
+   "own_pages": []
+  },
+  "Saint John's University. Rare Book and Manuscript Collection": {
+   "name": "Hill Museum & Manuscript Library",
+   "city": "Collegeville",
+   "country": "United States",
+   "latitude": 45.5815,
+   "longitude": -94.3925,
+   "point": "Wikidata Q5762205",
+   "own_pages": []
+  },
+  "Erzabtei St. Martin zu Beuron. Bibliothek": {
+   "name": "Erzabtei St. Martin zu Beuron",
+   "city": "Beuron",
+   "country": "Germany",
+   "latitude": 48.05069,
+   "longitude": 8.96902,
+   "point": "Wikidata Q28737815",
+   "own_pages": []
+  },
+  "Franziskanerkloster Güssing": {
+   "name": "Franziskanerkloster Güssing",
+   "city": "Güssing",
+   "country": "Austria",
+   "latitude": 47.05936,
+   "longitude": 16.32431,
+   "point": "GeoNames 2777216 (the town)",
+   "own_pages": []
+  },
+  "Zisterzienserstift Schlierbach": {
+   "name": "Zisterzienserstift Schlierbach",
+   "city": "Schlierbach",
+   "country": "Austria",
+   "latitude": 47.93611,
+   "longitude": 14.12694,
+   "point": "Wikidata Q2348646",
+   "own_pages": []
+  },
+  "Benediktinerabtei Metten. Bibliothek": {
+   "name": "Benediktinerabtei Metten",
+   "city": "Metten",
+   "country": "Germany",
+   "latitude": 48.85512,
+   "longitude": 12.91554,
+   "point": "GeoNames 2871573 (the town)",
+   "own_pages": []
+  },
+  "Wilhelmsstift. Bibliothek": {
+   "name": "Wilhelmsstift Tübingen",
+   "city": "Tübingen",
+   "country": "Germany",
+   "latitude": 48.5212,
+   "longitude": 9.05515,
+   "point": "Wikidata Q1783538",
+   "own_pages": []
+  },
+  "Luther Seminary": {
+   "name": "Luther Seminary",
+   "city": "Saint Paul",
+   "country": "United States",
+   "latitude": 44.98472,
+   "longitude": -93.19639,
+   "point": "Wikidata Q6705636",
+   "own_pages": []
+  },
+  "Mount Angel Abbey. Library": {
+   "name": "Mount Angel Abbey Library",
+   "city": "Saint Benedict",
+   "country": "United States",
+   "latitude": 45.05794,
+   "longitude": -122.77542,
+   "point": "Wikidata Q51954354",
+   "own_pages": []
+  },
+  "Stift Göttweig. Bibliothek": {
+   "name": "Stift Göttweig",
+   "city": "Göttweig",
+   "country": "Austria",
+   "latitude": 48.35,
+   "longitude": 15.61667,
+   "point": "GeoNames 2778228",
+   "own_pages": []
+  },
+  "Pontificio Collegio Armeno": {
+   "name": "Pontificio Collegio Armeno",
+   "city": "Rome",
+   "country": "Italy",
+   "latitude": 41.90511,
+   "longitude": 12.49125,
+   "point": "Wikidata Q1377062",
+   "own_pages": []
+  },
+  "Universität Tübingen. Universitätsbibliothek": {
+   "name": "Universitätsbibliothek Tübingen",
+   "city": "Tübingen",
+   "country": "Germany",
+   "latitude": 48.5253,
+   "longitude": 9.06158,
+   "point": "Wikidata Q2496347",
+   "own_pages": []
+  },
+  "Thüringer Universitäts- und Landesbibliothek Jena": {
+   "name": "Thüringer Universitäts- und Landesbibliothek Jena",
+   "city": "Jena",
+   "country": "Germany",
+   "latitude": 50.9305,
+   "longitude": 11.5878,
+   "point": "Wikidata Q1255096",
+   "own_pages": [
+    "collections.thulb.uni-jena.de"
+   ]
+  },
+  "David M. Rubenstein Rare Book & Manuscript Library": {
+   "name": "David M. Rubenstein Rare Book & Manuscript Library",
+   "city": "Durham",
+   "country": "United States",
+   "latitude": 36.00165,
+   "longitude": -78.93868,
+   "point": "Wikidata Q74061200",
+   "own_pages": []
+  }
+ },
+ "places": {
+  "Afghanistan|Balkh": {
+   "label": "Balkh",
+   "latitude": 36.75635,
+   "longitude": 66.8972,
+   "point": "the index",
+   "historical_name": ""
+  },
+  "Afghanistan|Herat": {
+   "label": "Herat",
+   "latitude": 34.34817,
+   "longitude": 62.19967,
+   "point": "the index",
+   "historical_name": ""
+  },
+  "Albania|Gjirokastër": {
+   "label": "Gjirokastër",
+   "latitude": 40.07583,
+   "longitude": 20.13889,
+   "point": "GeoNames 783148",
+   "historical_name": ""
+  },
+  "Albania|Vlorë": {
+   "label": "Vlorë",
+   "latitude": 40.4696,
+   "longitude": 19.48379,
+   "point": "GeoNames 3183719",
+   "historical_name": ""
+  },
+  "Armenia|Tatev": {
+   "label": "Tatev",
+   "latitude": 39.38611,
+   "longitude": 46.24451,
+   "point": "GeoNames 174748",
+   "historical_name": ""
+  },
+  "Armenia|Ējmiatsin": {
+   "label": "Vagharshapat",
+   "latitude": 40.16557,
+   "longitude": 44.29462,
+   "point": "GeoNames 616062",
+   "historical_name": "Ejmiatsin"
+  },
+  "Azerbaijan|Baku": {
+   "label": "Baku",
+   "latitude": 40.37767,
+   "longitude": 49.89201,
+   "point": "the index",
+   "historical_name": ""
+  },
+  "Azerbaijan|Şamaxı": {
+   "label": "Shamakhi",
+   "latitude": 40.63141,
+   "longitude": 48.64137,
+   "point": "GeoNames 585156",
+   "historical_name": ""
+  },
+  "Bahrain|Jidd Ḥafṣ": {
+   "label": "Jidd Hafs",
+   "latitude": 26.21861,
+   "longitude": 50.54778,
+   "point": "GeoNames 290215",
+   "historical_name": ""
+  },
+  "Bosnia and Herzegovina|Foča": {
+   "label": "Foča",
+   "latitude": 43.50646,
+   "longitude": 18.77854,
+   "point": "GeoNames 3200837",
+   "historical_name": ""
+  },
+  "Bosnia and Herzegovina|Mostar": {
+   "label": "Mostar",
+   "latitude": 43.34333,
+   "longitude": 17.80806,
+   "point": "GeoNames 3194828",
+   "historical_name": ""
+  },
+  "Bosnia and Herzegovina|Sarajevo": {
+   "label": "Sarajevo",
+   "latitude": 43.84864,
+   "longitude": 18.35644,
+   "point": "GeoNames 3191281",
+   "historical_name": ""
+  },
+  "Bosnia and Herzegovina|Zvornik": {
+   "label": "Zvornik",
+   "latitude": 44.38605,
+   "longitude": 19.10247,
+   "point": "GeoNames 3186246",
+   "historical_name": ""
+  },
+  "Brazil|Baía": {
+   "label": "Salvador",
+   "latitude": -12.9765,
+   "longitude": -38.4912,
+   "point": "the index",
+   "historical_name": "Bahia"
+  },
+  "Brazil|Sáo Paolo": {
+   "label": "São Paulo",
+   "latitude": -23.5475,
+   "longitude": -46.63611,
+   "point": "GeoNames 3448439",
+   "historical_name": ""
+  },
+  "Bulgaria|Lovech": {
+   "label": "Lovech",
+   "latitude": 43.13227,
+   "longitude": 24.71763,
+   "point": "GeoNames 729559",
+   "historical_name": ""
+  },
+  "Bulgaria|Nikopol": {
+   "label": "Nikopol",
+   "latitude": 43.70528,
+   "longitude": 24.89521,
+   "point": "GeoNames 728782",
+   "historical_name": ""
+  },
+  "Bulgaria|Sofia": {
+   "label": "Sofia",
+   "latitude": 42.69751,
+   "longitude": 23.32415,
+   "point": "GeoNames 727011",
+   "historical_name": ""
+  },
+  "Bulgaria|Vidin": {
+   "label": "Vidin",
+   "latitude": 43.99159,
+   "longitude": 22.88236,
+   "point": "GeoNames 725905",
+   "historical_name": ""
+  },
+  "China|Shanghai": {
+   "label": "Shanghai",
+   "latitude": 31.2325,
+   "longitude": 121.46917,
+   "point": "the index",
+   "historical_name": ""
+  },
+  "Cyprus|Limassol": {
+   "label": "Limassol",
+   "latitude": 34.68406,
+   "longitude": 33.03794,
+   "point": "GeoNames 146384",
+   "historical_name": ""
+  },
+  "Cyprus|Nicosia": {
+   "label": "Nicosia",
+   "latitude": 35.21165,
+   "longitude": 33.33119,
+   "point": "the index",
+   "historical_name": ""
+  },
+  "Egypt|Alexandria": {
+   "label": "Alexandria",
+   "latitude": 31.20176,
+   "longitude": 29.91582,
+   "point": "the index",
+   "historical_name": ""
+  },
+  "Egypt|Cairo": {
+   "label": "Cairo",
+   "latitude": 30.06263,
+   "longitude": 31.24967,
+   "point": "the index",
+   "historical_name": ""
+  },
+  "Egypt|Jirjā": {
+   "label": "Girga",
+   "latitude": 26.33721,
+   "longitude": 31.89295,
+   "point": "the index",
+   "historical_name": ""
+  },
+  "Egypt|Minūf": {
+   "label": "Menouf",
+   "latitude": 30.46597,
+   "longitude": 30.93199,
+   "point": "GeoNames 352354",
+   "historical_name": ""
+  },
+  "Egypt|Saint Catherine": {
+   "label": "Saint Catherine",
+   "latitude": 28.55583,
+   "longitude": 33.97556,
+   "point": "the index",
+   "historical_name": ""
+  },
+  "Egypt|Wadi al-Natrun": {
+   "label": "Wadi al-Natrun",
+   "latitude": 30.43785,
+   "longitude": 30.19499,
+   "point": "GeoNames 351277",
+   "historical_name": ""
+  },
+  "Egypt|Wādī al-Naṭrūn": {
+   "label": "Wadi al-Natrun",
+   "latitude": 30.43785,
+   "longitude": 30.19499,
+   "point": "GeoNames 351277",
+   "historical_name": ""
+  },
+  "Egypt|al-Naḥḥārīyah": {
+   "label": "Al-Nahhariyah",
+   "latitude": 30.87397,
+   "longitude": 30.83475,
+   "point": "GeoNames 360366",
+   "historical_name": ""
+  },
+  "Egypt|al-Ṭūr": {
+   "label": "El-Tor",
+   "latitude": 28.24168,
+   "longitude": 33.6222,
+   "point": "GeoNames 359678",
+   "historical_name": ""
+  },
+  "Ethiopia|Ankobar": {
+   "label": "Ankober",
+   "latitude": 9.59624,
+   "longitude": 39.73243,
+   "point": "GeoNames 343814",
+   "historical_name": ""
+  },
+  "Ethiopia|Hārar": {
+   "label": "Harar",
+   "latitude": 9.31387,
+   "longitude": 42.11815,
+   "point": "the index",
+   "historical_name": ""
+  },
+  "Greece|Athos": {
+   "label": "Mount Athos",
+   "latitude": 40.15798,
+   "longitude": 24.33021,
+   "point": "GeoNames 736572",
+   "historical_name": ""
+  },
+  "Greece|Chania": {
+   "label": "Chania",
+   "latitude": 35.51124,
+   "longitude": 24.02921,
+   "point": "GeoNames 260114",
+   "historical_name": ""
+  },
+  "Greece|Didymoteicho": {
+   "label": "Didymoteicho",
+   "latitude": 41.349,
+   "longitude": 26.49377,
+   "point": "GeoNames 736447",
+   "historical_name": ""
+  },
+  "Greece|Giannitsa": {
+   "label": "Giannitsa",
+   "latitude": 40.79194,
+   "longitude": 22.4075,
+   "point": "GeoNames 733776",
+   "historical_name": ""
+  },
+  "Greece|Kerkyra": {
+   "label": "Corfu",
+   "latitude": 39.5983,
+   "longitude": 19.8523,
+   "point": "the index",
+   "historical_name": ""
+  },
+  "Greece|Limnos": {
+   "label": "Lemnos",
+   "latitude": 39.94235,
+   "longitude": 25.2433,
+   "point": "GeoNames 258293",
+   "historical_name": ""
+  },
+  "Greece|Mytilēnē": {
+   "label": "Mytilene",
+   "latitude": 39.10772,
+   "longitude": 26.55529,
+   "point": "the index",
+   "historical_name": ""
+  },
+  "Greece|Patra": {
+   "label": "Patras",
+   "latitude": 38.2462,
+   "longitude": 21.73508,
+   "point": "GeoNames 255683",
+   "historical_name": ""
+  },
+  "Greece|Pōgōnianē": {
+   "label": "Pogoniani",
+   "latitude": 40.00439,
+   "longitude": 20.42283,
+   "point": "GeoNames 734558",
+   "historical_name": ""
+  },
+  "Greece|Rhodes": {
+   "label": "Rhodes",
+   "latitude": 36.19613,
+   "longitude": 27.96081,
+   "point": "the index",
+   "historical_name": ""
+  },
+  "Greece|Serrai": {
+   "label": "Serres",
+   "latitude": 41.08499,
+   "longitude": 23.54757,
+   "point": "GeoNames 734330",
+   "historical_name": ""
+  },
+  "Greece|Sidērokastro": {
+   "label": "Sidirokastro",
+   "latitude": 41.23499,
+   "longitude": 23.38899,
+   "point": "GeoNames 734310",
+   "historical_name": ""
+  },
+  "Greece|Thessalonikē": {
+   "label": "Thessaloniki",
+   "latitude": 40.64072,
+   "longitude": 22.93493,
+   "point": "the index",
+   "historical_name": ""
+  },
+  "Greece|Trikala": {
+   "label": "Trikala",
+   "latitude": 39.55493,
+   "longitude": 21.76837,
+   "point": "GeoNames 252664",
+   "historical_name": ""
+  },
+  "Greece|Vasilika": {
+   "label": "Vasilika",
+   "latitude": 40.47966,
+   "longitude": 23.13695,
+   "point": "GeoNames 733941",
+   "historical_name": ""
+  },
+  "Greece|Ērakleion": {
+   "label": "Heraklion",
+   "latitude": 35.32787,
+   "longitude": 25.14341,
+   "point": "GeoNames 261745",
+   "historical_name": ""
+  },
+  "India|Ahmadābād": {
+   "label": "Ahmedabad",
+   "latitude": 23.02579,
+   "longitude": 72.58727,
+   "point": "the index",
+   "historical_name": ""
+  },
+  "India|Anjar": {
+   "label": "Anjar",
+   "latitude": 23.11316,
+   "longitude": 70.02671,
+   "point": "the index",
+   "historical_name": ""
+  },
+  "India|Bundi": {
+   "label": "Bundi",
+   "latitude": 25.43855,
+   "longitude": 75.63735,
+   "point": "the index",
+   "historical_name": ""
+  },
+  "India|Chennai": {
+   "label": "Chennai",
+   "latitude": 13.08369,
+   "longitude": 80.27019,
+   "point": "the index",
+   "historical_name": ""
+  },
+  "India|Dholka": {
+   "label": "Dholka",
+   "latitude": 22.72732,
+   "longitude": 72.44128,
+   "point": "GeoNames 1272733",
+   "historical_name": ""
+  },
+  "India|Goa": {
+   "label": "Goa",
+   "latitude": 15.30045,
+   "longitude": 74.08551,
+   "point": "the index",
+   "historical_name": ""
+  },
+  "India|Hyderabad": {
+   "label": "Hyderabad",
+   "latitude": 17.36059,
+   "longitude": 78.47406,
+   "point": "the index",
+   "historical_name": ""
+  },
+  "India|Kolkata": {
+   "label": "Kolkata",
+   "latitude": 22.573,
+   "longitude": 88.364,
+   "point": "the index",
+   "historical_name": ""
+  },
+  "India|Mandasor": {
+   "label": "Mandsaur",
+   "latitude": 24.07184,
+   "longitude": 75.06986,
+   "point": "GeoNames 1263834",
+   "historical_name": ""
+  },
+  "India|Patna": {
+   "label": "Patna",
+   "latitude": 25.60932,
+   "longitude": 85.12353,
+   "point": "the index",
+   "historical_name": ""
+  },
+  "India|Rādhanpur": {
+   "label": "Radhanpur",
+   "latitude": 23.83238,
+   "longitude": 71.6047,
+   "point": "GeoNames 1259069",
+   "historical_name": ""
+  },
+  "India|Surat": {
+   "label": "Surat",
+   "latitude": 21.205,
+   "longitude": 72.84,
+   "point": "the index",
+   "historical_name": ""
+  },
+  "Iran|Ardabīl": {
+   "label": "Ardabil",
+   "latitude": 38.2498,
+   "longitude": 48.2933,
+   "point": "the index",
+   "historical_name": ""
+  },
+  "Iran|Hamadān": {
+   "label": "Hamadan",
+   "latitude": 34.79922,
+   "longitude": 48.51456,
+   "point": "the index",
+   "historical_name": ""
+  },
+  "Iran|Iṣfahān": {
+   "label": "Isfahan",
+   "latitude": 32.65246,
+   "longitude": 51.67462,
+   "point": "the index",
+   "historical_name": ""
+  },
+  "Iran|Jahrum": {
+   "label": "Jahrom",
+   "latitude": 28.5,
+   "longitude": 53.5605,
+   "point": "GeoNames 130531",
+   "historical_name": ""
+  },
+  "Iran|Kirmān": {
+   "label": "Kerman",
+   "latitude": 30.28321,
+   "longitude": 57.07879,
+   "point": "the index",
+   "historical_name": ""
+  },
+  "Iran|Qazvīn": {
+   "label": "Qazvin",
+   "latitude": 36.26877,
+   "longitude": 50.0041,
+   "point": "the index",
+   "historical_name": ""
+  },
+  "Iran|Ray": {
+   "label": "Rey",
+   "latitude": 35.599,
+   "longitude": 51.4358,
+   "point": "the index",
+   "historical_name": ""
+  },
+  "Iran|Sanandaj": {
+   "label": "Sanandaj",
+   "latitude": 35.31495,
+   "longitude": 46.99883,
+   "point": "the index",
+   "historical_name": ""
+  },
+  "Iran|Shiraz": {
+   "label": "Shiraz",
+   "latitude": 29.61031,
+   "longitude": 52.53113,
+   "point": "the index",
+   "historical_name": ""
+  },
+  "Iran|Shīrāz": {
+   "label": "Shiraz",
+   "latitude": 29.61031,
+   "longitude": 52.53113,
+   "point": "the index",
+   "historical_name": ""
+  },
+  "Iran|Tabrīz": {
+   "label": "Tabriz",
+   "latitude": 38.08,
+   "longitude": 46.2919,
+   "point": "the index",
+   "historical_name": ""
+  },
+  "Iran|Tehran": {
+   "label": "Tehran",
+   "latitude": 35.68925,
+   "longitude": 51.3896,
+   "point": "the index",
+   "historical_name": ""
+  },
+  "Iran|Yazd": {
+   "label": "Yazd",
+   "latitude": 31.89722,
+   "longitude": 54.3675,
+   "point": "the index",
+   "historical_name": ""
+  },
+  "Iraq|Baghdad": {
+   "label": "Baghdad",
+   "latitude": 33.315,
+   "longitude": 44.366,
+   "point": "the index",
+   "historical_name": ""
+  },
+  "Iraq|Baṣrah": {
+   "label": "Basra",
+   "latitude": 30.49524,
+   "longitude": 47.8091,
+   "point": "the index",
+   "historical_name": ""
+  },
+  "Iraq|Karbalāʼ": {
+   "label": "Karbala",
+   "latitude": 32.61603,
+   "longitude": 44.02488,
+   "point": "the index",
+   "historical_name": ""
+  },
+  "Iraq|Mosul": {
+   "label": "Mosul",
+   "latitude": 36.335,
+   "longitude": 43.11889,
+   "point": "the index",
+   "historical_name": ""
+  },
+  "Kosovo|Mitrovicë": {
+   "label": "Mitrovica",
+   "latitude": 42.88333,
+   "longitude": 20.86667,
+   "point": "GeoNames 789225",
+   "historical_name": ""
+  },
+  "Kosovo|Novobërdë": {
+   "label": "Novobërdë",
+   "latitude": 42.6159,
+   "longitude": 21.43405,
+   "point": "GeoNames 787589",
+   "historical_name": ""
+  },
+  "Lebanon|Baʻbdā": {
+   "label": "Baabda",
+   "latitude": 33.8341,
+   "longitude": 35.54373,
+   "point": "GeoNames 277226",
+   "historical_name": ""
+  },
+  "Lebanon|Beirut": {
+   "label": "Beirut",
+   "latitude": 33.89332,
+   "longitude": 35.50157,
+   "point": "the index",
+   "historical_name": ""
+  },
+  "Lebanon|Dayr Kafīfān": {
+   "label": "Kfifan",
+   "latitude": 34.22333,
+   "longitude": 35.7225,
+   "point": "GeoNames 272669",
+   "historical_name": ""
+  },
+  "Lebanon|Jūn": {
+   "label": "Joun",
+   "latitude": 33.58139,
+   "longitude": 35.46111,
+   "point": "GeoNames 273152",
+   "historical_name": ""
+  },
+  "Lebanon|Qabb Ilyās": {
+   "label": "Qabb Ilyas",
+   "latitude": 33.795,
+   "longitude": 35.82083,
+   "point": "GeoNames 269696",
+   "historical_name": ""
+  },
+  "Lebanon|Sidon": {
+   "label": "Sidon",
+   "latitude": 33.55751,
+   "longitude": 35.37148,
+   "point": "the index",
+   "historical_name": ""
+  },
+  "Lebanon|Tripoli": {
+   "label": "Tripoli",
+   "latitude": 34.43352,
+   "longitude": 35.84415,
+   "point": "the index",
+   "historical_name": ""
+  },
+  "Mali|Djenné": {
+   "label": "Djenné",
+   "latitude": 13.90608,
+   "longitude": -4.55332,
+   "point": "the index",
+   "historical_name": ""
+  },
+  "Montenegro|Kotor": {
+   "label": "Kotor",
+   "latitude": 42.42067,
+   "longitude": 18.76825,
+   "point": "GeoNames 3197538",
+   "historical_name": ""
+  },
+  "Morocco|Fès": {
+   "label": "Fès",
+   "latitude": 34.0433,
+   "longitude": -5.0033,
+   "point": "the index",
+   "historical_name": ""
+  },
+  "Morocco|Marrakech": {
+   "label": "Marrakech",
+   "latitude": 31.63623,
+   "longitude": -8.01041,
+   "point": "the index",
+   "historical_name": ""
+  },
+  "Morocco|Meknès": {
+   "label": "Meknes",
+   "latitude": 33.89352,
+   "longitude": -5.54727,
+   "point": "the index",
+   "historical_name": ""
+  },
+  "Morocco|Tangier": {
+   "label": "Tangier",
+   "latitude": 35.76949,
+   "longitude": -5.80447,
+   "point": "the index",
+   "historical_name": ""
+  },
+  "North Macedonia|Kratovo": {
+   "label": "Kratovo",
+   "latitude": 42.07906,
+   "longitude": 22.18167,
+   "point": "GeoNames 789091",
+   "historical_name": ""
+  },
+  "North Macedonia|Skopje": {
+   "label": "Skopje",
+   "latitude": 41.99646,
+   "longitude": 21.43141,
+   "point": "GeoNames 785842",
+   "historical_name": ""
+  },
+  "Pakistan|Lahore": {
+   "label": "Lahore",
+   "latitude": 31.558,
+   "longitude": 74.351,
+   "point": "the index",
+   "historical_name": ""
+  },
+  "Pakistan|Multan": {
+   "label": "Multan",
+   "latitude": 30.19778,
+   "longitude": 71.47111,
+   "point": "the index",
+   "historical_name": ""
+  },
+  "Peru|Cuzco": {
+   "label": "Cusco",
+   "latitude": -13.53188,
+   "longitude": -71.96701,
+   "point": "the index",
+   "historical_name": ""
+  },
+  "Peru|Lima": {
+   "label": "Lima",
+   "latitude": -12.06,
+   "longitude": -77.0375,
+   "point": "the index",
+   "historical_name": ""
+  },
+  "Romania|Bucharest": {
+   "label": "Bucharest",
+   "latitude": 44.43614,
+   "longitude": 26.10268,
+   "point": "the index",
+   "historical_name": ""
+  },
+  "Romania|Cenad": {
+   "label": "Cenad",
+   "latitude": 46.13333,
+   "longitude": 20.58333,
+   "point": "GeoNames 682428",
+   "historical_name": ""
+  },
+  "Romania|Hârșova": {
+   "label": "Hârșova",
+   "latitude": 44.68555,
+   "longitude": 27.95009,
+   "point": "GeoNames 676163",
+   "historical_name": ""
+  },
+  "Romania|Suceava": {
+   "label": "Suceava",
+   "latitude": 47.63333,
+   "longitude": 26.25,
+   "point": "GeoNames 665850",
+   "historical_name": ""
+  },
+  "Romania|Timișoara": {
+   "label": "Timișoara",
+   "latitude": 45.75372,
+   "longitude": 21.22571,
+   "point": "GeoNames 665087",
+   "historical_name": ""
+  },
+  "Russia|Derbent": {
+   "label": "Derbent",
+   "latitude": 42.06622,
+   "longitude": 48.28759,
+   "point": "the index",
+   "historical_name": ""
+  },
+  "Russia|Kaliningrad": {
+   "label": "Kaliningrad",
+   "latitude": 54.70639,
+   "longitude": 20.51102,
+   "point": "GeoNames 554234",
+   "historical_name": ""
+  },
+  "Russia|Moscow": {
+   "label": "Moscow",
+   "latitude": 55.75204,
+   "longitude": 37.61781,
+   "point": "the index",
+   "historical_name": ""
+  },
+  "Russia|Saint Petersburg": {
+   "label": "Saint Petersburg",
+   "latitude": 59.93863,
+   "longitude": 30.31413,
+   "point": "the index",
+   "historical_name": ""
+  },
+  "Russia|Tsarskoye Selo": {
+   "label": "Pushkin",
+   "latitude": 59.71417,
+   "longitude": 30.39642,
+   "point": "GeoNames 504003",
+   "historical_name": "Tsarskoye Selo"
+  },
+  "Saudi Arabia|Mecca": {
+   "label": "Mecca",
+   "latitude": 21.42664,
+   "longitude": 39.82563,
+   "point": "the index",
+   "historical_name": ""
+  },
+  "Saudi Arabia|Medina": {
+   "label": "Medina",
+   "latitude": 24.46861,
+   "longitude": 39.61417,
+   "point": "GeoNames 109223",
+   "historical_name": ""
+  },
+  "Serbia|Belgrade": {
+   "label": "Belgrade",
+   "latitude": 44.80401,
+   "longitude": 20.46513,
+   "point": "GeoNames 792680",
+   "historical_name": ""
+  },
+  "Serbia|Fruška Gora": {
+   "label": "Fruška Gora",
+   "latitude": 45.15648,
+   "longitude": 19.70942,
+   "point": "GeoNames 3200811",
+   "historical_name": ""
+  },
+  "Serbia|Grgurevci": {
+   "label": "Grgurevci",
+   "latitude": 45.10434,
+   "longitude": 19.64639,
+   "point": "GeoNames 3199574",
+   "historical_name": ""
+  },
+  "Serbia|Mokrin": {
+   "label": "Mokrin",
+   "latitude": 45.93362,
+   "longitude": 20.41215,
+   "point": "GeoNames 787857",
+   "historical_name": ""
+  },
+  "Serbia|Petrovaradin": {
+   "label": "Petrovaradin",
+   "latitude": 45.24667,
+   "longitude": 19.87944,
+   "point": "GeoNames 3193406",
+   "historical_name": ""
+  },
+  "Serbia|Smederevo": {
+   "label": "Smederevo",
+   "latitude": 44.66436,
+   "longitude": 20.92763,
+   "point": "GeoNames 785756",
+   "historical_name": ""
+  },
+  "Serbia|Sombor": {
+   "label": "Sombor",
+   "latitude": 45.77417,
+   "longitude": 19.11222,
+   "point": "GeoNames 3190342",
+   "historical_name": ""
+  },
+  "Serbia|Sremski Karlovci": {
+   "label": "Sremski Karlovci",
+   "latitude": 45.20285,
+   "longitude": 19.93373,
+   "point": "GeoNames 3190101",
+   "historical_name": ""
+  },
+  "Serbia|Valjevo": {
+   "label": "Valjevo",
+   "latitude": 44.27513,
+   "longitude": 19.89821,
+   "point": "GeoNames 3188402",
+   "historical_name": ""
+  },
+  "Serbia|Vitovnica": {
+   "label": "Vitovnica",
+   "latitude": 44.3795,
+   "longitude": 21.51541,
+   "point": "GeoNames 784361",
+   "historical_name": ""
+  },
+  "Syria|Aleppo": {
+   "label": "Aleppo",
+   "latitude": 36.20124,
+   "longitude": 37.16117,
+   "point": "the index",
+   "historical_name": ""
+  },
+  "Syria|Damascus": {
+   "label": "Damascus",
+   "latitude": 33.5102,
+   "longitude": 36.29128,
+   "point": "the index",
+   "historical_name": ""
+  },
+  "Syria|Homs": {
+   "label": "Homs",
+   "latitude": 34.72405,
+   "longitude": 36.72559,
+   "point": "the index",
+   "historical_name": ""
+  },
+  "Syria|Latakia": {
+   "label": "Latakia",
+   "latitude": 35.53125,
+   "longitude": 35.79088,
+   "point": "the index",
+   "historical_name": ""
+  },
+  "Syria|Qalʻat al-Ḥiṣn": {
+   "label": "Al-Hosn",
+   "latitude": 34.78575,
+   "longitude": 36.27239,
+   "point": "GeoNames 166230",
+   "historical_name": ""
+  },
+  "Syria|Sarmīn": {
+   "label": "Sarmin",
+   "latitude": 35.90403,
+   "longitude": 36.72501,
+   "point": "GeoNames 164782",
+   "historical_name": ""
+  },
+  "Syria|Ḥalbūn": {
+   "label": "Halbun",
+   "latitude": 33.66401,
+   "longitude": 36.24769,
+   "point": "GeoNames 170045",
+   "historical_name": ""
+  },
+  "Syria|Ḥamāh": {
+   "label": "Hama",
+   "latitude": 35.13179,
+   "longitude": 36.75783,
+   "point": "the index",
+   "historical_name": ""
+  },
+  "Syria|Ḥārim": {
+   "label": "Harim",
+   "latitude": 36.21176,
+   "longitude": 36.52078,
+   "point": "the index",
+   "historical_name": ""
+  },
+  "Tanzania|Kilwa Kisiwani": {
+   "label": "Kilwa Kisiwani",
+   "latitude": -8.95897,
+   "longitude": 39.49808,
+   "point": "GeoNames 157382",
+   "historical_name": ""
+  },
+  "Tunisia|Tunis": {
+   "label": "Tunis",
+   "latitude": 36.81897,
+   "longitude": 10.16579,
+   "point": "the index",
+   "historical_name": ""
+  },
+  "Turkey|Adrianopolis, modern-day Edirne": {
+   "label": "Edirne",
+   "latitude": 41.67719,
+   "longitude": 26.55597,
+   "point": "the index",
+   "historical_name": "Adrianople"
+  },
+  "Turkey|Ankara": {
+   "label": "Ankara",
+   "latitude": 39.91987,
+   "longitude": 32.85427,
+   "point": "the index",
+   "historical_name": ""
+  },
+  "Turkey|Antalya": {
+   "label": "Antalya",
+   "latitude": 36.90812,
+   "longitude": 30.69556,
+   "point": "GeoNames 323777",
+   "historical_name": ""
+  },
+  "Turkey|Ardvin": {
+   "label": "Artvin",
+   "latitude": 41.18161,
+   "longitude": 41.82172,
+   "point": "GeoNames 751817",
+   "historical_name": ""
+  },
+  "Turkey|Bitlis": {
+   "label": "Bitlis",
+   "latitude": 38.40115,
+   "longitude": 42.10784,
+   "point": "GeoNames 321025",
+   "historical_name": ""
+  },
+  "Turkey|Bursa": {
+   "label": "Bursa",
+   "latitude": 40.19559,
+   "longitude": 29.06013,
+   "point": "the index",
+   "historical_name": ""
+  },
+  "Turkey|Constantinople": {
+   "label": "Istanbul",
+   "latitude": 41.01384,
+   "longitude": 28.94966,
+   "point": "the index",
+   "historical_name": "Constantinople"
+  },
+  "Turkey|Diyarbakır": {
+   "label": "Diyarbakır",
+   "latitude": 37.91363,
+   "longitude": 40.21721,
+   "point": "the index",
+   "historical_name": ""
+  },
+  "Turkey|Edirne": {
+   "label": "Edirne",
+   "latitude": 41.67719,
+   "longitude": 26.55597,
+   "point": "the index",
+   "historical_name": ""
+  },
+  "Turkey|Ephesus": {
+   "label": "Selçuk",
+   "latitude": 37.9498,
+   "longitude": 27.36363,
+   "point": "the index",
+   "historical_name": "Ephesus"
+  },
+  "Turkey|Erzurum": {
+   "label": "Erzurum",
+   "latitude": 39.90861,
+   "longitude": 41.27694,
+   "point": "the index",
+   "historical_name": ""
+  },
+  "Turkey|Evdokia (Tokat)": {
+   "label": "Tokat",
+   "latitude": 40.31389,
+   "longitude": 36.55444,
+   "point": "the index",
+   "historical_name": ""
+  },
+  "Turkey|Gallipoli": {
+   "label": "Gallipoli",
+   "latitude": 40.40836,
+   "longitude": 26.67174,
+   "point": "the index",
+   "historical_name": ""
+  },
+  "Turkey|Garin (Erzurum)": {
+   "label": "Erzurum",
+   "latitude": 39.90861,
+   "longitude": 41.27694,
+   "point": "the index",
+   "historical_name": ""
+  },
+  "Turkey|Gaziantep": {
+   "label": "Gaziantep",
+   "latitude": 37.0,
+   "longitude": 37.333,
+   "point": "the index",
+   "historical_name": ""
+  },
+  "Turkey|Hacıbektaş": {
+   "label": "Hacıbektaş",
+   "latitude": 38.94077,
+   "longitude": 34.5577,
+   "point": "GeoNames 313110",
+   "historical_name": ""
+  },
+  "Turkey|Isparta": {
+   "label": "Isparta",
+   "latitude": 37.76444,
+   "longitude": 30.55222,
+   "point": "the index",
+   "historical_name": ""
+  },
+  "Turkey|Istanbul": {
+   "label": "Istanbul",
+   "latitude": 41.01384,
+   "longitude": 28.94966,
+   "point": "the index",
+   "historical_name": ""
+  },
+  "Turkey|Kahramanmaraş": {
+   "label": "Kahramanmaras",
+   "latitude": 37.5847,
+   "longitude": 36.92641,
+   "point": "the index",
+   "historical_name": ""
+  },
+  "Turkey|Kars": {
+   "label": "Kars",
+   "latitude": 40.59825,
+   "longitude": 43.08548,
+   "point": "GeoNames 743952",
+   "historical_name": ""
+  },
+  "Turkey|Kastamonu": {
+   "label": "Kastamonu",
+   "latitude": 41.37805,
+   "longitude": 33.77528,
+   "point": "GeoNames 743882",
+   "historical_name": ""
+  },
+  "Turkey|Kayseri": {
+   "label": "Kayseri",
+   "latitude": 38.73222,
+   "longitude": 35.48528,
+   "point": "the index",
+   "historical_name": ""
+  },
+  "Turkey|Kayseria": {
+   "label": "Kayseri",
+   "latitude": 38.73222,
+   "longitude": 35.48528,
+   "point": "the index",
+   "historical_name": ""
+  },
+  "Turkey|Keghi": {
+   "label": "Kiğı",
+   "latitude": 39.31361,
+   "longitude": 40.35028,
+   "point": "GeoNames 307948",
+   "historical_name": "Keghi"
+  },
+  "Turkey|Kemah": {
+   "label": "Kemah",
+   "latitude": 39.59606,
+   "longitude": 39.02329,
+   "point": "GeoNames 308233",
+   "historical_name": ""
+  },
+  "Turkey|Konya": {
+   "label": "Konya",
+   "latitude": 37.87135,
+   "longitude": 32.48464,
+   "point": "the index",
+   "historical_name": ""
+  },
+  "Turkey|Kuşadası": {
+   "label": "Kuşadası",
+   "latitude": 37.86014,
+   "longitude": 27.25713,
+   "point": "GeoNames 305359",
+   "historical_name": ""
+  },
+  "Turkey|Kütahya": {
+   "label": "Kütahya",
+   "latitude": 39.42417,
+   "longitude": 29.98333,
+   "point": "the index",
+   "historical_name": ""
+  },
+  "Turkey|Kırklareli": {
+   "label": "Kirklareli",
+   "latitude": 41.73508,
+   "longitude": 27.22521,
+   "point": "the index",
+   "historical_name": ""
+  },
+  "Turkey|Kıyıköy": {
+   "label": "Kıyıköy",
+   "latitude": 41.63373,
+   "longitude": 28.09484,
+   "point": "GeoNames 743093",
+   "historical_name": ""
+  },
+  "Turkey|Mardin": {
+   "label": "Mardin",
+   "latitude": 37.3133,
+   "longitude": 40.7354,
+   "point": "the index",
+   "historical_name": ""
+  },
+  "Turkey|Niksar": {
+   "label": "Niksar",
+   "latitude": 40.59167,
+   "longitude": 36.95167,
+   "point": "GeoNames 741304",
+   "historical_name": ""
+  },
+  "Turkey|Rize": {
+   "label": "Rize",
+   "latitude": 41.02083,
+   "longitude": 40.52194,
+   "point": "GeoNames 740483",
+   "historical_name": ""
+  },
+  "Turkey|Satala": {
+   "label": "Sadak",
+   "latitude": 40.02596,
+   "longitude": 39.59504,
+   "point": "GeoNames 740450",
+   "historical_name": "Satala"
+  },
+  "Turkey|Selçuk": {
+   "label": "Selçuk",
+   "latitude": 37.9498,
+   "longitude": 27.36363,
+   "point": "the index",
+   "historical_name": ""
+  },
+  "Turkey|Sivas": {
+   "label": "Sivas",
+   "latitude": 39.74833,
+   "longitude": 37.01611,
+   "point": "the index",
+   "historical_name": ""
+  },
+  "Turkey|Tokat": {
+   "label": "Tokat",
+   "latitude": 40.31389,
+   "longitude": 36.55444,
+   "point": "the index",
+   "historical_name": ""
+  },
+  "Turkey|Trabizon": {
+   "label": "Trabzon",
+   "latitude": 41.005,
+   "longitude": 39.72694,
+   "point": "the index",
+   "historical_name": ""
+  },
+  "Turkey|Trabzon": {
+   "label": "Trabzon",
+   "latitude": 41.005,
+   "longitude": 39.72694,
+   "point": "the index",
+   "historical_name": ""
+  },
+  "Turkey|Van": {
+   "label": "Van",
+   "latitude": 38.5206,
+   "longitude": 43.4039,
+   "point": "the index",
+   "historical_name": ""
+  },
+  "Turkey|Yalova": {
+   "label": "Yalova",
+   "latitude": 40.65501,
+   "longitude": 29.27693,
+   "point": "GeoNames 738025",
+   "historical_name": ""
+  },
+  "Turkey|constantinople": {
+   "label": "Istanbul",
+   "latitude": 41.01384,
+   "longitude": 28.94966,
+   "point": "the index",
+   "historical_name": "Constantinople"
+  },
+  "Turkey|Ürgüp": {
+   "label": "Ürgüp",
+   "latitude": 38.6296,
+   "longitude": 34.91199,
+   "point": "the index",
+   "historical_name": ""
+  },
+  "Turkey|İzmir": {
+   "label": "Izmir",
+   "latitude": 38.41273,
+   "longitude": 27.13838,
+   "point": "the index",
+   "historical_name": ""
+  },
+  "Turkey|Şarköy": {
+   "label": "Şarköy",
+   "latitude": 40.61395,
+   "longitude": 27.11563,
+   "point": "GeoNames 740000",
+   "historical_name": ""
+  },
+  "Ukraine|Bratslav": {
+   "label": "Bratslav",
+   "latitude": 48.82317,
+   "longitude": 28.93827,
+   "point": "GeoNames 711459",
+   "historical_name": ""
+  },
+  "Ukraine|Kam'i︠a︡net︠s︡ʹ-Podilʹsʹkyĭ": {
+   "label": "Kamianets-Podilskyi",
+   "latitude": 48.67882,
+   "longitude": 26.58516,
+   "point": "GeoNames 706950",
+   "historical_name": ""
+  },
+  "Ukraine|Karasu": {
+   "label": "Bilohirsk",
+   "latitude": 45.05679,
+   "longitude": 34.60386,
+   "point": "GeoNames 712587",
+   "historical_name": "Karasu"
+  },
+  "Ukraine|Khotyn": {
+   "label": "Khotyn",
+   "latitude": 48.50555,
+   "longitude": 26.48978,
+   "point": "GeoNames 706244",
+   "historical_name": ""
+  },
+  "Ukraine|Kukeziv": {
+   "label": "Kukeziv",
+   "latitude": 49.94087,
+   "longitude": 24.269,
+   "point": "GeoNames 703753",
+   "historical_name": ""
+  },
+  "Ukraine|L'viv": {
+   "label": "Lviv",
+   "latitude": 49.83826,
+   "longitude": 24.02324,
+   "point": "GeoNames 702550",
+   "historical_name": ""
+  },
+  "Ukraine|Lut︠s︡ʹk": {
+   "label": "Lutsk",
+   "latitude": 50.75784,
+   "longitude": 25.35024,
+   "point": "GeoNames 702569",
+   "historical_name": ""
+  },
+  "Ukraine|Lʹviv": {
+   "label": "Lviv",
+   "latitude": 49.83826,
+   "longitude": 24.02324,
+   "point": "GeoNames 702550",
+   "historical_name": ""
+  },
+  "Ukraine|Ostroh": {
+   "label": "Ostroh",
+   "latitude": 50.32897,
+   "longitude": 26.52113,
+   "point": "GeoNames 698232",
+   "historical_name": ""
+  },
+  "Ukraine|Stanyslaviv or Ivano-Frankivsk": {
+   "label": "Ivano-Frankivsk",
+   "latitude": 48.92312,
+   "longitude": 24.71248,
+   "point": "GeoNames 707471",
+   "historical_name": "Stanyslaviv"
+  },
+  "Uzbekistan|Bukhara": {
+   "label": "Bukhara",
+   "latitude": 39.775,
+   "longitude": 64.429,
+   "point": "the index",
+   "historical_name": ""
+  },
+  "Uzbekistan|Bukhoro": {
+   "label": "Bukhara",
+   "latitude": 39.775,
+   "longitude": 64.429,
+   "point": "the index",
+   "historical_name": ""
+  },
+  "Uzbekistan|Samarqand": {
+   "label": "Samarqand",
+   "latitude": 39.8,
+   "longitude": 66.43333,
+   "point": "the index",
+   "historical_name": ""
+  },
+  "Uzbekistan|Tashkent": {
+   "label": "Tashkent",
+   "latitude": 41.3,
+   "longitude": 69.267,
+   "point": "the index",
+   "historical_name": ""
+  },
+  "Yemen|Ibb": {
+   "label": "Ibb",
+   "latitude": 13.96667,
+   "longitude": 44.18333,
+   "point": "the index",
+   "historical_name": ""
+  },
+  "Yemen|Ridāʻ": {
+   "label": "Radaa",
+   "latitude": 14.4151,
+   "longitude": 44.83709,
+   "point": "GeoNames 71491",
+   "historical_name": ""
+  },
+  "Yemen|Shahārah": {
+   "label": "Shaharah",
+   "latitude": 16.18411,
+   "longitude": 43.70228,
+   "point": "GeoNames 70910",
+   "historical_name": ""
+  },
+  "Yemen|Taʻizz": {
+   "label": "Taiz",
+   "latitude": 13.57952,
+   "longitude": 44.02091,
+   "point": "the index",
+   "historical_name": ""
+  },
+  "Yemen|al-ʻArūs": {
+   "label": "Al Arus",
+   "latitude": 15.46363,
+   "longitude": 43.92234,
+   "point": "GeoNames 78049",
+   "historical_name": ""
+  },
+  "Yemen|Ṣanʻāʼ": {
+   "label": "Sanaa",
+   "latitude": 15.35452,
+   "longitude": 44.20646,
+   "point": "the index",
+   "historical_name": ""
+  },
+  "Yemen|Ṣaʻdah": {
+   "label": "Sa'dah",
+   "latitude": 16.94021,
+   "longitude": 43.76393,
+   "point": "the index",
+   "historical_name": ""
+  }
+ }
+}
