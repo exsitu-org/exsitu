@@ -1,7 +1,7 @@
 # exsitu — ETL Pipeline Documentation
 
 **Last updated:** July 2026  
-**Dataset size:** ~215,980 records (as of July 2026, incl. Art Institute of Chicago)
+**Dataset size:** 916,165 published records (1 January 2027)
 
 ---
 
