@@ -1,16 +1,16 @@
 "use client"
-import { useMemo, useRef, useState, type ReactNode } from "react"
+import { Fragment, useMemo, useRef, useState, type ReactNode } from "react"
 import { useLocale, useTranslations } from "next-intl"
 import { Link } from "@/i18n/navigation"
 import { pageNumbers } from "@/lib/page-numbers"
 import { fetchPlaceList, type PlaceLevel } from "@/lib/api"
 
-export type SortRow = { key: string; name: string; count: number; row: ReactNode }
-type Order = "newest" | "most" | "name"
+export type SortRow = { key: string; name: string; count: number; row: ReactNode; country?: string }
+type Order = "newest" | "most" | "name" | "place"
 // Thousands of rows in one page are heavy on a phone.
 const PAGE = 100
 
-/** A table with its orders above it: most artifacts first, A–Z, and newest first when the rows are given that way (`newest`). `total` above the rows given means `loadAll` brings the rest. */
+/** A table with its orders above it: most artifacts first, A–Z, newest first when the rows are given that way (`newest`), and by place when they name one. `total` above the rows given means `loadAll` brings the rest. */
 export function SortTable({ className, head, rows, newest = false, total = rows.length, loadAll }: { className: string; head: ReactNode; rows: SortRow[]; newest?: boolean; total?: number; loadAll?: () => Promise<SortRow[]> }) {
   const locale = useLocale()
   const t = useTranslations("sortTable")
@@ -37,20 +37,38 @@ export function SortTable({ className, head, rows, newest = false, total = rows.
     const plain = (name: string) => name.replace(/^[^\p{L}\p{N}]+/u, "")
     return [...list].sort((a, b) => collator.compare(plain(a.name), plain(b.name)))
   }, [all, rows, order, newest, locale])
-  const pages = Math.ceil((all?.length ?? total) / PAGE)
+  // By place: the countries with the most rows first, each opening onto its own.
+  const hasPlaces = rows.some((r) => r.country)
+  const [opened, setOpened] = useState<Set<string>>(new Set())
+  const countries = useMemo(() => {
+    const groups = new Map<string, SortRow[]>()
+    for (const r of [...(all ?? rows)].sort((a, b) => b.count - a.count)) if (r.country) groups.set(r.country, [...(groups.get(r.country) ?? []), r])
+    return [...groups].sort(([a, x], [b, y]) => y.length - x.length || a.localeCompare(b, locale))
+  }, [all, rows, locale])
+  const toggle = (name: string) => setOpened((s) => { const next = new Set(s); if (!next.delete(name)) next.add(name); return next })
+  const pages = order === "place" ? 1 : Math.ceil((all?.length ?? total) / PAGE)
   const goTo = (n: number) => whenLoaded(() => { setPage(n); top.current?.scrollIntoView() })
 
   return (
     <>
       <div ref={top} className="btns fd-choice fd-order" role="group" aria-label={t("order")}>
-        {(["most", ...(newest ? ["newest"] : []), "name"] as Order[]).map((o) => (
+        {(["most", ...(newest ? ["newest"] : []), "name", ...(hasPlaces ? ["place"] : [])] as Order[]).map((o) => (
           <button key={o} type="button" aria-pressed={o === order} disabled={busy} onClick={() => whenLoaded(() => { setOrder(o); setPage(1) })}>{t(o)}</button>
         ))}
       </div>
       <div className="scroll">
         <table className={`table stack ${className}`}>
           <thead>{head}</thead>
-          <tbody>{sorted.slice((page - 1) * PAGE, page * PAGE).map((r) => r.row)}</tbody>
+          <tbody>{order === "place"
+            ? countries.map(([name, list]) => (
+              <Fragment key={name}>
+                <tr className="fd-country"><td colSpan={99}>
+                  <button type="button" aria-expanded={opened.has(name)} onClick={() => toggle(name)}><span>{name} <small>{list.length.toLocaleString(locale)}</small></span><span aria-hidden="true">{opened.has(name) ? "−" : "+"}</span></button>
+                </td></tr>
+                {opened.has(name) && list.map((r) => r.row)}
+              </Fragment>
+            ))
+            : sorted.slice((page - 1) * PAGE, page * PAGE).map((r) => r.row)}</tbody>
         </table>
       </div>
       {failed && <p role="status">{t("failed")}</p>}

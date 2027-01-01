@@ -415,6 +415,7 @@
     "newest": "Newest",
     "most": "Most artifacts",
     "name": "A–Z",
+    "place": "By place",
     "failed": "Could not load the rest. Please try again.",
     "pages": "Pages",
     "page": "Page {page}",

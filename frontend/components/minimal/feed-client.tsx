@@ -350,7 +350,7 @@ export default function FeedClient({ country, site, precise, institution, era, m
   // Some museums record no spots (Penn): filters found to have none show Sites instead.
   const [noSpots, setNoSpots] = useState<string | null>(null)
   const filterKey = JSON.stringify([country, institution, era, migration, images])
-  const wantedLevel: LevelChoice = site ? "places" : levelChoice ?? (country ? "places" : "spots")
+  const wantedLevel: LevelChoice = site ? "places" : levelChoice ?? (country || institution ? "places" : "spots") // a museum's countries first: its spots are few
   const shownLevel: LevelChoice = wantedLevel === "spots" && noSpots === filterKey ? "sites" : wantedLevel
   const level = shownLevel === "places" ? undefined : shownLevel
   // The search panel lists a picked country's sites under the Sites tab, not under the country's

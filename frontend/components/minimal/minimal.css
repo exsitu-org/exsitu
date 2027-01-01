@@ -1273,6 +1273,10 @@ html:not(.fd-zoomed) .fd:has(.fd-grid, .fd-groups, .fd-listwrap):not(:has(.fd-in
 /* A new page starts below the name of the site, which stays at the top. */
 .fd .fd-doc .fd-order { scroll-margin-top: 66px; }
 .fd .fd-doc .btns.fd-choice button:disabled { cursor: progress; }
+/* Collections by place: each country is a row that opens onto its museums. */
+.fd .fd-doc table tr.fd-country, .fd .fd-doc table tr.fd-country td { padding: 0; }
+.fd .fd-doc .fd-country button { display: flex; justify-content: space-between; align-items: center; gap: 12px; box-sizing: border-box; width: 100%; min-height: 44px; padding: 8px 10px; background: none; border: 0; font: inherit; text-align: left; color: var(--fd-fg); cursor: pointer; }
+.fd .fd-doc .fd-country small { font-size: inherit; color: var(--fd-g1); font-variant-numeric: tabular-nums; }
 
 /* Phone: one picture a screen (swipe-panel.tsx), whole and on black in both themes, with its
    words in white over a shade. */
