@@ -2487,6 +2487,13 @@
     "method": "geonames-name",
     "qid": "Q2745712"
    },
+   "Beni Hammad Fort": {
+    "confidence": "accepted-desk-review",
+    "geonames_id": "6941924",
+    "label": "Qal'at Bani Hammad",
+    "method": "by hand",
+    "qid": "Q500367"
+   },
    "Beni Ounif": {
     "confidence": "accepted-desk-review",
     "geonames_id": "2504594",
@@ -3173,6 +3180,11 @@
     "method": "geonames-name",
     "qid": "Q753898"
    },
+   "Batungasta": {
+    "confidence": "accepted-desk-review",
+    "method": "by hand",
+    "qid": "Q5723645"
+   },
    "Bella Vista": {
     "confidence": "accepted-desk-review",
     "label": "Bella Vista",
@@ -3314,6 +3326,13 @@
     "label": "Colalao del Valle",
     "method": "geonames-name",
     "qid": "Q547041"
+   },
+   "Colhué Huapí": {
+    "confidence": "accepted-desk-review",
+    "geonames_id": "3860872",
+    "label": "Lake Colhué Huapi",
+    "method": "by hand",
+    "qid": "Q21842912"
    },
    "Comodoro Rivadavia": {
     "confidence": "accepted-desk-review",
@@ -6431,6 +6450,13 @@
     "method": "wikidata-label",
     "qid": "Q193264"
    },
+   "Marajó Island": {
+    "confidence": "accepted-desk-review",
+    "geonames_id": "3395453",
+    "label": "Marajó",
+    "method": "by hand",
+    "qid": "Q193264"
+   },
    "Maranhão": {
     "confidence": "accepted-desk-review",
     "geonames_id": "3395443",
@@ -7742,6 +7768,13 @@
     "label": "Nkam",
     "method": "rules:type-word",
     "qid": "Q2445718"
+   },
+   "Northwest Region": {
+    "confidence": "accepted-desk-review",
+    "geonames_id": "2223602",
+    "label": "Northwest",
+    "method": "by hand",
+    "qid": "Q823946"
    },
    "Noun": {
     "confidence": "accepted-desk-review",
@@ -9477,6 +9510,13 @@
     "method": "geonames-name",
     "qid": "Q23660285"
    },
+   "Posesión Bay": {
+    "confidence": "accepted-desk-review",
+    "geonames_id": "3875343",
+    "label": "Bahia Possession",
+    "method": "by hand",
+    "qid": "Q4842559"
+   },
    "Primavera": {
     "confidence": "accepted-desk-review",
     "geonames_id": "8261447",
@@ -9531,6 +9571,12 @@
     "label": "Easter Island",
     "method": "by hand",
     "qid": "Q14452"
+   },
+   "Rebolledo Bay": {
+    "confidence": "accepted-desk-review",
+    "geonames_id": "3873641",
+    "method": "by hand",
+    "qid": "Q22475366"
    },
    "Riesco Island": {
     "confidence": "accepted-desk-review",
@@ -10209,6 +10255,12 @@
     "method": "wikidata-label",
     "qid": "Q1234019"
    },
+   "Kocho (Gaochang)": {
+    "confidence": "accepted-desk-review",
+    "label": "Gaochang",
+    "method": "by hand",
+    "qid": "Q877381"
+   },
    "Kumtura Thousand Buddha Caves": {
     "confidence": "accepted-desk-review",
     "geonames_id": "9203825",
@@ -10631,6 +10683,13 @@
     "label": "Taijiang County",
     "method": "rules:label-language",
     "qid": "Q687262"
+   },
+   "Taishan Qu": {
+    "confidence": "accepted-desk-review",
+    "geonames_id": "6573945",
+    "label": "Taishan District, Tai'an City",
+    "method": "by hand",
+    "qid": "Q1198004"
    },
    "Taiyuan": {
     "confidence": "accepted-desk-review",
@@ -14350,6 +14409,12 @@
     "method": "geonames-name",
     "qid": "Q1261930"
    },
+   "Gebel el-Zeit": {
+    "confidence": "accepted-desk-review",
+    "label": "Gebel el-Zeit",
+    "method": "by hand",
+    "qid": "Q3759177"
+   },
    "Gebelein": {
     "confidence": "accepted-desk-review",
     "label": "Gebelein",
@@ -14578,6 +14643,12 @@
     "method": "geonames-name",
     "qid": "Q5715"
    },
+   "Mostagedda": {
+    "confidence": "accepted-desk-review",
+    "label": "Mostagedda",
+    "method": "by hand",
+    "qid": "Q3866147"
+   },
    "Mount Sinai": {
     "confidence": "accepted-desk-review",
     "geonames_id": "351820",
@@ -14736,6 +14807,13 @@
     "method": "geonames-name",
     "qid": "Q381038"
    },
+   "Sedment el-Gebel": {
+    "confidence": "accepted-desk-review",
+    "geonames_id": "347978",
+    "label": "Sidmant el-Gebel",
+    "method": "by hand",
+    "qid": "Q2264395"
+   },
    "Shaṭa": {
     "confidence": "accepted-desk-review",
     "geonames_id": "349319",
@@ -14769,6 +14847,13 @@
     "label": "Siwa",
     "method": "wikidata-label",
     "qid": "Q25461891"
+   },
+   "Siwah": {
+    "confidence": "accepted-desk-review",
+    "geonames_id": "347863",
+    "label": "Siwa Oasis",
+    "method": "by hand",
+    "qid": "Q2008735"
    },
    "Sohag": {
     "confidence": "accepted-desk-review",
@@ -16016,8 +16101,8 @@
    "Champagne": {
     "confidence": "accepted-desk-review",
     "label": "Champagne",
-    "method": "wikidata-label",
-    "qid": "Q109576514"
+    "method": "rules:label",
+    "qid": "Q273827"
    },
    "Chantelle": {
     "confidence": "accepted-desk-review",
@@ -17908,6 +17993,13 @@
    }
   },
   "French Guiana": {
+   "Alikoto": {
+    "confidence": "accepted-desk-review",
+    "geonames_id": "3382575",
+    "label": "Alicoto",
+    "method": "by hand",
+    "qid": "Q4726359"
+   },
    "Antécume Pata": {
     "confidence": "accepted-desk-review",
     "geonames_id": "3382533",
@@ -18706,6 +18798,13 @@
     "label": "Hamburg",
     "method": "geonames-name",
     "qid": "Q1055"
+   },
+   "Hanau am Main": {
+    "confidence": "accepted-desk-review",
+    "geonames_id": "6557738",
+    "label": "Hanau",
+    "method": "by hand",
+    "qid": "Q3802"
    },
    "Hessen": {
     "confidence": "accepted-desk-review",
@@ -19798,6 +19897,13 @@
     "method": "wikidata-label",
     "qid": "Q128087"
    },
+   "Ligortynos": {
+    "confidence": "accepted-desk-review",
+    "geonames_id": "258387",
+    "label": "Ligortynos, Irakleio",
+    "method": "by hand",
+    "qid": "Q12880214"
+   },
    "Lindos": {
     "confidence": "accepted-desk-review",
     "geonames_id": "408687",
@@ -20001,6 +20107,12 @@
     "label": "Peloponnese",
     "method": "wikidata-label",
     "qid": "Q78967"
+   },
+   "Penteskouphia": {
+    "confidence": "accepted-desk-review",
+    "label": "Penteskoufia",
+    "method": "by hand",
+    "qid": "Q97173081"
    },
    "Phaistos": {
     "confidence": "accepted-desk-review",
@@ -20426,6 +20538,13 @@
     "label": "Uummannaq",
     "method": "geonames-name",
     "qid": "Q747898"
+   },
+   "Whale Sound": {
+    "confidence": "accepted-desk-review",
+    "geonames_id": "3831390",
+    "label": "Hvalsund",
+    "method": "by hand",
+    "qid": "Q24842592"
    }
   },
   "Grenada": {
@@ -21068,6 +21187,12 @@
     "method": "geonames-name",
     "qid": "Q466061"
    },
+   "Quen Santo": {
+    "confidence": "accepted-desk-review",
+    "geonames_id": "3590992",
+    "method": "by hand",
+    "qid": "Q25175545"
+   },
    "Quetzaltenango Department": {
     "confidence": "accepted-desk-review",
     "geonames_id": "3590978",
@@ -21095,6 +21220,13 @@
     "label": "Quiché Department",
     "method": "rules:label",
     "qid": "Q669802"
+   },
+   "Quiriguá": {
+    "confidence": "accepted-desk-review",
+    "geonames_id": "3590941",
+    "label": "Quiriguá",
+    "method": "by hand",
+    "qid": "Q318422"
    },
    "Rabinal": {
     "confidence": "accepted-desk-review",
@@ -21724,6 +21856,13 @@
     "method": "wikidata-label",
     "qid": "Q391295"
    },
+   "Uaxactún": {
+    "confidence": "accepted-desk-review",
+    "geonames_id": "3588074",
+    "label": "Uaxactún",
+    "method": "by hand",
+    "qid": "Q977738"
+   },
    "Zacapa Department": {
     "confidence": "accepted-desk-review",
     "geonames_id": "3587586",
@@ -21807,6 +21946,12 @@
     "label": "Fouta Djallon",
     "method": "wikidata-label",
     "qid": "Q850245"
+   },
+   "Guinée Forestière": {
+    "confidence": "accepted-desk-review",
+    "label": "Forest Guinea",
+    "method": "by hand",
+    "qid": "Q3120645"
    },
    "Kankan": {
     "confidence": "accepted-desk-review",
@@ -21908,6 +22053,13 @@
    }
   },
   "Guinea-Bissau": {
+   "Bijagós Archipelago": {
+    "confidence": "accepted-desk-review",
+    "geonames_id": "2374876",
+    "label": "Bijagós Islands",
+    "method": "by hand",
+    "qid": "Q664687"
+   },
    "Bijagós Islands": {
     "confidence": "accepted-desk-review",
     "geonames_id": "2374876",
@@ -23040,6 +23192,12 @@
     "label": "Elephanta Island",
     "method": "geonames-name",
     "qid": "Q175304"
+   },
+   "Ellora": {
+    "confidence": "accepted-desk-review",
+    "label": "Ellora Caves",
+    "method": "by hand",
+    "qid": "Q189616"
    },
    "Ernakulam district": {
     "confidence": "accepted-desk-review",
@@ -24335,6 +24493,12 @@
     "label": "Northeast India",
     "method": "wikidata-label",
     "qid": "Q863038"
+   },
+   "Northern India": {
+    "confidence": "accepted-desk-review",
+    "label": "North India",
+    "method": "by hand",
+    "qid": "Q1058785"
    },
    "Nurpur": {
     "confidence": "accepted-desk-review",
@@ -27558,6 +27722,12 @@
     "method": "geonames-name",
     "qid": "Q2772"
    },
+   "West Timor": {
+    "confidence": "accepted-desk-review",
+    "label": "West Timor",
+    "method": "by hand",
+    "qid": "Q862471"
+   },
    "Yamas": {
     "confidence": "accepted-desk-review",
     "label": "Yamas",
@@ -27704,6 +27874,13 @@
     "label": "Bandar-e Anzali",
     "method": "geonames-name",
     "qid": "Q210885"
+   },
+   "Bard-e Neshandeh": {
+    "confidence": "accepted-desk-review",
+    "geonames_id": "6661812",
+    "label": "Bardneshandeh Temple",
+    "method": "by hand",
+    "qid": "Q5954989"
    },
    "Bastam": {
     "confidence": "accepted-desk-review",
@@ -28057,6 +28234,12 @@
     "method": "wikidata-label",
     "qid": "Q134417"
    },
+   "Marlik": {
+    "confidence": "accepted-desk-review",
+    "label": "Marlik",
+    "method": "by hand",
+    "qid": "Q764959"
+   },
    "Mashhad": {
     "confidence": "accepted-desk-review",
     "geonames_id": "124665",
@@ -28076,6 +28259,12 @@
     "label": "Meybod",
     "method": "wikidata-label",
     "qid": "Q664115"
+   },
+   "Musiyan": {
+    "confidence": "accepted-desk-review",
+    "label": "Tepe Musiyan",
+    "method": "by hand",
+    "qid": "Q136259353"
    },
    "Nahavand": {
     "confidence": "accepted-desk-review",
@@ -28321,12 +28510,31 @@
     "method": "rules:label",
     "qid": "Q590866"
    },
+   "Tepe Giyan": {
+    "confidence": "accepted-desk-review",
+    "label": "Tepe Giyan",
+    "method": "by hand",
+    "qid": "Q15210545"
+   },
+   "Tepe Sialk": {
+    "confidence": "accepted-desk-review",
+    "label": "Tepe Sialk",
+    "method": "by hand",
+    "qid": "Q1581555"
+   },
    "Torbat-e Jam": {
     "confidence": "accepted-desk-review",
     "geonames_id": "1159362",
     "label": "Torbat-e Jam",
     "method": "geonames-name",
     "qid": "Q765715"
+   },
+   "Tureng Tepe": {
+    "confidence": "accepted-desk-review",
+    "geonames_id": "39271",
+    "label": "Tureng Tepe",
+    "method": "by hand",
+    "qid": "Q5244467"
    },
    "Urmia": {
     "confidence": "accepted-desk-review",
@@ -28868,6 +29076,12 @@
     "method": "rules:alias",
     "qid": "Q59174"
    },
+   "Khirbat al-Minya": {
+    "confidence": "accepted-desk-review",
+    "label": "Khirbat al-Minya",
+    "method": "by hand",
+    "qid": "Q2915281"
+   },
    "Lachish": {
     "confidence": "accepted-desk-review",
     "geonames_id": "293363",
@@ -28942,6 +29156,12 @@
     "label": "Tel Aviv District",
     "method": "geonames-name",
     "qid": "Q192811"
+   },
+   "Tell el-Hesi": {
+    "confidence": "accepted-desk-review",
+    "label": "Tell el-Hesi",
+    "method": "by hand",
+    "qid": "Q2067518"
    },
    "Tiberias": {
     "confidence": "accepted-desk-review",
@@ -32474,6 +32694,13 @@
     "method": "geonames-name",
     "qid": "Q5093278"
    },
+   "Elgeyo-Marakwet": {
+    "confidence": "accepted-desk-review",
+    "geonames_id": "7667646",
+    "label": "Elgeyo-Marakwet County",
+    "method": "by hand",
+    "qid": "Q15216433"
+   },
    "Gedi": {
     "confidence": "accepted-desk-review",
     "geonames_id": "197505",
@@ -32878,6 +33105,13 @@
     "label": "Muang Kham",
     "method": "wikidata-label",
     "qid": "Q18600912"
+   },
+   "Muang Pek": {
+    "confidence": "accepted-desk-review",
+    "geonames_id": "1654248",
+    "label": "Pek District",
+    "method": "by hand",
+    "qid": "Q7161011"
    },
    "Muang Sing": {
     "confidence": "accepted-desk-review",
@@ -33505,6 +33739,12 @@
     "label": "Beloha",
     "method": "geonames-name",
     "qid": "Q2895057"
+   },
+   "Bemaraha": {
+    "confidence": "accepted-desk-review",
+    "geonames_id": "1067367",
+    "method": "by hand",
+    "qid": "Q27574410"
    },
    "Benenitra": {
     "confidence": "accepted-desk-review",
@@ -39296,6 +39536,12 @@
     "method": "geonames-name",
     "qid": "Q29639062"
    },
+   "Yanhuitlan": {
+    "confidence": "accepted-desk-review",
+    "label": "Santo Domingo Yanhuitlán",
+    "method": "by hand",
+    "qid": "Q56295735"
+   },
    "Yaonahuac": {
     "confidence": "accepted-desk-review",
     "geonames_id": "3514326",
@@ -42885,6 +43131,12 @@
     "method": "geonames-name",
     "qid": "Q858740"
    },
+   "Central Bougainville": {
+    "confidence": "accepted-desk-review",
+    "label": "Central Bougainville District",
+    "method": "by hand",
+    "qid": "Q1776172"
+   },
    "Central Province": {
     "confidence": "accepted-desk-review",
     "geonames_id": "2133763",
@@ -43100,6 +43352,13 @@
     "label": "Kikori District",
     "method": "rules:type-word",
     "qid": "Q3711066"
+   },
+   "Kilinailau Atoll": {
+    "confidence": "accepted-desk-review",
+    "geonames_id": "2093983",
+    "label": "Carteret Islands",
+    "method": "by hand",
+    "qid": "Q858740"
    },
    "Kimbe": {
     "confidence": "accepted-desk-review",
@@ -43379,6 +43638,13 @@
     "label": "Pinipel Island",
     "method": "geonames-name",
     "qid": "Q7195908"
+   },
+   "Pityilu": {
+    "confidence": "accepted-desk-review",
+    "geonames_id": "2088284",
+    "label": "Pityilu Island",
+    "method": "by hand",
+    "qid": "Q7199554"
    },
    "Port Moresby": {
     "confidence": "accepted-desk-review",
@@ -44109,6 +44375,12 @@
     "method": "wikidata-label",
     "qid": "Q2603112"
    },
+   "El Paraíso": {
+    "confidence": "accepted-desk-review",
+    "label": "El Paraíso",
+    "method": "by hand",
+    "qid": "Q4717894"
+   },
    "Guadalupito": {
     "confidence": "accepted-desk-review",
     "geonames_id": "3692736",
@@ -44594,6 +44866,13 @@
     "method": "wikidata-label",
     "qid": "Q676572"
    },
+   "Piura Region": {
+    "confidence": "accepted-desk-review",
+    "geonames_id": "3693525",
+    "label": "Piura Department",
+    "method": "by hand",
+    "qid": "Q208183"
+   },
    "Pomabamba": {
     "confidence": "accepted-desk-review",
     "geonames_id": "3693468",
@@ -44850,6 +45129,12 @@
     "method": "geonames-name",
     "qid": "Q2435935"
    },
+   "Toro Muerto": {
+    "confidence": "accepted-desk-review",
+    "label": "Toro Muerto",
+    "method": "by hand",
+    "qid": "Q2475797"
+   },
    "Trujillo": {
     "confidence": "accepted-desk-review",
     "geonames_id": "3691175",
@@ -44862,6 +45147,13 @@
     "geonames_id": "3691099",
     "label": "Ucayali Department",
     "method": "rules:label",
+    "qid": "Q207424"
+   },
+   "Ucayali Region": {
+    "confidence": "accepted-desk-review",
+    "geonames_id": "3691099",
+    "label": "Ucayali Department",
+    "method": "by hand",
     "qid": "Q207424"
    },
    "Urubamba": {
@@ -46972,6 +47264,13 @@
     "method": "rules:alias",
     "qid": "Q714573"
    },
+   "Santa Ana Island": {
+    "confidence": "accepted-desk-review",
+    "geonames_id": "2178512",
+    "label": "Owaraha",
+    "method": "by hand",
+    "qid": "Q2042567"
+   },
    "Santa Catalina Island": {
     "confidence": "accepted-desk-review",
     "geonames_id": "2178511",
@@ -47907,6 +48206,11 @@
     "method": "geonames-name",
     "qid": "Q24008519"
    },
+   "El Amarejo": {
+    "confidence": "accepted-desk-review",
+    "method": "by hand",
+    "qid": "Q6081065"
+   },
    "El Salobral": {
     "confidence": "accepted-desk-review",
     "label": "El Salobral",
@@ -48481,6 +48785,18 @@
     "label": "Saï",
     "method": "rules:label",
     "qid": "Q1380487"
+   },
+   "Sedeinga": {
+    "confidence": "accepted-desk-review",
+    "label": "Sedeinga",
+    "method": "by hand",
+    "qid": "Q3954148"
+   },
+   "Sesebi": {
+    "confidence": "accepted-desk-review",
+    "label": "Sesebi",
+    "method": "by hand",
+    "qid": "Q2274450"
    },
    "South Darfur": {
     "confidence": "accepted-desk-review",
@@ -49376,6 +49692,13 @@
     "label": "Kaohsiung",
     "method": "geonames-name",
     "qid": "Q181557"
+   },
+   "Lan Yu": {
+    "confidence": "accepted-desk-review",
+    "geonames_id": "1673093",
+    "label": "Orchid Island",
+    "method": "by hand",
+    "qid": "Q701647"
    },
    "Taichung City": {
     "confidence": "accepted-desk-review",
@@ -51191,6 +51514,13 @@
     "method": "geonames-name",
     "qid": "Q996748"
    },
+   "Alişar Höyük": {
+    "confidence": "accepted-desk-review",
+    "geonames_id": "13731957",
+    "label": "Alışar Höyük",
+    "method": "by hand",
+    "qid": "Q9148422"
+   },
    "Amasra": {
     "confidence": "accepted-desk-review",
     "geonames_id": "752016",
@@ -52744,6 +53074,13 @@
     "method": "geonames-name",
     "qid": "Q13626133"
    },
+   "Acoma Pueblo": {
+    "confidence": "accepted-desk-review",
+    "geonames_id": "5454217",
+    "label": "Pueblo of Acoma",
+    "method": "by hand",
+    "qid": "Q342057"
+   },
    "Acomita": {
     "confidence": "accepted-desk-review",
     "geonames_id": "5454226",
@@ -53203,6 +53540,13 @@
     "label": "Austin",
     "method": "geonames-name",
     "qid": "Q16559"
+   },
+   "Awatovi": {
+    "confidence": "accepted-desk-review",
+    "geonames_id": "5552327",
+    "label": "Awatovi Ruins",
+    "method": "by hand",
+    "qid": "Q934215"
    },
    "Bailey County": {
     "confidence": "accepted-desk-review",
@@ -56416,6 +56760,13 @@
     "label": "Grand Canyon",
     "method": "rules:label",
     "qid": "Q49352170"
+   },
+   "Grand Canyon (Arizona)": {
+    "confidence": "accepted-desk-review",
+    "geonames_id": "5296391",
+    "label": "Grand Canyon",
+    "method": "by hand",
+    "qid": "Q118841"
    },
    "Grand Rapids": {
     "confidence": "accepted-desk-review",
@@ -60228,6 +60579,12 @@
     "method": "geonames-name",
     "qid": "Q2572339"
    },
+   "Northampton (Massachusetts)": {
+    "confidence": "accepted-desk-review",
+    "label": "Northampton",
+    "method": "by hand",
+    "qid": "Q49186"
+   },
    "Northampton County, Pennsylvania": {
     "confidence": "accepted-desk-review",
     "geonames_id": "5203809",
@@ -60637,6 +60994,13 @@
     "label": "Ozette",
     "method": "geonames-name",
     "qid": "Q1808559"
+   },
+   "O‘ahu": {
+    "confidence": "accepted-desk-review",
+    "geonames_id": "5851609",
+    "label": "Oahu",
+    "method": "by hand",
+    "qid": "Q131347"
    },
    "Pacific Grove": {
     "confidence": "accepted-desk-review",
@@ -61790,6 +62154,13 @@
     "geonames_id": "4950065",
     "label": "Salem",
     "method": "geonames-name",
+    "qid": "Q54140"
+   },
+   "Salem (Massachusetts)": {
+    "confidence": "accepted-desk-review",
+    "geonames_id": "4950065",
+    "label": "Salem",
+    "method": "by hand",
     "qid": "Q54140"
    },
    "Salem County": {
@@ -63285,6 +63656,12 @@
     "method": "wikidata-label",
     "qid": "Q829"
    },
+   "Utica (New York)": {
+    "confidence": "accepted-desk-review",
+    "label": "Utica",
+    "method": "by hand",
+    "qid": "Q2495519"
+   },
    "Utqiagvik": {
     "confidence": "accepted-desk-review",
     "geonames_id": "5880054",
@@ -63464,6 +63841,13 @@
     "label": "Walpi",
     "method": "wikidata-label",
     "qid": "Q2062008"
+   },
+   "Waltham (Massachusetts)": {
+    "confidence": "accepted-desk-review",
+    "geonames_id": "4954380",
+    "label": "Waltham",
+    "method": "by hand",
+    "qid": "Q49190"
    },
    "Wampsville": {
     "confidence": "accepted-desk-review",
@@ -63974,6 +64358,12 @@
     "label": "Winchendon",
     "method": "geonames-name",
     "qid": "Q4020333"
+   },
+   "Wind River Reservation": {
+    "confidence": "accepted-desk-review",
+    "label": "Wind River Indian Reservation",
+    "method": "by hand",
+    "qid": "Q1549711"
    },
    "Winslow": {
     "confidence": "accepted-desk-review",
@@ -65452,6 +65842,13 @@
     "label": "Phan Thiết",
     "method": "rules:label",
     "qid": "Q136721539"
+   },
+   "Phong Tho": {
+    "confidence": "accepted-desk-review",
+    "geonames_id": "1905106",
+    "label": "Phong Thổ",
+    "method": "by hand",
+    "qid": "Q1028306"
    },
    "Phu Le": {
     "confidence": "accepted-desk-review",
