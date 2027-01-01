@@ -52,3 +52,10 @@ test('a single character is no search', async () => {
   const { query } = await countQuery({ q: 'a', institution: 'The Met' });
   assert.doesNotMatch(query, /id IN \(/);
 });
+
+test('a year alone lists what is below the cards from every museum', async () => {
+  const { query, bindings } = await countQuery({ unplaced: 'spots', acqDateStart: 1955, acqDateEnd: 1955 });
+  assert.match(query, /NULLIF\(BTRIM\(precise_place\), ''\) IS NULL/);
+  assert.doesNotMatch(query, /:institution|:country/);
+  assert.equal(bindings.oc_acq_start, 1955);
+});

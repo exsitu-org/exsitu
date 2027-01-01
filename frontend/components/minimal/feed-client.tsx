@@ -983,6 +983,8 @@ export default function FeedClient({ country, site, precise, institution, era, m
   }, [groupList])
   const grouped = view === "group" && !words && (groupList.length > 0 || !!unlocatedSite)
   const groupsLoading = view === "group" && !words && (level ? levelLoading : site ? !!preciseKey && !precise && !precisePlaces : (country ? localStatus : worldStatus) === "loading")
+  // A year or period alone also shows what is below its cards (1955 has one spot and 1,533 other artifacts).
+  const hasYears = [dates.dateStart, dates.dateEnd, dates.acqDateStart, dates.acqDateEnd].some((year) => year !== undefined)
   const feedOff = grouped || groupsLoading
   // Group's cards load no feed, and a zoomed map lists only what is in view: there the count
   // comes from the arcs, as the places and collections beside it do.
@@ -1440,7 +1442,7 @@ export default function FeedClient({ country, site, precise, institution, era, m
       {groupsLoading && !grouped ? (
         <div className={mapOpen ? "fd-loading" : "fd-loading fd-boot"} role="status" aria-label={t("loadingGroups")}><SpinnerMark size="2" /></div>
       ) : grouped ? (
-        <GroupCards groups={groupList} unlocatedSite={unlocatedSite} unplaced={level && (country || institution) ? level : undefined} dates={dates} institution={institution} country={country} site={site} onPick={level ? (_, g) => pickLevel(g as LevelGroup) : site ? pickPrecise : country ? pickSite : pickPlace} mapOpen={mapOpen} onInfo={openInfo} renderRest={(rest) => {
+        <GroupCards groups={groupList} unlocatedSite={unlocatedSite} unplaced={level && (country || institution || hasYears) ? level : undefined} dates={dates} institution={institution} country={country} site={site} onPick={level ? (_, g) => pickLevel(g as LevelGroup) : site ? pickPrecise : country ? pickSite : pickPlace} mapOpen={mapOpen} onInfo={openInfo} renderRest={(rest) => {
           underCards.current = rest
           return (
             <main className="fd-grid" data-view="rows">

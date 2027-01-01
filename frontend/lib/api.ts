@@ -696,7 +696,7 @@ export async function fetchObjectsByCountry(
   unplaced?: PlaceLevel,
   words?: string,
 ): Promise<{ objects: MuseumObject[]; pagination: { page: number; pageSize: number; pageCount: number; total: number } }> {
-  if (!country && !institution && !words) throw new Error("fetchObjectsByCountry: country, institution or words is required")
+  if (!country && !institution && !words && !unplaced) throw new Error("fetchObjectsByCountry: country, institution, words or unplaced is required")
   const params = new URLSearchParams({
     page: page.toString(),
     pageSize: pageSize.toString(),
