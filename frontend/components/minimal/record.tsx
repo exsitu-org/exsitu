@@ -47,7 +47,7 @@ export const useShare = (id: string | number, title: string) => useShareLink(`/o
 
 // One record, the same in the panel a picture opens and on the artifact's own page: the
 // picture, then its heading, facts, actions, the ways on and its arc. Phones stack them.
-export function RecordBody({ id, title, heading: Heading = "h2", from, institution, source, image, rows, actions, links, arc, onNavigate }: {
+export function RecordBody({ id, title, heading: Heading = "h2", from, institution, source, image, rows, actions, links, arc, onNavigate, bare }: {
   id: string | number
   title: string
   heading?: "h1" | "h2"
@@ -60,6 +60,7 @@ export function RecordBody({ id, title, heading: Heading = "h2", from, instituti
   links: Connections
   arc?: Arc | null
   onNavigate?: () => void
+  bare?: boolean // the picture and the heading are already on screen
 }) {
   const t = useTranslations("record")
   const locale = useLocale()
@@ -78,15 +79,15 @@ export function RecordBody({ id, title, heading: Heading = "h2", from, instituti
   const content = shown ?? <span className="fd-info-swatch" style={{ background: colour, color: inkFor(colour) }}>{title}</span>
   return (
     <>
-      {source && <a className="fd-info-url" href={source} target="_blank" rel="noopener noreferrer"><Globe size={16} strokeWidth={1.5} aria-hidden="true" /><span>{source}</span><ArrowUpRight size={16} strokeWidth={1.5} aria-hidden="true" /></a>}
-      <div ref={picture} className="fd-info-image" onErrorCapture={() => setFailed(id)}>
+      {!bare && source && <a className="fd-info-url" href={source} target="_blank" rel="noopener noreferrer"><Globe size={16} strokeWidth={1.5} aria-hidden="true" /><span>{source}</span><ArrowUpRight size={16} strokeWidth={1.5} aria-hidden="true" /></a>}
+      {!bare && <div ref={picture} className="fd-info-image" onErrorCapture={() => setFailed(id)}>
         {source ? <a href={source} target="_blank" rel="noopener noreferrer" aria-label={shown ? undefined : `${title}: museum record`}>{content}</a> : content}
-      </div>
+      </div>}
       <div className="fd-info-side">
-      <div className="fd-info-head">
+      {!bare && <div className="fd-info-head">
         <Heading>{title}</Heading>
         <p>{from}{institution && <> {arrow} {institution}</>}</p>
-      </div>
+      </div>}
       <table className="fd-facts">
         <tbody>
           {rows.map(([label, value]) => <tr key={label}><th scope="row">{label}</th><td>{value}</td></tr>)}
