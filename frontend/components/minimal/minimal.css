@@ -1168,7 +1168,10 @@ html:not(.fd-zoomed) .fd:has(.fd-grid, .fd-groups, .fd-listwrap):not(:has(.fd-in
     animation-timeline: scroll(self), scroll(self);
     animation-range: 0 var(--fd-fade), calc(100% - var(--fd-fade)) 100%;
   }
-  /* The sticky Places · Sites · Spots bar already covers the top edge. */
+  /* The sticky Places · Sites · Spots bar covers the top edge; rows slide under it, so it gets a soft
+     edge of its own, shown only once the list has scrolled. */
+  .fd .fd-levels::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 22px; background: linear-gradient(var(--fd-bg), transparent); pointer-events: none; opacity: 0; animation: fd-fade-levels linear both; animation-timeline: scroll(nearest); animation-range: 0 22px; }
+  @keyframes fd-fade-levels { to { opacity: 1; } }
   .fd .fd-panel .fd-acc-places .fd-acc-body {
     animation: fd-fade-out-bottom linear both;
     animation-timeline: scroll(self);
