@@ -115,3 +115,13 @@ describe("resolveImageSrc — Weltmuseum Wien", () => {
     expect(resolveImageSrc(pic)).toBe(`/api/proxy/img?url=${encodeURIComponent(pic)}&w=300`)
   })
 })
+
+describe("resolveImageSrc — libraries of the vHMML manuscripts (IIIF)", () => {
+  it("fits tiles in a 600px box and keeps the stored one for large views", () => {
+    for (const base of ["https://api.onb.ac.at/iiif/image/v3/10001611/uk4nGb4kQHkbJhjU", "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00036424_00005"]) {
+      const stored = `${base}/full/!1000,1000/0/default.jpg`
+      expect(resolveImageSrc(stored)).toBe(`${base}/full/!600,600/0/default.jpg`)
+      expect(resolveImageSrc(stored, LARGE_WIDTH)).toBe(stored)
+    }
+  })
+})

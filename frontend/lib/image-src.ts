@@ -31,6 +31,9 @@ import smbDisplayImages from "./smb-display-images.json"
 
 const PROXIED_HOSTS = new Set(["id.smb.museum", "www.artic.edu", "www.weltmuseumwien.at", "apicollections.parismusees.paris.fr"])
 
+// Österreichische Nationalbibliothek and Bayerische Staatsbibliothek (vHMML manuscripts): stored fitted in 1000px.
+const IIIF_LIBRARIES = new Set(["api.onb.ac.at", "api.digitale-sammlungen.de"])
+
 export const THUMB_WIDTH = 300
 export const LARGE_WIDTH = 800
 
@@ -140,6 +143,11 @@ export function resolveImageSrc(src: string, width: number = THUMB_WIDTH): strin
     // (RP-F-F01141-AV is 970px). "!w,h" fits within the box and works for every size.
     const box = width <= THUMB_WIDTH ? 600 : 1000
     url.pathname = url.pathname.replace(/\/full\/\d+,\//, `/full/!${box},${box}/`)
+    return url.toString()
+  }
+
+  if (IIIF_LIBRARIES.has(url.hostname) && width <= THUMB_WIDTH) {
+    url.pathname = url.pathname.replace("/full/!1000,1000/", "/full/!600,600/")
     return url.toString()
   }
 
