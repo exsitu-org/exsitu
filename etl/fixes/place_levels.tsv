@@ -2305,3 +2305,57 @@ fix	Guinea-Bissau	Bolama	Musée du quai Branly – Jacques Chirac	^(?:Bolama\-Bi
 fix	Italy	Vulci	Musée du Louvre		Italy	Vulci		42.41889	11.63167	the Antikensammlung records; Wikidata Q931172	
 fix	Greece	Western Greece	Art Institute of Chicago	^Ancient Greece$	Greece	Greece		38.995	21.988	the museum names only Ancient Greece; country_points.tsv	
 fix	Italy	Vulci	Antikensammlung	^(?:Cucumella, Tomba a cassone|Polledrara, tomba a camera|Vulci\?$|zwischen Coccumella)	Italy	Vulci		42.41889	11.63167	the other Antikensammlung records; Wikidata Q931172	
+fix	Peru	Trujillo	Musée du quai Branly – Jacques Chirac	^(?:Trujillo \(province\)) <[^;]*$	Peru	Trujillo Province		-8.07004	-78.90444	GeoNames 3691174	
+fix	Madagascar	Fianarantsoa	Musée du quai Branly – Jacques Chirac	^(?:Fianarantsoa \(province\)) <[^;]*$	Madagascar	Fianarantsoa Province		-21.5	47.0	Wikidata Q841197	
+fix	Madagascar	Antananarivo	Musée du quai Branly – Jacques Chirac	^(?:Antananarivo \(province\)) <[^;]*$	Madagascar	Antananarivo Province		-18.75	46.75	GeoNames 10229484	
+fix	Madagascar	Toliara	Musée du quai Branly – Jacques Chirac	^(?:Toliara \(province\)) <[^;]*$	Madagascar	Toliara Province		-22.75	44.25	GeoNames 10229493	
+fix	Argentina	Salta	Musée du quai Branly – Jacques Chirac	^(?:Salta \(province\)) <[^;]*$	Argentina	Salta Province		-24.75806	-65.43457	GeoNames 3838231	
+fix	Madagascar	Mahajanga	Musée du quai Branly – Jacques Chirac	^(?:Mahajanga \(province\)) <[^;]*$	Madagascar	Mahajanga Province		-16.75	46.25	Wikidata Q669259	
+fix	Madagascar	Toamasina	Musée du quai Branly – Jacques Chirac	^(?:Toamasina \(province\)) <[^;]*$	Madagascar	Toamasina Province		-17.75	48.75	Wikidata Q639418	
+fix	Bolivia	La Paz	Musée du quai Branly – Jacques Chirac	^(?:La Paz \(département\)) <[^;]*$	Bolivia	La Paz Department		-15.5	-68.0	GeoNames 3911924	
+fix	United States	New York City	Musée du quai Branly – Jacques Chirac	^(?:New York \(état\)) <[^;]*$	United States	New York State		43.00035	-75.4999	GeoNames 5128638	
+fix	Madagascar	Antsiranana	Musée du quai Branly – Jacques Chirac	^(?:Antsiranana \(province\)) <[^;]*$	Madagascar	Antsiranana Province		-13.58333	49.5	Wikidata Q656073	
+fix	Argentina	Buenos Aires	Musée du quai Branly – Jacques Chirac	^(?:Buenos Aires \(province\)) <[^;]*$	Argentina	Buenos Aires Province		-36.0	-60.0	GeoNames 3435907	
+fix	Algeria	Constantine	Musée du quai Branly – Jacques Chirac	^(?:Constantine \(département\)) <[^;]*$	Algeria	Constantine Province		36.33333	6.66667	GeoNames 2501147	
+fix	Morocco	Ouarzazate	Musée du quai Branly – Jacques Chirac	^(?:Ouarzazate \(département\)) <[^;]*$	Morocco	Ouarzazate Province		30.9413	-6.90285	GeoNames 2540846	
+fix	Senegal	Dakar	Musée du quai Branly – Jacques Chirac	^(?:Dakar \(région\)) <[^;]*$	Senegal	Dakar Region		14.76667	-17.28333	GeoNames 2253350	
+fix	Laos	Vientiane	Musée du quai Branly – Jacques Chirac	^(?:Vientiane \(province\)) <[^;]*$	Laos	Vientiane Province		18.75	102.41667	GeoNames 1652238	
+fix	Niger	Agadez	Musée du quai Branly – Jacques Chirac	^(?:Agadez \(région\)) <[^;]*$	Niger	Agadez Region		19.75	10.25	GeoNames 2448083	
+fix	Iran	Tehran	Musée du quai Branly – Jacques Chirac	^(?:Téhéran \(province\)) <[^;]*$	Iran	Tehran Province		35.66667	51.41667	GeoNames 110791	
+fix	Mali	Timbuktu	Musée du quai Branly – Jacques Chirac	^(?:Tombouctou \(région\)) <[^;]*$	Mali	Timbuktu Region		19.7	-3.6	GeoNames 2449066	
+fix	Morocco	Oujda	Musée du quai Branly – Jacques Chirac	^(?:Oujda \(département\)) <[^;]*$	Morocco	Oujda Province		34.68394	-1.90786	GeoNames 2540482	
+fix	Bolivia	Oruro	Musée du quai Branly – Jacques Chirac	^(?:Oruro \(département\)) <[^;]*$	Bolivia	Oruro Department		-18.66667	-67.5	GeoNames 3909233	
+fix	Senegal	Saint-Louis	Musée du quai Branly – Jacques Chirac	^(?:Saint\-Louis \(région\)) <[^;]*$	Senegal	Saint-Louis Region		16.33333	-15.0	GeoNames 2246451	
+fix	Algeria	Algiers	Musée du quai Branly – Jacques Chirac	^(?:Alger \(département\)) <[^;]*$	Algeria	Algiers Province		36.74053	3.00957	GeoNames 2507475	
+fix	Peru	Canta	Musée du quai Branly – Jacques Chirac	^(?:Canta \(province\)) <[^;]*$	Peru	Canta Province		-11.46667	-76.61667	GeoNames 3945748	
+fix	Turkey	Istanbul	Musée du quai Branly – Jacques Chirac	^(?:Istanbul \(département\)) <[^;]*$	Turkey	Istanbul Province		41.03508	28.98331	GeoNames 745042	
+fix	Peru	Casma	Musée du quai Branly – Jacques Chirac	^(?:Casma \(province\)) <[^;]*$	Peru	Casma Province		-9.47638	-78.24738	GeoNames 3698678	
+fix	Nigeria	Sokoto	Musée du quai Branly – Jacques Chirac	^(?:Sokoto \(état\)) <[^;]*$	Nigeria	Sokoto State		13.08333	5.25	GeoNames 2322907	
+fix	Morocco	Agadir	Musée du quai Branly – Jacques Chirac	^(?:Agadir \(département\)) <[^;]*$	Morocco	Agadir Province		30.58333	-9.5	GeoNames 2561655	
+fix	Mexico	Zacatecas (State)			Mexico	Zacatecas State				desk review 2027-01-01: a province is not the town of its name	
+fix	Mexico	Oaxaca (State)			Mexico	Oaxaca State				desk review 2027-01-01: a province is not the town of its name	
+fix	Mexico	Veracruz (State)			Mexico	Veracruz State				desk review 2027-01-01: a province is not the town of its name	
+fix	United States	New York (State)			United States	New York State				desk review 2027-01-01: a province is not the town of its name	
+fix	United States	Washington (State)			United States	Washington State				desk review 2027-01-01: a province is not the town of its name	
+fix	Mexico	Durango (State)			Mexico	Durango State				desk review 2027-01-01: a province is not the town of its name	
+fix	Mexico	Chihuahua (State)			Mexico	Chihuahua State				desk review 2027-01-01: a province is not the town of its name	
+fix	Mexico	Colima (State)			Mexico	Colima State				desk review 2027-01-01: a province is not the town of its name	
+fix	Mexico	Puebla (State)			Mexico	Puebla State				desk review 2027-01-01: a province is not the town of its name	
+fix	India	Ahmedabad (district)			India	Ahmedabad District				desk review 2027-01-01: a province is not the town of its name	
+fix	Mexico	Campeche (State)			Mexico	Campeche State				desk review 2027-01-01: a province is not the town of its name	
+fix	Mexico	Tlaxcala (State)			Mexico	Tlaxcala State				desk review 2027-01-01: a province is not the town of its name	
+fix	Japan	Ise (province)			Japan	Ise Province				desk review 2027-01-01: a province is not the town of its name	
+fix	Mali	Bafoulabé (District)			Mali	Bafoulabé District				desk review 2027-01-01: a province is not the town of its name	
+fix	Nigeria	Kano (State)			Nigeria	Kano State				desk review 2027-01-01: a province is not the town of its name	
+fix	India	Darjeeling (District)			India	Darjeeling District				desk review 2027-01-01: a province is not the town of its name	
+fix	Cambodia	Siem Reap (Province)			Cambodia	Siem Reap Province				desk review 2027-01-01: a province is not the town of its name	
+fix	Mexico	Guanajuato (State)			Mexico	Guanajuato State				desk review 2027-01-01: a province is not the town of its name	
+fix	Mexico	San Luis Potosí (State)			Mexico	San Luis Potosí State				desk review 2027-01-01: a province is not the town of its name	
+fix	Thailand	Ubon Ratchathani (Province)			Thailand	Ubon Ratchathani Province				desk review 2027-01-01: a province is not the town of its name	
+fix	India	Almora (District)			India	Almora District				desk review 2027-01-01: a province is not the town of its name	
+fix	Democratic Republic of the Congo	Bandundu (Province)			Democratic Republic of the Congo	Bandundu Province				desk review 2027-01-01: a province is not the town of its name	
+fix	Tanzania	Iringa (Region)			Tanzania	Iringa Region				desk review 2027-01-01: a province is not the town of its name	
+fix	Tanzania	Morogoro (Region)			Tanzania	Morogoro Region				desk review 2027-01-01: a province is not the town of its name	
+fix	Tanzania	Songea (District)			Tanzania	Songea District				desk review 2027-01-01: a province is not the town of its name	
+fix	Thailand	Chiang Rai (Province)			Thailand	Chiang Rai Province				desk review 2027-01-01: a province is not the town of its name	
+fix	Ecuador	Loja Department			Ecuador	Loja Province				desk review 2027-01-01: a province is not the town of its name	
