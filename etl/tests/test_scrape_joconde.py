@@ -365,8 +365,10 @@ class ImportTest(unittest.TestCase):
         self.assertEqual(fitting_credit("© Museum"), "© Museum")
 
     def test_images(self):
-        page = {"reference": "1", "credit": "© Musée Exemple", "images": ["https://example.org/a.jpg"]}
-        self.assertEqual(shown_image(page, False, {}), ("https://example.org/a.jpg", "© Musée Exemple"))
+        page = {"reference": "1", "credit": "© Musée Exemple, Licence Ouverte", "images": ["https://example.org/a.jpg"]}
+        self.assertEqual(shown_image(page, False, {}), ("https://example.org/a.jpg", "© Musée Exemple, Licence Ouverte"))
+        self.assertEqual(shown_image({**page, "credit": "© Musée Exemple"}, False, {}), (None, "© Musée Exemple"))
+        self.assertEqual(shown_image({**page, "credit": None}, False, {}), (None, None))
         self.assertEqual(shown_image(page, True, {}), (None, None))
         self.assertEqual(shown_image({**page, "credit": "© X - utilisation soumise à autorisation"}, False, {}), (None, None))
         paris = {**page, "credit": "CC0 Paris Musées", "images": ["https://example.org/iiif/1/manifest", "https://example.org/t.jpg"]}

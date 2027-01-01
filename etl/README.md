@@ -335,7 +335,8 @@ artifact type. Makers, collectors and former owners are not mapped. Records with
 
 The map step leaves `img_url` null; `import_joconde.py` adds the images. They are shown from the
 museum's or POP's own server with POP's credit, never copied. Images whose credit asks for
-permission or reserves rights, and works of artists still under copyright, are left out. [POP's terms](https://pop.culture.gouv.fr/conditions-generales-utilisation)
+permission or reserves rights, and works of artists still under copyright, are left out; since
+2027-01-01 so is every image whose credit names no open licence (the credit is kept). [POP's terms](https://pop.culture.gouv.fr/conditions-generales-utilisation)
 (5.3) make images under third-party rights subject to prior authorisation. `fetch` keeps
 only links and credits in `joconde_images_held.jsonl`, for local reference: no image file is
 downloaded. It reads at most one page

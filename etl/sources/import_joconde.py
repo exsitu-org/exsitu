@@ -13,7 +13,8 @@ the same name appears.
 
 Images: shown from the museum's or POP's own server, never copied, with the credit POP gives. Left
 out, so the record shows as an inventory-number card: images whose credit asks for permission or
-reserves rights, and works of artists still under copyright (Artiste_sous_droits). Paris Musées
+reserves rights, works of artists still under copyright (Artiste_sous_droits), and since 2027-01-01
+every image whose credit names no open licence (a bare © or name keeps its credit only). Paris Musées
 images use the address in parismusees_images.jsonl (fetch_parismusees_images.py).
 
 Reads DB credentials from backend/.env; DATABASE_NAME in the environment wins over the file, for a
@@ -35,7 +36,7 @@ from pathlib import Path
 ETL = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ETL))
 from audit.audit_places import get_conn
-from sources.scrape_joconde import NOTE_TAG, km, rights_class
+from sources.scrape_joconde import NOTE_TAG, OPEN_LICENCE, fold, km, rights_class
 
 SAME_TOWN_KM = 25
 COLUMNS = [
@@ -134,6 +135,8 @@ def shown_image(page, protected, paris_musees):
     basis = rights_class(credit, protected)[1]
     if basis == "restriction in the credit" or protected:
         return None, None
+    if not OPEN_LICENCE.search(fold(credit or "")):
+        return None, fitting_credit(credit)
     for url in page.get("images") or []:
         if url.endswith("/manifest"):
             url = paris_musees.get(page["reference"])
