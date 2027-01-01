@@ -9,7 +9,7 @@ import { Link } from "@/i18n/navigation"
 import { EntityPage } from "@/components/entity-page"
 import { CiteButton } from "@/components/minimal/cite-button"
 import { RecordBackLink } from "@/components/minimal/record-back-link"
-import { RecordBody } from "@/components/minimal/record"
+import { OwnRecord } from "@/components/minimal/own-record"
 import { MinimalShell } from "@/components/minimal/shell"
 import { fetchObject } from "@/lib/entity-data"
 import { artifactCorrectionUrl } from "@/lib/correction-link"
@@ -24,6 +24,7 @@ import { originFromLabel } from "@/lib/place-label"
 import { placeSearchHref } from "@/lib/place-search-href"
 import { OTHER_PLACES, otherPlaceSite } from "@/lib/other-places"
 import { siteUrl } from "@/lib/site"
+import { museumCityParams } from "@/lib/museum-cities"
 import { siteKey } from "@/lib/site-key"
 import { arcOf } from "@/lib/record-arc"
 import { MakerLinks } from "@/components/minimal/maker-links"
@@ -151,12 +152,13 @@ export default async function ObjectPage({ params }: Props) {
   rows.push([t("from"), originText && !/^n\/?a$/i.test(originText) ? (!country && splitOrigins.length ? splitOriginLinks(originText, splitOrigins, locale) : originLinks(originText, country, ownSite, locale, otherPlaceSite(a))) : t("notRecorded")])
   const maker = clean(a.maker)
   if (maker) rows.push([t("maker"), <MakerLinks key="m" maker={maker} locale={locale} />])
+  const cityPlace = institutionCity && museumCityParams(institutionCity)
   if (institution) {
     rows.push([
       t("institution"),
       <span key="i">
         <Link href={`/collection/${slugify(institution)}`} className="fd-lk">{institution}</Link>
-        {institutionCity ? <>, <span style={{ whiteSpace: "nowrap" }}>{institutionCity}</span></> : null}
+        {institutionCity ? <>, <span style={{ whiteSpace: "nowrap" }}>{cityPlace ? <Link href={`/?${new URLSearchParams(cityPlace)}`} className="fd-lk">{institutionCity}</Link> : institutionCity}</span></> : null}
       </span>,
     ])
   }
@@ -167,7 +169,7 @@ export default async function ObjectPage({ params }: Props) {
   if (a.acquisition_year) rows.push([t("acquisitionYear"), String(a.acquisition_year)])
   if (sourceUrl) {
     rows.push([
-      t("sourceRecord"),
+      t("source"),
       <a key="s" href={sourceUrl} style={{ wordBreak: "break-all" }}>
         {hostOf(sourceUrl)}
       </a>,
@@ -190,7 +192,7 @@ export default async function ObjectPage({ params }: Props) {
       <main className="fd-rec-page">
         <Suspense><RecordBackLink id={id} artifact={citable} /></Suspense>
         <div className="fd-info-sheet fd-rec">
-          <RecordBody id={id} links={{ country, site: ownSite, institution, year: a.acquisition_year }} title={label} heading="h1" source={sourceUrl} image={image} rows={rows}
+          <OwnRecord key={id} object={o} photo={photo?.url ?? null} id={id} links={{ country, site: ownSite, institution, year: a.acquisition_year }} title={label} heading="h1" source={sourceUrl} image={image} rows={rows}
             from={originText && !/^n\/?a$/i.test(originText) ? originText : t("placeNotRecorded")} institution={institution} arc={arcOf(a)}
             actions={<>
               <CiteButton artifact={citable} />

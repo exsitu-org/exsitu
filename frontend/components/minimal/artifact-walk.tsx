@@ -57,7 +57,7 @@ export function WalkNav({ id, artifact }: { id: string; artifact?: CitableArtifa
   const next = steps?.next ?? null
   useEffect(() => {
     const go = (to: string | null) => { if (to) router.replace(`/object/${to}`) }
-    const elsewhere = (target: EventTarget | null) => target instanceof Element && !!target.closest(".fd-rec-map, .fd-cite, .fd-bar, input, textarea, select")
+    const elsewhere = (target: EventTarget | null) => target instanceof Element && !!target.closest(".fd-swipe, .fd-rec-map, .fd-cite, .fd-bar, input, textarea, select")
     const key = (e: KeyboardEvent) => {
       if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || elsewhere(e.target)) return
       if (e.key === "ArrowLeft") go(previous)

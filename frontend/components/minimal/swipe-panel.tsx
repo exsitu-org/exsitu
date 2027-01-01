@@ -150,8 +150,10 @@ export function SwipePanel({ items, id, mapOpen, onShow, onNearEnd, onClose, onN
       </div></div>
       <nav className="fd-info-bar" inert={clear} aria-label={t("record")}>
         <button type="button" className="fd-info-close" onClick={close}>{t("close")}</button>
-        <button type="button" onClick={() => go(-1)} disabled={at === 0}>{t("previous")}</button>
-        <button type="button" onClick={() => go(1)} disabled={at === items.length - 1}>{t("next")}</button>
+        {items.length > 1 && <>
+          <button type="button" onClick={() => go(-1)} disabled={at === 0}>{t("previous")}</button>
+          <button type="button" onClick={() => go(1)} disabled={at === items.length - 1}>{t("next")}</button>
+        </>}
         <button type="button" className="fd-info-share" onClick={share} aria-live="polite">{shared || t("share")}</button>
         <CiteButton key={item.object.id} artifact={{ id: item.object.id, inventory_number: a.inventory_number, institution_name: a.institution_name, place_name: a.place_name, source_link: a.source_link }} />
       </nav>
