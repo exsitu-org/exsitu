@@ -4,7 +4,7 @@ import { picturesFirst } from "@/lib/pictures-first"
 import { objectsAcrossPlaces } from "@/lib/arc-total"
 import { IMAGE_USES, imageUse, parseImageUses, type ImageUse } from "@/lib/image-uses"
 import { InfoPanel } from "./info-panel"
-import { SwipePanel, type SwipeItem } from "@/components/minimal/swipe-panel"
+import { AHEAD, SwipePanel, type SwipeItem } from "@/components/minimal/swipe-panel"
 import { inkFor, ratioFor, stripFor } from "./palette"
 import { bringForward, loadPicture } from "./image-queue"
 import { turnedImageRatio } from "./grid-image-layout"
@@ -1019,7 +1019,7 @@ export default function FeedClient({ country, site, precise, institution, era, m
     io.observe(el)
     return () => io.disconnect()
   }, [load, done, items.length, view, feedOff])
-  // The phone's picture view asks for the next batch before the last picture is reached.
+  // The phone's record and full screen ask for the next batch before the last picture is reached.
   const loadAhead = useCallback(() => { if (!done && !feedOff) load() }, [load, done, feedOff])
   // The current page as badges in the side panel, each one closable.
   const clearWords = () => { setQ(""); setWords("") }
@@ -1079,6 +1079,16 @@ export default function FeedClient({ country, site, precise, institution, era, m
   const [info, setInfo] = useState<OpenRecord | null>(null)
   const lastRecord = useRef<OpenRecord | null>(null)
   const openedFrom = useRef<MuseumObject["id"] | null>(null)
+  // Phone: the record's picture on the whole screen. It has its own step in the browser's history,
+  // so Back leads from it to the record, and from there to the feed.
+  const [full, setFull] = useState(false)
+  const wasFull = useRef(false)
+  wasFull.current = full
+  const openFull = () => {
+    window.history.pushState(window.history.state, "", window.location.href)
+    setFull(true)
+  }
+  useEffect(() => { if (!info) setFull(false) }, [info])
   const underCards = useRef<{ object: MuseumObject; photo: string | null }[]>([]) // Group: the artifacts shown below the cards
   const openInfo = useCallback((object: MuseumObject, photo: string | null) => {
     const record = { object, photo }
@@ -1098,6 +1108,12 @@ export default function FeedClient({ country, site, precise, institution, era, m
       const record = lastRecord.current
       const href = record && getPathname({ href: `/object/${record.object.id}`, locale })
       const target = event.state?.exsituRecord
+      if (target && href && wasFull.current) {
+        // Back from the whole screen: the record of the picture shown last, not of the first.
+        setFull(false)
+        if (target !== href) window.history.replaceState({ ...window.history.state, exsituRecord: href }, "", href)
+        return
+      }
       if (target && target !== href) {
         // After a feed reload, open the permanent page if its preview is no longer in memory.
         window.location.reload()
@@ -1456,14 +1472,12 @@ export default function FeedClient({ country, site, precise, institution, era, m
       {info && (() => {
         // Left and right step through what the feed holds, in its order.
         const sequence: SwipeItem[] = grouped ? underCards.current : items
-        if (!desktop) {
-          const listed = sequence.some((it) => it.object.id === info.object.id)
-          return <SwipePanel items={listed ? sequence : [info]} id={info.object.id} mapOpen={mapOpen} onNearEnd={loadAhead} onClose={() => window.history.back()} onNavigate={() => setInfo(null)}
-            onShow={(it) => { if (mapOpen) pickObject(it.object); openInfo(it.object, it.photo) }} />
-        }
         const at = sequence.findIndex((it) => it.object.id === info.object.id)
         const step = (to: number) => (at >= 0 && sequence[to] ? () => { if (mapOpen) pickObject(sequence[to].object); openInfo(sequence[to].object, sequence[to].photo) } : undefined)
-        return <InfoPanel object={info.object} photo={info.photo} mapOpen={mapOpen} onClose={() => window.history.back()} onNavigate={() => setInfo(null)} onPrev={step(at - 1)} onNext={step(at + 1)} />
+        if (full && !desktop) return <SwipePanel items={at >= 0 ? sequence : [info]} id={info.object.id} mapOpen={mapOpen} onNearEnd={loadAhead} onClose={() => window.history.back()} onNavigate={() => setInfo(null)}
+          onShow={(it) => { if (mapOpen) pickObject(it.object); openInfo(it.object, it.photo) }} />
+        return <InfoPanel object={info.object} photo={info.photo} mapOpen={mapOpen} onClose={() => window.history.back()} onNavigate={() => setInfo(null)} onPrev={step(at - 1)} onNext={step(at + 1)}
+          onPicture={desktop ? undefined : openFull} onNearEnd={!desktop && at >= 0 && at >= sequence.length - AHEAD ? loadAhead : undefined} />
       })()}
       {grouped && <div ref={sentinel} aria-hidden="true" />}
     </MinimalShell>
